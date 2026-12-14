@@ -402,7 +402,7 @@ Frappe naming 표기(`.YY.`, `###`)는 그대로 옮겼다. "repo"는 repo JSON 
 - "PBM (Project Billing Master)" 세션, "QR" 세션 (2026-11-30 ~ 2026-12-14) — PBM · BMP · PPL 이름, SIZE 접두어, Item 이름 확인
 - "Formula Library" 세션 (2026-10-16 ~ 2026-12-14) — FB-00339 / 00341
 - "Drawings management" 세션 (2026-11-23 ~ 2026-12-14), "Design Request" 세션 (2026-11-27 ~ 2026-12-14) — DR 이름, 도어 태그, 견적 원가 코드
-- 로컬 repo `clestra_app` (HEAD 781fd30) — doctype autoname, MPR Code 선택지, Item 패치
+- GitHub `unspaces/clestra_app` (코드 기준 `9d1ae84`) — doctype autoname, MPR Code 선택지, Item 패치
 - 아티팩트 "ONE CLESTRA — Sales Order" — https://claude.ai/artifact/HmPdGr9YA2VP7wSDBfpLyV (2026-07-31)
 - 아티팩트 "ONE CLESTRA — Project" — https://claude.ai/artifact/DqDfuJbuPYzTE3Ez2BoiQF (2026-07-31)
 - 아티팩트 "item_reversal_plan.md" — https://claude.ai/artifact/LYJrJ9qRAmPv8g7SEt83S6 (2026-08-13)

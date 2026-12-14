@@ -249,7 +249,7 @@ SO 행 단가 `get_calculated_price(item_code, product_section, height, width)` 
 
 ## 출처
 
-- 코드: repo `clestra_app` (HEAD 781fd30, 2026-12-14; 코드 기준선 9d1ae84, 2026-05-15) — `patches/add_item_custom_fields.py`, `add_item_dimension_rule_from_vp.py`, `rename_items_*.py`, `revert_double_abbr_items.py`, `strip_*_from_item_name.py`, `update_item_code_*.py`, `utils/item_rename.py`, `public/js/item.js`, `item_list.js`, `__init__.py`, `hooks.py`
+- 코드: repo `clestra_app` (코드 기준 `9d1ae84`, 2026-05-15) — `patches/add_item_custom_fields.py`, `add_item_dimension_rule_from_vp.py`, `rename_items_*.py`, `revert_double_abbr_items.py`, `strip_*_from_item_name.py`, `update_item_code_*.py`, `utils/item_rename.py`, `public/js/item.js`, `item_list.js`, `__init__.py`, `hooks.py`
 - 세션 "Sales Order" (2026-08-25 ~ 12-14, 직접 열람 12-03 ~ 12-14)
 - 세션 "PBM (Project Billing Master)" (2026-11-30 ~ 12-14)
 - 세션 "Formula Library" (2026-10-16 ~ 12-14)

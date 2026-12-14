@@ -367,7 +367,7 @@ repo 2026-05 기준선 로직이다. live와 다를 수 있다 (확인 필요).
 - "Design Request" 세션 (2026-11-27 ~ 2026-12-14), "Drawings management" 세션 (2026-11-23 ~ 2026-12-14), "Netflix Seoul 프로젝트 파일 검증" 세션 (2026-12-14) — DHS, Netflix SO
 - "Wiki" 세션 (2026-07-30 ~ 2026-12-14) — 위키 SO 작성·revision-no 페이지
 - "eClestra Main" 세션 (2026-12-03 ~ 2026-12-14) — BMP 메일 실패 진단
-- 로컬 repo `clestra_app` (2026-05 기준선, HEAD 781fd30) — 필드, 가격·VP·Computation·환율 로직
+- GitHub `unspaces/clestra_app` (코드 기준 `9d1ae84`, 2026-05-15) — 필드, 가격·VP·Computation·환율 로직
 - 아티팩트 "eClestra Permission Assignment Worksheet" — https://claude.ai/artifact/LR2UZmFakdXAxsFebqFR4b (2026-07-31)
 - 아티팩트 "ONE CLESTRA — Sales Order" — https://claude.ai/artifact/HmPdGr9YA2VP7wSDBfpLyV (2026-07-31)
 - 아티팩트 "eClestra 도면 기반 견적·설계·SO 자동화 분석" — https://claude.ai/artifact/J616Wes64QbETGaamBYsTW (2026-12-14)

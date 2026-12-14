@@ -276,6 +276,6 @@ Customer (법인, End Client)
 - "Sales Order" 세션 (2026-08-25 ~ 2026-12-14), "One Clestra" 세션 (2026-08-21 ~ 2026-12-14) — 레거시 병합 원칙
 - "eClestra Main" 세션 (2026-12-03 ~ 2026-12-14) — Fabrication / Production Schedule, 모듈 조사
 - "Netflix Seoul 프로젝트 파일 검증" 세션 (2026-12-14) — 02360 / 02373
-- 로컬 repo `clestra_app` (HEAD 781fd30) — `utils/project_naming.py`, `add_project_custom_fields`, project*.js
+- GitHub `unspaces/clestra_app` (코드 기준 `9d1ae84`) — `utils/project_naming.py`, `add_project_custom_fields`, project*.js
 - 아티팩트 "이번 주 세션 보드별 정하실 주제" — https://claude.ai/artifact/EfQY1qHnYkkKyPp1PYMMnd (2026-12-14)
 - 아티팩트 "eClestra Permission Assignment Worksheet" — https://claude.ai/artifact/LR2UZmFakdXAxsFebqFR4b (2026-07-31)

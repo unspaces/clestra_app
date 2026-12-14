@@ -7,7 +7,7 @@
 
 | 구분 | 내용 |
 |---|---|
-| repo 스냅샷 | 커밋 32개(2026-02-06 "Complete Snapshot" ~ 2026-12-14). HEAD 781fd30(2026-12-14)은 위키 뷰어 추가뿐이고, **마지막 코드 커밋은 9d1ae84(2026-05-15, ERPNext Wave 14)** |
+| repo 스냅샷 | 커밋 32개(2026-02-06 "Complete Snapshot" ~ 2026-12-14). **마지막 코드 커밋은 9d1ae84(2026-05-15, ERPNext Wave 14)** |
 | live bench | `/home/frappe/frappe-bench/apps/clestra_app`, 브랜치 `main`(2026-12-07부터). 그 전 실제 작업은 `zone-child-table-migration` 브랜치(main보다 674커밋 앞섬, 지금은 동결) |
 | GitHub | 12-07 이전 GitHub `main`은 04-23, 서버 `main`은 05-15에 멈춰 있었다. 12-07에 서버 브랜치를 `main`(7e10f1d7)으로 바꾸고 push |
 | 표기 | 이 페이지에서 "(live)"는 세션 기록으로만 확인한 live 전용 사항. 필드 수·autoname은 repo JSON 기준 |
@@ -397,7 +397,7 @@ repo DocType JSON의 Link 필드를 다시 센 값(Custom Field 제외).
 
 ## 출처
 
-- 코드: repo `clestra_app` (HEAD 781fd30, 2026-12-14; 코드 기준선 9d1ae84, 2026-05-15; 커밋 2026-02-06 ~) — `modules.txt`, `hooks.py`, DocType JSON 103개, `patches/*.py`, `patches.txt`, `utils/*.py`, `api.py`, `www/*.py`, `clestra_manufacturing/qr_code_api.py`, `UPSTREAM_DRIFT.md`. Link 관계 표는 DocType JSON에서 2026-12-14에 다시 집계
+- 코드: repo `clestra_app` (코드 기준 `9d1ae84`, 2026-05-15; 커밋 2026-02-06 ~) — `modules.txt`, `hooks.py`, DocType JSON 103개, `patches/*.py`, `patches.txt`, `utils/*.py`, `api.py`, `www/*.py`, `clestra_manufacturing/qr_code_api.py`, `UPSTREAM_DRIFT.md`. Link 관계 표는 DocType JSON에서 2026-12-14에 다시 집계
 - 세션 "Project & Project Group" (2026-11-27 ~ 12-14)
 - 세션 "eClestra Main" (2026-12-03 ~ 12-14) — 모듈 인벤토리(12-04), Git 이력
 - 세션 "PBM (Project Billing Master)" (2026-11-30 ~ 12-14), "QR" (2026-11-30 ~ 12-14), "Formula Library" (2026-10-16 ~ 12-14)

@@ -173,4 +173,4 @@
 - 아티팩트 "eClestra Permission Assignment Worksheet" — https://claude.ai/artifact/LR2UZmFakdXAxsFebqFR4b (2026-07-31)
 - 아티팩트 "Reply to Freddy — bottom-up packing implemented" — https://claude.ai/artifact/SPDKUDSyZEXbFhp5grL87y (2026-10-15)
 - 아티팩트 "eClestra 회계관리 구축 계획 (한국 · KC그린홀딩스 1차)" — https://claude.ai/artifact/5vVGnShotXRvRogDoCcpj9 (2026-12-02)
-- 로컬 repo `/home/user/clestra_app` (HEAD `781fd30`): Opportunities, Project Packing List, Glass Blind Purchase Order, hooks.py
+- GitHub `unspaces/clestra_app` `main` (코드 기준 `9d1ae84`): Opportunities, Project Packing List, Glass Blind Purchase Order, hooks.py

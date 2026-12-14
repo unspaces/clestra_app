@@ -290,7 +290,7 @@ Quotation 보드(2026-11-30 ~ 12-13, 모두 Waiting on Seyong):
 - "Formula Library" 세션 (2026-10-16 ~ 2026-12-14) — 견적 수식 스코프, PCS 원가 연동
 - "Drawings management" 세션 (2026-11-23 ~ 2026-12-14), "Netflix Seoul 프로젝트 파일 검증" 세션 (2026-12-14) — 엑셀 견적, 라운드 코드 제안
 - "eClestra Main" 세션 (2026-12-03 ~ 2026-12-14) — Read Only API 역할
-- 로컬 repo `clestra_app` (2026-05 기준선 및 HEAD 781fd30) — Opportunities, Clestra Quotation, Quotation Master, QVS, 단가 로직
+- GitHub `unspaces/clestra_app` (코드 기준 `9d1ae84`, 2026-05-15) — Opportunities, Clestra Quotation, Quotation Master, QVS, 단가 로직
 - 아티팩트 "eClestra 도면 기반 견적·설계·SO 자동화 분석" — https://claude.ai/artifact/J616Wes64QbETGaamBYsTW (2026-12-14)
 - 아티팩트 "이번 주 세션 보드별 정하실 주제" — https://claude.ai/artifact/EfQY1qHnYkkKyPp1PYMMnd (2026-12-14)
 - 아티팩트 "ONE CLESTRA — Project" — https://claude.ai/artifact/DqDfuJbuPYzTE3Ez2BoiQF (2026-07-31)

@@ -49,7 +49,7 @@ eClestra의 Company와 MPR 코드 기준으로 정리한다(2026-12-14 기준). 
 
 ### 모듈과 주요 DocType
 
-repo(`/home/user/clestra_app`, HEAD `781fd30`) 기준 모듈 8개에 커스텀 DocType JSON 103개가 있다(같은 이름 폴더 중복 5쌍 포함, 고유 98개). live 서버에는 repo에 없는 모듈·DocType이 더 있다 ([전체 데이터 모델](#data-model)).
+GitHub `unspaces/clestra_app` `main`(코드 기준 `9d1ae84`, 2026-05-15) 기준 모듈 8개에 커스텀 DocType JSON 103개가 있다(같은 이름 폴더 중복 5쌍 포함, 고유 98개). live 서버에는 repo에 없는 모듈·DocType이 더 있다 ([전체 데이터 모델](#data-model)).
 
 | 모듈 | 주요 DocType | 비고 |
 |---|---|---|
@@ -160,7 +160,7 @@ repo(`/home/user/clestra_app`, HEAD `781fd30`) 기준 모듈 8개에 커스텀 D
 
 1. 2026-12-14에 Claude 작업 세션 기록 22개(Wiki, Photo, eClestra Main, Account, Clea, Sales Order, Quotation, One Clestra, PBM, QR, Formula Library, Drawings management, Design Request, Project & Project Group, Netflix 검증 등)를 읽었다.
 2. 사용자의 claude.ai 아티팩트 17개(도면 자동화 분석, 회계 구축 계획, AI 도입안, Formula Code Set 안내, 레거시 화면 사본 등)를 읽기 전용으로 열람했다.
-3. 로컬 repo `clestra_app`(HEAD `781fd30`, 2026-05 기준선 코드)를 데이터 모델 참고로 분석했다. live 서버 코드와 다를 수 있다.
+3. GitHub `unspaces/clestra_app` `main`(2026-05-15 `9d1ae84` 기준 코드)를 데이터 모델 참고로 분석했다. live 서버 코드와 다를 수 있다.
 4. 이 자료를 주제별 메모 8개로 정리한 뒤 페이지로 합쳤다. 같은 사실은 한 페이지에만 두고 링크로 잇는다.
 5. 세션마다 읽지 못한 기간이 있다(예: 여러 세션의 11월 이전 원문). 범위와 공백은 [출처·커버리지](#sources)에 있다.
 
@@ -178,4 +178,4 @@ repo(`/home/user/clestra_app`, HEAD `781fd30`) 기준 모듈 8개에 커스텀 D
 - 아티팩트 "eClestra 회계관리 구축 계획 (한국 · KC그린홀딩스 1차)" — https://claude.ai/artifact/5vVGnShotXRvRogDoCcpj9 (2026-12-02)
 - 아티팩트 "이번 주 세션 보드별 정하실 주제" — https://claude.ai/artifact/EfQY1qHnYkkKyPp1PYMMnd (2026-12-14)
 - 아티팩트 "ONE CLESTRA — Project" — https://claude.ai/artifact/DqDfuJbuPYzTE3Ez2BoiQF (2026-07-31)
-- 로컬 repo `/home/user/clestra_app` (HEAD `781fd30`, 2026-12-14)
+- GitHub `unspaces/clestra_app` `main` (마지막 코드 커밋 `9d1ae84`, 2026-05-15)

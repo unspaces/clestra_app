@@ -150,7 +150,7 @@ Clestra Sales Order (수주서)        → PBM (생산)
 
 - 엑셀 견적서 구조: "SCHEDULE OF RATES" / "견 적 내 역 서" 섹션, Zone 헤더 → "Description / 품목". 층별 관리비 15%, 조정 예 −11% − 595,085원.
 - 엑셀 면적 수식(Netflix 최종 견적): `ROUNDUP((LM − 편개도어×1.1 − 양개도어×1.5 − PC×0.3)×2.65, 1)`. 모듈 폭을 고정값으로 뺀다. eClestra `normalize_items`는 행의 실제 폭을 뺀다.
-- 견적 LM은 견적 표기 도면의 `NOTE(신규)` 숫자와 항상 같다. 도면 ↔ 견적 대조 규칙은 [도면 자동화](#drawing-automation).
+- 견적 LM은 견적 표기 도면의 `NOTE(신규)` 숫자와 항상 같다. 도면 ↔ 견적 대조 규칙은 [도면 작도 규칙](#drawings).
 - 예: `QTN-26-09-28-1`(새 Zone/Wall LM 구조) — (Wall LM 8.0 − 도어 2.0) × 2.7 = 16.2 M2. `QTN-26-09-22-1`(APPLE)은 면적을 직접 입력한 옛 방식이다.
 
 ## PCS 업무 절차
@@ -280,7 +280,7 @@ Quotation 보드(2026-11-30 ~ 12-13, 모두 Waiting on Seyong):
 - [Project · Project Group · Job ID](#project) — PCS의 Project, project_no
 - [코드·ID 체계](#codes) — Cost Code 뜻, PCS Cost Code, 문서 이름 형식
 - [Formula Library](#formula-library) — Cost Code 수식
-- [도면 자동화](#drawing-automation) — 견적 표기 도면, LM 규칙
+- [도면 작도 규칙](#drawings) — 견적 표기 도면, LM 규칙
 - [계정·권한·HR](#permissions), [One Clestra 레거시 이관](#one-clestra), [미결 사항](#open-issues)
 
 ## 출처

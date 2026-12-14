@@ -338,6 +338,7 @@ variables = {var: flt(get(var) or 0) for var in _PARENT_NUMERIC_VARS}
 
 - `HINGE_FORMULA_SCOPE`는 formula_helper도 읽는다. 지우면 폼에서 변수가 빨갛게 표시된다.
 - `leaf_thk`는 Leaf Item 실물 두께(→ 도어 Item → DHS.door_leaf_thk, 8196d393). 자동 입력 규칙은 [PBM](#pbm).
+- PBM 코드(`_compute_door_hinge`)는 Taicang `hinge_num`을 하위 Leaf의 `leaf_height` > 2500 기준으로 계산한다. `Hinge Holes - Taicang`(ch 기준)과의 관계는 확인 필요.
 
 ## Item 이름을 바꾸면 수식 안 코드도 바뀐다
 

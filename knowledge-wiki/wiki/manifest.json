@@ -1,0 +1,65 @@
+{
+  "title": "eClestra Knowledge Wiki",
+  "updated": "2026-12-14",
+  "home": {
+    "title": "eClestra Knowledge Wiki",
+    "lead": "Clestra와 사내 ERP eClestra를 한곳에서 찾는 회사 지식 베이스입니다. 업무 흐름, doctype 규칙, 결정과 미결 사항을 담았습니다. 최근 Claude 작업 세션 22개, 아티팩트 17개, clestra_app 코드를 바탕으로 2026-12-14에 정리했습니다.",
+    "flow": [
+      {"step": "1 영업", "title": "견적", "doc": "Clestra Quotation · PCS", "id": "quotation"},
+      {"step": "2 프로젝트", "title": "Job ID 부여", "doc": "Project · Project Group", "id": "project"},
+      {"step": "3 설계", "title": "설계·도면", "doc": "Design Request · PL/EL 도면", "id": "design-request"},
+      {"step": "4 수주", "title": "Sales Order", "doc": "Clestra Sales Order · DHS", "id": "sales-order"},
+      {"step": "5 생산", "title": "BOM 전개", "doc": "PBM · Formula Library", "id": "pbm"},
+      {"step": "6 출하", "title": "포장·QR", "doc": "Packing QR · 팔레트 · 라벨", "id": "packing-qr"},
+      {"step": "7 정산", "title": "회계", "doc": "Accounting KR", "id": "accounting"}
+    ],
+    "stats": [],
+    "startLead": "처음 보는 분은 이 순서로 읽으면 전체 그림이 잡힙니다.",
+    "start": [
+      {"id": "overview", "title": "회사·eClestra 개요", "text": "회사·공장 구성, eClestra 구성, 누가 무엇을 결정하는지"},
+      {"id": "flow", "title": "전체 업무 흐름", "text": "견적부터 출하·회계까지 단계별 문서와 다음 단계로 넘어가는 조건"},
+      {"id": "codes", "title": "코드·ID 체계", "text": "Job ID, MPR, 계약번호, 문서 번호 규칙을 한 표에"},
+      {"id": "open-issues", "title": "미결 사항", "text": "2026-12-14 기준 결정이 필요한 일과 담당"}
+    ],
+    "tocLead": "주제별 페이지입니다. 왼쪽 위 검색창에서 doctype 이름, 필드명, 코드로 찾을 수도 있습니다."
+  },
+  "sections": [
+    {"title": "시작하기", "desc": "회사와 eClestra의 큰 그림, 공통 용어와 번호 체계", "pages": [
+      {"id": "overview", "title": "회사·eClestra 개요", "file": "overview.md"},
+      {"id": "flow", "title": "전체 업무 흐름", "file": "flow.md"},
+      {"id": "glossary", "title": "용어집", "file": "glossary.md"},
+      {"id": "codes", "title": "코드·ID 체계", "file": "codes.md"}]},
+    {"title": "영업", "desc": "견적, 수주, 프로젝트 번호", "pages": [
+      {"id": "quotation", "title": "견적·Quotation Master·PCS", "file": "quotation.md"},
+      {"id": "sales-order", "title": "Clestra Sales Order", "file": "sales-order.md"},
+      {"id": "project", "title": "Project·Project Group·Job ID", "file": "project.md"}]},
+    {"title": "설계", "desc": "설계 요청, 도면 규칙, 도면 자동화", "pages": [
+      {"id": "design-request", "title": "Design Request", "file": "design-request.md"},
+      {"id": "drawings", "title": "도면 작도 규칙", "file": "drawings.md"},
+      {"id": "drawing-automation", "title": "도면 자동화·Drawing Matcher", "file": "drawing-automation.md"}]},
+    {"title": "생산·출하", "desc": "BOM 전개, 공식, 포장과 QR 라벨", "pages": [
+      {"id": "pbm", "title": "Project Billing Master (PBM)", "file": "pbm.md"},
+      {"id": "formula-library", "title": "Formula Library", "file": "formula-library.md"},
+      {"id": "packing-qr", "title": "포장·QR·라벨", "file": "packing-qr.md"}]},
+    {"title": "마스터 데이터", "desc": "Item과 속성 마스터, 전체 doctype 구조", "pages": [
+      {"id": "item", "title": "Item", "file": "item.md"},
+      {"id": "item-attributes", "title": "Item 속성·하드웨어 매핑", "file": "item-attributes.md"},
+      {"id": "data-model", "title": "전체 데이터 모델", "file": "data-model.md"}]},
+    {"title": "경영지원", "desc": "회계, 권한, 레거시 이관, 사진, 마케팅", "pages": [
+      {"id": "accounting", "title": "회계", "file": "accounting.md"},
+      {"id": "permissions", "title": "계정·권한·HR", "file": "permissions.md"},
+      {"id": "one-clestra", "title": "One Clestra 레거시 이관", "file": "one-clestra.md"},
+      {"id": "project-photo", "title": "프로젝트 사진", "file": "project-photo.md"},
+      {"id": "marketing", "title": "마케팅", "file": "marketing.md"}]},
+    {"title": "IT·운영", "desc": "서버 운영, 세션 협업 규칙, Clea, 보안, 기존 위키", "pages": [
+      {"id": "server-ops", "title": "서버·배포 운영", "file": "server-ops.md"},
+      {"id": "session-protocol", "title": "멀티 세션 운영 규칙", "file": "session-protocol.md"},
+      {"id": "clea-ai", "title": "Clea·AI", "file": "clea-ai.md"},
+      {"id": "security", "title": "보안 원칙", "file": "security.md"},
+      {"id": "wiki-existing", "title": "기존 eClestra 위키", "file": "wiki-existing.md"}]},
+    {"title": "기록", "desc": "결정 로그, 미결 사항, 이 위키의 출처", "pages": [
+      {"id": "decisions", "title": "결정 로그", "file": "decisions.md"},
+      {"id": "open-issues", "title": "미결 사항", "file": "open-issues.md"},
+      {"id": "sources", "title": "출처·커버리지", "file": "sources.md", "desc": "이 위키를 만든 세션·아티팩트·코드와 읽은 범위"}]}
+  ]
+}

@@ -12,7 +12,7 @@
   - **SOF**(Sales Order Formula) — SO 품목의 Leaf 폭·높이를 `compute_leaf_dimensions`로 계산.
   - **견적** — Quotation Master·Costing Template의 Cost Code 수식([견적](#quotation)). PCS 예산 원가도 이 결과를 쓴다.
   - **VP BOM** — `VP BOM.formula`.
-- 주 작성자: hj.kim(Clestra Korea). 구조 변경 결정은 세용님이 한다. 담당 세션: "Formula Library"(Formula Library, Sales Order Formula 소유).
+- 주 작성자: Clestra Korea 수식 담당자. 구조 변경 결정은 세용님이 한다. 담당 세션: "Formula Library"(Formula Library, Sales Order Formula 소유).
 - 2026-12-04부터 사람이 저장한 수식은 세션이 자동 검토한다(아래 "검토 파이프라인").
 
 ## 데이터 모델

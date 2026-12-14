@@ -142,7 +142,7 @@ repo 기준 Custom Field 38개(레이아웃 4개 포함) + Property Setter 1개.
 - 옵션(OSP: Option / Sub Contract / Price Study) 코드를 SO 행에 고르는 순간 자리가 정해진다(2026-12-03, UI만, 저장 구조 무변경). 세부 동작·함수는 [Clestra Sales Order](#sales-order).
 - **Door/Leaf, Door/Leaf/Panel은 여러 부위에 쓰는 Option / Sub Contract / Price Study 품목에만 준다.** 경첩·키퍼 같은 하드웨어는 부모(Door 또는 Leaf)와 같은 값이어야 한다. PBM BOM 전개는 비OSP 하드웨어의 Section이 부모와 정확히 같을 때만 넣는다(`is_osp_field` 예외) → 하드웨어에 "Door/Leaf"를 주면 BOM Items에서 빠진다([PBM](#pbm)).
 - Item 위키(`wiki-{lang}/item`)에 "Option의 Product Section" 절이 있다(2026-12-03).
-- Product Section 데이터 정리 담당: sjin.lee(2026-12-03 결정).
+- Product Section 데이터 정리 담당: Clestra Korea 데이터 담당자(2026-12-03 결정).
 
 ## Drawing (DXF): 부품 도면은 Item 필드에 private으로 붙인다
 
@@ -236,7 +236,7 @@ SO 행 단가 `get_calculated_price(item_code, product_section, height, width)` 
 - [ ] 2026-12-07 — DXF private은 클라이언트 기본값뿐, 사이드바 첨부는 public — 서버 강제 미정
 - [ ] 2026-12-14 — 역전 계획의 실행 일자·`after_rename` 정규식 치환 적용 여부 — live 코드 확인 필요
 - [ ] 2026-12-14 — repo의 `Item Image` child doctype 참조처 없음 — live Custom Field 여부 확인 필요
-- [ ] 2026-12-03 — Product Section 값 정리(Door/Leaf 등 다부위 값은 옵션 품목에만) — 담당 sjin.lee, 진행 상황 확인 필요
+- [ ] 2026-12-03 — Product Section 값 정리(Door/Leaf 등 다부위 값은 옵션 품목에만) — 담당 Clestra Korea 데이터 담당자, 진행 상황 확인 필요
 - [ ] 2026-10-15 — Taicang 팀의 `item_name_cn` 입력, 전체 품목 바코드 발급 여부, 긴 문장형 Taicang item code 정비 — 요청 상태 (보드 #qr)
 - [ ] 2026-10-02 — Handle Direction 0%, Panel Set Type 0.4% — 채울지 결정 필요
 - [ ] 2026-12-14 — `app_country`, `supported_*` 필드 사용처 — 확인 필요

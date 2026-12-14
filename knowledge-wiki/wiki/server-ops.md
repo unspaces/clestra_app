@@ -291,8 +291,8 @@ bench --site eclestra execute clestra_app.utils.clea.run --kwargs '{"method": "<
 - 12-07 이전: GitHub `main`은 04-23, 서버 `main`은 05-15에서 멈춰 있었다. 실제 작업은 `zone-child-table-migration` 브랜치(push됨)에 쌓였고 main보다 674커밋 앞섰다.
 - 2026-12-07(세용님 요청): 모든 세션이 자기 경로를 커밋한 뒤 서버 브랜치를 `main`(같은 커밋 `7e10f1d7`, 파일 변경 없음)으로 바꾸고 GitHub main에 push했다. 이후 모든 커밋은 `main`. 규칙은 [멀티 세션 운영 규칙](#session-protocol).
 
-**이 위키의 근거로 쓴 저장소 스냅샷**(`clestra_app`, HEAD `781fd30`)
-- 2026-02-06 `133d50a` "Complete Snapshot: Core modifications included" → 2026-05-15 `9d1ae84`(Wave 14) + 2026-12-14 `781fd30`(Knowledge Wiki 뷰어). 커밋 32개.
+**이 위키의 근거로 쓴 저장소 스냅샷**(GitHub `unspaces/clestra_app`의 `main`, 최신 커밋 `9d1ae84`)
+- 2026-02-06 `133d50a` "Complete Snapshot: Core modifications included" → 2026-05-15 `9d1ae84`(Wave 14). 이 저장소에는 12-07 이후 서버 `main` 커밋이 보이지 않는다. 서버가 push하는 원격이 다른 저장소인지 (확인 필요).
 - live bench보다 오래돼 Feedback, Session Topic, SO Scan, Billing Master Preview, `clestra_bot` 등이 없다.
 
 **운영상 중요한 커밋**

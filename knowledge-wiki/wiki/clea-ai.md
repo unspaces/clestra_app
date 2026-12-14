@@ -109,18 +109,16 @@
   - 야간 NAS 사진 동기화를 Clea로 기록할지는 미정.
 - 메모리: `feedback_edit_as_clea.md`(Main), `feedback_write_as_clea.md`(Account).
 
-**Clea 계정 설정**
-- System User, 자동 역할과 KC Auditor를 뺀 68개 역할 + System Manager. System Manager만으로는 Item·Customer·BOM 권한이 부족해서 업무 역할을 전부 붙였다.
-- **disabled 상태로 둔다.** 로그인과 비밀번호 재설정이 막혀 Clea 메일함을 통한 관리자 계정 탈취 경로가 없다. disabled여도 `frappe.set_user`는 동작한다.
-- 역할 기반 Notification은 disabled 사용자를 건너뛴다.
-- User 폼 저장은 `user_image`의 `/assets` 경로 때문에 실패한다. 그래서 Has Role 행을 직접 insert하고 `clear_cache(user)`를 했다.
-- Clea에는 Company User Permission을 주지 않는다(SO Scan `_is_korea` 예외가 아님, [계정·권한](#permissions)).
+**Clea 계정이 이 방식을 받쳐 준다** (설정 상세는 [계정·권한](#permissions))
+- System User, 자동 역할과 KC Auditor를 뺀 업무 역할 전부 + System Manager. System Manager만으로는 Item·Customer·BOM 권한이 부족해서다.
+- **disabled 상태**다. 로그인·비밀번호 재설정이 막혀 있어도 `frappe.set_user`는 동작하므로 기록자로 쓸 수 있다.
+- 역할 기반 Notification은 disabled 사용자를 건너뛴다. Clea 앞으로 오는 알림은 없다고 보면 된다.
+- Clea에는 Company User Permission을 주지 않는다(SO Scan `_is_korea` 예외가 아님).
 
 ## 기본 발신 메일 계정
 
 - 기본 outgoing Email Account는 Clea이고 Amazon SES로 보낸다. 발신자 이름은 항상 "Clea"로 바뀐다.
-- 첫 테스트 메일이 수신 측(Clestra)에서 격리된 적이 있다.
-- M365 계정 신청 메일(2026-12-14): From Clea, CC·Reply-To 신청자, 서명은 "Best regards, Seyong EOM"으로 고정. 잠깐 만든 "Seyong EOM" Email Account는 세용님 요청으로 되돌리고 삭제했다. 신청 절차는 [계정·권한](#permissions).
+- 그래서 기본 발신 계정을 쓰는 시스템 메일은 Clea 이름으로 나간다(예: M365 계정 신청 메일). M365 신청 메일은 서명만 "Best regards, Seyong EOM"으로 고정했다(2026-12-14). 메일 계정·신청 절차는 [계정·권한](#permissions).
 
 ## 모델과 실측 비용 (2026-12-11 기준)
 
@@ -255,8 +253,8 @@
 
 - [ ] 2026-12-11 — Marketing/Clea 변경 미커밋(`marketing_post`, `marketing_settings`, `social_media_campaign`, `marketing_post_slide`, `fonts/rajdhani`, `clestra_bot/*`, `page/clea`) + 봇 브랜치 미러 — 세용님 커밋 승인 대기 (보드 Clea)
 - [ ] 2026-12-11 — Instagram 토큰이 회사 계정에 접근하지 못함(Meta 400), 승인해도 게시 실패 — 세용님 Meta 설정 후 새 토큰 입력([마케팅](#marketing))
-- [ ] 2026-12-11 — Chris 피드백 반영 범위(HK 고객명 비공개, AI-edited 라벨, 카드에 album 필드, 맞는 사진 없을 때 알림, Facebook·LinkedIn 게시 코드 없음) — 세용님 결정 (보드 #113)
-- [ ] 2026-12-11 — Jenny의 Clea 권한 유지 여부 — 세용님 결정
+- [ ] 2026-12-11 — Chris 피드백 반영 범위(Clea 카드에 album 필드, 맞는 사진이 없을 때 알림 등; 전체 목록은 [마케팅](#marketing)) — 세용님 결정 (보드 #113)
+- [ ] 2026-12-11 — 개별 사용자 1명의 Clea 사용 권한 유지 여부 — 세용님 결정 (보드 Clea)
 - [ ] 2026-12-11 — Clea 전용 위키 페이지(4개 언어 모두 없음) 생성 여부 — 세용님 결정([기존 eClestra 위키](#wiki-existing))
 - [ ] 2026-11 — 최종 EXCOM 발표본과 승인 결과, Defender 운영 시작 월(10월/11월) — 확인 필요
 - [ ] 2026-11-20 — clea.com 매입 여부 — 미결

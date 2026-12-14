@@ -38,7 +38,7 @@
 
 | 순서 | 변경 | 패치 / 근거 |
 |---|---|---|
-| 1 | 초기 autoname `format:{item_code}-{company_abbr}`(접미어, 예 `MP-P1B-C32-4054-B-TC`). 롤백 중 `name = item_code`로 생긴 Item에 접미어 복원 | `rename_items_append_company_abbr`(patches.txt 등록) |
+| 1 | 초기 autoname `format:{item_code}-{company_abbr}`(접미어, 예 `X-TC`). 롤백 중 `name = item_code`로 생긴 Item에 접미어 복원 | `rename_items_append_company_abbr`(patches.txt 등록) |
 | 2 | 이중 접미어(`X-TC-TC`) 되돌림 | `revert_double_abbr_items` |
 | 3 | 접미어 → 접두어 `{company_abbr}-{item_code}` 전환. ERPNext rename 훅이 바꾸는 item_name·item_code는 스냅샷 후 복원 | `rename_items_abbr_prefix` (일자 확인 필요) |
 | 4 | item_name 정리: rename 때 붙은 `-{abbr}` 제거, KR Finished Product 품명의 제품 접두어(`Mplus-` 등) 제거 | `strip_abbr_from_item_name`, `strip_product_prefix_from_item_name` |
@@ -46,7 +46,7 @@
 | 6 | 2026-05-07 ALTO(`AT-*`) 56건 변경(KR 네임스페이스) | `update_item_code_ALTO_260507`, `update_bom_door_frame_item_codes_ALTO_260507` |
 | 7 | 2026-08-13 `item_code := name`(접두어 포함) 통일 결정 | 아래 절 |
 
-- 4~6번 일회성 패치는 patches.txt에 등록돼 있지 않다. 재실행하지 않는다.
+- 1~4번의 순서와 일자는 패치 내용으로 추정한 것이다(확인 필요). 1번 외 패치는 patches.txt에 등록돼 있지 않은 일회성 패치다. 재실행하지 않는다.
 
 ## item_code := name 역전: 2026-08 계획, 2026-12 live에서 성립
 
@@ -132,12 +132,14 @@ repo 기준 Custom Field 38개(레이아웃 4개 포함) + Property Setter 1개.
 
 ## product_section이 SO 옵션 자리와 BOM 전개를 정한다
 
-| Item `product_section` | 문짝 1장 | Pair Door(문짝 2장) |
+| Item에 줄 값 | 이 값을 주는 품목 | SO 옵션 행에서 일어나는 일 |
 |---|---|---|
-| Leaf | 문짝 아래로 자동 이동 | "Goes on" 창: Leaf 1 / Leaf 2 |
-| Door/Leaf | 선택: Door / Leaf | 선택: Door / Leaf 1 / Leaf 2 |
-| Door/Leaf/Panel | Door 아래면 Door/Leaf와 같음 | Panel 아래면 그 자리에 둠 |
-| Door 또는 빈 값 | Door(문틀) 아래 그대로 | 그대로 |
+| Door | 도어 프레임(문틀), 문틀 전용 옵션·하드웨어 | Door 아래 그대로 |
+| Leaf | 문짝, 문짝 전용 옵션·하드웨어 | Leaf 아래로 자동 이동(Pair면 Leaf 1 / Leaf 2 선택 창) |
+| Panel | 판넬 | – |
+| Door/Leaf (live) | 문틀·문짝 어느 쪽에도 붙는 Option / Sub Contract / Price Study | "Goes on" 선택 창(Door / Leaf) |
+| Door/Leaf/Panel (live) | 판넬에도 붙는 옵션 | Door 아래면 Door/Leaf와 같고, Panel 아래면 그 자리 |
+| 빈 값 | 분류 안 된 품목 | Door 아래 그대로 |
 
 - 옵션(OSP: Option / Sub Contract / Price Study) 코드를 SO 행에 고르는 순간 자리가 정해진다(2026-12-03, UI만, 저장 구조 무변경). 세부 동작·함수는 [Clestra Sales Order](#sales-order).
 - **Door/Leaf, Door/Leaf/Panel은 여러 부위에 쓰는 Option / Sub Contract / Price Study 품목에만 준다.** 경첩·키퍼 같은 하드웨어는 부모(Door 또는 Leaf)와 같은 값이어야 한다. PBM BOM 전개는 비OSP 하드웨어의 Section이 부모와 정확히 같을 때만 넣는다(`is_osp_field` 예외) → 하드웨어에 "Door/Leaf"를 주면 BOM Items에서 빠진다([PBM](#pbm)).

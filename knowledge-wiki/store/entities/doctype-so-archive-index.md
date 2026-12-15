@@ -9,6 +9,8 @@ metadata:
 ## 변경 이력
 - 2026-07-05 `66a0755f` 커밋에서 SO Archive Index가 Clestra Commercial Invoice, Exchange Rate Hedge와 함께 신규 doctype으로 들어갔다 [source: repo-git-log-part1 | as-of: 2026-07-05]
 - 2026-07-20 Clestra Shanghai → Clestra China 회사명 변경 때 SO Archive 데이터는 Frappe rename이 자동 갱신했다 [source: repo-git-log-part1 | as-of: 2026-07-20]
+- 2026-08-26 serial 레지스트리 정비: SO-1W0-21058-000-001-22041-00을 22045로 재채번하며 레지스트리 2026-22041 → 2026-22045(serial_no/chronological_no)로 옮겼고, 정합성 일일 스캔이 CSO↔레지스트리·CSO↔One Clestra 충돌을 본다([[doctype-clestra-sales-order]]) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 `df4b4edf`·`e7cb23f1` 슬롯을 풀 때(CSO 삭제 release_serial_on_trash, 재예약 _release_serial_row) sales_order/status/rev_no뿐 아니라 job_id/sub_no/project 스냅샷도 비운다 — 이전엔 목록에서 배정된 것처럼 보였다(라이브 8행, 예 2026-01202); 레거시 One Clestra 행은 값이 OC 원본에서 온 것이라 보존; origin_amount는 Currency라 NULL 대신 0 [source: repo-git-log-part1 | as-of: 2026-08-27]
 - 72677e88: SO Archive Index 리스트에 SO 리스트 열 20개를 만들었다 — serial_no / revision_no / job_id / project_name / Product Type(첫 Zone) / TTL LM / Actual LM(수기, 소수 2) / Color(첫 Zone) / CH(첫 Zone 첫 값) / D/C / Amount(Computation Sales 합계) / D/C Amount(Computation Discount 합계) / local_currency / Remarks(수기) / Door Type(Door 행 `Item.door_open_type`) / Door PCS(Door 행 Qty 합) / on_site_date / Approved(승인일) / created_by [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 72677e88: 리스트는 가로 스크롤, 왼쪽 4열(serial_no~project_name) 고정, 접고 펴기, 셀 편집을 지원한다(codification.py, hooks.py 변경 포함) [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 0b638831: Serial 열 폭 150px — 레거시 serial 형식 "SORyyyymm-nnnn"이 체크박스 옆에서 잘리던 문제 [source: repo-git-log-part2 | as-of: 2026-09-22]

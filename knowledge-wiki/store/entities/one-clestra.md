@@ -78,6 +78,15 @@ metadata:
 - eClestra에는 One Clestra Signature doctype도 있으며 KC Auditor 읽기 대상이다. [source: session-one-clestra | as-of: 2026-12-03]
 - SO Scan 행은 `one_clestra_so`·`clestra_sales_order` 필드로 One Clestra SO·CSO에 연결된다([[doctype-so-scan]]). [source: session-one-clestra | as-of: 2026-12-14]
 
+## One Clestra 모듈 DocType (repo 기준, 2026-12-14)
+- repo head의 One Clestra 모듈(폴더 `one_clestra`)에는 DocType 7개가 있다: [[doctype-one-clestra-so]], [[doctype-oc-hardware-spec]], [[doctype-one-clestra-signature]], [[doctype-so-scan]]과 자식 표 [[doctype-one-clestra-so-approval]], [[doctype-one-clestra-so-codes-sum]], [[doctype-oc-hardware-spec-so]] [source: repo-doctypes | as-of: 2026-12-14]
+- One Clestra SO DocType 정의: track_changes, autoname `field:so_no`, 제목 필드 project_name, 권한 역할 Design Manager, Design User, Sales Manager, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- repo head DocType 목록이 센 One Clestra SO 필드 수는 44개다(2026-11-27 관찰 "JSON 60필드"와는 세는 기준이 다를 수 있음) [source: repo-doctypes | as-of: 2026-12-14]
+- One Clestra SO의 Oracle 원천 칼럼은 대부분 Data 필드(mpr_code, job_id, contract_no, sub_no, serial_no, revision_no, salesman, pm, factory, w_scope, shipping_incoterms 등)로 옮겨졌고 Link 필드는 company(→[[doctype-company]]) 등 소수다 [source: repo-doctypes | as-of: 2026-12-14]
+- One Clestra Signature: track_changes, autoname `field:ehr_cd`(직원 코드), 제목 필드 ehr_name, 권한 역할 All, System Manager, user→[[doctype-user]] Link와 서명 이미지(signature) 필드를 가진다 [source: repo-doctypes | as-of: 2026-12-14]
+- One Clestra SO Approval 자식 표(필드 9개)는 결재 유형·순번·직원 코드·결재자·승인/완료 플래그·서명 이미지를 담는다 [source: repo-doctypes | as-of: 2026-12-14]
+- One Clestra SO Codes Sum 자식 표(필드 12개)는 code, wording, accounting_id, height, width, qty, lm, m2, pts_unit, total_pts, price_unit, total_price를 담는다 [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 보안 관련 (일반 서술)
 - One Clestra 사용자 비밀번호는 되돌릴 수 있는 방식으로 암호화되어 있고 그 키가 클라이언트 코드에 있어, Oracle 백업·JSON 사본·디컴파일 자료는 민감 자료로 다룬다(공개 금지). [source: session-one-clestra | as-of: 2026-12-14]
 - CR_DELETE_HIST 비고와 첨부 경로 칼럼에 직원 이름 등 개인 정보가 있어 보고에 옮기지 않는다. [source: session-one-clestra | as-of: 2026-12-01]

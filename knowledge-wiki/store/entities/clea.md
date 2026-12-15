@@ -95,6 +95,14 @@ metadata:
 - 테스트 `clestra_app.clestra_bot.tests.test_clestra_bot`은 Settings를 덮어쓰고 커밋하므로 테스트 사이트에서만 돌린다. [source: repo-docs | as-of: 2026-12-08]
 - 2단계 설계(README 시점 미구현): 봇에게 쓰기 도구를 주지 않고 변경 "제안"만 만든다 — `Clestra Bot Pending Action`(대상·변경안 JSON·제안 시점 modified·상태 Pending/Applied/Rejected/Expired), 도구 `propose_change`(guard·쓰기 권한 확인 후 제안만 저장), 사용자 클릭으로만 부르는 `apply_pending_action`(modified 일치 확인 후 사용자 권한으로 저장), 삭제 도구는 어떤 단계에서도 만들지 않는다. [source: repo-docs | as-of: 2026-12-08]
 
+## Clestra Bot 모듈 DocType (repo 기준, 2026-12-14)
+- repo head의 Clestra Bot 모듈(폴더 `clestra_bot`)에는 DocType 7개가 있다: 기록용 [[doctype-clestra-bot-conversation]]·[[doctype-clestra-bot-message]]·[[doctype-clestra-bot-tool-call]](모두 autoname `hash`), 설정 [[doctype-clestra-bot-settings]](issingle), 설정 자식 표 [[doctype-clestra-bot-allowed-doctype]]·[[doctype-clestra-bot-excluded-field]]·[[doctype-clestra-bot-excluded-company]] [source: repo-doctypes | as-of: 2026-12-14]
+- 비자식 Clestra Bot DocType 4개의 권한 역할은 모두 System Manager 하나다 [source: repo-doctypes | as-of: 2026-12-14]
+- Clestra Bot Message(필드 15개)는 conversation(필수)→Clestra Bot Conversation, role(user/assistant), status(Queued/Running/Completed/Failed), 토큰 수(input/output/cache_write/cache_read), estimated_cost("Estimated Cost (USD)")를 가진다 [source: repo-doctypes | as-of: 2026-12-14]
+- Clestra Bot Tool Call(필드 8개)은 message(필수)→Clestra Bot Message, conversation→Clestra Bot Conversation, status(Success/Denied/Error), tool_input(JSON), row_count, duration_ms를 가진다 [source: repo-doctypes | as-of: 2026-12-14]
+- Clestra Bot Settings(필드 14개)는 enabled, provider(Select 값 Anthropic 하나), model(Select), api_key(Password 필드), max_rows_per_tool·max_tool_iterations(필수), monthly_budget, 토큰 단가 4개, 자식 표 allowed_doctypes·excluded_fields·excluded_companies를 가진다 [source: repo-doctypes | as-of: 2026-12-14]
+- README 2단계 설계의 Clestra Bot Pending Action은 2026-12-14 repo head DocType 목록에 없음 [source: repo-doctypes | as-of: 2026-12-14]
+
 ## Clea Page 역할 (2026-11-24)
 - 2026-11-24 [[session-clea]]이 Clea `access.py`(커밋 dc3b04b8)를 웹 서버만 재시작(`supervisorctl restart frappe-bench-web:`)해 반영했다; Page `clea.json` 역할은 DB `tabHas Role`에 `['Administrator', 'Clestra Bot User']`로 JSON과 이미 일치해 reload-doc이 필요 없었다 [source: session-formula-library-part1 | as-of: 2026-11-24]
 ## project_specs 도구 (session-project, 2026-12-08)

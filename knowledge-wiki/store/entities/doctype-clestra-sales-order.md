@@ -173,7 +173,7 @@ metadata:
 ## 변경 이력: 초기 구축 (2026-03~07)
 - 2026-03-09 Sales Order·Quotation Pricing·PBM 동시 업데이트 커밋이 있었다(clestra_sales_order.json/py/js) [source: repo-git-log-part1 | as-of: 2026-03-09]
 - 2026-03-11 판매 주문 항목(sales_order_finished_items)에 VP 금액과 총계 업데이트 기능을 추가했다 [source: repo-git-log-part1 | as-of: 2026-03-11]
-- 2026-04-10 새 자식 doctype `SalesOrderFinishedItemsNew`(Sales Order Finished Items)를 만들고, `migrate_zone_summary_to_zone.py`로 Sales Order Zone 자식 표 데이터를 Zone doctype([[doctype-zone]])으로 옮겼다 [source: repo-git-log-part1 | as-of: 2026-04-10]
+- 2026-04-10 새 자식 doctype `SalesOrderFinishedItemsNew`(Sales Order Finished Items)를 만들고, `migrate_zone_summary_to_zone.py`로 Sales Order Zone 자식 표 데이터를 Zone doctype([[doctype-sales-order-zone]])으로 옮겼다 [source: repo-git-log-part1 | as-of: 2026-04-10]
 - 2026-04-20 선택한 프로젝트에 연결된 [[doctype-door-hardware-spec]]을 만드는 quick entry 다이얼로그, product section별 planned_qty 필드 표시 제어, 새로 추가한 zone 자동 선택을 추가했다 [source: repo-git-log-part1 | as-of: 2026-04-20]
 - 2026-04-23 `clestra_sales_order_v10.css`/`v14.css`(그리드 팝오버, sticky 헤더, 아이템 계층 시각 구분)와 `draggable_dialog_v1.js`(끌어 옮기는 다이얼로그)를 추가했다 [source: repo-git-log-part1 | as-of: 2026-04-23]
 - 2026-07-06 CSO 복제 시 자식 행 fg_reference_id에 임시 이름이 남던 문제를 parent_row_no 기반 resync로 보정했다 — parent_row_no(idx) 기준 재연결은 ~2026-09-17까지였고 dcdf774d가 옛 행 이름 기준으로 바꿨다 [source: repo-git-log-part1 | as-of: 2026-07-06]

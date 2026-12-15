@@ -303,7 +303,7 @@ metadata:
 - hooks.py는 2026-12-03 555줄(미커밋 +6줄: MBR 09:00 cron, What's New([[doctype-whats-new]]) `extend_bootinfo`), 2026-12-14 점검 때 565줄(수정 시각 2026-12-10 15:14:31 KST)이었다. [source: session-one-clestra | as-of: 2026-12-14]
 
 ## 보안 (일반 서술)
-- ce117cc3: DB 비밀번호가 평문으로 든 Claude 설정(.claude/settings.json)의 allow 규칙 17개를 삭제했고 비밀번호는 같은 날 교체했다(조회는 `bench --site eclestra mariadb` 사용); site_config 백업 파일 2개를 git 추적에서 빼고 .gitignore에 추가, S3 마운트의 private/old_local_backups/도 .gitignore [source: repo-git-log-part2 | as-of: 2026-11-19]
+- ce117cc3: DB 비밀번호가 평문으로 든 저장소의 Claude 설정 파일의 allow 규칙 17개를 삭제했고 비밀번호는 같은 날 교체했다(조회는 `bench --site eclestra mariadb` 사용); site_config 백업 파일 2개를 git 추적에서 빼고 .gitignore에 추가, S3 마운트의 private/old_local_backups/도 .gitignore [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 운영 DB 비밀번호가 저장소에 커밋된 Claude 설정 파일 계열에 평문으로 있다는 경고가 Clea 세션 제약으로 기록되어 있었다(~2026-12-11 기록; 2026-12-15 eClestra Main 확인으로는 이미 빠져 있음, 아래 보안 조치 준비 항목) [source: session-clea | as-of: 2026-12-11]
 - 세션 보드([[doctype-session-topic]]) 32번 주제: 암호화 키(encryption_key)가 GitHub 이력에 남아 있고 교체되지 않았다(On Hold). [source: session-clea | as-of: 2026-12-11]
 - 메일함 관리자 비밀번호는 메일 서버의 root 전용 파일에 보관되어 있으며, 비밀번호는 채팅에 붙이지 말고 로그인 화면에 직접 넣도록 안내한다. [source: session-clea | as-of: 2026-12-15]

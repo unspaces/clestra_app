@@ -3,7 +3,7 @@
 - 태블릿 Pallets 체크박스 수정(fallbackTolerance 8)이 실제 기기에서 확인됐는지는 이 자료에는 없음(터치 에뮬레이션만 확인).
 - 결정 대기: 세션 보드 4번 보류 개선 4건(PBM 재승인 없이 QR 라벨 다시 만들기 버튼, `_detail_print_maps` 역조회, print_group 없는 품목 5개, 중복 qr_token 58건)을 재개할지 — 12-03 보류 결정 뒤 재개 결정은 이 자료에는 없음.
 - 11-11~11-27 Packing QR on_trash 권한 구멍 기간에 실제로 삭제된 Package가 있었는지는 조사하지 않기로 해(12-03) 이 자료에는 없음.
-- Packing QR([[doctype-packing-qr]])와 Project Packing List([[doctype-project-packing-list]])가 같은 DocType(이름 변경)인지 이 자료에는 없음. → 답: 같은 DocType이다 — 2026-07-09 커밋 `1b77bdd0`이 Project Packing List를 Packing QR로 DB rename_doc 했다(테이블·자식 parenttype·File 참조 1/97/3건 검증; 같은 커밋에서 QR Item Lookup → Item QR) [source: repo-git-log-part1 | as-of: 2026-07-09]
+- Packing QR([[doctype-packing-qr]])와 Project Packing List([[doctype-packing-qr]])가 같은 DocType(이름 변경)인지 이 자료에는 없음. → 답: 같은 DocType이다 — 2026-07-09 커밋 `1b77bdd0`이 Project Packing List를 Packing QR로 DB rename_doc 했다(테이블·자식 parenttype·File 참조 1/97/3건 검증; 같은 커밋에서 QR Item Lookup → Item QR) [source: repo-git-log-part1 | as-of: 2026-07-09]
 - 0106 팔레트 1의 원래 라벨 "#CUB-01"과 크기 "910*1370*3300"을 현장이 다시 입력했는지는 이 자료에는 없음.
 - OW와 OH가 함께 있는 BOM Items 행은 포장 라벨 Size에 OW만 찍히는 한계가 있는데, 이것을 고칠지 여부는 이 자료에는 없음.
 - 12-15 Wiki 세션 page_renderer 반영 뒤 /pack, /pkg, /pallet, /qr_item과 QR 위키 페이지가 정상으로 열리는지 확인했는지는 이 자료에는 없음.

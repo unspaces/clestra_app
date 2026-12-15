@@ -2,7 +2,7 @@
 name: repo-git-log-part1
 description: eClestra main 커밋 기록 전반부(2026-02~2026-09-17)를 읽으며 남은 질문
 ---
-[[doctype-project-packing-list]]와 [[doctype-packing-qr]]는 2026-07-09 이름이 바뀐 같은 DocType인데 노드가 둘로 나뉘어 있다 — 병합 단계에서 하나로 합칠지 확인 필요 [source: repo-git-log-part1]
+[[doctype-packing-qr]]와 [[doctype-packing-qr]]는 2026-07-09 이름이 바뀐 같은 DocType인데 노드가 둘로 나뉘어 있다 — 병합 단계에서 하나로 합칠지 확인 필요 [source: repo-git-log-part1]
 2026-07-05 `66a0755f` 커밋 메시지가 잘려 Currency·Zone child-table 이관의 상세(무엇을 어느 방향으로 옮겼는지)가 이 자료에는 없음 [source: repo-git-log-part1]
 upstream restoration 날짜가 자료 안에서 갈린다: Wave 커밋은 2026-05-13~15인데 2026-09-08 `69795685` 본문은 "2026-04-24 upstream restoration"이라고 적었다 — 어느 날짜가 방침 시작인지 이 자료에는 없음 [source: repo-git-log-part1]
 2026-09-08 `4220b0c3` 미사용 Customer Group 삭제 건수가 커밋 제목은 8건인데 본문 목록에는 이름이 9개(Acoustic Consultant ~ Furniture) 있다 — 실제 삭제 수가 이 자료에는 없음 [source: repo-git-log-part1]

@@ -67,7 +67,7 @@ def main():
     head = open(HEAD, encoding='utf-8').read().rstrip() + '\n'
     out.append(head)
     out.append('\n# 목록(catalog)\n')
-    out.append('파일마다 한 줄. 실체 노드는 `entities/<slug>.md`이고 [[slug]]로 링크한다. 출처별 파일은 맨 아래에 있다.\n')
+    out.append('파일마다 한 줄. 실체 노드는 `entities/<slug>.md`이고 `[[slug]]`로 링크한다. 출처별 파일은 맨 아래에 있다.\n')
 
     def emit(title, slugs):
         if not slugs:
@@ -105,8 +105,12 @@ def main():
         base = re.sub(r'-part\d+$', '', doc)
         fm = ents.get(base)
         part = re.search(r'-part(\d+)$', doc)
+        repo = {'repo-doctypes': 'eClestra 저장소의 커스텀 DocType 정의',
+                'repo-git-log': 'eClestra 저장소 커밋 기록',
+                'repo-hooks': 'eClestra 저장소 hooks.py·patches.txt'}
+        name = f'[[{base}]]' if fm else (repo.get(base, base))
         t = one_line(fm.get('description', ''), 70) if fm else base
-        return f'[[{base}]]' + (f' {part.group(1)}부' if part else ''), t
+        return name + (f' {part.group(1)}부' if part else ''), t
 
     for kind, label, unit in [('relations', '출처별 관계(relations/)', '관계'),
                               ('metrics', '출처별 수치(metrics/)', '수치'),

@@ -50,3 +50,21 @@ description: 순위를 매긴 위험·차단 목록. 보안(종류와 위치 계
 ## 6. 출처 사이 충돌(CONFLICT)
 
 아래는 노드 안에 `CONFLICT:`로 표시된 곳이다. 두 줄을 모두 읽고 어느 쪽이 사용자 결정·커밋 기록이고 어느 쪽이 세션의 관찰인지 출처로 구분한다.
+
+28. **MPR 글자 F의 뜻**: One Clestra 화면 안내는 "F - USA", eClestra 데이터는 프랑스 쪽(1F0 = Clestra Illkirch). 사용자가 확정한 기록이 없다. 왜 중요: 프로젝트 번호의 지역·법인 판정이 갈린다. → [[code-mpr]] [[clestra-france]] [source: artifact-one-clestra-sales-order | as-of: 2026-07-31] [source: session-project | as-of: 2026-12-09]
+29. **SO 개정 때 원 주문 serial 재사용 조건**: hooks.py 기록은 같은 job+contract+sub의 모든 개정에서 재사용한다고 하고, 코드는 Amend(`amended_from`)일 때만 재사용한다. 왜 중요: 번호 체계 설명과 실제 채번이 다르다. → [[code-project-number]] [source: repo-hooks | as-of: 2026-12-14] [source: session-project | as-of: 2026-12-14]
+30. **One Clestra SO 데이터의 시작 시점과 필드 수**: 같은 날 기록이 "2022-04부터만 있음"과 "2020년분 45건 포함"으로 엇갈리고, 필드 수는 60(2026-11-27 DB 대조)과 44(2026-12-14 저장소 목록)로 다르다(세는 기준 차이일 수 있음). 왜 중요: 과거 주문 집계 범위가 달라진다. → [[one-clestra]] [[doctype-clestra-sales-order]] [source: session-sales-order | as-of: 2026-12-08] [source: session-formula-library-part1 | as-of: 2026-11-27] [source: repo-doctypes | as-of: 2026-12-14]
+31. **One Clestra 매일 이관 cron**: 2026-08-17 사용자 지시로 멈췄다는 기록과, 2026-09-08 커밋의 "매일 07:00 KST cron으로 돈다"는 기록이 엇갈린다. 왜 중요: 레거시 자료가 아직 eClestra를 덮어쓰고 있을 수 있다. → [[one-clestra-migration]] [source: session-one-clestra | as-of: 2026-08-17] [source: repo-git-log-part1 | as-of: 2026-09-08]
+32. **Netflix Seoul 수량 대조**: 서버 세션 보고(PC 93/90, KAB 99/97)와 분석 문서 층별 표(PC 전 층 일치, KAB 9F만 32/31)가 다르다. 왜 중요: 견적 대비 도면 수량 차이의 크기가 다르게 보고됐다. → [[netflix-seoul]] [source: session-netflix-seoul-check | as-of: 2026-12-14] [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+33. **Detail Drawing 구현 여부**: 2026-11-11 브랜치에 구현을 올렸다는 기록과, 2026-12-14 "구현되지 않았다"는 보드 기록이 엇갈린다. → [[doctype-detail-drawing]] [source: session-drawing-list-automation | as-of: 2026-11-11] [source: session-drawings-management | as-of: 2026-12-14]
+34. **운영 Frappe/ERPNext 버전**: 저장소 문서는 2026-06-08 업데이트 뒤 둘 다 v15.110.0, Clea 세션 요약(2026-12-11)은 Frappe 15.33 / ERPNext 15.29. 왜 중요: 보안 패치·버그 우회 판단의 기준 버전이 다르다. → [[frappe-erpnext]] [source: repo-docs | as-of: 2026-07-05] [source: session-clea | as-of: 2026-12-11]
+35. **2026-12-02 예고 없는 재시작 때 미커밋 코드 반영 여부**(위 15번). → [[server-operations]] [source: session-account | as-of: 2026-12-02] [source: session-project | as-of: 2026-12-02]
+36. **Marketing Post 막대 색**: 운영 게시물의 측정값과 브랜드 가이드 값이 다르고 어느 쪽을 쓸지 결정 대기다. → [[clestra-brand-guide]] [[doctype-marketing-post]] [source: session-marketing | as-of: 2026-12-15]
+37. **작은 충돌들**(영향이 작거나 기록 정밀도 차이):
+    - SO Scan `company` 권한 플래그 시점: 세션 기록 2026-12-01, 커밋 2026-11-30. → [[doctype-so-scan]] [source: session-formula-library-part1 | as-of: 2026-11-27] [source: repo-git-log-part2 | as-of: 2026-11-30]
+    - One Clestra SO HW 행 수: 11,045 대 11,046(같은 날 두 세션). → [[doctype-one-clestra-so-hw]] [source: session-one-clestra | as-of: 2026-12-07] [source: session-project | as-of: 2026-12-07]
+    - NAS 11월 말 중단 구간의 끝: 11-28 00:00 대 11-30 00:00 KST. → [[synology-nas]] [source: session-one-clestra | as-of: 2026-12-01] [source: session-photo-part1 | as-of: 2026-11-30]
+    - Defender 보안 운영 시작 월: 11-16 덱은 11월, 11-17 덱 메모는 10월. → [[ai-adoption]] [source: artifact-ai-adoption-plan | as-of: 2026-11-16] [source: artifact-ai-excom | as-of: 2026-11-17]
+    - 커밋 69508a2f: 세션 요약은 "이동을 되돌린 커밋", 커밋 기록은 견적 DocType 6종의 이동 커밋. → [[doctype-clestra-quotation]] [source: session-formula-library-part1 | as-of: 2026-11-10] [source: repo-git-log-part2 | as-of: 2026-10-01]
+    - 2026-12-15 wiki-kb 비공개 처리의 hooks.py 변경 줄 수: 1줄 대 2줄. → [[server-operations]] [[wiki-kb]] [source: session-one-clestra | as-of: 2026-12-15] [source: session-project | as-of: 2026-12-15]
+    - 문서 안 불일치: 도면 자동화 분석 문서의 추출 방법(ODA 대 libredwg), Item 되돌리기 계획의 VERIFY 확정 여부. → [[artifact-drawing-automation-analysis]] [[artifact-item-reversal-plan]] [source: artifact-drawing-automation-analysis | as-of: 2026-12-14] [source: artifact-item-reversal-plan | as-of: 2026-08-13]

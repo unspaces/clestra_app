@@ -12,4 +12,3 @@ metadata:
 
 ## 법인
 - [[kc-green-holdings]]가 Clestra의 모회사이며 회계 시스템으로 더존 ERP-iU를 쓴다 [source: session-account | as-of: 2026-12-02]
-- 아시아 쪽 법인 노드(자세한 사실은 각 노드): [[clestra-korea]], [[clestra-china]], [[clestra-hong-kong]], [[clestra-singapore]], [[clestra-kk]], [[clestra-india]]; 프랑스 쪽은 [[clestra-france]]

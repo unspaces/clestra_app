@@ -1,11 +1,11 @@
 ---
 name: session-drawing-matcher
-description: Claude Code 작업 세션 "Drawing Matcher". 이 영역의 작업 기록
-aliases: ["Drawing Matcher 세션", "Drawing Matcher"]
+description: Claude Code 작업 세션 "Drawing Matcher". CAD 조립 도면에서 부품을 벡터 기반으로 찾아 하이라이트하는 기능을 설계하고 2026-11-19 MVP를 별도 브랜치에 푸시한 기록
+aliases: ["Drawing Matcher 세션", "Drawing Matcher", "도면 매칭", "claude/vector-images-drawing-matcher-rfr8h"]
 metadata:
   type: workstream
 ---
-## 범위
+## 범위·기간
 - Drawing Matcher 세션은 CAD 완제품(조립) 도면 안에서 특정 부품(예: 어떤 Item의 도면)을 자동으로 찾아 하이라이트하는 "Drawing Matcher" 기능을 [[eclestra]] 코드베이스에 새로 만드는 작업이다 [source: session-drawing-matcher | as-of: 2026-04-16]
 - 이 자료가 다루는 기간: 2026-04-16 23:37 ~ 2026-11-19 06:07 UTC(두 단위만 있음) [source: session-drawing-matcher | as-of: 2026-11-19]
 - 대상 브랜치는 `claude/vector-images-drawing-matcher-rfr8h`이며 시작 시점에는 구현이 전혀 없는 신규 기능이었다 [source: session-drawing-matcher | as-of: 2026-04-16]
@@ -23,6 +23,8 @@ metadata:
 - 검증 계획 요청: DXF → SVG 파서 단위 테스트, 부품 3개가 든 DXF로 매칭·하이라이트 좌표 통합 테스트, bench start 후 수동 확인 [source: session-drawing-matcher | as-of: 2026-04-16]
 - DocType 설계 검토 선택지: 새 `Drawing` doctype, `Part Template` doctype, 또는 Item에 `drawing_svg` 필드 추가; 매칭 결과는 조립 도면 레코드의 자식 표(좌표·변환)로 둘지; 하이라이트는 SVG 오버레이(매칭 경로 색 변경)로 폼·별도 페이지·보고서 중 어디서 볼지 [source: session-drawing-matcher | as-of: 2026-04-16]
 - 요청한 산출물: 400–700단어 설계 문서(코드 없음), 파일 경로·라이브러리 버전·알고리즘 선택 근거·MVP/이후 범위 구분, `requirements.txt` 추가 의존성과 DWG용 시스템 패키지(`libredwg`) 목록 [source: session-drawing-matcher | as-of: 2026-04-16]
-## 결과·상태
+## 결과·상태 (2026-11-19)
 - 2026-11-19 커밋 `7f91201 feat: Drawing Matcher 벡터 기반 부품 매칭 MVP 추가`를 `claude/vector-images-drawing-matcher-rfr8h` 원격 브랜치에 푸시했다(34개 파일 신규/수정) [source: session-drawing-matcher | as-of: 2026-11-19]
+
+## 미결
 - 2026-11-19 시점 PR은 만들지 않았다(사용자가 요청하면 만들기로 함) [source: session-drawing-matcher | as-of: 2026-11-19]

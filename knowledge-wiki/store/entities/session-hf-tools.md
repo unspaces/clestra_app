@@ -1,11 +1,11 @@
 ---
 name: session-hf-tools
-description: Claude Code 작업 세션 "Hugging Face 도구 설치". 이 영역의 작업 기록
-aliases: ["Hugging Face 도구 설치 세션", "Hugging Face 도구 설치"]
+description: Claude Code 작업 세션 "Hugging Face 도구 설치". 2026-12-04~07 사용자 맥북에 Hugging Face 도구·PyTorch(MPS)·Ollama 로컬 LLM(qwen3:30b-a3b)을 설치·시험한 기록
+aliases: ["Hugging Face 도구 설치 세션", "Hugging Face 도구 설치", "huggingface_hub", "hf"]
 metadata:
   type: workstream
 ---
-## 범위와 기간
+## 범위·기간
 - 사용자의 맥북(M2 Max, 32GB)에 Hugging Face 도구·PyTorch·Ollama와 로컬 LLM을 설치한 세션이며, 이 자료가 다루는 기간은 2026-12-04~2026-12-07이다 [source: session-hf-tools | as-of: 2026-12-07]
 - 요청은 Dispatch에서 온 작업(Task from Dispatch) 형태로 들어왔다 [source: session-hf-tools | as-of: 2026-12-04]
 
@@ -15,7 +15,6 @@ metadata:
 - 맥북에는 Python이 둘이다: `pip3`는 Homebrew Python 3.13(`/usr/local`, Intel x86_64 빌드), `python3`는 python.org Python 3.10(arm64 네이티브) [source: session-hf-tools | as-of: 2026-12-05]
 - `pip3 install ... --break-system-packages` 요청으로 3.13 쪽에도 설치되어 `transformers` 5.26.0이 들어갔고, 터미널의 `hf`는 3.13 쪽이 먼저 잡힌다 [source: session-hf-tools | as-of: 2026-12-04]
 - 다운로드·로그인 용도로는 3.13 쪽 `hf`도 문제없지만, 3.10 쪽을 확실히 쓰려면 python.org 3.10 설치 경로의 `bin/hf`를 직접 호출하라고 안내했다 [source: session-hf-tools | as-of: 2026-12-05]
-- Hugging Face 로그인은 사용자가 직접 `hf auth login`을 실행해야 하는 상태로 남았다 [source: session-hf-tools | as-of: 2026-12-04]
 
 ## PyTorch (2026-12-05)
 - Python 3.10에 `torch` 2.14.1, `torchvision` 0.29.2, `torchaudio` 2.11.1을 설치했고 `MPS available: True`, 작은 BERT 모델(무작위 가중치)로 `mps:0` 추론이 성공했다 [source: session-hf-tools | as-of: 2026-12-05]
@@ -28,5 +27,8 @@ metadata:
 - 성능: 약 74 토큰/초, 100% GPU(Metal), 첫 로딩 10초, 로드 시 메모리 24GB(컨텍스트 65,536 기준), 5분 미사용 시 자동 언로드 [source: session-hf-tools | as-of: 2026-12-05]
 - 이 모델은 답 전에 긴 추론을 출력하므로 짧은 답만 원하면 `--think=false`로 끈다 [source: session-hf-tools | as-of: 2026-12-05]
 
-## 상태
+## 상태 (2026-12-07)
 - 2026-12-07 기준 설치는 끝났고 autocompact를 auto로 설정한 것이 마지막 기록이다 [source: session-hf-tools | as-of: 2026-12-07]
+
+## 미결
+- Hugging Face 로그인은 사용자가 직접 `hf auth login`을 실행해야 하는 상태로 남았다 [source: session-hf-tools | as-of: 2026-12-04]

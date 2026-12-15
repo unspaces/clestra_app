@@ -16,3 +16,5 @@ autoname 없는 비자식 DocType 수 | 21 | istable이 아니면서 이 자료�
 Clestra Sales Order hw_check 체크 필드 수 | 30 | `hw_check_1`~`hw_check_30` (라벨 없음) | 2026-12-14 | [source: repo-doctypes]
 PBM Sub Item Zone 수량 칸 수 | 20 | `zone_1`~`zone_20` + JSON `zone_qty` | 2026-12-14 | [source: repo-doctypes]
 VP Dimension Definition 폭 칸 수 | 20 | `width_1`~`width_20` | 2026-12-14 | [source: repo-doctypes]
+요약 필드 목록의 레이아웃 칸(Section/Column/Tab Break) 수 | 0 | 이 자료의 fields (N)은 레이아웃 칸을 뺀 데이터 필드 수라, 레이아웃 칸까지 세는 DB·JSON 전체 필드 수보다 작게 나온다 | 2026-12-14 | [source: repo-doctypes]
+`expression:` 형식 autoname을 쓰는 DocType 수 | 4 | Item QR, Project Group, Quotation Master, Worldcup Bet(JSON autoname 기준) | 2026-12-14 | [source: repo-doctypes]

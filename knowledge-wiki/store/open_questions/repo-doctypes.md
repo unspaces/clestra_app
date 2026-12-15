@@ -12,3 +12,7 @@ Label Printer의 `agent_token`, Label Print Job/Settings의 프린터 IP가 일�
 Clea 노드가 언급하는 Clestra Bot Pending Action DocType이 2026-12-14 repo head의 커스텀 DocType 정의 목록(이 자료)에는 없음 [source: repo-doctypes] → 답: 2026-12-11 Clea 세션이 마케팅 기능과 함께 운영에 올렸으나 커밋 승인 대기로 미커밋이라 repo head에 없다(2026-12-15까지 보드 113 승인 대기) [source: session-clea | as-of: 2026-12-15]
 repo head 커스텀 DocType 정의(이 자료)에 Zone DocType은 없고 Sales Order Zone 자식 표만 있는데, Zone DocType의 현재 상태가 이 자료에는 없음 [source: repo-doctypes]
 RPS, RPS Mania, Worldcup Bet/Chat/Nickname, Grid Test 같은 비업무·테스트 DocType을 운영 앱에 계속 둘지 이 자료에는 없음 [source: repo-doctypes]
+Quotation Master의 JSON autoname 식(`"QP-" + id_code + YYMM`)과 운영 이름 형식 `QP-MP-<ID Code>-<YYMM>`이 다른데, 실제 이름을 정하는 코드(autoname 메서드·rename 등)가 이 자료에는 없음 [source: repo-doctypes]
+Item QR의 JSON autoname(`expression:"QRL-" + str(doc.pbm)`)과 달리 운영 문서 이름이 무작위(hash)로 기록돼 있는데, 2026-12-14 현재도 hash로 저장되는지 이 자료에는 없음 [source: repo-doctypes]
+Project Group의 JSON autoname 식(`{job_id}-{그룹 이름}`)과 운영 이름 형식(`{국가 prefix}-{그룹 이름}-{job_id}`)이 다른데, 실제 이름을 정하는 코드가 이 자료에는 없음 [source: repo-doctypes]
+Selection Library JSON에는 구매 Item 매핑 자식 표(Selection Library Item Map)를 담는 Table 필드가 없는데, 부모 필드(`item_map`)가 어디에 정의돼 있는지(Custom Field·패치 등) 이 자료에는 없음 [source: repo-doctypes]

@@ -7,6 +7,7 @@ metadata:
 ---
 ## DocType 정의 (repo 기준)
 - `Project Group`은 Clestra Project 모듈(폴더 `clestra_project`)의 커스텀 DocType이다; 이름 규칙 `expression:f"{doc.job_id}-{doc.project_group_name}"`, title_field `project_group_name` [source: repo-doctypes | as-of: 2026-12-14]
+- JSON autoname 식은 `{job_id}-{그룹 이름}` 순서인데, 운영 이름 기록은 `{국가 prefix}-{그룹 이름}-{job_id}`(아래 구조와 규칙 절)로 순서·접두어가 다르다 — 실제 이름은 JSON autoname 식이 아닌 다른 경로로 정해지는 것으로 보이며, 그 코드는 이 자료에 없다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할: Projects Manager, Projects User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 7개: company(필수) → [[doctype-company]], project_group_name(필수), job_id(Data), job_id_pending(Check "Job ID Pending"), abbr("Company Abbr."), building_address → [[doctype-address]]("Building"), customer(필수) → [[doctype-customer]] [source: repo-doctypes | as-of: 2026-12-14]
 - Project Group을 Link로 참조: [[doctype-project-billing-master]]·[[doctype-billing-master-preview]](`project_group`), [[doctype-door-hardware-spec]](`project_group`) [source: repo-doctypes | as-of: 2026-12-14]

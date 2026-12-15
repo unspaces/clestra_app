@@ -27,7 +27,7 @@ description: 순위를 매긴 위험·차단 목록. 보안(종류와 위치 계
 ## 3. 운영 서버와 git 기록의 어긋남
 
 14. **운영에 반영됐지만 커밋되지 않은 변경이 여러 세션에 남아 있다**: Marketing 3~6차(Marketing Post, Marketing Settings, Social Media Campaign, 새 Marketing Post Slide, 글꼴)와 Clea 마케팅 기능(Clestra Bot Pending Action 포함), Project Match 필터, Item DXF 파일 3개, M365 신청 메일 서명·앱 아이콘·HR 워크스페이스. 왜 중요: git 기준으로 다시 배포하거나 되돌리면 운영 기능이 사라지고, 다른 세션의 재시작 때 승인 전 코드가 함께 올라간 일이 이미 있었다. → [[session-protocol]] [[doctype-marketing-post]] [source: session-marketing | as-of: 2026-12-15] [source: session-clea | as-of: 2026-12-15] [source: session-photo-part2 | as-of: 2026-12-15] [source: session-drawings-management | as-of: 2026-12-14] [source: session-eclestra-main | as-of: 2026-12-14] [source: repo-doctypes | as-of: 2026-12-14]
-15. **여러 세션이 한 서버를 함께 고치며 재시작이 겹친다.** 2026-12-02 앱 생성 명령이 예고 없이 웹·워커를 재시작해 다른 세션의 미커밋 수정이 운영에 올라갔고, 2026-12-11에는 HOLD가 HUP보다 늦게 도착했다. 이후 HUP 전 `git status` 확인 규칙이 생겼다. → [[session-protocol]] [source: session-account | as-of: 2026-12-02] [source: session-clea | as-of: 2026-12-11]
+15. **여러 세션이 한 서버를 함께 고치며 재시작이 겹친다.** 2026-12-02 새 앱 생성 명령이 예고 없이 웹·워커를 재시작했다. 이때 다른 세션의 미커밋 수정이 운영에 올라갔는지는 출처가 엇갈린다(CONFLICT: Account 세션은 올라갔다고, Project 세션은 의도치 않게 배포된 코드가 없었다고 기록). 2026-12-11에는 HOLD가 HUP보다 늦게 도착했고, 이후 HUP 전 `git status`로 다른 세션의 미커밋 .py를 확인하는 규칙이 생겼다. → [[session-protocol]] [[server-operations]] [source: session-account | as-of: 2026-12-02] [source: session-project | as-of: 2026-12-02] [source: session-clea | as-of: 2026-12-11]
 
 ## 4. 막힌 인프라·이관
 

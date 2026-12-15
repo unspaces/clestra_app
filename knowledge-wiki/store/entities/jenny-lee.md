@@ -1,7 +1,7 @@
 ---
 name: jenny-lee
 description: Jenny LEE(LEE S.J). Clestra Korea 영업본부(Sales Division - KR) 책임 임원이자 Marketing Manager 중 한 명; 조직도에서 2027-01-01부터 겸직·CH-KR 대표로 바뀌는 사람
-aliases: ["Jenny LEE", "LEE S.J", "LSJ", "Jenny"]
+aliases: ["Jenny LEE", "Jenny Sujin LEE", "LEE S.J", "LSJ", "Jenny"]
 metadata:
   type: person
 ---

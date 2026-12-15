@@ -182,9 +182,11 @@ function drawNav(){
 }
 function mark(p){for(const a of document.querySelectorAll('aside a[data-p]'))a.classList.toggle('on',a.dataset.p===p);const on=document.querySelector('aside a.on');if(on){const d=on.closest('details');if(d)d.open=true}}
 function prep(md){
-  const C=[];
+  const C=[],K=[];
+  md=md.replace(/`[^`\n]+`/g,m=>{K.push(m);return `@@K${K.length-1}@@`});
   md=md.replace(/\[source:\s*([^|\]]+?)\s*\|\s*as-of:\s*([^\]]+?)\]/g,(m,s,d)=>{C.push([s.trim(),d.trim()]);return `@@CIT${C.length-1}@@`});
   md=md.replace(/\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/g,(m,s,t)=>{s=s.trim();return E[s]?`[${(t||s).replace(/[\[\]]/g,'')}](#e/${s})`:`@@RED${encodeURIComponent(s)}@@`});
+  md=md.replace(/@@K(\d+)@@/g,(m,i)=>K[+i]);
   let h=marked.parse(md);
   h=h.replace(/@@CIT(\d+)@@/g,(m,i)=>{const [s,d]=C[+i];return `<span class="cit" title="출처 ${esc(s)} · 기준일 ${esc(d)}">${esc(s)} · ${esc(d)}</span>`});
   h=h.replace(/@@RED([^@]+)@@/g,(m,s)=>`<a class="red" title="아직 노드가 없는 링크">${esc(decodeURIComponent(s))}</a>`);

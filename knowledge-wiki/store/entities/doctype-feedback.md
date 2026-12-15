@@ -101,3 +101,4 @@ metadata:
 - 7b2ed18a: 등록자 댓글(Comment after_insert)과 메일 회신(Communication after_insert, 제목 FB-xxxxx 매칭, 등록 사용자만)을 담당 Claude 세션 inbox로 push한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - a66f89ec: 댓글 owner를 Clea 사용자(비활성 Website User)로 바꾸고 등록자 알림 from_user를 Clea로 지정 [source: repo-git-log-part2 | as-of: 2026-11-24]
 - FB 번호가 커밋 제목에 남은 수정: FB-00343(PBM app_country), FB-00344(키퍼/힌지 유리 조건), FB-00346(Volume L/M 제출 차단), FB-00347(복제 날짜·통화), FB-00350(표지 Zone CL/Base 짝), FB-00351(빈 SO 제출 차단) [source: repo-git-log-part2 | as-of: 2026-11-25]
+- fc2dda54: Notifications의 What's New 탭을 frappe.io 소식 대신 eClestra What's New로(`whats_new.boot_feed` + extend_bootinfo); `as_clea()`로 feedback.apply·session_topic.note 세션 기록을 Administrator 대신 Clea로 남긴다 [source: repo-git-log-part2 | as-of: 2026-12-07]

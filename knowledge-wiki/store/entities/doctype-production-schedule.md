@@ -57,3 +57,7 @@ metadata:
 - DocType 설명: 구미 공장([[gumi-factory]])의 주간 생산 일정(주문별 계획·실적 수량과 인력)이며 생산팀 월간 보고를 채운다 [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 16개: week(필수), week_start, week_end, plan_lm, actual_lm, items(Table "Orders"), direct_workers, direct_normal_hours, direct_ot_hours, temp_workers, temp_normal_hours, temp_ot_hours, total_hours, required_hours, hours_per_sqe, remarks [source: repo-doctypes | as-of: 2026-12-14]
 - Table `items` → [[doctype-production-schedule-item]] (자식 표 18개 필드: sales_order → [[doctype-clestra-sales-order]], serial_no, division(CHROK/CHKK/CHHK/CHINDIA/CIC FRANCE/CHTC), project_name(필수), paint_color, 계획·실적 L/M·SQM·SQE, 납기·리드타임·Ex Work) [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- df9b60c5: 생산팀 Production Schedule(+Item) 신규 — 엑셀 Yps의 주별 계획·실적 L/M, 인원·시간; Script Report Production Schedule Status [source: repo-git-log-part2 | as-of: 2026-12-07]
+- 19c5570b: Production Schedule Status에서 바로 편집 — `set_cell`은 그 주 문서·항목이 없으면 만들고 물량이 모두 비면 항목을 지움(끝난 주 = 실적, 남은 주 = 계획), Type·Color·Ex Work, 인원 6줄(`set_manpower`)이 Workers 줄을 대신, 버튼 이름 Add Order Line("Add Line"은 accounting_kr 번역이 '분개라인 추가'라서) [source: repo-git-log-part2 | as-of: 2026-12-09]

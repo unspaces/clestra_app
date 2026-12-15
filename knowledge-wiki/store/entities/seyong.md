@@ -102,3 +102,10 @@ metadata:
 - 2026-12-09 /apps 화면 ERPNext 로고를 새 eClestra 로고로 바꾸라고 요청했다 [source: session-pbm | as-of: 2026-12-09]
 - 2026-12-14 계정 요청 메일 발신자를 본인 계정으로 했다가 다시 Clea 발신 + "Seyong EOM" 서명으로 돌렸다([[clea]]) [source: session-pbm | as-of: 2026-12-14]
 - PBM 세션 승인 방식: FB-00352는 "네", FB-00356·FB-00358은 "승인합니다", BMP 중복 정리(596건 삭제, 19건 재생성, 오류 메일 104건 삭제)는 AskUserQuestion으로 승인했다 [source: session-pbm | as-of: 2026-12-09]
+
+## AI 도입 EXCOM 제안 (2026-11)
+- 덱에 적힌 표기는 "Seyong Eom, IT"이며 소속은 2026-11-16 덱에서 Clestra Hauserman Asia, 2026-11-17 덱에서 Clestra Asia Division([[clestra-asia-division]])이다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 9월 회장 요청에 따라 [[excom]]에 AI 도입 계획과 예산을 발표하는 덱 둘([[artifact-ai-adoption-plan]], [[artifact-ai-excom]])을 만들었다([[ai-adoption]]). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 2026-11-17 덱의 권고는 "Clea first": 지금 Copilot Chat, 선택적으로 파워 유저 15명 ChatGPT Business 6개월, Q1 2027 Clea 소프트 런칭, Q2 2027 측정 결과로 확대 결정. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 덱에서 IT는 1명이라고 밝히고, 보안·eClestra·AI를 차례로 맡고 있어 IT 인력 검토를 요청했다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 원칙 문구: "IT builds the system; divisions own the content." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]

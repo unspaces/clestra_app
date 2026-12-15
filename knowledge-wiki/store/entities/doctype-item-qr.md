@@ -51,3 +51,6 @@ metadata:
 - 권한 역할: Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 9개: tablet_ui(HTML), pbm_style_ui(HTML), pbm(필수) → [[doctype-project-billing-master]], project → [[doctype-project]], is_active, generated_on, generated_by → [[doctype-user]], deactivated_on, items(Table) [source: repo-doctypes | as-of: 2026-12-14]
 - Table `items` → [[doctype-qr-item-detail]] (자식 표 24개 필드: print_no, group_label, qr_token(필수), pbm_child_name, item_code → [[doctype-item]], 품목·구역·색·치수·수량, 위치·도면 참조·층·그리드, 조립 순서·그룹·메모, qr_image, 인쇄 수·최근 인쇄, auto_position_data) [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- d176754e: 태블릿·PBM 형식 화면에서 Remark의 `<br>`을 줄바꿈으로 표시(Zebra 라벨 한 줄에서는 " / "), /qr-item의 Zone별 수량이 [object Object]로 나오던 것 수정 [source: repo-git-log-part2 | as-of: 2026-12-03]

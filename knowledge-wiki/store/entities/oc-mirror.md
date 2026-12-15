@@ -39,3 +39,6 @@ metadata:
 ## 로그 확인
 - `journalctl -u oc-mirror`는 "다른 사용자 메시지를 볼 수 없음" 안내가 떠도 미러 요청 줄을 보여 주며, nginx access log의 `/oneclestra` 일별 건수와 일치했다; 두 로그 모두 UTC. [source: session-one-clestra | as-of: 2026-12-01]
 - `ss -tnp`는 worker의 자식 PID를 보여 주므로 연결 주체는 부모 PID로 확인한다. [source: session-one-clestra | as-of: 2026-12-01]
+
+## 변경 이력 (repo-git-log-part2)
+- 5e52238b: nginx에서 One Clestra 읽기 전용 미러의 /oneclestra/ 경로를 제거(12-14 세용님 지시로 미러 정리) — 미러는 12-01부터 꺼져 있었고(11-19 이후 로그인 0건), 프로그램 폴더는 삭제; nginx reload 뒤 /oneclestra/는 502 대신 eClestra 404 [source: repo-git-log-part2 | as-of: 2026-12-14]

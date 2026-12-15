@@ -165,3 +165,4 @@ metadata:
 - b034d04a: KR Cash Book(현금출납장), KR Voucher History(입력·수정·승인·삭제 이력: Version + Deleted Document), 전표복사, 화면 전체 한글 표기(en.csv를 ko.csv에 연결해 영어 계정에도 적용) [source: repo-git-log-part2 | as-of: 2026-12-02]
 - 68d022b9: 고정자산(KR Asset Type / KR Asset / KR Asset Change) — 정액법·정률법(세법 상각률), 비망가액 1,000원, 감가상각은 등록 값에서 매번 계산(월별 저장 없음), 상각 결산전표 생성(source_key로 같은 기간 중복 차단) [source: repo-git-log-part2 | as-of: 2026-12-02]
 - 56b1b00c: 결산(역분개·차기이월·외화평가·기간비용 결산전표·결산자료입력·부속명세서·관리항목별 손익)·지급(지급조건·지급내역입력 → 지급전표)·자금(자금계획·자금일보·예적금·어음·차입금)·예산(신청/배정/조정 승인·예실대비) 메뉴와 [[ecount]] 방식 메뉴·빠른입력(입금보고서·지출결의서·매출/매입전표 I, 저장 즉시 승인 설정) 추가 [source: repo-git-log-part2 | as-of: 2026-12-02]
+- 6bf30ced: [[role-kc-auditor]] 역할 — accounting_kr 문서 읽기·수정(설정·마감·기수는 읽기 전용), 보고서, 메뉴 [source: repo-git-log-part2 | as-of: 2026-12-03]

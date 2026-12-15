@@ -28,3 +28,7 @@ metadata:
 ## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)
 - scheduler_events cron `"0 9 * * *"`(매일 09:00)에 `social_media_campaign.run_campaigns`가 등록돼 캠페인의 다음 게시물 묶음을 만든다 [source: repo-hooks | as-of: 2026-12-14]
 - 같은 09:00 줄에 MBR `send_reminders`와 [[doctype-marketing-post]] `send_scheduled_report`가 함께 있다 [source: repo-hooks | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- b71fca07: Social Media Campaign 신규 — 캠페인 방향·테마, 주기(Once/Weekly/Monthly), 묶음당 실제 사진·AI 이미지 게시물 수; Generate Posts 또는 매일 09:00 스케줄러가 한 묶음을 차례로 생성(앨범 중복 방지), Claude 프롬프트에 캠페인 방향 반영 [source: repo-git-log-part2 | as-of: 2026-12-10]
+- b71fca07 Marketing Settings: 배너 템플릿 PNG + 글자 색, 승인 수동/자동 + 승인권자(빈칸 = Marketing Manager 전원, 알림 벨·메일), 게시 시각(다음 18:00 등 / 승인 즉시), 리포트(매월 1일·매주 월요일; 좋아요·댓글·도달·조회수) [source: repo-git-log-part2 | as-of: 2026-12-10]

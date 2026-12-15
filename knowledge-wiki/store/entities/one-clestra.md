@@ -86,3 +86,7 @@ metadata:
 - 읽기 전용 웹 미러 [[oc-mirror]]는 2026-12-14 정리됐고 P0 패치는 필요 없어졌다. [source: session-one-clestra | as-of: 2026-12-14]
 - `oc_audit`(감사·백업 검사·S3 도구)와 `oc_forms`(디컴파일 화면 자료)는 CSO 이관·S3 보관용으로 남겼다; `oracle_backup/backup.py`를 다시 돌리려면 oracledb가 든 venv를 새로 만들어야 한다. [source: session-one-clestra | as-of: 2026-12-14]
 - 첨부 검토 목록: `oc_audit/work/so_scan/`의 so_scan_review_20261127.xlsx(1,007행), so_scan_name_review_20261127.xlsx, so_scan_new_projects_20261127.xlsx. [source: session-one-clestra | as-of: 2026-11-27]
+
+## 변경 이력 (repo-git-log-part2)
+- 2026-11-27 One Clestra SO는 원본 보관본으로 복사·새로 만들기가 막혔고, Oracle 일일 동기화(daily_oracle_sync)는 멈춰 있다(3bf009de 기준) [source: repo-git-log-part2 | as-of: 2026-11-27]
+- 5e52238b: 읽기 전용 웹 미러([[oc-mirror]])는 2026-12-01부터 꺼졌고 2026-12-14 nginx 경로까지 제거됐다 [source: repo-git-log-part2 | as-of: 2026-12-14]

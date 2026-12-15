@@ -114,6 +114,8 @@ metadata:
 - dc3b04b8: Clestra Bot User 역할이 있는 사용자도 Clea를 쓸 수 있다(패치 add_clestra_bot_user_role) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 7b2ed18a/a66f89ec: Feedback 댓글란 대화에서 Clea가 댓글 작성자·알림 발신자가 된다(owner를 비활성 Website User Clea로 바꿈 — 타임라인이 owner를 표시해 Administrator로 보였다) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 53090a2b/4c90066b: Clea 로고를 화면 제목·답변 아바타·Feedback 메일 서명에 사용 [source: repo-git-log-part2 | as-of: 2026-11-24]
+- 77fa00e8: 📎 엑셀 첨부 → 문서 생성 요청(Feedback Document Request) → eClestra Main 세션 검토 → 세용님 승인 후 생성 흐름 추가 [source: repo-git-log-part2 | as-of: 2026-12-08]
+- 6f947b09: 읽기 도구 `project_specs` — 프로젝트별 제품·색상·HW 요약(CSO 최신 리비전, Leaf는 fg_reference_id, DHS는 hw_spec_code, sub item 수량 제외; One Clestra 데이터는 허용 목록에 있을 때만); a4a75b82로 LM·qty 합계를 끝에서 한 번만 반올림(행마다 반올림해 0.03 차이) [source: repo-git-log-part2 | as-of: 2026-12-08]
 
 ## PBM 세션에서의 Clea 기록 규칙 적용
 - 예외: Email Queue 행은 Frappe 규칙상 Administrator만 지울 수 있어("Only Administrator can delete Email Queue") 2026-12-03 BMP 메일 104행 삭제는 Administrator로 했다 [source: session-pbm | as-of: 2026-12-03]
@@ -122,3 +124,13 @@ metadata:
 
 ## 계정 요청 메일 발신자 (PBM 세션이 받은 통보)
 - 2026-12-14 eClestra Main이 `m365_account_request.py` 2줄을 고쳐 계정 요청 메일 발신자를 Seyong EOM 계정으로 바꿨다가(~2026-12-14까지), 같은 날 사용자 요청으로 발신자를 다시 Clea로 돌리고 서명만 "Seyong EOM"으로 했다; 두 번 모두 웹 서버만 무중단 재적재(HUP)했다 [source: session-pbm | as-of: 2026-12-14]
+
+## EXCOM AI 도입 제안에서의 Clea (2026-11)
+- 2026-11-17 EXCOM 덱은 Clea를 "the eClestra assistant: one AI for every Asia entity"로 내세우고, 로컬 LLM + eClestra로 만드는 "Build" 선택지로 정의했다([[ai-adoption]], [[artifact-ai-excom]]). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 하루 앞선 2026-11-16 덱은 같은 구상을 이름 없이 "eClestra bot"(Find/Create/Assist, Teams, 첫 사례 영업 CRM 봇)으로 불렀다([[artifact-ai-adoption-plan]]). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 제안된 Clea의 일: Search(쉬운 말 질의), Generate(요약·경영 보고서·이미지·짧은 동영상), Assist(품목 제안·오류 점검·사용자 확인 후 기록 갱신). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 제안된 위치: Microsoft Teams와 eClestra 안의 채팅 패널이며, 중국 사용자도 eClestra 안에서 같은 도우미를 쓴다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 내장 규칙: 사용자가 이미 볼 수 있는 데이터만 답하고, 출처를 보이며, Confirm 없이는 저장하지 않고, 삭제 권한이 없으며 모든 변경을 기록한다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 엔진 후보는 오픈 모델 gpt-oss·Gemma·Qwen이고, 가장 어려운 분석만 마스킹·집계 데이터로 [[claude-api]](Opus)에 보낸다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 제안된 일정: Q1 2027 [[nvidia-dgx-spark]] 개발 PC에서 10~20명 소프트 런칭, H2 2027 전 법인 확대와 CRM 봇. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 덱의 Clea는 오픈 모델 기반 로컬 LLM 구상이지만, 2026-12-11 시점 실제 Clea 채팅 답변은 [[claude-api]]의 Claude Sonnet 5.5를 쓴다. [source: session-clea | as-of: 2026-12-11]

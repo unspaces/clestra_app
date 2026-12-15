@@ -17,3 +17,6 @@ metadata:
 - DocType 설명: 월간 운영회의에 표시되는 부적합 보고서(트러블 리포트) [source: repo-doctypes | as-of: 2026-12-14]
 - `category` 값: Technical issue / Technical support / Division / Design / Sales / Sub-contractor / Fab1 / Fab2 / Assemble / Paint / Installation / Warehouse 등; `status`: Open / Closed [source: repo-doctypes | as-of: 2026-12-14]
 - 비용은 자재·인건비·기타·고객 부담·합계로 나눠 기록한다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 5f2ff91f: NCR(이름 NCR-YYMM##)이 운영회의 보고(Operation Meeting → 12-07 Monthly Business Review)의 NCR 탭으로 추가됐다 [source: repo-git-log-part2 | as-of: 2026-12-03]

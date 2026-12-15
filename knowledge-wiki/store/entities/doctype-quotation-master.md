@@ -6,6 +6,23 @@ metadata:
   type: doctype
 ---
 
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Quotation(폴더 `clestra_quotation`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `expression:"QP-" + str(doc.id_code) + frappe.utils.today()[2:4] + frappe.utils.today()[5:7]`(QP-+ID Code+연도 2자리+월 2자리)이고 제목 필드는 id_code이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 Sales Manager, Sales Master Manager, Sales User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 65개이며 필수 필드는 item_code(→[[doctype-item]]), company(→[[doctype-company]])이다 [source: repo-doctypes | as-of: 2026-12-14]
+- Item Link 필드: item_code, clch_item_code("Ceiling Channel Code"), base_item_code("Base Code"), joint_item_code("Joint Code"), leveler_item_code("Leveler Code") 모두 →[[doctype-item]] [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 Link 필드: uom→[[doctype-uom]], set_warehouse("Factory")→[[doctype-warehouse]], vp_rate→[[doctype-point-value]], unit_type("Door Unit Type")·height_type→[[doctype-quotation-value-settings]], glass_type_a·glass_type_b→[[doctype-selection-library]], amended_from→[[doctype-quotation-master]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: aa10_item("Calc Variable Inputs")→[[doctype-clestra-quotation-child]], cost_code_items→[[doctype-quotation-cost-code-item]], items→[[doctype-qbom-item]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: door_set_type(Single Door/Pair Door), glass_thk_a·glass_thk_b(5/6/8/10/12), inst_type("AB20 (Install Type)": Metro - New Installation/Metro - Dismantle/Metro - Reinstallation/Regional - New Installation/Regional - Dismantle/Regi…, 원본 목록이 잘림) [source: repo-doctypes | as-of: 2026-12-14]
+- 요율 필드: margin_rate, mat_margin, mat_rate, glass_rate, inst_rate, ch_surcharge_rate, other_rate, buffer_rate, pm_reserve_rate, royalty_rate [source: repo-doctypes | as-of: 2026-12-14]
+- 치수 필드: stnd_ch, ch, lh, crh, trh, width, buffer_width, unit_width("Door Unit Width"), height [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: product_section, id_code, quotation_title("Quotation Display Name"), item_vp, refresh_vp(버튼), is_active, is_default, total_cost, base_total_cost, target_price, difference, clch_vp·base_vp·joint_vp·leveler_vp, is_tempered_a/b, glass_cost_a/b, is_double_partitions, inst_cost, desc_variables_html("Available Variables"), quotation_desc, item_name, description [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 곳: [[doctype-qbom-item]](qbom_no), [[doctype-clestra-quotation-item]](quotation_master) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 변경 이력 (repo-git-log-part1)
 - 2026-02-25 Quotation Pricing(quotation_pricing) doctype의 가격 계산과 Clestra Quotation 자식 표(clestra_quotation_child) 연동을 개선했다 [source: repo-git-log-part1 | as-of: 2026-02-25]
 - 2026-03-09 Quotation Pricing과 Quotation Value Settings(quotation_value_settings)를 갱신했다 [source: repo-git-log-part1 | as-of: 2026-03-09]

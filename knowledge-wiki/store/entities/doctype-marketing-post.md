@@ -94,3 +94,8 @@ metadata:
 ## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)
 - scheduler_events cron `"*/5 * * * *"`(5분마다)에 `marketing_post.publish_due`가 등록돼, 게시 시각(Marketing Settings의 Posting Time)이 된 승인 게시물을 Instagram에 올린다 [source: repo-hooks | as-of: 2026-12-14]
 - scheduler_events cron `"0 9 * * *"`(매일 09:00)에 `marketing_post.send_scheduled_report`가 등록돼 Marketing Settings 리포트(매월 1일 / 매주 월요일)를 보낸다 [source: repo-hooks | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- ed7d78a6: Marketing Post 신규 — 유형 Project Showcase(Visible 앨범 우선, NC 앨범은 Gemini로 배경·색 편집 + 고객명 없이) / Insight(AI 이미지); Claude가 앨범·사진·캡션(LinkedIn 해시태그 5, IG/FB 15)을 정하고 1080x1350 배너를 합성; AI 이미지/편집 표시는 이미지 태그 + 캡션 끝줄 [source: repo-git-log-part2 | as-of: 2026-12-10]
+- ed7d78a6: Approve & Publish(System Manager, Design Manager) → Instagram Graph 게시(컨테이너 → FINISHED → media_publish); Marketing Settings에 전략 문구·기본 링크, Instagram 연결 정보는 Instagram Settings(Integrations 워크스페이스)에 둔다 [source: repo-git-log-part2 | as-of: 2026-12-10]
+- b71fca07: 작성일·게시 예정 시각·게시 시각·미디어 ID 필드와 Scheduled 상태 추가, Marketing Manager 전용 [source: repo-git-log-part2 | as-of: 2026-12-10]

@@ -53,3 +53,8 @@ metadata:
 - 2026-08-11 billing_master_preview.py가 트리 연결선 공용 모듈 커밋에 포함됐다 [source: repo-git-log-part1 | as-of: 2026-08-11]
 - 2026-08-24 BMP에 set_warehouse(read-only, CSO에서 복사)를 추가하고 자동 생성 때 세팅하며, 알림 'BMP - Generated (PDF)' 조건에 `doc.set_warehouse == 'All Warehouses - GUMI'`를 넣어 Gumi 창고 SO로 한정했다(기존 174건 백필) [source: repo-git-log-part1 | as-of: 2026-08-24]
 - 2026-08-24 clch_type/base_type이 PARENT_FIELDS에 들어가 생긴 Unknown column 1054로 BMP 자동 생성이 실패했던 SO(…01192-00 → BMP-KR-26-020)를 수정 후 다시 만들었다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+
+## 변경 이력 (repo-git-log-part2)
+- 03e77778: CSO 승인 한 번에 BMP를 한 번만 만든다 — 승인 저장 뒤 같은 문서의 db_set(승인자·승인일·환율)이 on_change를 다시 불러 생성 job이 최대 6번 예약됐다(요청당 1번, doc.flags) [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 03e77778: 생성 job은 Clea 사용자로 실행 — 승인자 권한으로 돌면 BOM 읽기 권한이 없어 PermissionError(56개 SO); 실패 때 rollback이 기존 프리뷰 삭제도 되돌려 실패본이 쌓이던 문제 수정, `generate_preview`는 job 전용이라 whitelist 제거 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 6836b9d3: Billing Master Preview(DB 전용 서식)에도 SIZE 칸 open_width/open_height 분기 적용(FB-00356) [source: repo-git-log-part2 | as-of: 2026-12-03]

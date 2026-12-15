@@ -44,3 +44,6 @@ metadata:
 - A안 임시 리포트 "One Clestra Hardware"는 문서로 바꾼 뒤 지웠다 [source: session-project | as-of: 2026-12-07]
 - 커밋 60ba6331(2026-12-07, `main`에 push)에 `one_clestra/doctype/oc_hardware_spec`·`oc_hardware_spec_so` 폴더가 들어갔다 [source: session-project | as-of: 2026-12-07]
 - 2026-12-08 One Clestra SO와 OC Hardware Spec이 Clea가 읽을 수 있는 문서 목록에 들어가, 옛 One Clestra 프로젝트의 HW 질문에도 Clea가 답한다 [source: session-project | as-of: 2026-12-08]
+
+## 변경 이력 (repo-git-log-part2)
+- 60ba6331: OC Hardware Spec(One Clestra, 이름 OCHW-#####) 신규 — One Clestra SO Hardware 탭을 Project + 도어 단위로 옮긴 스펙 문서, Project Connections의 Specs 칸에 DHS와 함께 표시 [source: repo-git-log-part2 | as-of: 2026-12-07]

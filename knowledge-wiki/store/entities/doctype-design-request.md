@@ -5,6 +5,20 @@ aliases: ["Design Request", "설계 요청", "DR"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Selling(폴더 `clestra_selling`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 is_submittable이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 제목 필드는 project_name이고, 이 자료의 DocType 정의에는 autoname 항목이 없다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 Design Manager, Design User, Sales Manager, Sales Master Manager, Sales User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 52개이며 필수 필드는 project(→[[doctype-project]]), created_by(→[[doctype-user]]), set_warehouse("Factory"→[[doctype-warehouse]]), shipping_method, sales_person(→[[doctype-user]]), country(→[[doctype-country]]), city(→[[doctype-city]]), ex_work_date, on_site_date, due_date이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 Link 필드: company→[[doctype-company]], project_manager→[[doctype-user]], factory_currency·local_currency→[[doctype-currency]], point_value→[[doctype-point-value]], client_company("General Contractor")·end_client("End Client")→[[doctype-customer]], contact_person→[[doctype-contact]], building_name("Building Name")→[[doctype-address]], amended_from→[[doctype-design-request]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: additional_features(Table MultiSelect)→[[doctype-additional-features-multiselect]], drawing_type(Table MultiSelect)→[[doctype-drawing-type-multiselect]], print_attachments→[[doctype-clestra-sales-order-attachment]], dr_product_table→[[doctype-design-request-product]], dr_finished_items("Products")→[[doctype-design-request-finished-items]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: so_status(Awaiting/In Progress/Completed), request_type(Sales Order/Design/B/Q/B/Q + Design), sales_status(OIF/Panic/Pre Order), shipping_method(Sea/Air/Truck/Courier), scope_of_supply(Supply Ex-Work/Supply Transport/Supply + Supervisor/Supply + Erect), incoterms(DDP/Domestic/FOB/CFR/CIF/EXW…) [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: project_name, date, extra_features("Detailed Description"), company_abbr, created_by_name, mpr, job_id, contract_no, expected_qty_lm, contract_amount, exchange_rate, exchange_rate_date, client_remarks, dr_notes, zip_code, street_address, local_project_no, forwarding, one_ton_truck_only("1-Ton Truck Only"), urgent [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 곳: [[doctype-clestra-sales-order]](source_design_request) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 이름과 Project 연동 (session-project)
 - DR 이름은 `DR-{mpr}-{job}-{contract}-{NN}` 형식이다(예: `DR-3K0-02393-002-01`) [source: session-project | as-of: 2026-12-02]
 - 2026-12-02 Project 계약번호 정정 때 `DR-3K0-02393-001-01` → `DR-3K0-02393-002-01`로 rename하고(contract_no 002, Info Comment 남김) tabSeries `DR-3K0-02393-002-`를 1로 맞췄다 [source: session-project | as-of: 2026-12-02]
@@ -51,6 +65,20 @@ metadata:
 - 2026-08-12 DR 불러오기 회사 필터에 회사 공유 묶음(HK↔SG)을 두었고, "company is not set" OR 조건은 철회했으며, company가 비어 있던 DR 3건을 Project.company로 채웠다(빈 company 0건) [source: repo-git-log-part1 | as-of: 2026-08-12]
 - 2026-08-13 SO의 DR 불러오기는 제품 표를 통째로 교체하는 동작이라 단일 선택이며, 코어 MultiSelectDialog를 서브클래싱해 체크 1건으로 제한하고 Company 컬럼·Project 프리필을 둔다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 DR 다이얼로그 Project 프리필이 첫 조회에 걸리지 않던 문제(Link set_value 비동기)를 get_filters_from_setters 폴백으로 고쳤다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-27 `e635f043`·`06ddc6de` Approve/Submit을 Actions 드롭다운에서 빼서 그 왼쪽에 btn-primary 버튼으로 세운다(Approve를 누르려다 Reject을 눌렀다는 제보 2026-08-27; Review/Reject/Cancel/Help는 Actions에 남음; DR·CSO 폼 스크립트가 같은 전역 스코프라 `clestra.workflow` 네임스페이스에 대입) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `f640d763` DR 리스트뷰 Created By 뒤에 Assigned To(_assign) 컬럼을 setup_columns 결과에 직접 끼워 넣는다(표준 필드라 in_list_view 불가; 이메일 대신 이름 표시, 클릭하면 필터) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-28 승인된 DR과 후속 CSO 진행 상태를 CSO 리스트 상단 Design Request Dashboard로 보인다([[doctype-clestra-sales-order]]) [source: repo-git-log-part1 | as-of: 2026-08-28]
+- 2026-09-07 `2b44dce8` 계약 미확정 건의 Job ID 미발급 상태 지원(DR 몫): DR autoname 빈 세그먼트를 Project와 같은 X로 채운다(DR-1V4-X-061-01; 이전 DR-1V4--061-01) — Project Group 쪽 job_id_pending은 [[doctype-project-group]] [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-09-07 `e727d5a7`·`fe285db6` factory_currency/local_currency를 CSO와 같은 규칙(set_factory_currency_from_warehouse / set_local_currency_from_company)으로 validate에서 채운다 — 이전엔 채우는 로직이 없어 신규 폼의 시스템 기본통화(KRW)가 남아, 라이브 46건 중 Taicang인데 factory_currency=KRW 9건, Hong Kong인데 local_currency=KRW 8건이었다; 규칙: 이번 저장에서 사용자가 통화를 직접 바꿨으면 그대로, 신규 문서는 비었을 때만, 저장된 문서는 통화를 안 건드리고 창고·회사만 바꿨을 때 따라감 [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-09-08 `6ac479c5` Client Information 섹션을 Customer Information으로, client_company 라벨을 General Contractor로 바꾸고 값은 Project.general_contractor에서 받는다; end_client(read_only, fetch_from project.customer)를 신설해 기존 46건 백필; Building Name을 Address 링크로 바꿨고 워크플로 버튼 중복을 없앴다 — Project.customer는 발주처(End Client), DR client는 시공사(GC)라 다른 값 [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-08 zip_code를 숨겼다(우편번호 정본은 Address.pincode, 기존 값 4건은 컬럼에 남음); 새 Address의 country 기본값은 앱 address.js set_default_country가 정한다 [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-08 `7f622a04` ex_work_date가 비어 있을 때만 서버가 on_site_date - 1일로 채운다(둘 다 reqd라 Data Import·API에서 on_site_date만으로 저장 가능; CSO `_derive_ex_work_date`와 같은 규칙, 덮어쓰지 않음) [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-08 `d9e348d8` drawing_type을 다중 선택(Table MultiSelect → [[doctype-drawing-type-multiselect]])으로 바꾸고 옵션 doctype [[doctype-drawing-type]]을 새로 만들어 기존 Select 옵션 4개(Floor Plan/Elevation/Detail/Others)를 시드했다 [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-08 `4f3f49a3` Extra Features 섹션 extra_features 바로 위에 additional_features(Table MultiSelect)를 넣었다 — Project References가 쓰던 [[doctype-additional-features-multiselect]]를 그대로 재사용(기존 35행 영향 없음) [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-10 `6ae54265` 표시 높이(clch_type/base_type → 높이) 작성자를 서버 하나로: 화면 자식 트리거 `_dr_fetch_numeric_value`가 가드 없이 Selection Library.numeric_value로 덮던 것을 없앴다(CSO에서 2026-09-09에 고친 구조 이식) [source: repo-git-log-part1 | as-of: 2026-09-10]
+- 2026-09-15 `8b28338d` 저장된 DR에 Create > Sales Order 버튼(CSO create 권한이 있을 때만): route_options로 source_design_request를 심어 새 CSO를 연다; 이전엔 CSO를 먼저 만들고 "Get Items from Design Request"로 DR을 골라야 했다 [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-15 `c410bc66` Approved인 동안 DR을 everyone 읽기 공유한다(on_change → `_sync_approved_share`, 패치 share_approved_design_requests) — 다른 회사 DR의 첨부를 CSO 작성 담당자가 못 열었고, 원인은 Company 기준 User Permission(이 사이트 116건)이었다(File 권한은 부모 문서 권한을 따름) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-15 `84be8f48` 저장 전에 올린 첨부가 임시 이름(new-design-request-…)에 붙어 업로더만 열 수 있던 문제 수정(DR-3K0-01080-057-01; 패치 adopt_design_request_orphan_files) — CSO·PBM은 이미 `_adopt_orphan_files`로 고쳐 두었다 [source: repo-git-log-part1 | as-of: 2026-09-15]
 
 ## 승인 워크플로 (권한 워크시트 기준)
 - 2026-07-31 시점 Design Request 승인 절차는 운영에서 아직 강제되지 않았고, [[doctype-clestra-sales-order]]와 같은 상태(Draft → Submitted → Reviewed → Approved, Rejected/Cancelled)와 기본 역할(Design User, Sales Order Approver, Design Manager)로 초안이 잡혔다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
@@ -73,3 +101,5 @@ metadata:
 - 3c74992c: 주문이 없는 요청(request_type이 Design · B/Q 등 "Sales Order"가 아님)은 CSO가 생기지 않아 so_status가 영원히 Awaiting이었다(Approved Design 7건) — 워크플로 Design Request Approval에 Completed 상태와 전이 Approved → Complete → Completed(Sales Order Approver, 조건 request_type != "Sales Order"), Completed → Reopen → Approved(Sales Manager)를 추가 [source: repo-git-log-part2 | as-of: 2026-10-01]
 - 3c74992c: `so_status_from_orders(completed=)` — 워크플로 상태가 Completed면 so_status도 Completed; 누가·언제는 워크플로 Comment가 남긴다 [source: repo-git-log-part2 | as-of: 2026-10-01]
 - 66bc53fd: Submit 버튼을 누르면 frappe.confirm으로 한 번 되묻는다(DR·CSO 공용 clestra.workflow 블록), Approve는 그대로 [source: repo-git-log-part2 | as-of: 2026-10-02]
+- fc2a9e99: Job ID를 리스트 열·리스트 필터에 표시(세용님 직접 수정분 커밋) [source: repo-git-log-part2 | as-of: 2026-12-03]
+- a4980cf6/d49747a8: Project의 계약번호·MPR이 바뀌면 DR 이름도 함께 바뀐다 [source: repo-git-log-part2 | as-of: 2026-12-03]

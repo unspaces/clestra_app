@@ -6,6 +6,23 @@ metadata:
   type: doctype
 ---
 
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Quotation(폴더 `clestra_quotation`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 is_submittable이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `QTN-.YY.-.MM.-.DD.-.#`이고 제목 필드는 title이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 System Manager 하나다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 38개이며 필수 필드는 quotation_to(Link→DocType), transaction_date, order_type, company(→[[doctype-company]]), currency(→[[doctype-currency]]), items, status이다 [source: repo-doctypes | as-of: 2026-12-14]
+- party_name은 quotation_to를 따르는 Dynamic Link다 [source: repo-doctypes | as-of: 2026-12-14]
+- naming_series Select 값은 `SAL-QTN-.YYYY.-`로 autoname(`QTN-…`)과 다르다 [source: repo-doctypes | as-of: 2026-12-14]
+- Link 필드: set_warehouse("Factory")→[[doctype-warehouse]], amended_from→[[doctype-quotation]](표준 Quotation), customer_address·company_address→[[doctype-address]], contact_person→[[doctype-contact]], tc_name→[[doctype-terms-and-conditions]], letter_head→[[doctype-letter-head]], select_print_heading→[[doctype-print-heading]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: items("Items", 필수)→[[doctype-clestra-quotation-item]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: order_type(Sales/Maintenance/Shopping Cart), status(Draft/Open/Replied/Partially Ordered/Ordered/Lost/Cancelled/Expired) [source: repo-doctypes | as-of: 2026-12-14]
+- 금액 필드: total_qty, qty_summary("Qty by Unit"), mgmt_fee_total("Management Fee & Site Expense"), total, additional_discount_percentage, discount_amount, grand_total, in_words, conversion_rate("Exchange Rate") [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: customer_name, valid_till, address_display, contact_display, contact_mobile, contact_email, company_address_display, terms, language, order_lost_reason, schedule_html("Schedule") [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 곳: [[doctype-pcs]](quotation), [[doctype-pcs-budget]](quotation) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 변경 이력
 - 3dd5a927: 엑셀 견적서 5건 분석 반영 — Clestra Quotation Item에 `zone`(Data)·`uom`(Link UOM)·`accy_consol` 추가, M2 라벨→Qty; 헤더 `qty_summary`(단위별 수량 합산, 예: "M2 33.8 · Set 4", 서버 validate+JS 동시 계산); Description subrow 실시간 재렌더 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 3dd5a927: Add Zone Set 위저드 — 길이/면적→Door→Panel(면적 자동 = 전체 − 도어 개구부)→Acc'y(통합 표시 체크)→HW 순, 행 생성 시 Q-Master([[doctype-quotation-master]]) 단가/Description 자동 로드 [source: repo-git-log-part2 | as-of: 2026-09-22]

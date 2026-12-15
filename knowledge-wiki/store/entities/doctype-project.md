@@ -39,6 +39,14 @@ metadata:
 - 설계 DWG 도곽에서 현장명이 나오는 파일은 58%이고 그중 Project 이름과 맞는 것은 34%이며, 도곽에 Job ID가 없어 도면→Project 연결이 불확실하다([[design-drawing-standard]]). [source: session-drawings-management | as-of: 2026-12-14]
 
 ## 변경 이력
+- 2026-08-27 `c8472d36` contract_no를 서버에서 3자리 zero-pad한다(`pad_contract_no()`를 autoname 맨 앞과 doc_events Project validate에 등록; 숫자이면서 3자리 미만일 때만) — 이전엔 project.js 클라이언트만 패딩해 Oracle 동기화 insert 등에서 1자리 값이 남았다(라이브 135건) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-07 `940bc956` Customer Details 섹션에 다중 고객 표 `project_customers`(Table Custom Field → [[doctype-project-customer]])를 붙이고 코어 customer 라벨을 End Client로 바꿨다 — 시공/인테리어/PM이 각각 다른 회사인 경우가 흔해서 [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-09-07 `9a1f76f9` Customer Details를 1단으로 하고 general_contractor를 섹션 맨 앞에, sales_order를 비워진 Project Group 섹션 자리로 옮겼다(코어 DocField라 field_order Property Setter `Project-main-field_order`) [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-09-08 `69795685`·`a770132f` Project.sales_order를 hidden Property Setter로 숨겼고(값 4,236건 중 0건, 요청은 삭제였으나 코어 DocField), Connections는 Clestra Sales Order와 Design Request만 남겼다(project가 채워진 문서: CSO 262건, DR 46건) [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-08 `4220b0c3`·2026-09-09 `95c12d01` department(사용 0건)·priority(코어 기본값 Medium)·project_template(4,237건 중 사용 0건, Task 자동 생성 필드)도 hidden — Project hidden Property Setter는 department/priority/sales_order/project_template 4건; 이 배포는 Project 하위 Task를 쓰지 않는다 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `f6ee56fb` Project.mpr 드롭다운을 세션 사용자 Company 국가의 거점 MPR이 위로 오게 정렬한다(거르지 않고 순서만; `COUNTRY_TO_MPR_SITE`가 발행국 라벨과 MPR Code.country_code 거점 라벨을 잇는다; 매핑 없는 회사는 기본 정렬) [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `516f37bd` general_contractor 아래 담당자 3필드 contact_person(Link Contact, general_contractor에 연결된 연락처만)/email_address/mobile_number(fetch_from)를 Custom Field로 붙였다 — Design Request의 client_company + 담당자 3필드와 같은 이름·구성 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-15 `44552e55` 빈 contract_no를 같은 job_id 안 max+1로 자동 채번한다(첫 건 001, mpr 무관, 기존 문서 미변경)([[code-project-number]]) [source: repo-git-log-part1 | as-of: 2026-09-15]
 - f1c6b852: `contract_no`(reqd)를 저장 전에 폼에 미리 채운다 — 서버 whitelist `next_contract_no(job_id, project_group_id)`가 `assign_contract_no`를 빈 _dict에 그대로 돌려 값만 꺼내고(규칙 단일화), 확정은 여전히 autoname; create 권한 검사(Guest 차단) [source: repo-git-log-part2 | as-of: 2026-09-18]
 - f1c6b852: 클라이언트는 project_group_id/job_id 변경 시 미리보기를 채우되 사용자가 직접 넣은 값은 덮지 않는다(`__contract_no_auto` 플래그로 구분) — Project Group의 Job ID 미리보기와 같은 모양 [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 6934b256: Project rename 실패 시 절반만 반영된 채 커밋되던 문제를 savepoint로 막았다 — merge/retarget/move_projects 세 곳이 `frappe.rename_doc` 예외를 삼키고 커밋했는데, rename_doc은 본 행→자식표→Link 83곳→동적 링크→첨부·코멘트를 차례로 UPDATE하고 중간 문장이 잠금 대기 초과(1205)로 실패해도 MariaDB 트랜잭션은 살아 있다 [source: repo-git-log-part2 | as-of: 2026-09-21]
@@ -56,6 +64,10 @@ metadata:
 - 2026-11-27 `project_naming.clean_spaces`: 특수 공백(U+3000 전각·NBSP·탭) → 일반 띄어쓰기, 연속 공백 한 칸, 앞뒤 공백 제거 — Project validate 맨 앞에서 project_name·project_name_region 정리(일본어 입력기가 넣은 전각 공백이 K.K. 이름에 있었다); 기존 데이터 Group 46·Project 이름 72·지역 15 일회성 정리 [source: repo-git-log-part2 | as-of: 2026-11-27]
 - e813390d: Project Match·앨범 Find Project 후보에 Project.project_year·contract_no를 보이고 같은 job 계약은 앨범 연도 가까운 쪽 우선 [source: repo-git-log-part2 | as-of: 2026-11-27]
 - d8c2e99a: Details 탭에 Reference 4칸(Disclosure·Industry·Reference Link·Remark) — Project References(앨범)에만 있던 칸; 연결된 앨범 값은 Project 빈 칸에만 복사, 사진 비공개·필터는 아직 앨범 값을 쓴다(nas_path·photo_count는 폴더 단위라 옮기지 않음) [source: repo-git-log-part2 | as-of: 2026-12-02]
+- a4980cf6: 계약번호(contract_no)는 Change Contract No 버튼으로만 바꾼다 — 저장된 값은 폼에서 잠그고 validate(`guard_contract_no`)가 직접 수정을 막음(빈 값 → 값은 허용: reqd라 막으면 옛 이관분을 저장할 수 없다); 같은 Project Group 안에서 이미 쓰는 번호는 신규·변경 모두 차단(기존 중복은 그대로); 제출된 CSO가 있으면 변경 차단 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- a4980cf6: 계약번호가 바뀌면 on_update가 Project → DR 전부 → Draft CSO 이름의 계약번호 자리를 맞추고 Project 댓글에 내역을 남긴다 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- d49747a8: MPR·계약번호가 바뀌면 Project·DR·Draft CSO 이름을 함께 바꾸고, 제출된 CSO가 있으면 MPR 변경을 막는다 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 60ba6331: Project Connections에 Site(Work Schedule)·Specs(Door Hardware Spec, OC Hardware Spec) 칸, Activity 히트맵 = 공사·디자인(Fabrication)·구미 생산 일정(종류별 색·범례·팝오버), Activity 목록에도 일정 줄, 저장 후 MPR 칸 읽기 전용 [source: repo-git-log-part2 | as-of: 2026-12-07]
 
 ## Reference 구역 상세 (commit d8c2e99a, 2026-12-02)
 - patch `add_project_reference_fields`(patches.txt에서 `add_project_year_search_fields` 다음, Quotation의 `seed_pcs_cost_codes` 앞)가 Details 탭 `delivered_add_feat` 뒤에 필드를 만든다: `reference_section`(Section Break "Reference"), `disclosure`(Select, 선택지는 Project References meta에서 읽음), `industry`(Select), `reference_column`, `reference_link`(Data, URL, length 500), `reference_remark`(Small Text) [source: session-project | as-of: 2026-12-02]
@@ -196,3 +208,8 @@ metadata:
 - `utils/project_dashboard.py`의 'Cancelled' 필터 수정(88·173행 `ifnull(f.status, '') != 'Cancelled'`)은 2026-12-09부터 운영에 반영됐지만 2026-12-14까지 미커밋이다 [source: session-project | as-of: 2026-12-14]
 - MPR 둘째 자리가 숫자인 Project 7건(보드 120): 테스트 3건 삭제 제안, SG UBS·Prudential·Protelindo(000)와 Paris BOSCH(110)의 맞는 MPR은 사용자 결정 대기 [source: session-project | as-of: 2026-12-14]
 - 지켜야 할 규칙: 데이터 쓰기는 Clea로(`as_clea()`), sub item planned_qty는 내보내지 않는다, DHS는 hw_spec_code로 보인다 [source: session-project | as-of: 2026-12-14]
+
+## custom DocType에서의 참조 (repo 기준)
+- Project는 ERPNext 표준 DocType이라 clestra_app custom DocType 목록에는 정의가 없고, custom DocType 31개가 Link 필드 하나씩(모두 31개)으로 Project를 가리킨다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 이름이 project인 곳(29개): [[doctype-fabrication-schedule]], [[doctype-project-photo]], [[doctype-project-references]], [[doctype-qbom-creator]], [[doctype-glass-blind-purchase-order]], [[doctype-service-request]], [[doctype-billing-master-preview]], [[doctype-door-hardware-spec-child]], [[doctype-item-qr]], [[doctype-ncr]], [[doctype-packing-package]], [[doctype-packing-qr]], [[doctype-production-order-no]], [[doctype-project-billing-master]], [[doctype-qr-label]], [[doctype-pcs]](필수), [[doctype-clestra-commercial-invoice]], [[doctype-clestra-sales-order]], [[doctype-design-request]](필수), [[doctype-design-request-finished-items]], [[doctype-door-hardware-spec]], [[doctype-exchange-rate-hedge]], [[doctype-sales-order-finished-items]], [[doctype-sales-order-finished-items-new]], [[doctype-sales-order-zone]], [[doctype-so-archive-index]], [[doctype-oc-hardware-spec]], [[doctype-so-scan]], [[doctype-work-schedule]] [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 이름이 proj인 곳: [[doctype-inspection]], [[doctype-site-check]] [source: repo-doctypes | as-of: 2026-12-14]

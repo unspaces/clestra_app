@@ -40,3 +40,6 @@ metadata:
 - 2026-12-04 Main 세션이 Selling 워크스페이스에 [[doctype-fabrication-schedule]] 바로가기를 추가하면서 Work Schedule Gantt 바로가기는 유지됐다 [source: session-project | as-of: 2026-12-04]
 - 2026-12-07 사용자 "커밋하고 푸시해주세요"에 따라 commit 60ba6331로 `main`에 push했다: `site_operations/doctype/work_schedule`, `project.js`, `utils/project_dashboard.py`, hooks.py의 `additional_timeline_content` 한 줄, `site_operation.json`의 바로가기 두 개, `selling.json`의 바로가기 하나(다른 세션 변경은 제외) [source: session-project | as-of: 2026-12-07]
 - 보드 주제 103(Waiting on Seyong): 간트에서 실측·철거·설치 막대를 나눌지(필요하면 일정 문서를 따로 두는 구조), 휴가·팀 일정 불가를 보일지, Activity 타임라인 줄을 유지할지; Main 세션은 Fabrication Schedule의 Project 칸 채우기 [source: session-project | as-of: 2026-12-07]
+
+## 변경 이력 (repo-git-log-part2)
+- 60ba6331: Work Schedule(모듈 Site Operations) 신규 — 공사팀 스케줄 doctype + 간트 뷰(팀 색·정렬), Site Operation(목록·간트)·Selling(간트) 바로가기, Project Connections의 Site 칸 [source: repo-git-log-part2 | as-of: 2026-12-07]

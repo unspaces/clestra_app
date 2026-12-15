@@ -5,6 +5,21 @@ aliases: ["Formula Library", "수식 라이브러리", "FL", "Condition Formula 
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra App(폴더 `clestra_app`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `field:formula_name`(수식 이름이 곧 문서 이름)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 조건 행 자식 표 Condition Formula Detail은 별도 노드 [[doctype-condition-formula-detail]]가 있다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 13개이며 필수 필드는 formula_name, formula_type이다 [source: repo-doctypes | as-of: 2026-12-14]
+- Select: formula_type(General/Conditional/Value), category(Size Calculation/Quantity Adjustment/Cost Estimation/Empty Value/Default/Quotation), status(Active/Inactive) [source: repo-doctypes | as-of: 2026-12-14]
+- Link 필드: base_formula("Base Formula")→[[doctype-formula-library]](자기 참조), company→[[doctype-company]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: conditions("Conditions")→[[doctype-condition-formula-detail]] [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: formula(Code), description, pbm_only("PBM Only", Check), derived_expression(Data), remarks, markdown_2(Markdown Editor) [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 곳: [[doctype-formula-library]](base_formula), [[doctype-vp-bom]], [[doctype-quotation-cost-code-item]], [[doctype-quotation-costing-template-item]], [[doctype-sales-order-formula]](height_formula_ref·width_formula_ref) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 구조
 - `formula_type`은 General / Conditional / Value 세 가지다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - Conditional 문서의 조건행은 자식 테이블 `conditions`(`Condition Formula Detail`)에 Condition·Result Formula 쌍으로 들어간다 [source: session-formula-library-part1 | as-of: 2026-11-10]
@@ -177,6 +192,8 @@ metadata:
 - b153764d: `base_formula`(Link) + `derived_expression`({BASE}-110 등) 필드 — 2단계 오프셋 문서는 베이스 조건행에서 생성: 저장 시 베이스 조건행을 복사하고 결과식만 derived_expression으로 감싼다, 연쇄 파생 차단; 29쌍 중 25건 변환, PBM process_field 동일 경로 336회 비교 차이 0(FB-00339) [source: repo-git-log-part2 | as-of: 2026-11-30]
 - f434f5d5: 베이스 저장 후 어긋난 파생 수식이 있으면 확인창을 띄워 동의할 때만 반영('아니오'면 기존 행 유지 + 업데이트 버튼) — on_update 자동 재생성은 제거; 이미 베이스로 쓰이는 문서는 파생이 될 수 없음, base_formula가 있으면 Conditions 필수 해제, 파생 문서에서는 조건/결과 빌더 차단 [source: repo-git-log-part2 | as-of: 2026-11-30]
 - 200cceda: 수식 빌더 연산자 그룹 이름·변수 툴팁을 Clestra Korea 외 사용자에게 영어로(get_variable_catalog 응답을 User.company 기준으로) [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 62c42880: 수식 함수 `has_any(values, [...])` — `"40T" in door_leaf_thk or "43T" in door_leaf_thk ...` 대신 `has_any(door_leaf_thk, ["40T", "43T"])`; 조건에 &를 쓰면 저장 검증이 and로 바꿔 항상 참이 되므로 집합 연산 대신 함수로 제공; 정의는 `sales_order_formula.has_any`, SOF·PBM 스코프에만(견적 엔진·힌지 전용 스코프에는 없음) [source: repo-git-log-part2 | as-of: 2026-12-04]
+- ed3d5dc3: 사람이 저장한 수식 문서는 변경 요약을 inbox(formula_library)에 남겨 Feedback 채널로 Formula Library 세션에 검토 요청 — Clea 저장·파생 업데이트(update_from_base)·변경 없는 저장은 제외, 같은 문서의 안 읽힌 요청은 최신 1건만, `review_comment()`는 검토 의견을 Clea 댓글로 [source: repo-git-log-part2 | as-of: 2026-12-04]
 
 ## Formula Code Set 도입 (2026-09-10, 안내 문서)
 - 2026-09-10 조건부 수식이 도어 프레임 item code를 한 행씩 나열하던 방식이 [[doctype-formula-code-set]] 이름(`door_frame in {LEAF_H_42}`)을 쓰는 방식으로 바뀌었다: 조건 행 2,242 → 561, 수식 74개(KR 50, TC 24) 재작성, 코드 세트 82개 [source: artifact-formula-code-sets | as-of: 2026-09-10]

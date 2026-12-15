@@ -50,3 +50,8 @@ metadata:
 ## 단위
 - VP Table.unit이 EA가 아니면(M2/LM) VP는 단위당 요율이며 2026-08-25부터 CSO 금액에 면적·길이를 곱한다; 당시 VP Table 행 단위 분포 M2 138 / LM 327 / EA 156,973 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - PUNE 창고용 VP 가격표 매핑이 2026-08-25 추가됐다(Item Price currency='VP' 폴백) [source: repo-git-log-part1 | as-of: 2026-08-25]
+
+## 규모와 AI 예시 (EXCOM 덱, 2026-11)
+- VP Management에는 VP 문서 1,000개 이상이 있고, 그 뒤에 시스템 267개, 자재 단가 610개, VP 값 4,987개가 한 연결 구조로 있다(출처: VP sample sheet(KDV)와 VP Computation workbook). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 덱의 예시: 2012년 KDV 유리 요소 원가표(제품 5개, 수식 316개, 수기 단가, 다른 통합문서 2개의 비율)를 [[clea]]가 읽고 Item·현재 단가에 맞춘 뒤 VP Management 문서로 저장해 Item·Sales Order·Billing Master에 연결하는 흐름이다([[artifact-ai-excom]]). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 덱은 VP를 영업·설계·생산·청구가 함께 쓰는 문서로, 승인·리비전 이력을 갖는 것으로 설명했다. [source: artifact-ai-excom | as-of: 2026-11-17]

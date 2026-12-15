@@ -44,3 +44,6 @@ metadata:
 - 결과: 6,975개, 14.74GB, 해시 빈칸 0, 0바이트 파일 31개. [source: session-one-clestra | as-of: 2026-12-02]
 - gumi용 S3 업로드 스크립트는 업로드 뒤 D:\와 E:\에서 누락 첨부 이름을 대소문자 무시로 찾아 `FOUND` 줄을 로그에 남기고, 재실행 시 이미 OK인 파일은 건너뛴다(로그 `D:\s3_upload_log.txt`). [source: session-one-clestra | as-of: 2026-12-02]
 - 실행 안내: 스크립트를 `D:\`에 내려받아 7일 안에 `powershell -ExecutionPolicy Bypass -File D:\s3_upload_gumi.ps1`로 실행. [source: session-one-clestra | as-of: 2026-12-02]
+
+## AI 호스팅 검토 (2026-11)
+- AI 도입 덱은 기존 Gumi 서버에 GPU가 없어 LLM을 쓸 만한 속도로 돌릴 수 없다고 보고 로컬 LLM 호스팅 후보에서 뺐다([[ai-adoption]]). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]

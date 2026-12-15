@@ -59,6 +59,7 @@ metadata:
 - 2026-07-20 커밋 `e9c07e15`에서 Job ID를 수기 입력할 수 있게 했다(다음 날 자동 생성으로 원복된 것은 repo-hooks 기록) [source: repo-git-log-part1 | as-of: 2026-07-20]
 - 2026-08-21 회사별 폴백 Job ID를 정했다: KR 99999, CN 19999, HK 29999, KK 39999, SG 69999, PARIS 79999(각 "{국가}-CLESTRA OFFICE-{번호}" 그룹); 같은 날 이 예약번호가 max+1 채번을 막아 "Job ID range exhausted" 회귀가 났고 고쳤다([[doctype-project-group]]) [source: repo-git-log-part1 | as-of: 2026-08-21]
 - 2026-08-24 국가 접두 규칙(앞 국가 자리 고정, 뒤 4자리만 편집)은 eClestra 신규 생성분에만 적용한다; One Clestra 시절 홍콩은 1xxxx로 채번했는데 새 규칙은 홍콩을 2로 고정한다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-09-07 계약 미확정 건은 Project Group의 job_id_pending으로 Job ID 발급을 미룰 수 있다(번호는 max+1이라 미리 발급하면 버려짐); 발급 전 그룹·Project·DR 이름의 job 자리는 "X"로 채우고, 나중에 Issue Job ID 버튼이 번호를 넣으며 이름을 바꾼다([[doctype-project-group]]) [source: repo-git-log-part1 | as-of: 2026-09-07]
 - 2026-09-23 job_id 캐스케이드 도입: Project·Design Request·CSO 이름에 job_id 세그먼트가 박혀 있어, Project가 다른 Project Group으로 옮겨지면 `propagate_job_id_change`가 세 문서 이름을 재키잉한다(제출 CSO가 있으면 이동 금지) [source: repo-git-log-part2 | as-of: 2026-09-23]
 - Job ID는 5자리 숫자이고 첫 자리가 국가 코드다(Korea "0", China "1"); 2026-09-28부터 `^[0-9]{5}$` 모양 검사를 먼저 한다(a4702300) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - `next_job_id`는 Korea 번호를 정규식 `^0[0-9]{4}$`로 스캔해 다음 번호를 정하므로 4자리로 저장된 0669는 채번 순열 바깥에 떠 있었다 [source: repo-git-log-part2 | as-of: 2026-09-28]

@@ -5,6 +5,22 @@ aliases: ["PCS", "PCS Cost Code", "예산서", "Project Computation Sheet"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Quotation(폴더 `clestra_quotation`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 track_changes이고 제출형(is_submittable)이 아니다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `PCS-.YY.-.####`이고 제목 필드는 project_name이다 [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 정의의 권한 역할은 System Manager 하나다 [source: repo-doctypes | as-of: 2026-12-14]
+- 별칭 "PCS Cost Code"는 별도 DocType [[doctype-pcs-cost-code]]의 이름이기도 하다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 30개이며 필수 필드는 project(→[[doctype-project]]) 하나다 [source: repo-doctypes | as-of: 2026-12-14]
+- Link 필드: quotation→[[doctype-clestra-quotation]], customer→[[doctype-customer]], company→[[doctype-company]], currency→[[doctype-currency]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: products("Quantities")→[[doctype-pcs-product]], budgets("Budgets")→[[doctype-pcs-budget]], costs("Costs")→[[doctype-pcs-cost]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: night_surcharge(50% (day work + 18:00-22:00)/50% (18:00-24:00)/100% (22:00-06:00)), local_surcharge(27%/25% (10 days or more)) [source: repo-doctypes | as-of: 2026-12-14]
+- 환율·할인 필드: vp_rate("VP to WON (Korea)"), won_to_hkd("WON to HKD (Korea)"), vp_to_rmb("VP to RMB (Taicang)"), factory_discount(Percent) [source: repo-doctypes | as-of: 2026-12-14]
+- 합계 필드: sales_amount("Sales without VAT"), total_cost("Total Costs"), margin_pct("Margin %") [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: project_no, project_name, stage("Current Budget"), matrix_html, source_note("Not Included in the Budget"), sales_orders("Sales Orders Used"), customer_contact, customer_number, customer_address, payment_terms, start_date, end_date, division [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 원가 코드(AA10~SP1)
 - 원가 코드: AA10 공장(factory), AC40 유리, AB20 설치, AB44 청소, AC33 코킹, AB30 운송, AC34 HW, AD43 폐기물, AD41 예비비(contingency), AB52 PM, SP1 로열티 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 같은 코드가 엑셀 견적과 eClestra [[doctype-quotation-master]]/[[doctype-item]]에 나오고, [[doctype-clestra-quotation]] Item에는 `aa10_result`~`sp1_result` 필드가 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]

@@ -89,6 +89,7 @@ metadata:
 - e9a282c5: Project Photo.`project`는 앨범(Project References)의 Project를 복사해 사진을 Project로 필터한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - ca651138: 앨범 안 'Hidden' 하위 폴더 사진도 비공개(restricted) — NAS /pictures/2024/EY KOREA/Hidden/ 187장이 전체 공개로 들어온 것을 막는다 [source: repo-git-log-part2 | as-of: 2026-11-26]
 - 8798e4c3: Synology가 아직 색인하지 않은 새 사진은 Thumb API가 BMP(목록 2MB, 미리보기 8MB)를 줘 get_thumb에서 JPEG(480/1920px)로 변환; 기존 캐시 3,144장도 변환(4.98GB → 87MB) [source: repo-git-log-part2 | as-of: 2026-11-26]
+- 70c5533f: KC Auditor 역할은 원본 다운로드 불가(썸네일·미리보기만, System Manager 겸직 예외), 버튼은 회색으로 보인다 [source: repo-git-log-part2 | as-of: 2026-12-03]
 
 ## Project Disclosure 불일치 발견과 권한 변화 (session-photo-part1, 2026-11-30 ~ 12-03)
 - 2026-11-30 11:54 KST에 Project & Project Group 세션이 Project에 Disclosure·Industry·Reference Link·Reference Remark 칸을 추가했고 Project 4건이 Hidden이었다; Disclosure 설명은 "Hidden이면 사진은 Project Photo Confidential 역할에게만 보인다"였지만 실제 사진 숨김은 앨범 Disclosure와 NAS 경로만 보므로 Project에서 Hidden으로 바꿔도 사진은 계속 보였다(Industry 필터도 앨범 값 사용) [source: session-photo-part1 | as-of: 2026-11-30]

@@ -28,6 +28,10 @@ metadata:
 - 8f277706: /apps 앱 선택 타일을 eClestra 로고·이름으로 바꿨다 — ERPNext 코어 수정이라 erpnext 업데이트 시 재적용해야 한다 [source: repo-git-log-part2 | as-of: 2026-11-26]
 - 5bcb09e9: User의 회사·다중 회사 값은 System Manager만 바꿀 수 있다 — 사용자가 자기 User 문서에서 회사를 바꿔 다른 회사 권한(SO Scan 열람 포함)을 얻을 수 있었다; validate에서 저장 전 값과 비교해 막고, 다른 값만 바꾼 저장과 새 사용자 생성은 통과 [source: repo-git-log-part2 | as-of: 2026-12-01]
 - b2c0c2cf: 블루그레이 테마를 전체 사용자에게 적용(clestra_theme_v2.css) — 상단바 #33414e, 표 머리글 #465767(자식 표, CSO Zone 목록, Computation·Codes Sum·Hardwares·PCS·DR HTML 표, 목록, 리포트 머리글), 라이트 화면만, 제외: CSO Unclassified 노란 머리글, Item QR pbm-table, 견적 cqs-table [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 5f810791: 2026-12-02 Administrator가 사이드바 순서를 바꿔 저장한 워크스페이스 35개를 파일(sequence_id)로 남기고, 같은 저장으로 드러난 운영 화면 상태(Home Feedback 바로가기·SO Update Notice, Projects의 Project Photos, One Clestra·CRM 워크스페이스 파일 첫 내보내기 등)도 함께 커밋 [source: repo-git-log-part2 | as-of: 2026-12-07]
+- daf37198: SO Scan 바로가기를 Selling·One Clestra 워크스페이스에; Selling fixture도 DB와 맞춤(Fabrication Schedule·Work Schedule Gantt·사이드바 순서) — migrate 때 되돌아가지 않게 [source: repo-git-log-part2 | as-of: 2026-12-07]
+- e1cee106: 태블릿에서 체크박스 칸 탭이 Sortable 행 끌기로 먹혀 선택이 안 되던 문제(Taicang 태블릿 Packing QR Pallets) — 8px 넘게 움직여야 끌기로 보게 함(fallbackTolerance), 전역 스크립트 v3 → v4 [source: repo-git-log-part2 | as-of: 2026-12-10]
+- cca48c0c: /apps 앱 선택 타일 로고를 새 eClestra 로고(FreshMint SVG)로 — 코어 수정이라 erpnext 업데이트 시 재적용 [source: repo-git-log-part2 | as-of: 2026-12-09]
 
 ## 권한 설계·API 접근
 - 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
@@ -92,3 +96,10 @@ metadata:
 - 운영 사이트 eclestra는 developer_mode=1이고 gunicorn 워커 5개(max-requests 50000)로 돈다([[server-operations]]) [source: session-pbm | as-of: 2026-11-30]
 - 2026-11-30 18:00 KST 블루그레이 테마 v2가 전체 사용자에게 적용된 뒤 PBM-TC-26-157을 열어 po_items 29행이 나오는 것을 확인했다(커밋 b2c0c2cf) [source: session-pbm | as-of: 2026-11-30]
 - 2026-12-09 /apps 화면 eClestra 타일 로고 변경은 `erpnext/hooks.py` add_to_apps_screen 경로 변경 + "app_hooks" 캐시 삭제 + 웹 HUP로 반영됐다 [source: session-pbm | as-of: 2026-12-09]
+
+## 사용 현황과 AI 도입 제안 (EXCOM 덱, 2026-11)
+- 운영 DB 기준(2026-09-29까지 30일): 활성 사용자 51명, 7개 법인·공장, 그중 17명(1/3)이 중국. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 운영 DB 기준(30·90일): 전체 편집의 51%가 Sales Order, 주문당 평균 40라인을 고객 PDF에서 입력, 신·구 시스템 과거 주문 21,000건 검색 가능, 데이터 확인용 PDF·보고서 내보내기 하루 65건. [source: artifact-ai-excom | as-of: 2026-11-17]
+- IT는 AI 도입을 eClestra로 업무를 들여오는 입구로 보고, Excel 업무의 eClestra 이전을 디비전 KPI로 삼자고 EXCOM에 요청했다([[ai-adoption]]). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 2026-11-16 덱은 표준화 단계에서 업무 흐름을 "one form and one approval flow"로 eClestra에 옮기자고 했다([[artifact-ai-adoption-plan]]). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 제안된 AI 원칙: 봇은 각 사용자의 eClestra 접근 권한으로만 조회한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]

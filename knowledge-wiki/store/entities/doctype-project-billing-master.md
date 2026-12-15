@@ -5,6 +5,22 @@ aliases: ["Project Billing Master", "PBM", "Billing Master"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Manufacturing(폴더 `clestra_manufacturing`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 is_submittable, track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `PBM-.company_abbr.-.YY.-.###`이고 제목 필드는 pbm_title("PBM Title")이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 Design Manager, Design User, Manufacturing Manager, Manufacturing User, PBM Approver, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 53개이며 필수 필드는 company(→[[doctype-company]]), created_by(→[[doctype-user]])이다 [source: repo-doctypes | as-of: 2026-12-14]
+- Link 필드: sub_assembly_warehouse→[[doctype-warehouse]], project→[[doctype-project]], so_prepared_by·pm(Project Manager)→[[doctype-user]], sales_order→[[doctype-clestra-sales-order]], city→[[doctype-city]], country("Site Location")→[[doctype-country]], project_group→[[doctype-project-group]], amended_from→[[doctype-project-billing-master]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: po_items→[[doctype-project-billing-master-item]]; panel_cover·door_cover·detail_bom_items·sub_items 네 개가 모두 →[[doctype-project-billing-master-sub-item]]; prod_summary→[[doctype-product-cover]]; sales_order_attachments("Sales Order Attachments")·print_attachments("Attachments")→[[doctype-project-billing-master-attachment]]; annotation_overrides→[[doctype-pbm-annotation-override]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: get_items_from(빈 값/Sales Order), shipping_method(Sea/Air/Truck/Courier), incoterms(DDP(Delivered Duty Paid)/Domestic/FOB/CFR/CIF/EXW…) [source: repo-doctypes | as-of: 2026-12-14]
+- 버튼: get_items("Get Finished Goods for Manufacture"), get_sub_assembly_items("❶ Get BOM Items"), get_from_sales_order("Get Items from Sales Order"), generate_billing("❷ Generate Billing"), update_sorting("Update Sorting") [source: repo-doctypes | as-of: 2026-12-14]
+- 체크: combine_items("Consolidate Sales Order Items"), combine_sub_items("Consolidate Sub Assembly Items"), skip_available_sub_assembly_item [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: contract_no, date, mpr, job_id, sub_no, serial_no, other_site_location, project_name, project_display_name, created_by_name, search(HTML), ex_work_date, on_site_date, revision("Rev."), project_group_name, company_abbr, custom_project_title, notes("Sales Order Notes"), street_address, total_qty(HTML), cancel_reason, pbm_title [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 곳: [[doctype-item-qr]](pbm), [[doctype-packing-list-pbm-item]], [[doctype-packing-package-item]](pbm_name), [[doctype-qr-label]](pbm) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 잠금·Amend와 QR 라벨
 - 승인된 PBM은 잠기고, "Amend"로 수정하면 새 revision이 만들어지며 QR 라벨이 다시 생성된다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 현장 변경·공장 문제로 청구 변경이 필요하면 PBM을 Amend해 갱신 라벨을 뽑는다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
@@ -137,6 +153,8 @@ metadata:
 - a8218703: 단계 버튼(SO 불러오기·Get BOM Items·Generate Billing·Update Sorting) 업로드를 gzip으로 — 문서 전체를 압축 없이 올려(87%가 detail_bom_items) 느린 회선에서 수 초~수십 초, nginx client_max_body_size 50m을 넘는 문서는 실패했다; JS `_pbm_doc_call`(CompressionStream gzip → base64, 실패 시 기존 frappe.call) + PY `run_doc_method_gz`(상한 100MB, 압축 폭탄 거부); TC-26-112 11.5MB → 0.37MB [source: repo-git-log-part2 | as-of: 2026-11-27]
 - d74c329e: Get BOM Items 서버 조회 줄이기 — Item 기본키 조회(item_code 열은 인덱스가 없어 15k 행을 훑었다), 창고가 비면 행마다 하던 is_group 조회 생략(373번), OSP 부모 item_name 한 번 조회(281→1), 조건부 색상 수식 오류는 실행당 (색상, 오류) 하나만 Error Log; TC-26-112 서버 3.5s → 1.8s, IN-26-033 7.2s → 2.2s [source: repo-git-log-part2 | as-of: 2026-11-30]
 - 8ca7678d: Taicang P95·C45 도어도 Hinge Type 자동 입력(FB-00352) — Taicang hinge_type 계산이 Mplus 도어로 제한돼 P95·C45는 비어 CL-300·CL-300AS 자재가 모두 전개됐다(PBM-TC-26-177); 이제 Taicang은 제품 종류와 관계없이 DHS로 계산(FL "Hinge Type - Mplus", 빈 칸만 채움), 한국·인도·Taicang Mplus 결과는 불변 [source: repo-git-log-part2 | as-of: 2026-12-01]
+- 73329c41: BOM Items SIZE에 Open Width·Height 길이(OW·OH) 표시(FB-00355) — 45T Leaf 계열 BOM이 비드(CL-13·CL-37) 길이를 Open Width·Open Height 수식에 두는데 Leaf 섹션 size가 LW/LH만 만들어 SIZE가 비고 길이 다른 비드가 sub_items에서 합쳐졌다; 섹션 치수가 없을 때만 OW:/OH:를 붙이고 같은 길이 묶음 키에도 넣음 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 6836b9d3: 인쇄 SIZE 칸은 width/ph/ch/pw/leaf_width/leaf_height가 모두 없을 때 open_width, open_height 순으로 찍는다 — Clestra PBM·Clestra PBM EN·PBM Print(FB-00356) [source: repo-git-log-part2 | as-of: 2026-12-03]
 
 ## 작업 보고서 2026-03-12 (PBM 기능 개선)
 - detail_bom_items 그룹 선택: `indent_level == 0` 부모 체크박스를 누르면 하위 자녀가 함께 선택/해제되고, 자녀(`indent_level > 0`)는 개별 선택만 되며, 선택 행은 색으로 강조되고 헤더 체크박스 상태가 자동 갱신된다. [source: repo-docs | as-of: 2026-03-12]

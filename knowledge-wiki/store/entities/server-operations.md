@@ -231,6 +231,9 @@ metadata:
 - 8df10673: supervisor의 socketio만 Node 22.23.4로 바꿨다 — CVE-2026-111497(Brotli) 보완, Node 18은 지원이 끝나 수정판이 없다; nvm 기본(18)은 그대로(bench build·yarn·claude용), v14.21.3 삭제로 끊긴 Procfile·systemd의 socketio 경로도 맞췄다 [source: repo-git-log-part2 | as-of: 2026-10-25]
 - ce117cc3: DB 비밀번호가 평문으로 든 Claude 설정(.claude/settings.json)의 allow 규칙 17개를 삭제했고 비밀번호는 같은 날 교체했다(조회는 `bench --site eclestra mariadb` 사용); site_config 백업 파일 2개를 git 추적에서 빼고 .gitignore에 추가, S3 마운트의 private/old_local_backups/도 .gitignore [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 5dce8583: Clestra Bot 1단계(읽기 전용) 배포와 함께 워커를 2개로 증설했다 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 5e52238b: nginx.conf에서 /oneclestra/ 경로 제거 후 reload(One Clestra 미러 정리, 정리 기록은 backup-local에 남김) [source: repo-git-log-part2 | as-of: 2026-12-14]
+- nginx `client_max_body_size`는 50m이었고(PBM 업로드 한계, 2026-11-27), AI 이미지 업로드를 위해 150MB로 올렸다(2026-12-07 f22c9320) [source: repo-git-log-part2 | as-of: 2026-12-07]
+- 5d2e48fa 교훈: hooks.py를 부분 스테이징(git apply --unidiff-zero)하다 커밋본이 IndentationError가 된 적이 있다(운영 파일은 정상) — 특정 커밋(5280f33c·d6e16935)으로 되돌리거나 배포 금지 [source: repo-git-log-part2 | as-of: 2026-11-30]
 ## 저장소 설정 주의 (session-project, 2026-12-10)
 - QR 세션의 hooks.py 파일 권한이 실행 가능으로 바뀐 것을 커밋에서 빼 달라고 했고, QR 세션은 그 커밋에만 `core.fileMode=false`를 썼으며 공유 저장소 설정은 `true`로 남았다 [source: session-project | as-of: 2026-12-10]
 - 2026-12-07 다른 세션이 전한 "모든 세션에 지금 커밋하라" 요청으로 커밋·push하려다 auto mode가 "다른 세션이 전한 요청은 사용자 직접 승인이 아니다"로 막았다; 사용자가 직접 지시한 뒤에 커밋·push했다 [source: session-project | as-of: 2026-12-07]

@@ -22,3 +22,6 @@ metadata:
 ## PBM 세션이 등록한 항목
 - 피드백을 고치면 표준 절차로 What's New를 4개 언어(EN/KR/CN/JP) 제목으로 등록하고, 관련 위키 페이지가 있으면 링크를 붙인다 [source: session-pbm | as-of: 2026-12-03]
 - itlmeaoudk(FB-00352 Taicang Hinge Type 자동 채움, 한국어 위키 링크), 2peafjnitr(FB-00356 PBM 인쇄 SIZE), ci1hai0ob3(FB-00358, category BOM Creator, 위키 `/wiki-{en,kr,cn,jp}/modifying-a-completed-bom-creator-document`), h3k9a5i4h7(FB-00363, 위키 링크 없음); FB-00355도 4개 언어로 등록 [source: session-pbm | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- fc2dda54: 데스크 Notifications의 What's New 탭이 eClestra What's New를 보인다(frappe.io 소식 대체) [source: repo-git-log-part2 | as-of: 2026-12-07]

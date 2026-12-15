@@ -80,3 +80,13 @@ metadata:
 - c9cd4dae: Taicang 신규 Packing QR 문서를 Bottom-up으로 시딩하고 자재 행 삭제를 막았다 — [[freddy]](Taicang) 2026-11 피드백 확인 결과 상향식 포장은 구현돼 있었으나 한 번도 켜진 적이 없었다(Taicang Packing QR 2건 전부 Top-down, Packing Package 0건, Item Barcode 1,561건 발급 완료) [source: repo-git-log-part2 | as-of: 2026-11-09]
 - c9cd4dae 원인: packing_mode 기본값(Top-down, 구미 기준)을 Taicang도 그대로 물고 생성돼 데스크의 'Open Packing App' 버튼(Bottom-up 조건)이 뜨지 않았고 작업자가 /pack에 닿을 길이 없어 바코드가 포장에 쓰이지 않았다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ed88ec32: 취소된 PBM이 빌링 수량을 두 배로 만들던 문제 — PROJ-1V4-11941에서 PBM-TC-26-141 취소 → 150 재발행인데 Packing QR의 PBM 표에 둘 다 남아 빌링 집계가 정확히 두 배(778 = 389 × 2), /pack의 "billed N"으로 나가 현장이 실제로 두 배를 담았다; 공용 헬퍼 `_live_pbms()`(docstatus<2만)와 `get_pbm_list()` 취소본 제외 [source: repo-git-log-part2 | as-of: 2026-11-09]
+
+## hooks.py 연결 (2026-12-14 main 5e52238b 기준)
+- `jinja.methods`의 `barcode_print.item_barcode_svg`·`item_barcode_value`는 아이템 Code128 바코드(SVG data URI)를 PBM 인쇄물 'Code' 칸에 넣어 현장 스캔 포장에 쓴다 [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_css`로 Item QR 화면에 `public/css/item_qr.css`를 붙인다 [source: repo-hooks | as-of: 2026-12-14]
+- patches.txt의 포장·라벨 관련 패치: `add_item_qr_print_exception`, `seed_label_printers` [source: repo-hooks | as-of: 2026-12-14]
+
+## PBM 세션과의 약속
+- QR 세션은 [[doctype-project-billing-master]] Sub Item의 필드 변경이나 reload_doc 전에 미리 알려 달라고 했다 — /pack과 라벨이 `qty`, `qty_prefix`, `source_row_name`을 읽으므로 행 이름도 유지돼야 한다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-12-09 QR 세션이 `packing_qr.py`(포장 QR 수량 확인에서 문짝 헤더 판정 수정)와 page `fabrication_project_match`를 웹 HUP로 반영한다고 통보했다 [source: session-pbm | as-of: 2026-12-09]
+- 2026-11-30 시점 QR 세션(`zebra_print.py`, `item_qr.js`, `qr_item.html`)에 커밋되지 않은 변경이 있어 다른 세션의 재시작 때 함께 올라갈 수 있었다 [source: session-pbm | as-of: 2026-11-30]

@@ -37,6 +37,12 @@ metadata:
 - 2026-07-20 회사명 변경에 따라 'Clestra Shanghai' → 'Clestra China'로 고쳤다(serial prefix 42, China↔Taicang pool 공유) [source: repo-git-log-part1 | as-of: 2026-07-20]
 - 2026-08 커밋에 나온 이름 예: PROJ-1G0-62004-000-001(Clestra Singapore 프로젝트), SO-1G0-62004-000--32190-00, SO-1W0-21060-000-001-21053-00(Clestra Hong Kong), SO-1K0-02376, PBM-KR-26-109 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - QR 스캔 페이지 헤더의 Order No는 `mpr-job-contract-sub-serial-rev` 순으로 표시한다 [source: repo-git-log-part1 | as-of: 2026-07-10]
+- 2026-08-26 이전에는 CSO의 MPR+Job+Contract+Sub가 같으면 [[one-clestra]] 레거시 행의 serial을 이어받았다(~2026-08-26까지); 2026-08-26 `e811a3ad`로 승계를 끄고(사용자 결정 2026-08-26) 신규·복제 문서는 항상 새 Serial No를 받으며 amended_from 개정본만 원본 슬롯을 쓴다 — 근거 사고 serial 31082, 32099(32201로 재발행), 22041(22045로 재채번) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `2a4543d0` 제출된 CSO는 이름 키 필드(mpr/job_id/contract_no/sub_no)를 바꿀 수 없고(Amend로), Draft는 필드에 맞춰 이름이 rename된다; 매일 CSO↔레지스트리·CSO↔One Clestra 번호 충돌을 스캔한다(`535baed9`) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 `1d5f8af9` CSO Sub No는 같은 (MPR, Job, Contract)에서 One Clestra 발행분까지 센 다음 번호로 자동 채운다(취소·반려분도 사용으로 셈, 기본 001); 2026-09-02 `3f12a35f`부터 Duplicate도 키가 겹치면 Sub No를 재발행한다 [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-08-27 `c8472d36` Project.contract_no를 서버에서 3자리로 zero-pad한다(`pad_contract_no()`: 숫자이면서 3자리 미만일 때만 zfill(3); autoname 맨 앞 + doc_events Project validate) — 이전엔 project.js 클라이언트 validate만 패딩해 Oracle 동기화 insert 같은 경로에서 1자리 값이 남았다(라이브 135건 보정) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-15 `44552e55` 빈 contract_no를 같은 job_id 안에서 max+1로 채운다(첫 건 001, mpr은 보지 않음, autoname 안에서 — 이름 `PROJ-{mpr}-{job_id}-{contract_no}-###`의 세그먼트라서; 기존 문서는 건드리지 않음); '가장 최근 생성 +1'이 아니라 max+1인 이유는 라이브 계약번호가 중간부터 시작하고 구멍이 있어서(job 01872는 007~041 중 32개만 사용) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-07 `2b44dce8` Design Request 이름의 빈 세그먼트는 Project와 같이 X로 채운다(DR-1V4-X-061-01; 이전엔 DR-1V4--061-01처럼 하이픈이 겹쳤다; project_naming._coerce 재사용) [source: repo-git-log-part1 | as-of: 2026-09-07]
 
 ## 사례: Netflix Seoul (02360/02373)
 - 같은 고객 프로젝트가 목업·R200 건(job 02360)과 본물량 계약(job 02373)으로 다른 job 번호를 가진다: PROJ-1K0-02373-000-001, PROJ-1K0-02360-000-001/-002 ([[netflix-seoul]]) [source: session-netflix-seoul-check | as-of: 2026-12-14]
@@ -57,3 +63,6 @@ metadata:
 ## 이름 형식 정리 (session-project, 2026-12-14)
 - CSO 이름: `SO-{mpr}-{job}-{contract}-{sub}-{serial}-{rev}`; Project ID: `PROJ-{mpr}-{job}-{contract}-###` [source: session-project | as-of: 2026-12-14]
 - MPR 둘째 글자 = 국가·공장(K 구미/KR, V Taicang/CN, W HK, G SG, J JP, P Pune, F France) [source: session-project | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 2026-12-03부터 Project의 MPR·계약번호가 바뀌면 Project·Design Request·Draft CSO 이름의 해당 자리가 함께 바뀌고(제출된 CSO가 있으면 MPR·계약번호 변경 차단), 계약번호는 같은 Project Group 안에서 중복될 수 없다(a4980cf6, d49747a8) [source: repo-git-log-part2 | as-of: 2026-12-03]

@@ -42,3 +42,14 @@ metadata:
 ## 견적·PCS (Quotation 세션)
 - 2026-12-03 KC Auditor 역할에 [[doctype-clestra-quotation]], [[doctype-quotation-master]], [[doctype-pcs]] 읽기 한 줄씩이 더해졌고, [[doctype-pcs-cost-code]]는 이때 처음 Custom DocPerm 대상이 돼 기존 System Manager 권한이 그대로 옮겨졌다. [source: session-quotation | as-of: 2026-12-03]
 - 감사 계정 2개는 다중 회사로 설정돼 있고 회사 제한(Company User Permission)이 하나도 없어, 모든 회사의 PCS 원가·마진, 견적, 견적 마스터를 읽을 수 있다(수정 불가). 그룹 감사라 전체 열람이 맞는지는 결정 대기(보드 79)다. [source: session-quotation | as-of: 2026-12-03]
+
+## hooks.py 연결 (2026-12-14 main 5e52238b 기준)
+- `after_migrate`의 `custom_permissions.ensure_custom_permissions`가 migrate 때마다 커스텀 DocPerm 규칙을 다시 적용한다 — DocType 재적재가 DocPerm 행을 지우고 JSON 선언분만 다시 넣기 때문이며, KC Auditor 읽기 줄 같은 Custom DocPerm이 이 경로로 유지된다 [source: repo-hooks | as-of: 2026-12-14]
+
+## BOM Creator (PBM 세션)
+- 2026-12-09 BOM Creator "Back to Draft" 버튼은 Amend 권한이 있는 사용자에게만 보이며, 읽기 전용인 KC Auditor에게는 보이지 않는다([[doctype-bom-creator]]) [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-03 KC Auditor 관련 메모가 여러 세션에서 중복으로 기록됐고 PBM 세션은 자기 중복분만 지웠다 [source: session-pbm | as-of: 2026-12-03]
+
+## 변경 이력 (repo-git-log-part2)
+- 6bf30ced: KC Auditor 역할이 accounting_kr 문서 읽기·수정(설정·마감·기수는 읽기 전용)과 보고서·메뉴 권한을 받았다 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 70c5533f: KC Auditor(모회사 감사 계정)는 Project Photo 원본을 내려받지 못한다 — download() 거절, 썸네일·미리보기만; System Manager를 함께 가진 계정은 예외; Download Original 버튼과 Other Versions는 숨기지 않고 회색 비활성(세용님 요청) [source: repo-git-log-part2 | as-of: 2026-12-03]

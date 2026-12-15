@@ -75,3 +75,6 @@ metadata:
 - e242e2cb: Use Billing Color 체크를 BOM Creator Values 다이얼로그(VALUE_FIELDS)에서 빼고 Item 마스터(`use_billing_color`)로 이관 [source: repo-git-log-part2 | as-of: 2026-10-22]
 - f592e708: Condition Settings 다이얼로그 Door Closer 아래 "Exclude Door Closer"(`exclude_door_closer`) 체크 추가 — 기존 exclude_fields 체계(`{door_closer: 1}`)를 그대로 타서 저장·트리 pill(빨간 X)·BOM 복사·PBM 배제 판정이 기존 경로 [source: repo-git-log-part2 | as-of: 2026-11-11]
 - b7e42d33: 같은 아이템 그룹 안의 같은 아이템 행에 자식을 달면 저장 시 행 번호와 함께 막는다 — 제출 후 백그라운드에서 BOMRecursionError로 Failed 되던 것(MP-ALDGAGDA40T-TC-02) [source: repo-git-log-part2 | as-of: 2026-11-12]
+- 55b9f765: 취소 문서에 'Back to Draft' 버튼 — Amend는 이름이 -1로 바뀌므로 취소한 BOM Creator를 같은 이름 그대로 Draft로 되돌린다(12-09 세용님 요청); Amend 권한이 있을 때만 보이고, 이 문서로 만든 BOM이 있으면 막으며, 'Cancelled → Draft' 기록을 남긴다 [source: repo-git-log-part2 | as-of: 2026-12-09]
+- 9c1a24ec: 버튼 라벨은 두 언어를 함께 쓰지 않고 회사 국가가 Korea인 사용자에게 'Draft로 되돌리기', 그 외에는 'Back to Draft'(clestra.t, 세용님) [source: repo-git-log-part2 | as-of: 2026-12-09]
+- ca64e8f0: Draft 버튼이 실제로 동작하도록 이름(dt/dn)으로 호출(frm.call은 취소 문서 전체를 보내 'Cannot edit cancelled document'로 막혔다), 새 문서 하위 행 `fg_reference_id`를 바로잡는 코드를 on_insert에서 after_insert로 옮김(Frappe는 after_insert만 부른다; 처음 저장 후 바로 제출하면 BOM 생성이 KeyError로 실패했다, KR-M1-KSVO1850) (FB-00358) [source: repo-git-log-part2 | as-of: 2026-12-09]

@@ -29,3 +29,8 @@ metadata:
 - [[doctype-clestra-sales-order]]의 `serial_slot`("Serial Slot")이 SO Archive Index를 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
 ## Project ID 변경 연동 (session-project)
 - Project의 MPR·계약번호를 바꿔 Draft CSO 이름이 바뀔 때 `refresh_serial_snapshot`이 SO Archive Index(SO 번호 대장) 행의 mpr/contract_no를 고치지 않아, `_rename_children`이 sales_order가 대상인 행에 직접 set_value한다(2026-12-03 수정; 그 전에는 개정본이 새 일련번호를 받을 위험이 있었음) [source: session-project | as-of: 2026-12-03]
+
+## hooks.py 연결 (2026-12-14 main 5e52238b 기준)
+- [[doctype-clestra-sales-order]] `on_update`와 `on_update_after_submit`의 `codification.refresh_serial_snapshot`이 SO Archive Index(SO 리스트) 열 — 첫 Zone, Computation 합계, Door, 승인일 — 을 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
+- CSO `before_insert` `assign_serial_to_sales_order`가 회사(발행국)+공장 기준 다음 가용 Serial No를 지정하고(Revision은 원 주문 serial 재사용), `after_insert` `bind_serial_to_sales_order`가 레지스트리 행에 SO 스냅샷과 바인딩(고유성 강제)을 남기며, `on_trash` `release_serial_on_trash`가 다른 revision이 없으면 serial을 Available로 풀고 있으면 최신 revision으로 다시 지정한다([[code-project-number]]) [source: repo-hooks | as-of: 2026-12-14]
+- scheduler `daily`의 `codification.notify_serial_integrity`가 CSO ↔ Serial No 정합성을 스캔한다 — 32099·22041 사례가 모두 몇 주 뒤 사용자 제보로 발견됐기 때문이다 [source: repo-hooks | as-of: 2026-12-14]

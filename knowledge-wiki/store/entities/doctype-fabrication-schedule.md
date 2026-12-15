@@ -94,3 +94,8 @@ metadata:
 - `status` 값: Contracted / Almost Contracted / Waiting / Delay / Completed / Cancelled [source: repo-doctypes | as-of: 2026-12-14]
 - Table `weeks` → [[doctype-fabrication-schedule-week]] (자식 표 3개 필드: week(필수), week_start, qty(필수)) [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: sales_person, create_project("Create New Project"), project_candidates(JSON), so_received, color("Expected Color"), total_qty, produced_qty, scheduled_qty, balance_qty, remarks [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- df9b60c5: 디자인팀 Fabrication Schedule(+Week) 신규 — 엑셀 EXPECTED FABRICATION SCHEDULE의 프로젝트 줄 × 주차 물량; Script Report Fabrication Schedule Status(주 칸 막대·달 S-T·합계 줄·차트), utils/week.py ISO 주 해석; Selling·Manufacturing 워크스페이스 바로가기 [source: repo-git-log-part2 | as-of: 2026-12-07]
+- 9336cdf1: Fabrication Schedule Status 리포트에서 엑셀처럼 바로 편집(주 물량·상태·Sales·S/O·Color·Type·Total·Produced·이름 칸을 더블클릭/Enter → `set_cell` 저장 후 재계산), Add Project Line 버튼, 끝난·취소된 줄도 보이는 주에 물량이 있으면 표시 [source: repo-git-log-part2 | as-of: 2026-12-09]
+- 67f0ae5d: [[fabrication-project-match]] 화면 추가 — Fabrication Schedule에 `create_project`(Check, Project 세션 생성 큐)·`project_candidates`(숨은 JSON) 칸 [source: repo-git-log-part2 | as-of: 2026-12-09]

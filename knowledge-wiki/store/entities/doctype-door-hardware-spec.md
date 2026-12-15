@@ -6,17 +6,40 @@ metadata:
   type: doctype
 ---
 
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Selling(폴더 `clestra_selling`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이 자료에 표시된 플래그(is_submittable, track_changes 등)는 없다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `format:{project}-{hw_spec_code}-{##}`이고 제목 필드는 hw_spec_code이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 66개이며 이 자료에 표시된 필수 필드는 없다 [source: repo-doctypes | as-of: 2026-12-14]
+- 템플릿 필드: is_template, template_name, load_from_template(→[[doctype-door-hardware-spec]], 자기 참조) [source: repo-doctypes | as-of: 2026-12-14]
+- 소속·잠금 Link 필드: project→[[doctype-project]], project_group→[[doctype-project-group]], locked_by_so("Locked By Sales Order")→[[doctype-clestra-sales-order]], door_leaf_thk→[[doctype-product-thickness]] [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-selection-library]] Link 필드 12개: soft_closing, guide_roller, rail_cover, mortise("Mortise (Lockset)"), handle, key_cylinder, door_closer, auto_drop_seal, fgd_info, tape_seal_color("Tape & Seal Color"), fix_screw_cap("Fixing Screw Cap"), astragal("Rebate Type") [source: repo-doctypes | as-of: 2026-12-14]
+- Select: spec_status(Draft/Submitted), door_open_type(Swing/Sliding), door_set_type(Single/Pair), sliding_operation(Auto/Manual), lockset_h·lockset_h_2nd(900/950/1000/1050/1100/Custom), dummy·al_strip(N/Y), hinge_type(Butt/Pivot/Other), flush_bolt(N/Top & Bottom/Custom), flush_bolt_type(Standard (by Gumi)/Custom), hinge_other(Floor Hinge/Stremler/Custom) [source: repo-doctypes | as-of: 2026-12-14]
+- butt Select 값: Standard/Standard (Black Color)/Concealed Hinge (OPW)/Custom [source: repo-doctypes | as-of: 2026-12-14]
+- pivot Select 값: CL-200/CL-300 (Standard)/CL-300 (Std., Black Color)/CL-300 (Frame Fix)/CL-300 (Frame Fix, Black Color)/CL-300AS/CL-300A…(원본 목록이 잘렸을 수 있음) [source: repo-doctypes | as-of: 2026-12-14]
+- 생산처 체크: by_gumi("Gumi"), by_tc("TC"), by_local("Local") [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: hw_spec_code, door_leaf_thk_custom, hanging, lockset_black_color("Painted"), lockset_h_custom, lockset_h_2nd_custom, dummy_for_pair, dummy_black_color, security_access_control, wiring, master_key, master_key_number, door_closer_name, inactive_leaf, other_auto_drop_seal, ads_inactive_leaf, ads_cover_painted, for_lockset, for_door_closer, custom_butt, custom_pivot, custom_hinge, custom_flush_bolt, blind, back_painted_no/back_painted_yes, note, project_name, key_painted, al_handle_case [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 DocType은 8개다: [[doctype-door-summary]], [[doctype-project-billing-master-item]], [[doctype-project-billing-master-sub-item]], [[doctype-design-request-finished-items]], [[doctype-design-request-product]], [[doctype-door-hardware-spec]](load_from_template), [[doctype-sales-order-finished-items]], [[doctype-site-check-defect]] [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 변경 이력
 - 2026-04-15 Door Hardware Spec doctype을 clestra_manufacturing 모듈에서 clestra_selling 모듈로 옮겼다 [source: repo-git-log-part1 | as-of: 2026-04-15]
 - 2026-04-20 [[doctype-clestra-sales-order]]에서 선택한 프로젝트에 연결된 DHS를 quick entry 다이얼로그로 만들 수 있게 했다 [source: repo-git-log-part1 | as-of: 2026-04-20]
 - 2026-08-13 체크박스 `inactive_leaf` 라벨을 "Inactive Leaf"에서 "Door Closer on Inactive Leaf"로 바꿨다(Quick Entry·리스트·필터에서는 섹션 맥락이 안 보이므로 라벨 자체로 의미 전달) [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 `ads_inactive_leaf` "Auto Drop Seal on Inactive Leaf"를 신설했다(auto_drop_seal 섹션, other_auto_drop_seal 뒤, Door Closer 섹션 배치를 미러) [source: repo-git-log-part1 | as-of: 2026-08-13]
-- 2026-08-13 PBM SO 로더가 Door 행 auto_drop_seal을 DHS.auto_drop_seal에서 채우며('Athmer M1B'→'Athmer' 정규화), ads_inactive_leaf가 체크되면 Leaf B 쪽 auto drop seal에도 반영한다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-13 PBM SO 로더가 Door 행 auto_drop_seal을 DHS.auto_drop_seal에서 채우며('Athmer M1B'→'Athmer' 정규화는 ~2026-08-27까지), ads_inactive_leaf가 체크되면 Leaf B 쪽 auto drop seal에도 반영한다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 PBM 인쇄 Hinge 표기는 DHS hinge_type(Butt/Pivot)에 따라 달라진다(Butt: 'hinge_type : N개', Pivot: pivot 값만) [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-19 PBM에서 Leaf 행은 부모 Door의 DHS 파생 필드 5종(door_closer/fgd_info/tape_seal_color/fix_screw_cap/key_cylinder)을 상속해 BOM 조건에 쓰인다(PBM-KR-26-113 과다 집계 교정) [source: repo-git-log-part1 | as-of: 2026-08-19]
 - 2026-08-25 `auto_drop_seal`을 Select 하드코딩(CDCM/Athmer M1B/Other)에서 [[doctype-selection-library]] Link(opt_name='Auto Drop Seal' 필터)로 바꿨다(BOM Item/PBM Item 동명 필드와 같은 형태); 기존 값 349건(Athmer M1B 335, Other 13, CDCM 1)은 모두 Selection Library에 있어 링크가 깨지지 않았다 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 2026-08-25 Door Hardware Spec Child와 Design Request Product의 auto_drop_seal도 같은 Link로 통일했다(5개 doctype이 한 옵션 소스) [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 'Other'는 종류가 아니라 "따로 적었다"는 표시이며 실제 제품명은 other_auto_drop_seal에 있다(예: 흥기정공, Athmer Schall-EX, GOALF) [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-27 `b18bdacd` door_closer가 비어 있으면 validate에서 Selection Library의 'N'(없음)으로 확정한다 — 빈칸은 '아직 안 정함'과 '달지 않음'을 구분하지 못해 인쇄·BOM 판단이 안 됐다; 기존 35건(Submitted 17 / Draft 11 / 템플릿 7)도 N으로 직접 갱신(잠긴 spec이 있어 save() 대신); 같은 날 PBM BOM 매칭도 SO 쪽 빈 door_closer를 'N'으로 본다 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 PBM SO 로더는 auto_drop_seal을 축약하지 않고 DHS 값('Athmer M1B')을 그대로 쓴다([[doctype-project-billing-master]]) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 제출된 CSO는 hw_spec_mapping(HW Spec 슬롯 매핑)을 고정해, 프로젝트에 새 DHS가 생겨도 다시 배정하지 않는다([[doctype-clestra-sales-order]]) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-15 `cae01de2` DHS.door_leaf_thk 1건이 Product Thickness '25'에서 '25T'로 옮겨졌다(중복 마스터 병합) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-16 `75e51af7` Selection Library Link 13개 중 link_filters에 is_active 조건이 있던 5개 외에 나머지 8개(soft_closing, guide_roller, rail_cover, mortise, handle, fgd_info, tape_seal_color, fix_screw_cap)에도 ["Selection Library","is_active","=",1]을 넣어 비활성 항목을 드롭다운에서 숨긴다(JSON과 tabDocField.link_filters를 함께 갱신, reload-doctype 미사용) [source: repo-git-log-part1 | as-of: 2026-09-16]
 - 83c95a9a: DHS validate가 같은 프로젝트 안(템플릿은 템플릿끼리)에서 `hw_spec_code` 중복을 막는다 — 화면·인쇄가 코드만 표시해 같은 코드가 여러 개면 구분 불가(BEIGENE SUZHOU PH2 'Dorma271' 사례); 프로젝트 간 동일 코드는 관례대로 허용 [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 83c95a9a 동반 데이터 정리: 완전 동일 DHS 54건 merge(525→471), 같은 스코프 잔존 중복 28건에 생성일 순 -02.. 순번 부여, project NULL→'' 정규화 [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 081fdd82: DHS의 `astragal` 값이 N이면 CSO finished_items 행 astragal도 N으로 동기화되어 Leaf 폭 수식의 Pair 분기에 쓰인다(기본 Y) [source: repo-git-log-part2 | as-of: 2026-09-23]

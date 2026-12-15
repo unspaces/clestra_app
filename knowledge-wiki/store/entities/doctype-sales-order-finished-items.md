@@ -36,3 +36,10 @@ metadata:
 - 가격·수량 필드: planned_qty("Qty"), lm, square_m, unit_price, vp, vp_amount, price_amount, use_vp, manufacturer_dc("Manufacturer Discount") [source: repo-doctypes | as-of: 2026-12-14]
 - 계층·기타 필드: zone_name, zone_index, indent_level, parent_row_no, fg_reference_id, item_name, leaf_act_status, hw_options("Door Options"), price_study, sub_contract, remark, note, print_attachment, print_caption [source: repo-doctypes | as-of: 2026-12-14]
 - 간소화 신형 [[doctype-sales-order-finished-items-new]](34필드)은 이 자료의 커스텀 DocType 중 부모가 없다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## Equal W와 PBM (PBM 세션, FB-00363)
+- Pair 도어 Leaf의 "Equal W"(`equal_leaf_w`, Leaf 폭 = Door 폭 / 2) 체크박스는 2026-08-21 Sales Order 세션이 추가했고, 값이 [[doctype-project-billing-master]] Leaf 행으로 그대로 복사된다 [source: session-pbm | as-of: 2026-12-14]
+- PBM 엔진이 이 값을 BOM 조건으로 비교해 Equal W를 켠 Pair Leaf의 BOM 자식이 모두 빠졌다(~2026-12-14까지); 2026-12-14 29a75f81부터 BOM 쪽 Check 조건(Equal Leaf Width, Disassembled)이 0이면 "조건 없음"으로 보고 1일 때만 PBM 값도 1이어야 통과한다(`BOM_CHECK_CONDITION_FIELDS`) — SO의 Equal W 동작 자체는 그대로다([[bom-explosion]]) [source: session-pbm | as-of: 2026-12-14]
+- Feedback 쿼리에서 이 자식 표는 `tabSales Order Finished Items`(finished_items)이고 `fg_reference_id`와 `equal_leaf_w`를 가진다 [source: session-pbm | as-of: 2026-12-14]
+- SO-1G0-62027-001-001-32267-01은 두 Pair 도어 모두 Active Leaf에 TC-OPT-012, TC-S-HW-145, TC-S-HW-221이 두 번씩(idx 56–61, 73–78) 있고 Inactive Leaf에는 없다 — 2026-12-10 수기 입력(Leaf 선택기가 Leaf 1 기본값, Pair 2용으로 블록 복사)이 -01 개정에 이어진 것으로 Sales Order 세션이 확인했고 데이터는 고치지 않았다 [source: session-pbm | as-of: 2026-12-14]
+- 2026-12-09 FB-00358: 새 문서를 한 번 저장하고 바로 제출하면 자식 `fg_reference_id`가 임시 값이거나 비어 있는 문제가 BOM Creator 쪽에서 있었다([[doctype-bom-creator]]) [source: session-pbm | as-of: 2026-12-09]

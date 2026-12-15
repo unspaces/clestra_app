@@ -104,3 +104,7 @@ metadata:
 - wiki-manufacturing 사본 2개는 수정 전부터 Wiki Space에 연결돼 있지 않아 "Wiki Page doesn't have a Wiki Space associated" 오류 화면을 낸다 [source: session-pbm | as-of: 2026-12-09]
 - 위키 페이지는 로그인이 필요해, 렌더 시험은 `frappe.local.request`를 werkzeug Request(Host 'eclestra')로 세운 뒤 `get_response_content(route)`로 한다 [source: session-pbm | as-of: 2026-12-09]
 - 2026-12-15 Wiki 세션이 hooks.py 한 줄과 새 파일 하나로 비공개 지식 베이스를 System Manager에게만 보이게 한다는 웹 무중단 재적재 통보를 PBM 세션도 받았다 [source: session-pbm | as-of: 2026-12-15]
+
+## AI 도입 계획에서의 위키 (EXCOM 덱, 2026-11)
+- EXCOM 덱은 모든 직원이 자기 언어로 사용법을 묻는 용도로 4개 언어 eClestra 위키를 Clea의 데이터로 들었다([[ai-adoption]]). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 8주 AWS 파일럿 범위에 사내 위키 도우미가 들어 있다. [source: artifact-ai-excom | as-of: 2026-11-17]

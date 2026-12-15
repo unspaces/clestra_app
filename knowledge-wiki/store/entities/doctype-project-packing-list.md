@@ -14,3 +14,7 @@ metadata:
 - 2026-04-10 Project Packing List UI용 CSS, Packing List Detail/Packing List Item 자식 doctype, QR 코드 생성 유틸 `qr_generator.py`가 추가됐다 [source: repo-git-log-part1 | as-of: 2026-04-10]
 - 2026-04-20 PBM 항목을 담는 packing_list_pbm_item 자식 표와 project_packing_list.js 변경이 들어갔다 [source: repo-git-log-part1 | as-of: 2026-04-20]
 - 2026-07-09 rename 때 고아 doctype Packing List Pallet / Packing List Item(0행·0참조) 2종을 삭제했다 [source: repo-git-log-part1 | as-of: 2026-07-09]
+
+## repo head DocType 목록 기준 (2026-12-14)
+- 2026-12-14 repo head의 custom DocType 목록에는 Project Packing List라는 DocType이 없고 Packing QR([[doctype-packing-qr]], Clestra Manufacturing, autoname `format:PPL-{project}-{####}`)이 있다 — PPL 이름 접두어가 옛 이름의 흔적이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 같은 목록에 Packing List Item은 없고 Packing List Detail([[doctype-packing-list-detail]])과 Packing List PBM Item([[doctype-packing-list-pbm-item]])이 있다 [source: repo-doctypes | as-of: 2026-12-14]

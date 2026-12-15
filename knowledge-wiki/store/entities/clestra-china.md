@@ -13,3 +13,8 @@ metadata:
 - [[taicang-factory]]는 China/Singapore/HK 등 여러 판매 회사의 SO를 생산한다(PBM SO 선택 다이얼로그 회사 필터 해제 근거) [source: repo-git-log-part1 | as-of: 2026-08-13]
 ## 회계
 - 중국 지사는 회계 프로그램으로 [[kingdee-k3]]를 쓰며, eClestra로 이관할 계획이다. [source: session-account | as-of: 2026-12-02]
+## AI 사용 제약 (EXCOM 덱, 2026-11)
+- ChatGPT·Claude·Gemini 같은 주요 상용 AI 서비스는 중국에서 제한되어, AI 도입 계획은 로컬 LLM으로 중국에도 같은 서비스를 주는 것을 이유로 들었다([[ai-adoption]]). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- [[chatgpt-business]]는 중국 법인이 쓸 수 없고, Claude API로는 중국 법인 데이터를 보내지 않는다는 원칙이 제안됐다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- eClestra 운영 DB(2026-09-29까지 30일) 기준 활성 사용자 51명 중 17명(1/3)이 중국이다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- [[clea]]는 각 사용자가 이미 볼 수 있는 데이터만 읽으므로 중국 사용자가 한국 단가를 보지 못한다는 답이 준비됐다. [source: artifact-ai-excom | as-of: 2026-11-17]

@@ -159,3 +159,6 @@ metadata:
 - 5280f33c: Korea 소속은 나라 구분 없이 모든 SO Scan을 본다(11-30 세용님: SO Scan은 Clestra Korea의 문서) — company User Permission 때문에 Korea 28명 중 27명이 일부만 봤다(대부분 19,195건 중 15,545건); company는 ignore_user_permissions=1, 회사 제한은 훅(get_permission_query_conditions, has_permission)이 건다(세 파일은 항상 함께) [source: repo-git-log-part2 | as-of: 2026-11-30]
 - 5d2e48fa: 5280f33c 커밋본의 hooks.py는 부분 스테이징(git apply --unidiff-zero) 사고로 IndentationError였다(운영 파일은 정상) — 5280f33c·d6e16935로 되돌리거나 배포하면 안 되고 5d2e48fa부터 정상 [source: repo-git-log-part2 | as-of: 2026-11-30]
 - abac1dda: SO Scan은 Clestra Korea 직원만 본다 — 조건 = User.company가 Clestra Korea이고 Korea User Permission도 있을 것(Administrator 예외), 다른 디비전은 자기 회사 파일도 못 본다; 목록·문서·open_pdf 모두 적용(11-30의 "허용 회사 + 빈 회사" 규칙을 대체) [source: repo-git-log-part2 | as-of: 2026-12-01]
+- 5754f148: 문서 화면 파일 미리보기 — PDF는 브라우저 뷰어, 사진은 이미지(NAS 썸네일 API SYNO.FileStation.Thumb는 PDF·DWG·엑셀에 404라 원본을 그대로 그림), 20MB 넘는 파일(63개)은 버튼을 눌러야 읽는다 [source: repo-git-log-part2 | as-of: 2026-12-07]
+- afce5d55: 문서 화면에서 파일 이름·Project만 펼치고 나머지는 접힌 Details 구역으로(세용님이 화면에서 추가한 구역을 Project 아래로 옮김) [source: repo-git-log-part2 | as-of: 2026-12-07]
+- af96d765: 이름으로 Project를 고를 때 조건이 같으면 늘 이름이 낮은 쪽 — job·계약번호·연도가 같은 쌍둥이 Project(PROJ-…-010 / PROJ-…-010-001)를 집합 순서로 골라 워커마다 달라 발주서·BQ 26개 파일의 Project가 밤마다 오갔다 [source: repo-git-log-part2 | as-of: 2026-12-09]

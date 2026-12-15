@@ -26,6 +26,7 @@ metadata:
 
 ## 규모
 - Item 전체는 15,301건이고, Drawing (DXF) 있음 46건, 없음 15,255건이다. [source: session-drawings-management | as-of: 2026-12-07]
+- EXCOM AI 덱은 Clea가 재사용할 자산으로 "20,000 Item records"와 BOM(예: VP computation BOM)을 들었다(집계 기준은 덱에 없음, 위 15,301건과 기준이 다를 수 있음). [source: artifact-ai-excom | as-of: 2026-11-17]
 ## Product Section 필드
 - Item.product_section은 Custom Field이며 fixture 없이 DB에만 있다 [source: session-sales-order | as-of: 2026-12-03]
 - Item-product_section 선택지(2026-12-03): 빈값, Door, Leaf, Door/Leaf, Door/Leaf/Panel, Panel [source: session-sales-order | as-of: 2026-12-03]
@@ -81,7 +82,15 @@ metadata:
 - 같은 커밋에서 item_rename의 autoname이 name·item_code를 동시에 세팅하게 했고, 역전을 깨던 after_rename의 prefix-strip을 제거했으며, Formula 전파를 따옴표 앵커 REPLACE + in_migrate 가드로 바꿨다; PBM CSV·Formula/CFD 리터럴·BOM door_frame 참조는 라이브 데이터에 1회 재정합했다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 같은 커밋에서 `sales_order_formula._resolve_item_code`는 passthrough가 됐고, 쓰이지 않던 overrides/item_price.py·importer_patch를 제거했다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 Item Search Helper([[doctype-clestra-sales-order]])가 Item 폼의 "… Specification" 섹션 구성대로 item_type별 사양 필터를 제공하게 됐다; Door 908건 중 frame_code 465건, hinge_type 542건이 채워져 있었다 [source: repo-git-log-part1 | as-of: 2026-08-13]
-- Item Door Specification 섹션은 2열이고 frame_code는 transom 뒤, hinge_type은 handle_direct 뒤에 있다(Custom Field insert_after 기준); Leaf Specification도 2열이다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- Item Door Specification 섹션은 2열이고 frame_code는 transom 뒤, hinge_type은 handle_direct 뒤에 있다(Custom Field insert_after 기준; 필드명 hinge_type은 ~2026-09-14까지, 이후 frame_hinge_type); Leaf Specification도 2열이다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-27 `2867e26a` item_code에 "OPT"/"PS"/"SC"(또는 "KR-OPT")만 넣으면 {회사약어}-{토큰}-{다음번호}로 채번하고 item_type/item_group도 채운다(예 OPT → KR-OPT-127 Option, PS → KR-PS-329 Price Study, SC → KR-SC-251 Sub Contract, item_group Sub Assemblies; item_code_series.py) — ERPNext Item Variant는 속성값 abbr로 코드를 만들어 순번을 매기지 못해서 쓰지 않았다([[code-item-code]]) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-02 `466a0343` 방금 만든 끝번호를 지우면 채번 카운터를 되돌려 그 번호를 다시 쓴다(after_delete `release_item_code_series`, 카운터가 지운 번호와 같을 때만); 중간 빈 번호는 재사용하지 않는다 — 이전엔 tabSeries 카운터가 단조 증가만 해 KR-PS-331을 지워도 다음이 332였다 [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-09-02 `f8543720` 조건별 아이템 이미지 `Item.image_variants`(Image Settings 섹션, [[doctype-item-image-variant]]: condition/description/image): 우선순위 조건 일치 → 조건 없는 기본 행 → Item.image(기존 334건 그대로 유효) — TC-TC4037처럼 여러 회사가 같이 쓰는 아이템이 PBM 조건에 따라 다른 이미지를 써야 해서; 별도 마스터 doctype은 만들지 않았다("아이템 이미지는 Item에 등록" 규칙 유지, 담당자 확인); 필드 설명 영문화 [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-09-09 `de8dc694` frame_code 옵션에 데이터에는 있던 C60(72건, 사용자 요청)·C20(31건)을 추가했다(옵션 밖 값은 폼에서 빈칸으로 보여 저장하면 날아감; 이후 옵션 밖 값 0건, 숫자 오름차순); Sales Order Handling 섹션과 requires_color_input(Check) 신설 — CSO 서브행에서 Door/Panel/Leaf가 아닌데 색상만 받는 품목용(예 KR-SC-032 "Paint - Touch-up") [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `79bed502` Requires ABL Input(requires_abl_input) 체크박스를 requires_color_input 옆에 추가했다; CSO finished_items의 abl_a/abl_b(Int, 'ABL A'/'ABL B', PBM 인쇄에서 품명 옆 (abl_a + abl_b))는 9,690행 중 20행만 값이 있었다 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-14 `7c70b2df` Item.hinge_type → frame_hinge_type 이름 변경: hinge_type 이름이 11개 doctype(BOM Item·Design Request Product·Door Hardware Spec·DHS Child·Door Summary·PBM Item·PBM Sub Item, 커스텀 BOM·BOM Creator·BOM Creator Item·Item)에 있는데 Item 것만 '도어 프레임의 힌지 종류'라 구분했다(frame_code와 짝); 나머지 10개는 그대로; 데이터 832건 이관 [source: repo-git-log-part1 | as-of: 2026-09-14]
+- 2026-09-15 `2d9ad647` Item.leaf_thk에 link_filters를 걸어 [[doctype-product-thickness]] 중 type=Leaf만 고르게 했다(마스터에 Leaf 20 / Leaf Glass 6 / Panel Glass 6 / Panel & Leaf Glass 3이 섞여 있음) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-14 door_frame Item 속성 7종(frame_code/door_set_type/door_open_type/transom/door_leaf_thk/frame_hinge_type/product_type)이 Formula Library 수식 스코프와 BOM 매칭 조건에 쓰인다([[doctype-formula-library]]) [source: repo-git-log-part1 | as-of: 2026-09-14]
 
 ## hooks.py doc_events (2026-12-14 기준)
 - `autoname` → `item_rename.autoname`: 새 Item 이름에 회사 약어를 붙인다(`{abbr}-{item_code}`); ERPNext controller autoname(name=item_code) 뒤에 돌아 name을 다시 찍고, 주석상 item_code는 순수 코드로 둔다 — [[code-item-code]] [source: repo-hooks | as-of: 2026-12-14]
@@ -114,3 +123,11 @@ metadata:
 - `door_set_type`(Single/Pair)과 `door_open_type`이 CSO Pair 도어 경고, 견적 Pair 도어, PBM 하드웨어 전개 게이트의 판정 근거로 쓰인다(2026-09-18~29 커밋) [source: repo-git-log-part2 | as-of: 2026-09-29]
 - Item의 Door 사양 힌지 필드는 `frame_hinge_type`(Butt/Pivot/Floor)이다(`hinge_type`은 Item에 없음) [source: repo-git-log-part2 | as-of: 2026-10-02]
 - 품목 `app_country`에 사용 국가 코드가 적히고(일본 품목은 JP), CSO는 주문 회사 abbr로 대조한다 [source: repo-git-log-part2 | as-of: 2026-10-08]
+
+## custom DocType에서의 참조 (repo 기준)
+- Item은 ERPNext 표준 DocType이라 clestra_app custom DocType 목록에는 정의가 없고, custom DocType 34개의 Link 필드 58개가 Item을 가리킨다(Link 대상 중 Selection Library 61개 다음으로 많음) [source: repo-doctypes | as-of: 2026-12-14]
+- Item Link가 여러 개인 DocType: [[doctype-project-billing-master-sub-item]] 6개(parent_item_code, item_code, door_frame, fg_item_code, leaf_item_code, leaf_b_item_code), [[doctype-project-billing-master-item]] 5개(item_code, product_bundle_item, leaf_item_code, door_frame, leaf_b_item_code), [[doctype-quotation-master]] 5개(item_code, clch_item_code, base_item_code, joint_item_code, leveler_item_code), [[doctype-sales-order-finished-items]] 4개(item_code, leaf_item_code, leaf_b_item_code, fg_item), [[doctype-design-request-finished-items]] 3개(item_code, leaf_item_code, leaf_b_item_code) [source: repo-doctypes | as-of: 2026-12-14]
+- Item Link가 2개인 DocType: [[doctype-qbom-creator-item]](item_code, fg_item), [[doctype-qbom-item]](item_code, original_item), [[doctype-item-bom-alias]](alias_item, source_item), [[doctype-panel-cover]](item_name, item_code), [[doctype-design-request-product]](door_item_code, leaf_item_code), [[doctype-item-bundle]](door_item, leaf_item) [source: repo-doctypes | as-of: 2026-12-14]
+- Item Link가 1개인 DocType: [[doctype-conditional-color-rules]](value), [[doctype-formula-code-set-item]], [[doctype-qbom-creator]], [[doctype-qbom-explosion-item]], [[doctype-door-summary]], [[doctype-drawing-annotation]], [[doctype-drawing-annotation-position]], [[doctype-packing-package-item]], [[doctype-pbm-annotation-override]], [[doctype-qr-item-detail]], [[doctype-qr-label]], [[doctype-vp-bom]], [[doctype-vp-caculated-data]], [[doctype-vp-management]], [[doctype-vp-summary]], [[doctype-estimate-installation-cost-item]](item), [[doctype-clestra-quotation-child]], [[doctype-clestra-quotation-item]], [[doctype-item-bundle-recommendation]](item), [[doctype-sales-order-finished-items-new]], [[doctype-sales-order-formula]], [[doctype-selection-library-item-map]], [[doctype-site-check-defect]] [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-product-type]] 설명에는 Item.product_type을 비롯한 8개 필드가 Product Type을 Link로 참조한다고 적혀 있다 [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-cost-code]] 설명에는 Item.cost_code가 Cost Code 마스터를 참조한다고 적혀 있다 [source: repo-doctypes | as-of: 2026-12-14]

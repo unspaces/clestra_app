@@ -54,3 +54,15 @@ metadata:
 - Table `results` ("All Results") → [[doctype-ai-image-result]] (자식 표 12개 필드, generated_by → [[doctype-user]]) [source: repo-doctypes | as-of: 2026-12-14]
 - 벽 구성 필드: wall_length, wall_height, glass_panels, door_count("Doors"), solid_panels, module_width, rule_check, config(JSON "Options"), include_product_details [source: repo-doctypes | as-of: 2026-12-14]
 - 입력·결과 필드: title, error_message, viewer_html("Configurator"), extra_instructions, model_glb(Attach "Wall Model (GLB)"), input_view, prompt, result_image("Latest Result"), results_gallery(HTML), total_cost_usd [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 13de1041: Gemini로 칸막이 실사 이미지 생성 1단계 — AI Image Settings·Product·Generation, GLB 3D 뷰어; 뷰어에서 잡은 화면과 참고 이미지를 Gemini 이미지 모델에 보낸다(long 큐); 요청 사용자가 읽을 수 있는 이미지 파일만 외부로 보내고(`_read_image`), 번호는 `AIIMG-.YYYY.-.#####`(format:은 모든 doctype이 한 카운터를 같이 써서), 해상도 기본 2K [source: repo-git-log-part2 | as-of: 2026-12-07]
+- f22c9320: 화면을 텍스트 입력 대신 버튼·스와치·슬라이더로 재구성 — 옵션 정본 `ai_image_core.SPEC`(라벨·선택지·표시 조건·프롬프트 문구), 선택값은 JSON 필드 config; 미리보기는 샷(클로즈업/스탠다드/와이드) × 각도(좌/중/우) 9개 고정 시점; 업로드 한도 150MB(nginx client_max_body_size); Marketing 워크스페이스 [source: repo-git-log-part2 | as-of: 2026-12-07]
+- c4c59245: 사진 1000장 분석 반영 — 기본값을 단판 유리·흰 솔리드 패널·회색 카펫으로, 유리 필름/그래픽·프레임리스 이음·방 종류 6개·장면 소품·조명·마감 옵션, Door colour(선택 시 Handle colour), AI Image Product가 있는 모델만 선택, 회전 카메라를 방 안으로 제한; 뷰어 파일명 clestra_wall_viewer.4.min.js(/assets 캐시 회피) [source: repo-git-log-part2 | as-of: 2026-12-08]
+- 30f786c0: 사진 2차 분석 반영 — Layout(한 벽 / 코너 룸 / 3면 / 독립 4면 / 지붕 있는 포드 / 복도에 늘어선 방), 방 깊이·방 수, 모서리·벽 끝 옵션, 포드 크기(1인·2-4인·6인 이상, 치수 자동)·환기·내부 소품, 결과 이미지 수정 버튼 [source: repo-git-log-part2 | as-of: 2026-12-08]
+- 30f786c0: 카메라 옵션(Detail·Establishing 샷, 벽 따라 보기·복도 가운데·방 모서리·방 안에서 보기), 문 색 4개 추가(Mid wood·Yellow·Blue·Burgundy — 사진 중앙값 색, 문틀도 문 색), 결과 갤러리 "Fix this image": 고칠 내용을 적으면 그 이미지만 Gemini로 수정해 새 결과 행(`fix_of`·`fix_request`) [source: repo-git-log-part2 | as-of: 2026-12-08]
+- 57bccd3d: 칸막이 = 유리 하나 + 스틸 동시 선택(혼합 벽), 유리만 고르면 전부 유리, 스틸만 고르면 전부 솔리드 [source: repo-git-log-part2 | as-of: 2026-12-08]
+- 90fb47c2: 제품 부품 GLB(Sample Section·Door Model)로 미리보기를 조립 — 프로파일은 실제 크기, 가운데만 늘림; Align(P95)에 처음 적용 [source: repo-git-log-part2 | as-of: 2026-12-08]
+- bb06e56e: AI 이미지 문서·목록·설정의 breadcrumb을 eClestra Wiki 대신 Marketing 워크스페이스로 [source: repo-git-log-part2 | as-of: 2026-12-08]
+- 9f763d4d: Preview를 화면 전체 폭으로 확대(1920x1080 기준 면적 약 3배), 옵션 묶음(Product/Wall/Layout/Door/Room/More) 접기·요약, 벽 길이·높이·개수 숫자 입력, 모듈 폭과 규칙 경고(유리 폭, 문 폭·높이 — `check_rules`와 같은 규칙)를 저장 전 실시간 표시, 준비된 모델만 버튼, 해상도·비용·Generate를 Preview 아래 한 막대로 [source: repo-git-log-part2 | as-of: 2026-12-09]
+- 2f22ab18: [[alto]] 부품 미리보기 — 제품 GLB에 solid가 있으면 스틸 패널 모듈 = head_track + floor_track + solid, 유리와 스틸이 맞닿는 곳에만 30 mm post(문 옆·유리 사이에는 없음), panel/joint 재질에 패널 색 옵션(클린룸 스테인리스 포함) [source: repo-git-log-part2 | as-of: 2026-12-09]

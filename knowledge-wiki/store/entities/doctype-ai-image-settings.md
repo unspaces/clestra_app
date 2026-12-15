@@ -17,3 +17,6 @@ metadata:
 - 필드 11개; 필수(*): `model` [source: repo-doctypes | as-of: 2026-12-14]
 - `model` 선택지: gemini-nano-banana-2.1 / gemini-3.1-flash-image; `default_resolution`: 1K/2K/4K; `default_aspect_ratio`: 16:9/3:2/4:3/1:1/3:4/9:16 [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: api_key:Password, timeout_seconds:Int, max_reference_images:Int, input_price_per_mtok:Float("Input Price per 1M Tokens (USD)"), image_price_1k/2k/4k:Float(이미지당 USD), base_rules:Long Text [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- f22c9320: model Select + 모델별 단가 자동 입력(Google AI Studio 단가표) [source: repo-git-log-part2 | as-of: 2026-12-07]

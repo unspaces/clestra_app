@@ -5,6 +5,28 @@ aliases: ["Clestra Sales Order", "CSO", "SO", "Sales Order"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- 모듈은 Clestra Selling(폴더 `clestra_selling`)이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 플래그는 is_submittable, track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `format: SO-{mpr}-{job_id}-{contract_no}-{sub_no}-{serial_no}-{revision_no}`이고 제목 필드는 project_name이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할은 Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 130개로 custom DocType 가운데 필드가 가장 많은 축에 든다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필수 필드: company(→[[doctype-company]]), created_by(→[[doctype-user]]), mpr, job_id, contract_no, sub_no, set_warehouse("Factory"→[[doctype-warehouse]]), shipping_method, country(→[[doctype-country]]), city(→[[doctype-city]]) [source: repo-doctypes | as-of: 2026-12-14]
+- User Link 필드: created_by, project_manager, sales_person, submitted_by, approved_by, reviewed_by 모두 →[[doctype-user]] [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 Link 필드: project→[[doctype-project]], factory_currency·local_currency→[[doctype-currency]], point_value·alt_point_value("VP for Printing")→[[doctype-point-value]], zone_product_type·product_type·print_filter_product_type→[[doctype-product-type]], client_company→[[doctype-customer]], contact_person→[[doctype-contact]], source_design_request→[[doctype-design-request]], serial_slot("Serial Slot")→[[doctype-so-archive-index]], amended_from→[[doctype-clestra-sales-order]], workflow_state→[[doctype-workflow-state]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: finished_items("Order Details")→[[doctype-sales-order-finished-items]], zone_summary→[[doctype-sales-order-zone]], print_attachments→[[doctype-clestra-sales-order-attachment]], drawing_previews→[[doctype-clestra-sales-order-drawing-preview]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: get_items_from(빈 값/Design Request), shipping_method(Sea/Air/Truck/Courier), scope_of_supply(Supply Ex-Work/Supply Transport/Supply + Supervisor/Supply + Erect), sales_status(OIF/Panic/Pre Order), billing_status(빈 값/Billing in Progress), incoterms(DDP/Domestic/FOB/CFR/CIF/EXW…) [source: repo-doctypes | as-of: 2026-12-14]
+- 하드웨어 체크 필드 hw_check_1~hw_check_30(Check 30개)과 hw_spec_summary(HTML), hw_spec_mapping(JSON), add_door_hw_spec 버튼("Add Door Hardware Spec")이 있다 [source: repo-doctypes | as-of: 2026-12-14]
+- 공장 금액 필드: total_aa10_cost, total_manufacturer_dc, apply_factory_over_charge, factory_over_charge_rate, factory_over_charge_threshold_lm("Over-charge Threshold (LM)"), factory_over_charge_amount, apply_factory_discount 버튼("Apply Manufacturer Discount"), manufacturer_dc_rules(JSON), total_aa10_sales, total_aa10_discount [source: repo-doctypes | as-of: 2026-12-14]
+- 환율 필드: exchange_rate("Exchange Rate (as quoted)", Data), exchange_rate_multiplier("Conversion Factor (Factory → Local)"), exchange_rate_date("Rate Date (Source)") [source: repo-doctypes | as-of: 2026-12-14]
+- 인쇄 옵션 필드: print_cover_page, print_computation, print_items, print_codes_sum, print_filter_product_type, print_filter_zone, agent_dealer("Agent/Dealer Version"), use_alt_point_value("Use a different VP for printing"), view_dealer_print 버튼("View Dealer Copy") [source: repo-doctypes | as-of: 2026-12-14]
+- 합계·Zone 필드: lm_link, square_m_link, grand_total_lm, grand_total_square_m, grand_total_vp, zone_summary_html, zone_list_computation, zone_product_type_zone_list_computation, zone_selected, codes_sum(HTML), computation(HTML) [source: repo-doctypes | as-of: 2026-12-14]
+- 결재 기록 필드: submitted_by/submitted_date, reviewed_by/reviewed_date, approved_by/approved_date [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: project_name, general_contractor, date, created_by_name, serial_no, revision_no, sales_person_not_designated, expected_qty_lm, contract_amount, zip_code, street_address, building_name, ex_work_date, on_site_date, notes, client_remarks, company_abbr, default_select, get_from_design_request 버튼, local_project_no, forwarding, urgent [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 가리키는 DocType은 11개다: [[doctype-production-schedule-item]], [[doctype-glass-blind-purchase-order]], [[doctype-service-request]], [[doctype-billing-master-preview]], [[doctype-project-billing-master]], [[doctype-project-billing-master-item]], [[doctype-clestra-commercial-invoice]], [[doctype-door-hardware-spec]](locked_by_so), [[doctype-so-archive-index]], [[doctype-so-scan]], [[doctype-site-check]] [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 코드 위치와 소유
 - 코드는 clestra_app의 `clestra_selling/doctype/clestra_sales_order/` 아래(clestra_sales_order.js 등)이며 [[session-sales-order]]가 소유한다 [source: session-sales-order | as-of: 2026-12-03]
 - developer_mode=1이라 폼 JS 변경은 새로 여는 브라우저에 재시작 없이 바로 적용되고, Python·인쇄 쪽 변경은 bench restart가 필요하다 [source: session-sales-order | as-of: 2026-12-03]
@@ -121,6 +143,9 @@ metadata:
 - c3865b16: 드래그 2차 — 재도출이 옮기지 않은 행의 부모까지 바꿔 Door 직속 옵션을 Leaf가 '훔치던' 문제; 이제 옮긴 행 하나만(only_name) 다시 도출하고 `_reorder_finished_items_dfs`(서버 `reorder_items_hierarchically`와 같은 규칙)로 트리 순서를 정규화하며 `_fi_snap_drop`은 삭제, 저장 후 순서 '튐'도 사라졌다 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 5ae83ff0: 최상위(메인) Sub Contract에도 Add Sub Item ⊕ — `CONTAINER_TYPES` / `FI_CONTAINER_TYPES`(서버·화면 같은 집합)에 Sub Contract 추가; 2026-08-12에 Sub Contract를 '항상 말단'으로 정했던 규칙을 바꿨다(Price Study처럼 메인 아이템 역할 외주가 실제로 쓰임, 01273-00 KR-SC-101 밑 KR-OPT-090) [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 5ae83ff0: 단 화면은 최상위 외주만 컨테이너로 본다 — Door/Panel 직속 외주(1,700여 행)까지 컨테이너로 보면 드래그 스냅이 바로 아래 Option을 외주 밑에 붙인다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- a6cbcbfc: Door 아래 옵션은 품목 Product Section으로 문틀/문짝 자리를 정한다 — Leaf 품목: 문짝이 1장이면 자동으로 그 밑, Pair Door는 Leaf 1 / Leaf 2 선택; Door/Leaf 품목(Item·BOM·BOM Creator Product Section에 값 추가): 자리 선택; 저장 구조(문짝 옵션 = Leaf의 자식)는 그대로라 PBM·QR·인쇄 변경 없음; 이유: 해외 디비전이 위치로 문틀·문짝을 가르는 규칙을 따라오지 못해서(12-03 세용님) [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 6b6e728c/a460a77e: 옵션 자리 선택지를 Frame → Door로(세용님), Product Section Door/Leaf/Panel — Door 아래에서는 Door/Leaf와 같게 선택, Panel 아래는 그대로 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 7e10f1d7: Leaf 없는 Door에 넣은 문짝 옵션은 안내 후 첫 Leaf를 추가할 때 그 밑으로 이동 [source: repo-git-log-part2 | as-of: 2026-12-07]
 
 ## 변경 이력: 표시 높이·상속 치수
 - 381cd702: 새 행 추가(`finished_items_add`)가 같은 Zone 마지막 최상위 행에서 exclude 목록 외 전부 복사해 `ceiling_visible`/`base_visible_h`까지 따라오면서 Ceiling Type/Base Type 자동 입력이 막히던 문제 — 두 필드를 exclude에 넣었다 [source: repo-git-log-part2 | as-of: 2026-09-18]
@@ -156,6 +181,8 @@ metadata:
 - 8ec41a8a: 하위 Price Study·Sub Contract도 크기가 있으면 Items 섹션에 Height·Width 표시 — 값이 있는 칸만(LM 품목은 폭만, MH는 높이만), 부모에서 복사돼 남은 PH·TRH·CRH는 하위 행에 찍지 않음 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 7e3abd8c: 언더컷 0을 '-' 대신 0으로 인쇄 — `under_cut`은 Int(NOT NULL)라 0과 미입력이 구분되지 않는데 인쇄만 0을 '-'로 바꿔 화면과 달랐다(SO-3K0-02201-002-005-01268-00) [source: repo-git-log-part2 | as-of: 2026-11-10]
 - f3a0ab1c: 표지 Zone 표에 CL/CH·Base(타입, V.H.) 짝을 전부 표시한다(FB-00350) — zone_summary는 타입이 입력된 첫 행 하나만 담아 한 Zone의 나머지 짝이 빠졌다(22063-01: 패널 KLP30/3만 찍히고 도어 C32/18 누락); `get_print_zone_clbase()`가 최상위 행 짝을 모으고 짝마다 rowspan으로 줄을 나눈다 [source: repo-git-log-part2 | as-of: 2026-11-24]
+- 3d3d0c37: 인쇄 ITEMS 표 Item Code 왼쪽에 No. 칸(finished_items 행 번호) — PBM Manufacturing Items 번호와 대조용(FB-00354); 사양이 같아 합쳐진 행은 `consolidate_zone_rows`가 남긴 원래 번호(print_nos)를 모두 적는다 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- db77280d: Door 색을 바꾸면 Leaf도 따라가고, 인쇄 Summary 색상은 Panel/Door/Leaf만(FB-00357) [source: repo-git-log-part2 | as-of: 2026-12-03]
 
 ## 변경 이력: 초기 구축 (2026-03~07, repo-git-log-part1)
 - 2026-03-09 Sales Order·Quotation Pricing·PBM 동시 업데이트 커밋이 있었다(clestra_sales_order.json/py/js) [source: repo-git-log-part1 | as-of: 2026-03-09]
@@ -314,6 +341,72 @@ metadata:
 - 2026-08-25 Auto Drop Seal이 'Other'면 화면(Hardwares 탭)·인쇄(HARDWARE SPECIFICATIONS, get_hw_spec_summary) 모두 실제 제품명(other_auto_drop_seal)을 보인다(라이브 13건 중 9건이 제품명 보유) [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 2026-08-25 Door의 handle_direct 변경을 그 Door의 Leaf 자식에 전파한다(`_fi_propagate_handle_to_leaves`; Pair Door는 공장이 LH/RH를 하나씩 잡으므로 제외, Option/Sub Contract 자식 제외) + 제출 시 불일치 경고; 당시 불일치 102행 중 100행이 Single 부모였다 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 2026-08-25 VP Table.unit이 M2/LM인 품목은 VP 금액에 면적·길이를 곱한다(Door/Panel/Leaf 제품 행 포함; 예 KR-OPW-KR-AL-IPD-1200 2722×1200 = 3.27㎡ × 4,490 = 14,682, 이전엔 4,490); 판별은 VP Table.unit(M2 138행/LM 327행/EA 156,973행), get_effective_dim_rules의 vp_measure를 서버(_apply_vp_unit_amounts)와 그리드(_fi_vp_amount)가 공유; 측정치는 소수 2자리(이후 2026-09-17 3자리로 변경) [source: repo-git-log-part1 | as-of: 2026-08-25]
+## 변경 이력: 2026-08-26~27 — Serial·Sub No 정합성 (repo-git-log-part1)
+- 2026-08-26 `5ec6b6e1` SO-1G0-61275-000-002-32099-00을 serial 32201로 재발행했다: One Clestra P&G 주문(job 61275, sub 002, rev 00~03)이 쓰는 serial 32099를 eClestra 문서가 같이 써 공장이 처리하지 못했다; `_is_revision_of`가 mpr+job+contract+sub가 같으면 '같은 주문의 개정'으로 보고 OC 슬롯을 일부러 재사용했는데 이후 sub_no가 002→004로 바뀌어 근거가 사라졌다 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `2a4543d0` `_guard_name_key_fields`: 제출본은 이름 키 필드(mpr/job_id/contract_no/sub_no) 변경을 막고(Amend 유도) Draft는 이름을 필드에 맞춰 rename한다; `_resync_serial_registry`는 Draft에서 serial 근거가 바뀌면 레지스트리 예약도 옮기고 남의 예약(OC 레거시/다른 주문)이면 새 번호를 발급한다; 정합성 일일 스캔 추가(당시 이름·필드 불일치 라이브 19건) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `6696bbae` SO-1W0-21058-000-001-22041-00 → SO-1W0-21058-000-001-22045-00 재채번: One Clestra가 22041을 SOR202608-0052(job 11299)로 따로 채번해 다른 job·project·고객 주문과 충돌; OC가 22041을 갖고 레지스트리 2026-22041→2026-22045, BMP-HK-26-001 헤더 serial_no도 22045로 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `e811a3ad` One Clestra serial 승계 폐지(사용자 결정 2026-08-26): MPR+Job+Contract+Sub가 같아도 신규·복제 문서는 항상 새 Serial No를 받는다; `_find_revision_row`는 amended_from이 있는 개정본에만 동작; 근거 사고는 31082(2026년 Taicang 주문이 2024년 Gumi 행을 물음)와 32099 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 이전에는 MPR+Job+Contract+Sub가 같으면 One Clestra 레거시 행의 serial을 이어받았다(OC 주문을 eClestra에서 이어 쓰라는 취지)(~2026-08-26까지) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `535baed9` 정합성 스캔이 CSO↔One Clestra 번호 충돌도 잡는다: 키가 같은 '승계형' 8건과 키가 다른 '충돌' 10건을 나누고 알림은 충돌만 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `9e9db5a0` on_update에서 rename한 뒤 self.name을 새 이름으로 맞춘다(키 필드 변경 Draft 자동 rename 이후 'Could not find Reference Name'으로 저장이 롤백되던 문제, SO-1G0-62002-000--32202-00) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `9ba3d822`·`079c3e2b` Sub No가 비면 기본값 '001'로 채운다(화면: 신규에서 Project 선택 시, 서버: Draft validate·before_insert) — Duplicate/copy_doc 문서가 빈 Sub No로 저장이 막혔다(라이브 40건); 채워지면 이름의 빈 구간도 메워진다(SO-3J0-30058-013--12071-00 → SO-3J0-30058-013-001-12071-00) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `c0f7c093` serial 재예약 시 화면 필드 serial_slot도 함께 옮긴다(라이브 6건이 옛 slot을 가리킴) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 `1d5f8af9` Sub No 자동 채번: 신규 SO에서 Project를 고르면 같은 (MPR, Job, Contract)의 다음 Sub No를 One Clestra 발행분까지 세어 채운다(취소·반려분도 사용으로 셈, 못 정하면 001); 검증 02276→003(OC만), 30543→004(CSO만), 61056→003(양쪽), 새 job→001 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `df4b4edf`·`e7cb23f1` serial 슬롯을 풀 때(문서 삭제 release_serial_on_trash, 재예약 _release_serial_row) job_id/sub_no/rev_no/project 스냅샷도 비운다(레거시 One Clestra 행은 예외) — [[doctype-so-archive-index]] 목록에서 배정된 것처럼 보였다(라이브 8행) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-02 `3f12a35f` Duplicate 시 MPR+Job+Contract+Sub 키가 이미 쓰였으면(CSO·One Clestra SO 모두 확인) Sub No를 다음 번호로 재발행하고 알린다(개정본 제외; 검증 006/12079 복제 → 007/12080); `423e4f84`·`6bd88bde` Duplicate 화면에서 원본 Serial No/Sub No를 비우고 peek_next_serial/next_sub_no로 미리보기를 채운다(copy_doc onload 콜백) [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-08-31 `d52a5c93` 개정본에 직전 승인자 도장이 따라오던 문제: before_insert에서 제출·검토·승인 도장 6개 필드를 비운다(코어 copy_doc은 amend일 때 no_copy를 무시) [source: repo-git-log-part1 | as-of: 2026-08-31]
+
+## 변경 이력: 2026-08-26~09-10 — VP·Codes Sum·인쇄 금액 (repo-git-log-part1)
+- 2026-08-26 `f090c549` VP Table에서 height_from/to(또는 width_from/to)가 둘 다 0인 축은 '그 축은 보지 않는다'로 처리한다(`_vp_axis_open`); 이전엔 범위 비교로 VP가 0으로 떨어졌다 — NO-DOOR-FRAME/NO-LEAF-AL 같은 공제 품목이 모두 이 형태(라이브 136건), 예 KR-ACUERA-L-KR-CCHANNEL-WELD 0→84 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `8b0dbc6b` 음수 VP(공제 옵션, 예 TC-OPT-066 -119, 7품목)를 정상값으로 통과시킨다(get_calculated_price·get_computation_data AA10 내역의 판정을 > 0에서 != 0으로) — 라이브 137행(취소본 제외 62행)에서 값이 안 보였다 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `d92db166` 인쇄 Amount: cost_code가 없어 어느 그룹에도 안 든 금액을 '5. Sub Cost (Group D)'에 합산한다(라이브 미분류 32품목 모두 Sub Contract); 이전엔 G-Total Cost가 그룹 A~D 합계뿐이라 빠졌다(SO-3G0-99999-001-112-32195-00 0원 → CNY 402) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `b1e49f04` Codes Sum 병합에서 LM/M2/MH 행의 수량·금액이 빠지던 문제 수정(TC-OPT-039 6+1행이 6으로; SO-1V2-17794-000-001-42496-00 제보; 라이브 35줄) — vp_amount 총액은 영향 없음 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `cbddd883` 최상위 Price Study/Sub Contract 행도 Item.dimension_rule(ALL/HEIGHT/WIDTH)을 지킨다; 비었거나 NONE이면 둘 다 열어 둔다(라이브 79행 중 74행); 예 KR-PS-265(HEIGHT) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 `aeec235d` VP 요율 단위 MH(미터-높이)도 금액에 높이를 곱한다(KR-P81-KT1F-METER 높이 2000, VP 5/MH → 10); VP Table unit MH 307행, 영향 라이브 2건 2행 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-28 `da7f663d` 최상위 OSP 행의 L/M·㎡가 0으로 남던 문제(Item.include_lm을 켜도 zone L/M에 안 잡힘; SO-3K0-01913-033-057-01198-00 KR-PS-325/327) — `_osp_measured_row_names`에 indent>0 조건 [source: repo-git-log-part1 | as-of: 2026-08-28]
+- 2026-08-28 `b1913748` Codes Sum 병합 키에 MH 품목도 치수를 넣고 병합 시 height 누적을 없앴다(KR-P85A-F-STRIP h=3007 36개와 h=2400 2개가 한 줄로 합쳐졌다); MH는 이제 man-hour가 아니라 미터-높이 요율 [source: repo-git-log-part1 | as-of: 2026-08-28]
+- 2026-09-04 `78cb4a92`·`c7b2c034` VP 단위 판정 우선순위: VP Table.unit → Item Price(currency='VP').uom → Item.stock_uom; 최상위 OSP 행도 단위 환산(KR-PS-242 Price Study·MH·ch 6400: 6 → 38.4) [source: repo-git-log-part1 | as-of: 2026-09-04]
+- 2026-09-07 `12d47676` 인쇄 ITEMS 헤더 L/M·㎡에서 OSP 자식(indent>0)을 뺀다(21060: Summary 7.58 / ITEMS 15.16 → 둘 다 7.58) [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-09-09 `e3c6b6b7`·`b1031584` stock_uom=EA인 OSP 자식은 치수를 곱하지 않고 개당 계산한다(서버 osp_measure_spec·화면 _osp_measure_spec 동일) — 같은 KR-PS-338이 최상위 1,262 / 자식 3,565로 갈렸다; dimension_rule은 치수 축이지 요율 단위가 아니다 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `a5b1454f` grand_total_vp를 서버 calculate_totals에서도 확정한다(01177: 행 3,741 / 헤더 3,732로 어긋남) [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-10 `c808e4e1`·`9ad8bc9f` Codes Sum VP를 치수 단위일 때만 {vp}/M2·/LM·/MH로 표시(인쇄 7pt 회색, 화면 0.8em); get_effective_dim_rules가 vp_unit 라벨을 함께 보내고 vp_measure를 그 라벨에서 파생 [source: repo-git-log-part1 | as-of: 2026-09-10]
+- 2026-08-28 `1de929e0` 딜러 사본 인쇄(Dealer Copy): Print Settings에서 체크 → VP 선택 → View Dealer Copy; 저장된 point_value는 그대로 두고 인쇄 계산만 대체 VP로(`effective_point_value`), 옵션은 db_set(update_modified=False)로 기록해 제출본에서도 쓴다; alt_point_value는 같은 공장 + Active [[doctype-point-value]]만 [source: repo-git-log-part1 | as-of: 2026-08-28]
+
+## 변경 이력: 2026-08-26~09-10 — 표시 높이(ceiling_visible/base_visible_h) 규칙 변천 (repo-git-log-part1)
+- 2026-08-26 clch_type/base_type → 표시 높이 자동 입력을 하루 동안 여러 번 바꿨다: 다이얼로그·일괄 편집 경로 보정(`fd5326c0`), 모달에서 높이가 비면 채움(`4c90c876`), 서버 validate `_fill_visible_heights` 신설(`392a34c1`), 모달 onchange 즉시 덮기(`d5fd0b13`), 서버는 빈 칸만(`ec14d14d`), 서버 자동 입력 삭제(`1d68b9c1` revert) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 `18d537e2` 다른 세션이 파일을 덮어써 지워졌던 `_fill_visible_heights`를 복구했다 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `c29eeb83` 사용자 결정(2026-08-27): 이번 저장에서 타입이 바뀌면 새 타입 값, 높이가 비면 채움, 그 외는 손대지 않음(검증 KLP30→13, 사용자 99 유지, KLP34→23) — '높이가 비면 채움' 분기는 ~2026-09-09까지 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-28 `5f149d84` 자식 테이블 clch_type/base_type 트리거(비동기)가 저장 뒤 사용자 수정값을 덮던 원인 수정 — 높이가 비었을 때만 채움 [source: repo-git-log-part1 | as-of: 2026-08-28]
+- 2026-09-09 `4507699b` 0은 사용자 선택으로 본다: 서버는 '이번 저장에서 타입이 바뀜(빈 타입→선택 포함)'일 때만 채운다(같은 지적 3회; SO-1W0-21064-000-001-22042-03 무변경 저장에서 0/0 → 13/17); zone_summary도 같은 문제 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `d92f48e2`·`3d82f10e` 작성자가 6군데(서버 _fill_visible_heights·calculate_totals(zone_summary), 모달 sync_height, 자식 트리거, 일괄 편집, 부모→자식 상속)였던 것을 서버 한 곳으로 줄이고 화면 자동 입력을 모두 없앴다(같은 지적 4회) [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-10 `5293f253` 서버는 직전 저장에 없던 행을 채우지 않는다 — 개정·복제는 모든 행이 새 행이라 22042-04에서 100행이 0 → 13/17로 되살아났다; 역할 분담: 서버 = 이미 있던 행의 타입 변경, 화면 = 새 행의 최초 타입 선택 [source: repo-git-log-part1 | as-of: 2026-09-10]
+- 2026-08-26 `179d76f9` Ceiling & Base 모달의 Link 2개도 그리드와 같은 서버 쿼리(selection_library_by_product_type)로 행 product_type 적용범위를 거른다(예 'Mplus (P94+)' → bead/KLP/KLP30/KLP85 for POD) [source: repo-git-log-part1 | as-of: 2026-08-26]
+
+## 변경 이력: 2026-08-26~09-17 — 폼·Leaf·인쇄·리스트 (repo-git-log-part1)
+- 2026-08-26 `dd9943e7` sales_person_not_designated 체크박스: 체크하면 Sales Person을 비워 둘 수 있다(sales_person reqd → mandatory_depends_on + read_only_depends_on, 서버 `_validate_sales_person`이 체크 없는 빈 값 차단, 체크 시 기존 담당자 지움); 이전엔 sales_person reqd=1이라 담당자 미정 주문을 저장할 수 없었다(~2026-08-26까지) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `78bcc78a` [[doctype-clestra-commercial-invoice]]가 CSO 코드섬 행 키(item_code/planned_qty/unit_price)를 읽게 고쳤다 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 `fdca7391` 제출된 주문(docstatus != 0)은 저장된 hw_spec_mapping을 그대로 쓰고 재배정하지 않는다 — HW 탭 렌더가 새 Door Hardware Spec을 빈 슬롯에 배정해 제출본의 모든 저장이 'Not allowed to change ... after submission'으로 거부됐다 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `0e0eb472`·`2c771391` 제출 문서(docstatus==1)는 onload에서 frm.dirty를 무력화해 Update 버튼이 뜨지 않는다; 제출 후 allow_on_submit 필드는 workflow_state/billing_status 둘뿐(서버가 씀) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `18d537e2` `_sync_leaf_handle_direction`: validate에서 Single 부모 Door의 Leaf handle_direct를 부모 값으로 맞춘다(Pair·set_type 미상 제외) — 정정이 네 번 반복되고 100행 일괄 보정 뒤에도 재발(42495-01), 유입은 Leaf가 나중에 추가되는 경로였다 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `ad071957` Leaf height/width 자동 계산(calculate_leaf_dimensions)은 입력이 바뀌었을 때만 돈다(부모 height/width/ch/ph/under_cut/panel_trh/panel_crh 변경, Leaf 신규, 품목·부모 변경, 치수 빈 경우) — 이전엔 저장마다 공식값으로 덮어 손으로 넣은 폭이 사라졌다(사용자 제보 2026-08-27) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `e635f043`·`06ddc6de` Design Request·CSO의 Approve/Submit을 Actions 드롭다운에서 빼서 그 왼쪽에 같은 스타일(btn-primary btn-sm) 버튼으로 세운다(Approve를 누르려다 Reject을 눌렀다는 제보 2026-08-27); Review/Reject/Cancel/Help는 Actions에 남는다 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `0b2f57f9`→`57498bf3` 인쇄 Summary: 한 zone 안에서 색이 섞이면 처음엔 'N Colors'로 적다가 같은 날 행에서 모은 색을 모두 쉼표로 나열하도록 바꿨다(PH-2 HG PANEL → '19-60A, S75904'); ITEMS Panel 행 item_code 밑에 color도 인쇄 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-28 `1b523f64`·`82f70f9a`·`6dfb7761` CSO 리스트 필터와 그리드 사이에 Design Request Dashboard: 승인 DR과 후속 CSO 진행 상태(Rq. Type/Project/Job ID/Contr. No/Rq. Date/Recv'd Date/Status/Sales/Technical); Rq. Date = DR이 Approved로 바뀐 시각(DR은 track_changes=0이라 Workflow Comment 근거), Recv'd Date/Technical = 그 DR로 처음 만든 CSO의 작성 시각·작성자; 서버가 User.company로 거름; 상태 라벨 'Awaiting Intake' → 'Awaiting' [source: repo-git-log-part1 | as-of: 2026-08-28]
+- 2026-09-07 `1ce6fae3` DR Dashboard: 5행 뒤 스크롤, source_design_request 없이 만든 SO도 MPR+Job+Contract로 매칭(승인 DR 7건 중 6건이 직접 작성), 취소·반려본 제외 — Awaiting 7건이 Completed 6 / Awaiting 1로 갱신 [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-08-31 finished_items 그리드 사용성: 행 편집 모드에서도 zone_index 트리 아이콘 유지(`09b01cc6`·`28243960`), 화면 하단 고정 가로 스크롤바(`9d070c95`, 2026-09-09 `aec98c4a`로 grid-footer 버튼 가림 수정), 입력칸에 커서가 있는 동안 자동 저장 보류(30초 상한, `189c6b9d`), Qty에서 Tab → 같은 행 Remark(`ca94ff7e`), Tab 이동 시 Remark 입력 유실 수정(2026-09-02 `9afb6d95`) [source: repo-git-log-part1 | as-of: 2026-08-31]
+- 2026-08-31 `35d1b111` Price Study이면서 product_section=Panel인 최상위 행도 custom-subrow(색상·유리·CL&Base)를 보인다(`_fi_is_panel_like`; 라이브 18행) [source: repo-git-log-part1 | as-of: 2026-08-31]
+- 2026-09-02 `4ee509cb` finished_items 품목 검색을 Item Group Finished Product / Sub Assemblies로 한정했다(이전엔 Raw Material/BOM ID만 빼서 Products·Semi-finished Products도 나옴) [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-09-02 `d236dc13`→`242cbc72` 인쇄 CODES SUM 정렬 = item_type 우선순위(Door→Leaf→Panel→Option→Price Study→Sub Contract) → item_code → width 내림차순 → height 내림차순(이전: 타입 우선순위 → 원본 idx); ITEMS 섹션과 화면 Codes Sum 정렬은 그대로 [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-09-02 `ddf2ce25` before_save에서 문서가 쓰는 첨부 URL(print_attachments.attachment, finished_items.print_attachment)의 File 중 고아·임시 이름(new-clestra-sales-order-…)에 붙은 것만 이 문서로 재부착한다 — private 첨부 열람 권한은 File.attached_to 문서로 판정돼 업로더 외에는 거부됐다(PBM-KR-26-123에서 발견) [source: repo-git-log-part1 | as-of: 2026-09-02]
+- 2026-09-09 `e8be5b3e`·`c40fbba8` Item.requires_color_input 품목(예 KR-SC-032 페인트)은 서브행 Color 칸만 켜고, 같은 zone Door/Panel/Leaf 색이 하나로 정해질 때 빈 칸만 채우며 저장 시 OSP 색 비우기(clear_colors_for_osp_rows)에서 예외 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `35c8ab65` Item.requires_abl_input 품목 서브행에 ABL A / ABL B / Depth 칸(같은 다이얼로그, indent 제한 없음) [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-14 `b063b71c` transom이 달린 Door(Item.transom이 비어 있지도 'Full height'도 아님)는 TRH가 필수다 — DG 도어 Leaf 높이 = TRH - 55 - 3 - undercut이라 TRH가 비면 음수 높이가 저장됐다(21063-02 Leaf 높이 -73); 인쇄 Door 부속 행에 TRH 칸 [source: repo-git-log-part1 | as-of: 2026-09-14]
+- 2026-09-14 TRH 표시: 인쇄 ITEMS Height 칸의 TRH=는 부속 행과 중복이라 제거(`765ff1f6`), 화면 finished_items Height 칸에 CH/PH 아래 TRH를 최상위 Door/Panel 행에서만 표시(`eb0fa4df`·`25a5423f`·`0c5b8fd3`) [source: repo-git-log-part1 | as-of: 2026-09-14]
+- 2026-09-15 `8b28338d` Design Request의 Create > Sales Order로 연 새 CSO는 refresh에서 pull_design_request를 한 번 부른다 [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-16 `202fd3a9` DR 자동 불러오기가 개정 문서의 제품 행을 지우던 사고(32210-02: Amend 직후 제품 81행과 zone 3개가 사라짐) 수정 — 가드가 frm.is_new()뿐이었고 source_design_request는 no_copy가 아니라 개정본에도 복사됐다(소스 DR DR-1G0-61221-000-01은 0행) [source: repo-git-log-part1 | as-of: 2026-09-16]
+- 2026-09-16 CSO 리스트뷰: Date 컬럼을 Created On(creation, MM-DD-YY)으로 교체(`580266fa`·`a034a9fd`), Rev. No 라벨, Project Name 최대 2줄(`bb8dab8f`·`100d491e`·`db0f6d3a`) [source: repo-git-log-part1 | as-of: 2026-09-16]
+- 2026-09-17 `a8a5fc0b` [[doctype-item-bundle]] 추천이 Panel 그룹과 Leaf 없는 Door 그룹도 다룬다 [source: repo-git-log-part1 | as-of: 2026-09-17]
+
 ## 상태별 건수와 리비전 규칙 (session-project, 2026-12-08)
 - 2026-12-08 CSO 상태: Draft 60, Submitted 13, Reviewed 1, Approved 564 (docstatus<2); Rejected 205, Cancelled 141 (docstatus 2) [source: session-project | as-of: 2026-12-08]
 - 리비전을 만들면 이전 것이 docstatus 2가 되므로 보통 SO 하나에 살아 있는 문서는 1건이다; 예외로 `SO-3K0-02210-002-013-01169`의 -00과 -01이 둘 다 Approved다(07-21 따로 생성, amended_from 없음) — 이름 끝 "-NN"을 뗀 기준으로 가장 높은 리비전만 쓴다 [source: session-project | as-of: 2026-12-08]
@@ -330,3 +423,14 @@ metadata:
 - 5507719a: 제품 행이 없으면 제출을 막는다(FB-00351) — Design Request 대신 빈 SO를 만들어 제출하면 수정도 불러오기도 안 되는 문서가 남았다 [source: repo-git-log-part2 | as-of: 2026-11-25]
 - 35e0eeb9: 승인 시 Project 납품 제품에 Product Name을 추가한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - 1de9404d: CSO Connections 탭에 SO Scan 표시 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- eb3e184c: 제출할 때(before_submit 검사 뒤) 품목 행을 출력물 Zone 순서로 한 번 정렬(`reorder_items_hierarchically(by_zone=True)`) — 인쇄 ITEMS는 Product Type 알파벳 → zone_summary 순으로 Zone을 찍는데 표 끝에 추가한 행의 idx(=인쇄 No.·PBM Manufacturing Items 번호)가 어긋났다(PBM이 있는 SO 104개 중 19개); 하위 행은 부모와 함께, 같은 Zone 안 순서·행 name은 그대로, 이미 제출된 SO는 바꾸지 않음 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- 3a4f7c86: 복제 창 Target Project 기본값 = 원본 프로젝트, 같은 프로젝트 안 복제면 Door Hardware Spec을 복사하지 않고 재사용(복사하면 hw_spec_code가 겹쳐 저장이 막혔다) (FB-00359, FB-00360); frappe.log_error를 키워드 인자로(한 줄 메시지가 140자 제목에 들어가 'Value too big') [source: repo-git-log-part2 | as-of: 2026-12-11]
+- 5f42b69f: 복제한 SO의 Revision No는 00부터(revision_no no_copy + 기본값 00); Amend는 Frappe가 no_copy도 복사하고 before_naming이 원본+1로 올린다(FB-00361) [source: repo-git-log-part2 | as-of: 2026-12-11]
+
+## 사용 통계와 AI 주문 입력안 (EXCOM 덱, 2026-11)
+- eClestra 운영 DB(2026-09-29까지 30·90일) 기준 전체 편집의 51%가 Sales Order이고, 주문당 평균 40라인을 고객 PDF에서 손으로 입력한다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 신·구 시스템을 합친 과거 주문 21,000건이 이미 한곳에서 검색 가능하다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- AI 파일럿의 첫 과제는 고객 PDF → 주문 라인 초안이며 목표 추출 정확도는 90%다([[ai-adoption]]). [source: artifact-ai-excom | as-of: 2026-11-17]
+- PDF와 실제 입력 라인이 있는 과거 주문 105건으로 사용자에게 보이기 전에 추출 정확도를 잴 계획이다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 주문 입력 수작업은 월 약 23시간으로 계산됐다(ChatGPT 먼저 시나리오의 1년 지연 비용 ₩11.0M 근거). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 2026-11-16 덱은 Sales Order가 이미 eClestra에 있어 표준화된 데이터로 무엇이 가능한지 보여주는 예라고 했다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]

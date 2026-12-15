@@ -74,3 +74,7 @@ metadata:
 - bb49f1f0/ccd9baf2: 스캔건이 기본이 되면서 스캔 화면을 아래쪽 패널로 내리고 카메라는 min(56vw, 360px), 카메라는 기본 꺼짐('打开相机' 버튼, 마지막 선택은 기기 localStorage), 카메라 실패가 스캔창을 닫지 않음(Freddy 2026-11-26) [source: repo-git-log-part2 | as-of: 2026-11-26]
 - ccd9baf2 교훈: zh.csv 번역에서 쉼표가 든 원문은 따옴표로 묶어야 한다 — 안 묶으면 CSV가 중간에서 끊겨 번역이 조용히 안 먹는다 [source: repo-git-log-part2 | as-of: 2026-11-26]
 - 29554354: /pack 작업자 화면 한국어 번역 — ko.csv에 78개 추가(UI_STRINGS + 버튼, zh 완본과 같은 범위) [source: repo-git-log-part2 | as-of: 2026-11-27]
+- 37426b83: /pack 스캔창이 팔레트 QR(/pallet URL)을 알아보고 그 팔레트 적재 모드로 바꾼다 — 지금까진 폰 카메라 앱으로 열어야만 팔레트 화면에 들어갔다(Alvin 12-10 "only allow the camera"); 패키지 목록에 Scan pallet 버튼, 다른 포장명세서의 팔레트 QR은 거부 [source: repo-git-log-part2 | as-of: 2026-12-10]
+- 18da0b80→4a4fea2e: 중국어 입력기가 스캔건 글자를 한자로 바꿔 QR이 안 읽히던 문제 — 스캔 칸 읽기 전용(keydown으로 직접 채움)을 시도했으나 Taicang 태블릿은 입력기가 키를 브라우저보다 먼저 가져가 막지 못해 되돌렸고, ASCII가 아닌 스캔은 처리하지 않고 영문 입력기로 바꾸라는 안내를 띄운다 [source: repo-git-log-part2 | as-of: 2026-12-10]
+- 556ee75e: 박스·팔레트 QR로 들어온 받는 쪽(CHKK 등)은 보기 전용 — 쓰기 API가 ignore_permissions로 저장해 로그인한 누구나 남의 박스 수량·적재를 고칠 수 있었다; `package_api._check_write`가 그 Packing QR을 고칠 권한(Company 권한 포함)을 요구하고 /pack은 권한이 없으면 버튼을 숨긴다; 일본어 화면 문구 17개(ja.csv) [source: repo-git-log-part2 | as-of: 2026-12-10]
+- 52bb4d08: 팔레트 화면에서 박스 줄을 누르면 그 박스 내용을 연다(받는 쪽이 팔레트 QR 하나로 내려가 볼 수 있게) [source: repo-git-log-part2 | as-of: 2026-12-10]

@@ -69,3 +69,14 @@ metadata:
 - 2011–2026 전수 분석에서는 도어 태그 유무가 '발송' 파일 여부와 상관없었다(발송본·그 외 모두 27%). Netflix의 "도어 태그는 최종 발송본에만" 규칙은 다른 프로젝트에는 일반화되지 않는다. [source: session-drawings-management | as-of: 2026-12-14]
 - PC 거리 1,085/1,385mm는 2026 M+ 도면(최빈 1070/1370)의 계열이고, 2021–25 M+는 도어 폭 ±30(970/1270, 1030/1330), M1 시대는 1185/1210/1085/1010이었다. [source: session-drawings-management | as-of: 2026-12-14]
 - `-CLESTRA SCOPE` 레이어는 2025년 4파일, 2026년 54파일에만 있어, SCOPE 길이 = LM 규칙은 2025–26 도면에만 적용된다. [source: session-drawings-management | as-of: 2026-12-14]
+
+## hooks.py 연결 (2026-12-14 main 5e52238b 기준)
+- [[doctype-clestra-sales-order]] `on_update`의 첫 훅 `drawing_converter.pipeline.run`이 첨부된 DWG/DXF 도면을 인쇄용 PNG로 자동 변환(캐싱)하고, 무거우면 자동으로 enqueue한다 [source: repo-hooks | as-of: 2026-12-14]
+- `jinja.methods`의 `drawing_annotation.render_annotated_drawing`은 주석 도면(도면 이미지 + 하드웨어 텍스트 오버레이) HTML을 PBM Door 섹션 인쇄에 넣는다 [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_js`로 [[doctype-project-billing-master]](override 편집)와 Clestra Sales Order(미리보기)에 공용 다이얼로그 `drawing_annotation_forms_v7.js`가 붙는다 [source: repo-hooks | as-of: 2026-12-14]
+- patches.txt의 주석 도면 패치: `add_drawing_annotation_fields`, `remove_annotation_placer_page`, `rename_annotation_source_sales_order` [source: repo-hooks | as-of: 2026-12-14]
+
+## AI 도입 계획의 CAD 자동화 (EXCOM 덱, 2026-11)
+- AI 도입 계획은 CAD 반복 작업 자동화를 H2 2027 시작 목표로 두고, 설계자 동의를 받아 반복 단계를 먼저 확인한 뒤 시작한다고 했다([[ai-adoption]]). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 예로 든 CadCraft(v0.9)는 AI가 형상을 제안하고 설계자가 수락하는 초기 도구이며 AutoCAD 작업 흐름 밖에서 돈다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 2026-11-17 덱은 설계자 PC(이미 RTX 5060 그래픽카드 보유)에서 반복 CAD 단계를 자동 기록해 자동화 도구로 바꾸자고 했고, 이 분석에는 설계자 동의와 사전 고지가 필요하다고 적었다. [source: artifact-ai-excom | as-of: 2026-11-17]

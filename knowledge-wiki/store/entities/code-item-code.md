@@ -24,6 +24,9 @@ metadata:
 - 2026-08-13부터 `item_code == name == {abbr}-{code}`(예: KR-OPT-084)로 통일했다; [[doctype-item]] 14,074건 전량에 적용 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 get_item_value는 순수 code가 오면 회사 약어를 붙인 `{abbr}-{code}` name으로 폴백 조회한다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 품목 코드 예: KR-OPT-084(한국 옵션), OPT-038·OPT-047·OPT-064(옵션 코드), Keeper-/Hinge- 프리픽스 하드웨어 코드(예: …-WC, …-WC-C) [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-27 `2867e26a` OPT/PS/SC 순번 자동 채번 도입: 토큰만 입력하면 {회사약어}-{토큰}-{다음번호}(당시 다음 번호 KR-OPT-127, KR-PS-329, KR-SC-251); 토큰별 item_type은 OPT=Option, PS=Price Study, SC=Sub Contract, item_group은 Sub Assemblies; 시드 패치 seed_item_code_series·seed_opt_item_series [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-02 `466a0343` 끝번호 삭제 시 카운터 되돌리기 규칙 도입(중간 빈 번호는 재사용 안 함, 패치 resync_item_code_series) — 이전엔 tabSeries가 단조 증가만 해 KR-PS-331을 지워도 다음이 332였다(~2026-09-02까지) [source: repo-git-log-part1 | as-of: 2026-09-02]
+- Clestra India 완제품(IN-)은 KR- 완제품의 접두어만 바꾼 것이라 BOM이 같다; 그 대응은 [[doctype-item-bom-alias]]로 관리한다(2026-08-27~) [source: repo-git-log-part1 | as-of: 2026-08-27]
 
 ## 자동 채번·이름 훅 (hooks.py, 2026-12-14)
 - Item 이름 규칙은 `{abbr}-{item_code}`이고 `item_rename.autoname`이 ERPNext autoname 뒤에 다시 찍는다; item_code나 company가 바뀌면 `rename_on_item_code_change`가 name을 따라 바꾼다 [source: repo-hooks | as-of: 2026-12-14]

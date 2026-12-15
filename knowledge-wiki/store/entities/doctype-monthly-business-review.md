@@ -38,3 +38,7 @@ metadata:
 
 ## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)
 - scheduler_events cron `"0 9 * * *"`(매일 09:00 KST)에 `monthly_business_review.send_reminders`가 등록돼 있다; 주석은 "운영회의 3일 전, 제출 안 한 팀 작성자에게 보고서 작성 메일"이다 [source: repo-hooks | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 5f2ff91f: Operation Meeting(운영회의 보고, 이름 OM-YYYY-MM) 신규 — 만들면 팀별 보고 초안 생성, 대시보드(개요·팀·NCR 탭, 전체 화면), A4 가로 인쇄; Team Monthly Report(숫자 표 Team Report Number는 has_value로 빈 칸 구분, Key Issues + Plans), `meeting_calc`가 소계·달성률·주차 합계·연 누계/평균 등 엑셀 수식을 저장 때 계산, 지난달 보고서 복사, Operation Report Team(10팀), NCR(NCR-YYMM##); 권한 KR Team Leader + System Manager [source: repo-git-log-part2 | as-of: 2026-12-03]
+- a5943113: Operation Meeting을 Monthly Business Review로 DocType·인쇄 서식 이름 변경(번호 OM- 유지), 팀별 작성자 표(Operation Report Team Writer), Team Monthly Report에 디자인·생산 스케줄에서 숫자 채우기, 회의 3일 전 9시 미제출 팀 작성자에게 알림 메일(`send_reminders`), 워크스페이스 Business Review KR [source: repo-git-log-part2 | as-of: 2026-12-07]

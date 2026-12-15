@@ -60,3 +60,18 @@ metadata:
 ## 주요 산출물 (2026-12-08)
 - Sales Order 세션과 프로젝트 사양 검색 규칙을 정해 Clea 세션의 `project_specs` 도구로 반영되게 했다(보드 108, 같은 날 Done) [source: session-project | as-of: 2026-12-08]
 - 사용자 요청으로 BOM Creator 7건(KR-M1-KDV…, KR-M1-KLS…)을 Cancelled에서 Draft로 되돌렸다 [source: session-project | as-of: 2026-12-08]
+## 주요 산출물 (2026-12-09~12-11)
+- 2026-12-09 `utils/project_dashboard.py` 히트맵의 디자인 일정 취소 조건을 "Cancel"에서 실제 값 "Cancelled"로 고쳤다(2곳, 커밋하지 않고 HUP로 반영) [source: session-project | as-of: 2026-12-09]
+- 2026-12-09 Fabrication Schedule 머리 칸을 Project로 옮기는 사용자 결정에 대해 칸 대응안과 새 Project 약 84건 처리안을 내고 보드 110으로 기록했다; Main 세션은 Project 칸과 Project 생성을 이 세션 몫으로 동의했다 [source: session-project | as-of: 2026-12-09]
+- 2026-12-09~12-11 다른 세션들(eClestra Main, PBM, QR, Clea, Photo)의 HUP 사전 통보를 점검해 OK를 냈고, 2026-12-11 Clea HUP에 승인 전 FB-00359 수정이 함께 올라갈 수 있어 HOLD를 요청했으나 이미 HUP가 끝난 뒤였다(직후 승인, commit 3a4f7c86) [source: session-project | as-of: 2026-12-11]
+- 2026-12-11 Photo 세션에 회사와 MPR 글자가 다른 Project 수와 MPR 둘째 자리가 숫자인 Project 7건을 알렸다(Photo가 숫자 MPR은 회사 기준으로 넘기게 반영) [source: session-project | as-of: 2026-12-11]
+
+## 주요 산출물 (2026-12-14~12-15)
+- 2026-12-14 Sales Order에서 재배정된 FB-00362(K.K. job ID 12건 변경 요청)를 조사해 영향 범위를 정리하고, 사용자 결정대로 공장 Project Billing Master job id 협조 후 재요청하도록 안내하고 Resolved 처리했다(보드 121) [source: session-project | as-of: 2026-12-14]
+- 2026-12-14 SUMMARY로 세션 인수인계 내용(규칙·코드 구조·대기 주제)을 정리했다 [source: session-project | as-of: 2026-12-14]
+- 2026-12-14~12-15 PBM(FB-00363), eClestra Main(M365 계정 신청 메일 발신자), Wiki(wiki-kb 비공개) 세션의 HUP를 점검해 OK를 냈다 [source: session-project | as-of: 2026-12-15]
+
+## 자료 시점의 상태 (2026-12-15)
+- 이 자료가 다루는 기간: 2026-11-27 ~ 2026-12-15 [source: session-project | as-of: 2026-12-15]
+- 대기 중인 보드 주제: 10(-X 그룹 6건), 13, 44, 53, 77, 97, 103, 107, 110(181줄 중 13줄 연결), 120(MPR 숫자 Project 7건), 121(FB-00362 재요청 대기) [source: session-project | as-of: 2026-12-14]
+- `utils/project_dashboard.py` Cancelled 수정은 운영 반영됐지만 미커밋이다 [source: session-project | as-of: 2026-12-14]

@@ -47,6 +47,9 @@ metadata:
 - a9c9614d: `guard_job_id_change`(validate) — 제출된 CSO가 달린 Project는 그룹 이동을 막는다(제출된 SO 번호 SO-{mpr}-{job_id}-…는 고객·공장에 이미 나간 값); 정상 경로는 Cancel → Amend; 훅 `propagate_job_id_change`가 Project·DR·CSO rename을 캐스케이드 [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 55721de2: 캐스케이드를 `rekey_project_name()`으로 추출(훅과 백필이 같은 경로) + 패치 `backfill_stale_project_job_id` — 이름의 job 세그먼트 != job_id인 Project를 전부 찾아 처리(이름이 어긋난 Project 3건 백필) [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 01cb96b3: a9c9614d 회귀로 신규 Project를 만들 때마다 "Job ID updated" 창이 뜨던 문제 수정 — on_update 시점엔 `doc.is_new()`가 False이고 `has_value_changed`는 이전 문서가 없으면 True라 가드가 신규 insert를 막지 못했다(2026-09-23 신고) [source: repo-git-log-part2 | as-of: 2026-09-23]
+- 84593e5d: "Delivered Products" 탭 + 다중 선택 5칸을 Custom Field로 추가(Project는 코어 ERPNext 도크타입이라 project.json을 건드리지 않음) — Project References가 쓰는 child 도크타입 재사용, fieldname에 `delivered_` 접두(업스트림 필드 충돌 방지) [source: repo-git-log-part2 | as-of: 2026-11-23]
+- f6714a63: 탭 라벨 지정(사용자 지정 2026-11-23) — 기존 필드 전부(83개)를 담는 탭은 "General", 납품 제품 탭은 "Details"; 맨 앞에 명시적 Tab Break "General"을 두어(insert_after 비움) Frappe 자동 Details 탭이 안 생기게 했다 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- 35e0eeb9: CSO 승인 시 Project 납품 제품(Delivered Products)에 Product Name이 추가된다(Product Type.product_name 대응) [source: repo-git-log-part2 | as-of: 2026-11-23]
 
 ## Reference 구역 상세 (commit d8c2e99a, 2026-12-02)
 - patch `add_project_reference_fields`(patches.txt에서 `add_project_year_search_fields` 다음, Quotation의 `seed_pcs_cost_codes` 앞)가 Details 탭 `delivered_add_feat` 뒤에 필드를 만든다: `reference_section`(Section Break "Reference"), `disclosure`(Select, 선택지는 Project References meta에서 읽음), `industry`(Select), `reference_column`, `reference_link`(Data, URL, length 500), `reference_remark`(Small Text) [source: session-project | as-of: 2026-12-02]

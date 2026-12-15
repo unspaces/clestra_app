@@ -19,3 +19,6 @@ metadata:
 - `provider` 값은 Anthropic 하나다; `model` 선택지에 claude-opus-5-5, claude-fable-5-2, claude-sonnet-5-5, claude-haiku-5-5 등이 있다 [source: repo-doctypes | as-of: 2026-12-14]
 - 도구 호출당 최대 행 수(`max_rows_per_tool`)와 요청당 최대 도구 반복(`max_tool_iterations`)이 필수 설정이고, 월 예산(USD)과 입력·출력·캐시 단가를 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 - 조회 허용 DocType, 제외 필드, 제외 회사를 각각 자식 표로 관리한다; API 키는 Password 필드에 둔다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- bfd22774: `model` 필드 Data → Select(Anthropic 가격표 모델 15개), 모델을 바꾸면 토큰 단가 4칸 자동 입력; 단가표는 5354b444부터 clestra_bot_settings.js에 두어 reload-doctype만으로 반영 [source: repo-git-log-part2 | as-of: 2026-11-20]

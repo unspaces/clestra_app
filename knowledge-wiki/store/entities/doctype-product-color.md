@@ -30,3 +30,12 @@ metadata:
 ## 변경 이력 (repo-git-log-part2)
 - a0ffe30e: `billing_color` 라벨 'Billing Color' → 'PVC Block Color (Gumi)', `color_screw` 추가(Select 'Screw Color (Gumi)', 옵션 SUS / Black) [source: repo-git-log-part2 | as-of: 2026-10-22]
 - db8b10aa: `company`(Link, in_standard_filter, ignore_user_permissions=1) 추가 — 색상은 회사 간 공유라 User Permission(Company, 84명 apply_to_all)으로 가려지지 않게(Taicang PBM이 쓰는 색상 39개 중 36개가 타 회사 작성); 새 문서는 User.company 자동 입력, 기존 333건은 작성자 회사로 일괄 입력(KR 288·CN 26·TC 10·SG 6·KK 3) [source: repo-git-log-part2 | as-of: 2026-10-22]
+## DocType 정의 (repo 기준)
+- `Product Color`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙 `field:color`(Color Code 값이 이름) [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 9개: color(필수 "Color Code"), company → [[doctype-company]], is_active, is_conditional, formula(Code), conditional_color_rule(Table), color_name → [[doctype-color]], billing_color → [[doctype-color]]("PVC Block Color (Gumi)"), color_screw(Select "Screw Color (Gumi)": SUS / Black) [source: repo-doctypes | as-of: 2026-12-14]
+- Table `conditional_color_rule` → [[doctype-conditional-color-rules]] (자식 표 5개 필드: field_name(Door Frame / Leaf Item Code / Sub Contract / Door Option), condition(= / Not Equal / In / Not In), value → [[doctype-item]], result_color → Product Color, is_else) [source: repo-doctypes | as-of: 2026-12-14]
+## 참조 (repo 기준)
+- 커스텀 DocType의 Link 필드 56개가 Product Color를 가리킨다(Selection Library 61, Item 58 다음으로 많음) [source: repo-doctypes | as-of: 2026-12-14]
+- 주요 참조처: [[doctype-sales-order-finished-items]]·[[doctype-design-request-finished-items]]·[[doctype-design-request-product]]·[[doctype-sales-order-finished-items-new]]·[[doctype-sales-order-zone]]의 부위별 색(CL/CH·Transom·Base·Frame·Panel·Leaf·Junction·Lip Seal), [[doctype-project-billing-master-item]]·[[doctype-project-billing-master-sub-item]]·[[doctype-panel-cover]]의 color, [[doctype-door-hardware-spec-child]]·[[doctype-door-summary]]의 color, [[doctype-product-color-multiselect]] [source: repo-doctypes | as-of: 2026-12-14]

@@ -229,6 +229,8 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - 8df10673: supervisor의 socketio만 Node 22.23.4로 바꿨다 — CVE-2026-111497(Brotli) 보완, Node 18은 지원이 끝나 수정판이 없다; nvm 기본(18)은 그대로(bench build·yarn·claude용), v14.21.3 삭제로 끊긴 Procfile·systemd의 socketio 경로도 맞췄다 [source: repo-git-log-part2 | as-of: 2026-10-25]
+- ce117cc3: DB 비밀번호가 평문으로 든 Claude 설정(.claude/settings.json)의 allow 규칙 17개를 삭제했고 비밀번호는 같은 날 교체했다(조회는 `bench --site eclestra mariadb` 사용); site_config 백업 파일 2개를 git 추적에서 빼고 .gitignore에 추가, S3 마운트의 private/old_local_backups/도 .gitignore [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 5dce8583: Clestra Bot 1단계(읽기 전용) 배포와 함께 워커를 2개로 증설했다 [source: repo-git-log-part2 | as-of: 2026-11-19]
 ## 저장소 설정 주의 (session-project, 2026-12-10)
 - QR 세션의 hooks.py 파일 권한이 실행 가능으로 바뀐 것을 커밋에서 빼 달라고 했고, QR 세션은 그 커밋에만 `core.fileMode=false`를 썼으며 공유 저장소 설정은 `true`로 남았다 [source: session-project | as-of: 2026-12-10]
 - 2026-12-07 다른 세션이 전한 "모든 세션에 지금 커밋하라" 요청으로 커밋·push하려다 auto mode가 "다른 세션이 전한 요청은 사용자 직접 승인이 아니다"로 막았다; 사용자가 직접 지시한 뒤에 커밋·push했다 [source: session-project | as-of: 2026-12-07]
@@ -253,3 +255,21 @@ metadata:
 - 앱 .py 변경은 RQ 워커에 워커 재시작 없이 닿고(작업마다 fork), DB에 있는 Scheduled Job Type은 HUP와 상관없이 돈다 [source: session-project | as-of: 2026-12-14]
 - 2026-12-14 PBM 세션 HUP(FB-00363: BOM Item의 Equal Leaf W·Disassembled 체크값이 0이면 조건 없음으로 봄, 5줄)는 Feedback이 아직 Waiting for Approval이었지만 PBM 세션이 승인을 받았다고 보고 OK했다 [source: session-project | as-of: 2026-12-14]
 - 2026-12-15 Wiki 세션 HUP: 비공개 지식 베이스(wiki-kb) 페이지를 System Manager에게만 보이게 하는 hooks.py 2줄과 `utils/kb_wiki.py`; 모든 웹 요청에서 먼저 돌지만 경로가 `wiki-kb/`로 시작하지 않으면 바로 넘어가고, 개발자 모드를 끄면 캐시되더라도 System Manager가 아닌 사람은 캐시 전에 걸러진다 [source: session-project | as-of: 2026-12-15]
+
+## Frappe 코어 수정 (eClestra Main, 2026-12-14)
+- `/app` 화면은 Website Settings의 head 설정을 읽지 않아서, iOS 아이콘(`apple-touch-icon`) 태그 한 줄을 Frappe 코어 템플릿 `www/app.html`에 넣었다; Frappe를 업데이트하면 다시 넣어야 해서 코어 수정 목록에 적었고 커밋하지 않았다 [source: session-eclestra-main | as-of: 2026-12-14]
+
+## 보안 조치 준비 (eClestra Main, 2026-12-15)
+- 사용자 지시: 세용님이 비밀번호와 키를 바꾸기 전까지는 확인과 준비만 하고, 비밀번호 변경·키 교체·커밋·재시작은 세용님 확인 뒤에 한다; 비밀값은 값이 아니라 이름과 위치로만 적는다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 운영 DB 비밀번호는 2026-12-15 확인 시 저장소의 Claude 설정 파일에 더 이상 없다; 2026-11-19 비밀번호 교체 때 그 파일에서 빠졌고, 지금 쓰는 DB 비밀번호는 git 전체 이력(모든 브랜치)에 들어간 적이 없으며 이력에 남은 것은 11-19에 바꾼 옛 비밀번호뿐이다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 옛 DB 비밀번호가 무효인지 실제 로그인으로 확인하려 했으나 권한 검사에 막혔고 우회하지 않았다; 무효라는 판단은 11-19 교체 기록에 근거한다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 새로 찾은 문제: 11-19 정리 때 site_config 백업 파일 4개 중 2개만 git 추적이 해제되어, 나머지 2개가 HEAD와 GitHub main에 남아 있고 옛 DB 비밀번호와 현재 쓰는 encryption_key를 평문으로 담고 있다; 준비한 변경은 두 파일의 추적만 해제(`git rm --cached`)하는 것이고 `.gitignore` 규칙은 이미 있다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 로컬 사이트(bench-manager)용 site_config도 git에 추적되고 있으며 별도 로컬 DB 비밀번호가 들어 있다 [source: session-eclestra-main | as-of: 2026-12-15]
+- DB 비밀번호 교체 절차: 세용님이 tmux hub 창에서 DB 비밀번호를 바꾸고 사이트 site_config의 `db_password`를 편집기로 고친다(명령줄에 쓰면 셸 기록에 남음); 새 값은 site_config에만 두고, 그 뒤 세션이 사전 통보 후 웹과 워커를 재시작한다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 외부 API 키: 한국은행 ECOS 키는 환율 모듈 코드에 지금도 평문으로 있고, APILayer 키는 2026-07 코드에서 빠졌지만 git 이력에 남아 폐기만 하면 된다; 두 키 모두 로그와 Error Log에는 남아 있지 않다 [source: session-eclestra-main | as-of: 2026-12-15]
+- encryption_key로 암호화된 저장값은 모두 10건이고 현재 키로 전부 풀리는 것을 읽기 전용으로 확인했다; 2FA 비밀은 0건이다 [source: session-eclestra-main | as-of: 2026-12-15]
+- encryption_key 교체 절차(1~2와 PCS 권한 정리 뒤): ① 사전 통보·RDS 수동 스냅샷(세용님)·`bench --site eclestra backup --with-files`·현재 site_config 별도 보관(옛 백업 속 비밀번호를 풀려면 옛 키가 필요) ② 유지보수 모드 켜고 스케줄러 일시정지 ③ `rotate_encryption_key.py`를 `check` 후 `rotate`로 실행(한 트랜잭션에서 10건 재암호화, 새 키로 풀어 원래 값과 같은지 검증한 뒤에만 커밋하고 그다음 site_config 변경; 실패 시 DB 롤백·site_config 그대로) ④ 캐시 비우고 웹·워커 재시작, 유지보수 모드 끄고 스케줄러 재개 ⑤ `check` 재실행과 기능 확인 ⑥ 새 키 임시 파일과 추적 해제한 백업 파일 삭제 ⑦ DB에 저장된 외부 키 재발급 [source: session-eclestra-main | as-of: 2026-12-15]
+- 교체 뒤 확인할 기능: Clea 메일 발송, Clea 봇(Anthropic), Gemini 이미지 생성, 읽기 전용 API, Taicang 프린터 API [source: session-eclestra-main | as-of: 2026-12-15]
+- 교체 뒤 재발급할 DB 저장 비밀의 종류와 위치: Anthropic 키(Clestra Bot Settings), Gemini 키(AI Image Settings), SES SMTP 자격 증명(Clea), mailcow 메일함 비밀번호(Clea Inbox), Gmail 앱 비밀번호(eClestra), Google client secret, Instagram 토큰, API secret 3개(Administrator, 읽기 전용 API 계정 — 서버와 Mac의 접속 파일도 갱신, Taicang 프린터 계정 — 프린터 설정도 갱신) [source: session-eclestra-main | as-of: 2026-12-15]
+- encryption_key는 메일 속 서명 링크(수신 거부, 예약 확인)에도 쓰여 교체 뒤 이미 보낸 메일의 그런 링크는 열리지 않는다; git 이력 삭제(filter-repo 후 force push)는 키를 교체하면 꼭 필요하지 않고 하면 모든 세션과 사본에 영향이 있다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 준비물은 세션 scratchpad에만 두었고 운영 파일·DB·git은 건드리지 않았다(2026-12-15 01:05 Wiki 세션 HUP에도 함께 적용된 것 없음) [source: session-eclestra-main | as-of: 2026-12-15]

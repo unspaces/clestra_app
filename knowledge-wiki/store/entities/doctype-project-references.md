@@ -39,3 +39,18 @@ metadata:
 
 ## Find Project 후보 표시 (session-photo-part1)
 - 커밋 e813390d부터 `project_candidates`가 `contract_no`·`project_year`를 돌려주고, Find Project 후보 이름은 `project_name · job_id · contract_no · project_year · company`로 보인다 [source: session-photo-part1 | as-of: 2026-11-28]
+## DocType 정의 (repo 기준)
+- `Project References`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙 `field:proj_name`, title_field `proj_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Administrator, Projects Manager, Projects User, Sales Manager, Sales Master Manager, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 23개; 필수(*): `proj_name` [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-project]]: `project`; Link → [[doctype-company]]: `company`; `no_project`("No Matching Project") 체크 [source: repo-doctypes | as-of: 2026-12-14]
+- `disclosure` 값: Visible / Hidden; `division` 값: KR / CN / JP / HK / SG / EU; `industry` 값: Aerospace & Defense / Agriculture / Automotive / Apparel / Chemicals / Construction / Consulting / Education / Energy / Finance / Food & Be…(잘림) [source: repo-doctypes | as-of: 2026-12-14]
+- Table MultiSelect 태그: `door` → [[doctype-door-combi-multiselect]], `color` → [[doctype-color-multiselect]], `panel_type` → [[doctype-panel-type-multiselect]], `add_feat` → [[doctype-additional-features-multiselect]], `product_type` → [[doctype-product-type-multiselect]](Link 대상은 Product Name) [source: repo-doctypes | as-of: 2026-12-14]
+- 필터 사본 필드: product_type_filter, door_filter, panel_type_filter, color_filter, additional_features_filter; 기타 year, remark, link("SharePoint Link"), open_link(Button), photo_count("Photos"), nas_path("NAS Folder") [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 참조: [[doctype-project-photo]](`album`, 필수), [[doctype-marketing-post]](`album`) [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- d0720e8a: Project References에 project·photo_count·nas_path 필드, Sales 역할 read, "Photos" 버튼 추가 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- e9a282c5: One Clestra SO(project_name·expected_onsite 연도·job_id)로 Project 후보를 찾아 이름 완전 일치·연도 ±1·같은 회사·Project 1건인 것만 자동 연결(첫 실행 14건, 매일 동기화 때 새 앨범도), 나머지는 폼 "Find Project" 후보 선택; Project Connections에 Photos 그룹 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- bf623354/5f796e04: 앨범 저장 시와 매일 NAS 동기화 때 연결된 Project의 Delivered Products(같은 child 도크타입 5종) 행을 앨범에 합집합으로 더한다(사람이 넣은 값은 지우지 않음) → 사진 필터에 반영 [source: repo-git-log-part2 | as-of: 2026-11-23]

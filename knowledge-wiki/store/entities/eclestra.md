@@ -21,6 +21,10 @@ metadata:
 - 740e51f0: v2가 칸 안 버튼(SO Add Sub Item ⊕, PBM 펼치기, Packing QR Pallet QR)까지 체크박스 토글로 바꾼 회귀(SO-1W0-11298-000-002-21074-00 "서브 아이템 추가 불가")를 빈 곳 탭만 가로채게 고쳤다; 에셋 max-age가 1년이라 파일명을 v3로 바꾼다 [source: repo-git-log-part2 | as-of: 2026-11-06]
 - 운영 관례: 정적 JS 에셋은 max-age 1년 캐시라 바꿀 때 파일명 버전(_v2, _v3)을 올린다(브레드크럼·그리드 터치 스크립트 사례) [source: repo-git-log-part2 | as-of: 2026-11-06]
 - ddb2d102: 사용자 회사 country 기준 한/영 문구 분기 `clestra.t(en, ko)`(public/js/clestra_kr_text_v1.js)가 도입됐다 [source: repo-git-log-part2 | as-of: 2026-11-05]
+- eb6945e1/f00aebec: Home·eClestra Wiki 워크스페이스에 [[doctype-feedback]] 바로가기(Home은 SO Update Notice 아래 한 줄 col 12) — DB 저장 후 export_workspace로 fixture를 갱신(after_migrate 재적용 때 사라지지 않게)하고, developer_mode가 다시 쓴 erpnext home.json은 되돌렸다: Home의 정본은 fixture [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 61cbf488: [[raven]] 채팅 앱(v2.8.11)을 설치했다 — apps.txt 등록, apps/raven은 별도 clone이라 gitignore [source: repo-git-log-part2 | as-of: 2026-11-23]
+- 21e9ded9: 화상회의 진입점 /meet — [[jitsi-meet]] 시범 서버용 JWT 발급 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- 507b0474: [[doctype-m365-account-request]] doctype과 IT Admin 워크스페이스·IT Admin 역할 추가(System Manager도 접근) [source: repo-git-log-part2 | as-of: 2026-11-19]
 
 ## 권한 설계·API 접근
 - 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
@@ -67,4 +71,9 @@ metadata:
 - Website Settings 값(2026-12-09): app_logo `/files/eClestra_logo_A_FreshMint.svg`, favicon `..._192px.png`, banner_image `/files/eClestra_lockup_1_horizontal.svg`, splash_image `..._150px.png`; desk 로고는 Website Settings.app_logo가 Navbar Settings보다 우선한다 [source: session-eclestra-main | as-of: 2026-12-09]
 - 2026-12-09 즐겨찾기 아이콘이 안 바뀐다는 지적에, 브라우저가 따로 찾는 `/favicon.ico`와 `/apple-touch-icon.png`가 404였던 것을 확인하고 Website Settings route_redirects 2개(`favicon\.ico`, `apple-touch-icon(-precomposed)?(-\d+x\d+)?\.png` → 192px PNG, 302)를 Clea 이름으로 추가했다 [source: session-eclestra-main | as-of: 2026-12-09]
 - Website Settings.favicon은 desk app.html과 base.html 모두에 쓰이고, route_redirects는 정규식이며 `website_redirects` 캐시에 저장된다 [source: session-eclestra-main | as-of: 2026-12-14]
-- iPhone Safari는 호스트별로 사이트 아이콘을 캐시해 새로 즐겨찾기를 추가해도 옛 아이콘이 보일 수 있다(2026-12-09 사용자 보고, 보드 112번); 다음 대안인 apple-touch-icon link 추가는 코어 app.html 수정이 필요해 하지 않았다 [source: session-eclestra-main | as-of: 2026-12-14]
+- iPhone Safari는 호스트별로 사이트 아이콘을 캐시해 새로 즐겨찾기를 추가해도 옛 아이콘이 보일 수 있다(2026-12-09 사용자 보고, 보드 112번); 다음 대안인 apple-touch-icon link 추가는 코어 app.html 수정이 필요해 하지 않았다(~2026-12-14 06:21까지) [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 Safari 즐겨찾기에 ERPNext 기본 아이콘(`erpnext-favicon.svg`)이 나온다는 보고의 원인: 예전에 eClestra가 ERPNext 아이콘을 내보냈고 iOS가 이를 사이트별로 오래 캐시하며, 페이지에 iOS 전용 `apple-touch-icon` 태그가 없어 Safari가 새 아이콘을 받으러 가지 않았다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 iOS용 아이콘 `/files/eClestra_apple_touch_180.png`(흰 바탕에 민트 막대, 180px; 투명 배경 로고는 iOS에서 검은 바탕으로 보이기 때문)를 Clea 이름으로 등록하고, Website Settings에 `apple-touch-icon` 태그를 넣었으며 직접 요청 경로의 넘겨주기도 이 파일로 바꿨다(재시작 없이 적용) [source: session-eclestra-main | as-of: 2026-12-14]
+- `/app` 화면은 Website Settings 설정을 읽지 않아 Frappe 코어 템플릿 `www/app.html`에 아이콘 태그 한 줄을 넣었다(코어 수정 목록에 기록, 미커밋); 로그인 페이지와 `/app/home` 모두 새 태그를 내보내는 것을 확인했다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 아이폰 사용자 조치 안내: 즐겨찾기를 지우고 다시 추가, 그래도 안 되면 Safari 설정의 웹 사이트 데이터에서 eclestra.com 삭제(다시 로그인 필요); 즐겨찾기 이름이 "Home"으로 나오는 것은 페이지 제목 때문이라 추가할 때 "eClestra"로 바꾼다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 보드 112(FreshMint 로고 교체)는 2026-12-14 일일 점검에서 Done이 됐다(남은 옛 아이콘은 아이폰 Safari 캐시 문제라 서버 쪽 할 일 없음) [source: session-eclestra-main | as-of: 2026-12-14]

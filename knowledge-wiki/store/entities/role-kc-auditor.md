@@ -20,6 +20,11 @@ metadata:
 - 권한 반영에는 웹 재적재 없이 캐시 비우기만 했다; 완료 후 eClestra Main에 초대 메일 진행 가능을 알렸다. [source: session-account | as-of: 2026-12-03]
 - [[clea]] 계정은 업무 역할 전부를 갖지만 KC Auditor는 제외된다. [source: session-account | as-of: 2026-12-03]
 
+## 위키 접근과 권한 확인 (Wiki 세션)
+- 세용님 지시("KC Auditor 에게 회계관리 문서, 보고서 권한도 같이 주세요")를 Wiki 세션은 읽기 전용으로 해석해 [[session-account]]에 넘겼으나, 세용님이 Account 세션에서 직접 "읽기 + 수정"을 골랐다. [source: session-wiki | as-of: 2026-12-03]
+- Wiki 세션 확인 결과(감사인 계정으로 로그인하지 않고 서버에서 그 계정 권한만 조회): 23종 조회·수정·인쇄·내보내기, 3종(KR Voucher Closing, KR Fiscal Period, KR Accounting Settings) 조회만, 생성·삭제·승인 불가, 보고서 19/19 열림(합계잔액시산표 19행), 전표 목록 13건, 회계관리 메뉴 보임, 회사 Clestra Korea 자동 입력. [source: session-wiki | as-of: 2026-12-03]
+- 위키는 Guest만 막으므로 KC Auditor도 게시된 wiki-kr 페이지를 볼 수 있다; `wiki-kr/accounting-kr` 개요 쪽에 "감사인(KC Auditor) 계정으로 할 수 있는 것" 절이 있다. 실제 감사인 계정으로는 로그인하지 않는 것이 Wiki 세션 규칙이다. [source: session-wiki | as-of: 2026-12-03]
+
 ## One Clestra 계열 문서 (One Clestra 세션)
 - KC Auditor의 읽기·인쇄·보고서 대상 297개 doctype에는 One Clestra SO, One Clestra Signature, [[doctype-so-scan]]이 포함된다. [source: session-one-clestra | as-of: 2026-12-03]
 - 감사인 2명은 회사가 Clestra Korea이지만 Korea Company User Permission이 없어 SO Scan이 0건 보인다; Korea UP를 더하면 모든 SO Scan이 보이게 되며 이는 사용자 결정 대기다. [source: session-one-clestra | as-of: 2026-12-03]

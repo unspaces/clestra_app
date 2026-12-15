@@ -63,3 +63,5 @@ metadata:
 - 407a8d12: 팔레트 QR을 찍고 Package QR들을 연속 스캔해 적재하는 화면(s-pallet) 추가(Freddy 요청 흐름) — Package QR의 `.../pkg?t=토큰`에서 토큰만 뽑아 load_onto_pallet 호출; 기존엔 박스를 하나씩 열어 팔레트 번호를 손으로 입력했다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 2026-11-10 현장 편의 개선: 스캔 화면 수동 입력칸 자동 포커스(소프트 키보드), 새 包件 이름 기본값 = 마지막 박스 이름(대량 자재를 같은 이름으로 여러 박스), 수량창을 닫으면 포커스를 수동 입력칸으로 되돌림(블루투스 HID 스캐너 연속 스캔), 인쇄 전 Package 삭제 [source: repo-git-log-part2 | as-of: 2026-11-10]
 - e83e360c: 같은 바코드가 길이·색이 다른 여러 라인에 걸리면 수량창에 선택 드롭다운(길이 · 색 · 구역 — 잔량) [source: repo-git-log-part2 | as-of: 2026-11-11]
+- 2026-11-25 Freddy 현장 의견 반영: 같은 바코드 규격 선택 목록을 인쇄 순서(parent, idx)로 고정하고 지난 선택을 기억(resolve_scan get_all에 order_by가 없어 modified desc로 뒤집혀 있었다), 박스 화면에도 '새 包件' 버튼, Close/Reopen 폐지 [source: repo-git-log-part2 | as-of: 2026-11-25]
+- 561ab999: Close/Reopen 핸들러를 걷을 때 함께 지워진 박스 복제 핸들러를 복구하고 버튼↔핸들러 짝 검사 테스트(test_pack_buttons.py)를 추가 [source: repo-git-log-part2 | as-of: 2026-11-25]

@@ -15,6 +15,8 @@ metadata:
 - Taicang 라벨 프린터는 중국어 글꼴을 지원한다(2026-10 기준). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - eClestra에 "Taicang Factory" Label Printer(Agent 방식)가 등록돼 있고, 팔레트 라벨은 Packing QR의 company가 Taicang Factory이면 이 프린터로 나간다([[doctype-label-printer]]). [source: session-qr | as-of: 2026-12-10]
 - 테스트 인쇄는 실제 Taicang 프린터로 출력되므로 개발 세션은 보내지 않는다. [source: session-qr | as-of: 2026-12-10]
+- 2026-08 Taicang 라벨 프린터 설치용으로 Zebra ZT231(300dpi) + Android 태블릿 구성의 런북과 방문 체크리스트가 만들어졌다. 주력은 현장 LAN의 로컬 인쇄 에이전트, 보조는 Web Bluetooth이며 Tailscale 없이 바깥으로 나가는 HTTPS만 쓴다([[label-print-agent]]). [source: repo-docs | as-of: 2026-08-09]
+- 중국 본토에서는 claude.ai에 직접 접속할 수 없어 방문 전에 파일·키를 확보하고, 현장 백업은 폰 Tailscale로 AWS의 Claude Code에 접속하는 방식으로 잡았다. [source: repo-docs | as-of: 2026-08-09]
 
 ## 포장 현장(2026-12)
 - Taicang은 eClestra에서 회사(Company) "Taicang Factory"로 등록돼 있고, 현장 포장 사용자들의 User.company가 Taicang Factory다. [source: session-qr | as-of: 2026-12-10]

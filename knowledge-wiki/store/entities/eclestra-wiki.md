@@ -73,6 +73,23 @@ metadata:
 - 스크린샷은 표본 데이터로 찍고 각 쪽에 표본(가상 데이터)이라고 적었으며(세용님 지시 "가상 데이터라고 표시를 넣어주세요"), 개요 쪽에 "감사인(KC Auditor) 계정으로 할 수 있는 것" 절을 "읽기 + 수정" 기준으로 넣었다. [source: session-account | as-of: 2026-12-03]
 - [[session-account]]는 메뉴·전표 상태·마감 규칙·보고서 조건이 바뀌면 Wiki 세션에 알려 위키를 맞추게 한다. [source: session-account | as-of: 2026-12-03]
 - 2026-12-15 Wiki 세션이 hooks.py에 page_renderer 한 줄과 새 파일 `utils/kb_wiki.py`를 더해 비공개 지식 베이스(wiki-kb)를 System Manager에게만 보이게 했다(세용님 요청). [source: session-account | as-of: 2026-12-15]
+## Wiki 세션 작업 기록 (session-wiki, 2026-11-30~12-03)
+- Formula Library 페이지 그림은 KR 페이지가 `wiki-fl-*-kr.png`, EN/CN/JP가 `wiki-fl-*-en.png`를 쓰고, 2차 수식 폼 그림은 두 언어 화면이 같아 `wiki-fl-derived.png` 하나를 공용한다; 페이지는 selection-library 페이지를 복사해 만들고 사이드바 Others/기타/其他/その他 그룹에 넣었다. 보드 주제 61은 2026-11-30 Done. [source: session-wiki | as-of: 2026-11-30]
+- 운영 데이터 보호 촬영 원칙: 스크린샷을 찍는 동안 브라우저에서 저장·갱신 요청(폼 저장, 2차 수식 갱신, 변수 등록, Change/Approve 등)을 막고 실제 문서에서 Save/Yes/Change를 누르지 않는다; Project·회계관리·월간보고·SO 촬영 모두 실제로 나간 쓰기 요청은 0건이었다. [source: session-wiki | as-of: 2026-12-03]
+- Formula Library 폼은 로그인 사용자의 User.company(Clestra Korea면 한국어)로 화면 언어를 정하고 빌더 연산자 그룹 이름도 서버 `get_variable_catalog`가 같은 기준으로 주므로, 영어 화면은 두 응답을 영어용으로 바꿔 찍었다. [source: session-wiki | as-of: 2026-11-30]
+- 블루그레이 테마 시험판 기간(2026-11-30, Administrator 등 일부 계정만)에는 Administrator로 찍으면 시험판이 나와 데스크 스크린샷을 보류했다; 전체 적용 뒤 기준은 "기존 스크린샷은 옛 색 그대로, 새로 찍거나 고치는 페이지부터 새 화면, 일괄 재촬영은 [[seyong]] 지시가 있을 때만"이다. [source: session-wiki | as-of: 2026-11-30]
+- project 페이지 Contract No 절 그림(`/files/wiki-project-contract-button.png`, `-dialog.png`)은 실제 Project `PROJ-3K0-02076-003-001`에서 창만 열고 Change는 누르지 않고 찍었다; 위키는 운영 배포 상태 기준이라 코드 커밋 전에 문구가 바뀌면 다시 맞춰야 했다(보드 88 Done). [source: session-wiki | as-of: 2026-12-02]
+- 2026-12-03 MPR 소절("Project ID updated" 창 안내)은 Project 세션 재시작 완료 통보 전에 공개됐다(코드 문구만 확인). [source: session-wiki | as-of: 2026-12-03]
+- 회계관리 7쪽은 사이드바 "회계관리" 묶음에 들어가고 각 쪽 위에 7쪽 전체 링크가 있다; 그림 34장(`/files/wiki-akr-*.png`) 중 자료가 보이는 32장 오른쪽 아래에 빨간 "가상 데이터 (실제 회계 자료 아님)" 표시를 넣었고(메뉴 화면 2장 제외), 맨 위 안내는 "화면의 자료는 가상 데이터입니다"다. 표시는 위키 그림에만 있고 eClestra 회계관리 화면 자체에는 없다. [source: session-wiki | as-of: 2026-12-03]
+- 회계관리 위키는 한국어만 만들었다(화면이 한국어 전용이고 모듈이 바뀌는 중이라 EN/CN/JP는 미룸); 감사인 독자에 맞춰 입력 방법보다 "어디서 무엇을 찾는지, 각 문서의 뜻" 중심으로 썼다; 자금계획대비실적·예적금대장·고정자산변동현황 설명은 화면 확대 없이 메뉴·코드 설명에 근거했다. 보드 89 Done. [source: session-wiki | as-of: 2026-12-03]
+- `Wiki Page.verify_permission`은 Guest만 막으므로 로그인한 사용자는 누구나(KC Auditor 포함) 게시된 위키를 볼 수 있다; 그래서 민감한 화면(운영회의 숫자·이슈 등)은 예시 값으로 바꿔 찍는다. [source: session-wiki | as-of: 2026-12-03]
+- 2026-12-03 `wiki-kr/team-monthly-report`(팀 월간보고 작성 방법, 독자 서울·구미 팀장이라 한국어만)를 새 사이드바 묶음 "운영회의"에 발행했다: 보고서 여는 법, 숫자 표(엑셀 붙여넣기·키보드 이동·줄 추가/삭제), Key Issues / Plans, 회의 화면 작성 현황·노란 표시, 작성자와 알림 메일, FAQ 4개; 그림 5장은 숫자·고객·이슈를 예시 값으로 바꾸고 빨간 "예시 값 (실제 자료 아님)" 표시를 넣었다(보드 93 Done). [source: session-wiki | as-of: 2026-12-03]
+- 같은 날 "영업팀: Dealer 물량 자동 채우기" 절을 더했고(그림 없음), Operation Meeting → Monthly Business Review 이름 변경 뒤 본문 표기를 바꾸고 그림 5장을 다시 찍었다; 사이드바 묶음 이름은 "운영회의"로 남겼다(변경 여부는 [[doctype-monthly-business-review]] 결정 대기). [source: session-wiki | as-of: 2026-12-03]
+- 2026-12-03부터 Wiki 세션이 만들거나 고치는 위키 페이지·그림은 [[clea]] 이름으로 기록된다(`as_clea()`); 그 전에 만든 페이지의 owner는 Administrator로 남겼다. [source: session-wiki | as-of: 2026-12-03]
+- SO 옵션 자리 위키(`sales-order-creation-3` 3-8, `item`) 검토: Sales Order 세션이 먼저 4개 언어 본문을 고치고 Wiki 세션이 그림·표·주의 문장을 다듬었다(보드 96 Done); 선택 창 그림 "Where does KR-OPT-108 go?"는 Product Section이 Door/Leaf인 품목이 하나도 없어(KR-OPT-108도 빈 값) 화면 응답만 바꿔 띄웠고 SO는 저장하지 않았다; Pair Door로 찍어 선택지가 Door / Leaf 1 / Leaf 2로 보인다. [source: session-wiki | as-of: 2026-12-03]
+- 같은 날 Product Section 새 값 "Door/Leaf/Panel"(a460a77e) 줄을 3-8 표·본문과 item 표에 넣었다: Door 아래에서는 Door/Leaf와 같이 묻고 선택 창에 Panel은 없으며, Panel 아래에 넣으면 묻지 않고 그 Panel의 옵션으로 둔다; 옵션 품목에만 쓴다. 위키에 적힌 선택 창은 옵션 품목에 Door/Leaf(또는 Door/Leaf/Panel)를 지정해야 실제로 뜬다. [source: session-wiki | as-of: 2026-12-03]
+- CJK 문장부호에 붙은 `**…**`가 깨지는 곳(wiki-cn/item, wiki-jp/sales-order-creation-3)은 `<strong>`으로 고쳤다. [source: session-wiki | as-of: 2026-12-03]
+
 ## Project 관련 위키 (session-project)
 - 2026-12-02 wiki-{en,kr,cn,jp}/project에 "Contract No" 절과 스크린샷 2장, project-codification §3·project-registration 표에 안내가 추가됐고, 2026-12-03 "Changing the MPR" 소절이 추가됐다 [source: session-project | as-of: 2026-12-03]
 - 2026-12-15 비공개 지식 베이스 `wiki-kb/` 페이지는 System Manager에게만 보이게 됐다(`utils/kb_wiki.py`) [source: session-project | as-of: 2026-12-15]

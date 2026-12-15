@@ -155,6 +155,7 @@ metadata:
 - e00f7a61: 최상위(indent 0) Price Study·Sub Contract도 Item Code 아래 Color (Glass A+Glass B) 표시; 하위(indent>0) 행은 Add Sub Item이 부모 color·glass를 복사해 둔 값이라 제외(Sub Contract 하위 712행에 부모 유리 값이 남아 있음) [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 8ec41a8a: 하위 Price Study·Sub Contract도 크기가 있으면 Items 섹션에 Height·Width 표시 — 값이 있는 칸만(LM 품목은 폭만, MH는 높이만), 부모에서 복사돼 남은 PH·TRH·CRH는 하위 행에 찍지 않음 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 7e3abd8c: 언더컷 0을 '-' 대신 0으로 인쇄 — `under_cut`은 Int(NOT NULL)라 0과 미입력이 구분되지 않는데 인쇄만 0을 '-'로 바꿔 화면과 달랐다(SO-3K0-02201-002-005-01268-00) [source: repo-git-log-part2 | as-of: 2026-11-10]
+- f3a0ab1c: 표지 Zone 표에 CL/CH·Base(타입, V.H.) 짝을 전부 표시한다(FB-00350) — zone_summary는 타입이 입력된 첫 행 하나만 담아 한 Zone의 나머지 짝이 빠졌다(22063-01: 패널 KLP30/3만 찍히고 도어 C32/18 누락); `get_print_zone_clbase()`가 최상위 행 짝을 모으고 짝마다 rowspan으로 줄을 나눈다 [source: repo-git-log-part2 | as-of: 2026-11-24]
 
 ## 변경 이력: 초기 구축 (2026-03~07, repo-git-log-part1)
 - 2026-03-09 Sales Order·Quotation Pricing·PBM 동시 업데이트 커밋이 있었다(clestra_sales_order.json/py/js) [source: repo-git-log-part1 | as-of: 2026-03-09]
@@ -202,6 +203,15 @@ metadata:
 - 2026-08-14 이전 factory_over_charge_rate는 doctype 기본값 0 그대로라 할증이 항상 0원이었다(61건 전부 0, ~2026-08-14까지); 라이브 53건을 정정했다 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 2026-08-14 OSP(Option/Price Study/Sub Contract) 치수 산정 기준을 dimension_rule에서 `Item.stock_uom`으로 바꿨다: LM → 부모 width 상속, `lm = width/1000 × qty`; M2 → 부모 width·height 상속, `square_m = w×h/1,000,000 × qty`; vp 행이면 `vp_amount = 측정치 × vp`, 아니면 `price_amount = 측정치 × unit_price`; 그 외 stock_uom은 dimension_rule(ALL/HEIGHT/WIDTH) 폴백 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 2026-08-14 Codes Sum 합산 키에 LM/M2 품목의 height/width를 넣었다(MH는 height에 누적하는 구조라 제외): OSP 치수 상속 뒤 같은 코드 옵션이 폭 3250/1000/2100로 갈라졌는데 한 줄로 합쳐져 첫 행 치수만 남던 문제(SO-1W0-21060-000-001-21053-00의 KR-OPT-084) [source: repo-git-log-part1 | as-of: 2026-08-14]
+
+## 환율 사용 규칙 (EXCHANGE_RATE_GUIDE.md, 최종 커밋 2026-08-14)
+- 환율 관련 필드: Factory Currency(공장·원가 통화, 사용자 선택), Local Currency(회사 기본 통화로 자동, 수정 가능), Exchange Rate (as quoted)(`exchange_rate`, Currency Exchange 숫자 그대로, 대조용 읽기 전용), Conversion Factor (Factory → Local)(`exchange_rate_multiplier`, 현지금액 = 공장금액 × 이 값, 읽기 전용), Rate Date (Source)(`exchange_rate_date`, 근거 Currency Exchange 레코드 날짜). [source: repo-docs | as-of: 2026-08-14]
+- 숫자를 둘로 나눈 이유: ECOS가 `외화 → KRW` 방향으로만 적재해 구미(KRW) 주문을 HKD로 청구할 때 마스터엔 `1 HKD = 180.33 KRW`만 있다. 사용자가 대조할 숫자는 180.33이지만 환산은 180.33으로 나눠야(0.005545389 곱하기) 하므로 따로 저장한다. 정방향 쌍(예 CNY→JPY 23.763)은 두 값이 같다. [source: repo-docs | as-of: 2026-08-14]
+- 갱신·확정 시점: ① 통화를 고르면 즉시 조회해 미리보기 ② 초안 저장 때마다 오늘(수정일) 기준 최신 환율로 갱신(통화가 같고 같은 날 이미 채워졌으면 다시 조회하지 않음) ③ 제출 후 결재 대기 동안은 바꾸지 않음 ④ 워크플로가 Approved로 바뀌면 결재 일자 기준으로 확정(최종값). [source: repo-docs | as-of: 2026-08-14]
+- 결정 우선순위: ① 공장=현지 통화면 1 ② 기간·통화쌍에 맞는 활성 [[doctype-exchange-rate-hedge]]가 있으면 그 고정 환율(시장 요율 무시) ③ [[doctype-currency-exchange]] 시장 요율 — 정방향(from=Factory, to=Local) 기준일 이하 최신은 고시가=배율, 역방향만 있으면 고시가는 그대로 두고 배율만 1/환율, 둘 다 없으면 실시간 환율을 조회해 Currency Exchange 레코드를 자동 생성 ④ 그래도 없으면 환율을 덮어쓰지 않고 필드 아래 안내("No exchange rate found")를 띄우며 Currency Exchange나 헤지를 수동 등록해야 한다. [source: repo-docs | as-of: 2026-08-14]
+- 환율을 사람이 직접 정하는 결정은 주문서가 아니라 Exchange Rate Hedge에서 관리한다(기간·사유가 함께 남도록). 주문서의 Exchange Rate는 직접 수정할 수 없다. [source: repo-docs | as-of: 2026-08-14]
+- 제출·최종 결재 때 확정된 환율은 주문서 타임라인 코멘트에 "Exchange rate 180.33 (factory→local factor 0.005545389), as of 2026-08-12. Source: 2026-08-12-HKD-KRW-Selling-Buying (1 HKD = 180.33 KRW)" 형식으로 기록되고, 초안 단계 변경은 문서 버전 이력으로 본다. [source: repo-docs | as-of: 2026-08-14]
+- 통화가 다른데 환율이 1로 나오면 요율을 찾지 못한 경우다. [source: repo-docs | as-of: 2026-08-14]
 
 ## 승인 워크플로 "Clestra Sales Order Approval" (권한 워크시트 기준)
 - 상태 흐름: Draft → Submitted → Reviewed → Approved, 분기 Rejected / Cancelled [source: artifact-permission-worksheet | as-of: 2026-07-31]
@@ -313,3 +323,9 @@ metadata:
 - PCS가 SO에서 가져다 쓰는 금액은 SO Computation 함수 `get_computation_data`이다; 2026-12-03 FB-00357(Door 색 변경 시 Leaf 색 연동, 인쇄 Summary 색상은 Panel·Door·Leaf만)과 2026-12-11 FB-00359(같은 프로젝트 안 SO 복제 시 기존 도어 하드웨어 사양 재사용, 오류 기록 3곳 인자 순서 수정)는 이 함수를 바꾸지 않아 PCS 원가에 영향이 없었다. [source: session-quotation | as-of: 2026-12-11]
 - 제출(submit) 때 `reorder_items_hierarchically(by_zone=True)`가 `zone_print_rank(zone_summary)` 순서로 행을 다시 정렬한다; PCS에는 영향이 없다. [source: session-quotation | as-of: 2026-12-09]
 - Draft SO는 편집 중 약 1.5초마다 자동 저장되고 저장마다 on_change가 돌아, 프로젝트에 PCS가 있으면 자동 저장마다 PCS 갱신 작업이 하나씩 쌓일 수 있다는 지적이 있었고, PCS 쪽은 Redis SET NX로 작업을 합쳐 처리한다. [source: session-quotation | as-of: 2026-11-30]
+
+## 변경 이력: 제출 검증·복제
+- b040e66f: Volume(L/M) 행은 CH·Width가 없으면 제출을 막는다(FB-00346) [source: repo-git-log-part2 | as-of: 2026-11-23]
+- da7aa4f2: 복제 시 Date는 오늘(`date` no_copy=1; Amend는 Frappe가 no_copy를 무시해 원본 날짜 유지), Local Currency는 원본 유지 — `set_local_currency_from_company`가 신규 저장을 'company 변경'으로 보지 않고 비었을 때만 회사 통화(Gumi inventory 복제본의 HKD가 첫 저장에서 KRW로 덮이던 문제, FB-00347) [source: repo-git-log-part2 | as-of: 2026-11-24]
+- 5507719a: 제품 행이 없으면 제출을 막는다(FB-00351) — Design Request 대신 빈 SO를 만들어 제출하면 수정도 불러오기도 안 되는 문서가 남았다 [source: repo-git-log-part2 | as-of: 2026-11-25]
+- 35e0eeb9: 승인 시 Project 납품 제품에 Product Name을 추가한다 [source: repo-git-log-part2 | as-of: 2026-11-23]

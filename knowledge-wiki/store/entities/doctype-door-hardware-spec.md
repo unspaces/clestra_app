@@ -81,3 +81,10 @@ metadata:
 ## Project 연동 (session-project, 2026-12-07)
 - Project Connections의 Specs 칸에 "Door Hardware Spec" 문서 수 뱃지가 나온다; 템플릿이 아닌 DHS 665건이 Project 323개에 연결돼 있고, 템플릿(TPL-…) 중 12건도 Project 칸이 채워져 있어 함께 센다(예: `PROJ-1V1-11984-000-001` 뱃지 8) [source: session-project | as-of: 2026-12-07]
 - One Clestra SO 하드웨어 행을 DHS 문서로 바꾸는 안(B)은 권하지 않았다: DHS의 Handle·Mortise 등은 [[doctype-selection-library]]에서 고르는 칸인데 OC 값은 손으로 쓴 글("安朗杰锁", "同42396订单" 등)이고, 한 Project 안에서 같은 도어 코드가 SO마다 다른 사양(예: `PROJ-3K0-02028-001-001`의 "GEN" 4행)이라 "Project 안 DHS 코드 중복 금지" 규칙과 충돌하며, DHS는 SO·PBM으로 값이 이어지기 때문이다 [source: session-project | as-of: 2026-12-07]
+
+## PBM Taicang Hinge Type 자동 채움 (PBM 세션)
+- 2026-12-01 커밋 8ca7678d(FB-00352)부터 Taicang [[doctype-project-billing-master]]의 도어 행 `hinge_type`은 제품 종류와 관계없이 DHS의 `hinge_type`/`butt`/`pivot`과 `leaf_thk`로 [[doctype-formula-library]] "Hinge Type - Mplus" 수식에 따라 채워진다; 이전에는 Mplus 도어만 채워졌다(~2026-12-01까지) [source: session-pbm | as-of: 2026-12-01]
+- 자동으로 채우려면 도어 행에 DHS가 지정돼 있고 그 DHS에 Hinge Type과 Butt 또는 Pivot 옵션이 입력돼 있어야 한다(예: Pivot / CL-300AS) [source: session-pbm | as-of: 2026-12-01]
+- DHS 옵션 중 Custom, Concealed Hinge, CL-300 (Frame Fix), CL-400, M195 Pivot은 자동으로 채워지지 않아 도어·Leaf 행에서 직접 골라야 한다 [source: session-pbm | as-of: 2026-12-01]
+- Taicang `hinge_num`은 DHS 없이 자식 Leaf의 `leaf_height`로 정한다(2500 초과 → 4, 그 밖 3) [source: session-pbm | as-of: 2026-12-01]
+- 사례: PBM-TC-26-177에서 Single 도어 DHS는 Pivot / CL-300AS, Pair 도어 DHS는 Butt / Standard였고, 수정 뒤 Single은 CL-300AS, Pair는 BUTT(4"x3")가 채워졌다 [source: session-pbm | as-of: 2026-12-01]

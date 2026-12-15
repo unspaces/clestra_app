@@ -100,3 +100,9 @@ metadata:
 - Clea 카드 열린 주제(2026-12-11~15): 113 "Marketing Post(SNS 게시물) - 사진 자동 선택, 배너, 승인 시 Instagram 게시"(Waiting on Seyong), 105 "AI 이미지 생성(Gemini) 1단계 설치"(Waiting on Seyong), 32 "encryption_key 가 GitHub 이력에 남아 있음(미교체)"(On Hold). [source: session-clea | as-of: 2026-12-15]
 - 2026-12-15 Marketing 담당이 [[session-marketing]]으로 넘어갔지만 보드의 세션 목록에 "Marketing"이 없어 113은 Clea 아래에 남아 있다; 옮기려면 Session Topic의 세션 목록(DocType)에 항목을 추가해야 해서 세용님 승인 대기다. [source: session-clea | as-of: 2026-12-15]
 - 주제 10 제목이 2026-12-14 "6건 정리"로 바뀌었다(KR-HERMES-X 추가) [source: session-project | as-of: 2026-12-14]
+## DocType 정의 (repo 기준)
+- `Session Topic`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `autoincrement`, title_field `topic`, 권한 역할 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: Claude 세션 하나가 작업 중인 주제 하나이며 Seyong 워크스페이스 보드에 카드로 보인다([[seyong]]) [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 5개(모두 필수 3개): session(필수), status(필수), topic(필수), next_step(Small Text), feedback → Link [[doctype-feedback]] [source: repo-doctypes | as-of: 2026-12-14]
+- `session` 선택지(요약 자료 기준, 끝이 잘렸을 수 있음): Wiki / QR / Photo / Project & Project Group / eClestra Main / Formula Library / Sales Order / Quotation / #2 One Clestra / Project Billing… [source: repo-doctypes | as-of: 2026-12-14]
+- `status` 값: In Progress / Waiting on Seyong / Waiting on Others / On Hold / Done [source: repo-doctypes | as-of: 2026-12-14]

@@ -62,7 +62,7 @@ metadata:
 - NAS 중단 구간은 11-27 19:50 ~ 11-28 00:00 KST로 기록됐다("Job OK" 줄에 속았다가 Photo 세션이 바로잡음). [source: session-one-clestra | as-of: 2026-12-01]
 - 보드 55번(Done) 기준 중단 구간은 11-27 ~ 11-30 00:00이며, 사용자에게 DSM 전원 스케줄 확인을 요청했다. [source: session-one-clestra | as-of: 2026-12-01]
 - 11월 말에는 금요일 저녁부터 월요일 0시까지 꺼져 있어 주말 자동 꺼짐 설정을 의심했으나, 12-05(토) 새벽 동기화와 12-06(일) 0시 응답이 정상이라 의심이 약해졌다; 11월 말 꺼진 원인은 모른다. [source: session-one-clestra | as-of: 2026-12-06]
-- Photo 세션 기록: NAS는 2026-11-27 오후 4시(KST)쯤부터 Tailscale에서 응답이 없어 연결 시도가 모두 시간 초과였고, NAS 자체가 꺼졌는지 Tailscale만 멈췄는지는 구분할 수 없었다(DSM 업데이트 재시작 뒤 Tailscale 패키지가 안 켜지는 경우가 흔함) [source: session-photo-part1 | as-of: 2026-11-27]
+- Photo 세션 첫 기록(~2026-12-03 정정까지; 실제 시작은 11-27 19:50~24:00 KST 사이): NAS는 2026-11-27 오후 4시(KST)쯤부터 Tailscale에서 응답이 없어 연결 시도가 모두 시간 초과였고, NAS 자체가 꺼졌는지 Tailscale만 멈췄는지는 구분할 수 없었다(DSM 업데이트 재시작 뒤 Tailscale 패키지가 안 켜지는 경우가 흔함) [source: session-photo-part1 | as-of: 2026-11-27]
 - NAS가 끊기면 Project Photo 목록 썸네일(서버 저장)은 보이지만 큰 미리보기와 원본 다운로드는 안 되고 03:00 동기화는 실패한다 [source: session-photo-part1 | as-of: 2026-11-27]
 
 ## 썸네일 특성 (Photo 세션)
@@ -75,4 +75,4 @@ metadata:
 - eClestra 서버의 nginx 1.18.0(Ubuntu)은 HTTP/2가 켜져 있지 않아 이 취약점의 영향을 받지 않는다 [source: session-photo-part1 | as-of: 2026-11-27]
 - SA-26:20(CVE-2026-123007)은 Critical·Ongoing 상태였고, 공개 PoC는 있으나 실제 악용 보고는 없었다; SA-26:21(OAuth CVE-2026-120382, 9.8)도 Ongoing이었다 [source: session-photo-part1 | as-of: 2026-11-28]
 - SA-26:19(Auth API SQL 주입 9.8, rsync 인증 우회)의 수정 버전은 7.4.1-90080-1 / 7.3.2-86009-5 / 7.2.2-72806-10 / 7.2.1-69057-13이며, SA-26:18은 낮은 등급 25건, SA-26:13(9월)은 로그인 없이 가능한 9.8 취약점(CVE-2026-13684/13639)이다 [source: session-photo-part1 | as-of: 2026-11-28]
-- NAS의 DSM 버전은 어디에도 기록돼 있지 않아 이 자료 기준 미상이며, 보드 54번 주제의 다음 단계는 NAS를 다시 연결하거나 DSM 제어판 > 정보 센터의 버전을 알려 달라는 것이었다 [source: session-photo-part1 | as-of: 2026-11-28]
+- NAS의 DSM 버전은 어디에도 기록돼 있지 않아 미상이었다(~2026-11-30까지); 보드 54번 주제의 당시 다음 단계는 NAS를 다시 연결하거나 DSM 제어판 > 정보 센터의 버전을 알려 달라는 것이었다 [source: session-photo-part1 | as-of: 2026-11-28]

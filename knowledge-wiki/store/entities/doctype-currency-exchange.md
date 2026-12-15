@@ -17,3 +17,15 @@ metadata:
 - 조회 규칙: CSO는 `date <= 기준일`인 최신 레코드를 쓰고, 2026-08-14부터 그 레코드 날짜를 exchange_rate_date로 기록한다 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 예: KRW→HKD는 시장 고시가 반대 방향(1 HKD = 180.33 KRW)뿐이다; 정방향 예 CNY→JPY 23.763, CNY→HKD 1.156 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 역방향 레코드 연결은 [[doctype-exchange-rate-hedge]]가 2026-08-14부터 지원한다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+
+## API 키 보관 변경 준비 (eClestra Main, 2026-12-15)
+- 한국은행 ECOS API 키가 환율 모듈 코드에 평문으로 들어 있어, 키를 Currency Exchange Settings의 Password 칸 `ecos_api_key`에서 읽도록 바꾸는 변경을 준비했다(scratchpad에만 있음, 운영 미반영) [source: session-eclestra-main | as-of: 2026-12-15]
+- 준비한 코드는 칸이 비어 있으면 오류만 남기고 멈추며, 요청 실패 때 로그에 찍히는 URL에서도 키를 가린다; Password 칸은 패치 `add_ecos_api_key_field.py`(기존 환율 패치와 같은 방식)로 만든다 [source: session-eclestra-main | as-of: 2026-12-15]
+- 적용 순서: Password 칸 생성 → 세용님이 새 키 입력 → 파일 반영과 patches.txt 추가 → 사전 통보 후 웹·워커 재시작 → 하루치 환율을 받아 시험 → 옛 ECOS 키 폐기 [source: session-eclestra-main | as-of: 2026-12-15]
+- 예전에 쓰던 APILayer 키는 2026-07 코드에서 빠져 지금은 아무 코드도 쓰지 않는다(이력에만 남아 폐기 필요) [source: session-eclestra-main | as-of: 2026-12-15]
+
+## hooks.py 연결 (2026-12-14 main 5e52238b 기준)
+- scheduler_events cron `"1 10 * * *"`(매일 10:01)에 `utils.currency_exchange.update_exchange_rates`(KRW 기준 USD/JPY/CNY/HKD, 한국은행 ECOS)와 `utils.currency_exchange.update_hkd_based_rates`(HKD 기준 USD/KRW/JPY, frankfurter.dev)가 등록돼 있다 [source: repo-hooks | as-of: 2026-12-14]
+- hooks.py 주석: 이 스케줄은 원래 erpnext/hooks.py에 직접 넣었던 것을 upstream 병합을 쉽게 하려고 clestra_app으로 옮긴 것이다 [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_list_js`로 목록 화면에 `public/js/currency_exchange_list.js`를 붙인다 [source: repo-hooks | as-of: 2026-12-14]
+- patches.txt에 `add_currency_exchange_source_field`가 있다 [source: repo-hooks | as-of: 2026-12-14]

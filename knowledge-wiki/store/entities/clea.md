@@ -105,3 +105,12 @@ metadata:
 - 검증: `PROJ-1P0-50026-000-001`에서 살아 있는 SO 3건(Approved 2, Draft 1), Door 109행/수량 171, Leaf 87장, Panel 105행/수량 1,038/LM 429.0; Door LM이 행마다 반올림해 170.55로 나와 마지막에 한 번만 반올림하도록 고쳐(commit a4a75b82) 170.52가 됐다 [source: session-project | as-of: 2026-12-08]
 - 리비전 예외 검증: `PROJ-3K0-02210-002-001`에서 -00과 -01이 둘 다 Approved인 SO(`SO-3K0-02210-002-013-01169`)는 최신 -01만 썼다 [source: session-project | as-of: 2026-12-08]
 - Clea가 읽을 수 있는 문서 목록은 외부 AI 모델에 어떤 데이터를 보낼지 정하는 장치라 Clea 세션이 임의로 넣지 않고 사용자에게 물었다; 2026-12-08 One Clestra SO와 OC Hardware Spec이 목록에 들어가 옛 프로젝트 2,795건의 색상·제품·HW도 답하게 됐다(머리 칸은 일반 검색으로도 읽힘, 품목 행은 계속 닫힘) [source: session-project | as-of: 2026-12-08]
+
+## 변경 이력 (repo-git-log-part2)
+- 5dce8583: Clestra Bot 1단계(읽기 전용) 커밋 — 워커 2개로 증설 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 43913a13: Clestra Bot 화면 이름을 Clea로, 주소를 /app/clea로 변경(브랜치 claude/focused-davinci-mznsx6의 봇 경로만 가져옴), 이전 Page clestra-bot 레코드는 패치 remove_clestra_bot_page로 삭제 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 690aa5b7: 미결 Sales Order 기준을 `workflow_state=Draft`로 고정(사용자 기준: 미결 = Draft만) — 이전에는 모델이 Draft·Submitted·Reviewed를 미결로 셌다 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- bfd22774/5354b444: Settings의 model을 Data→Select(Anthropic 가격표 모델 15개, Mythos·퇴역 모델 제외)로 바꾸고 모델 변경 시 토큰 단가 4칸 자동 입력 — 단가표 MODEL_PRICES(2026-11-20 기준, 캐시 쓰기는 봇이 쓰는 5분 TTL 가격)는 Settings 폼 JS 한 곳 [source: repo-git-log-part2 | as-of: 2026-11-20]
+- dc3b04b8: Clestra Bot User 역할이 있는 사용자도 Clea를 쓸 수 있다(패치 add_clestra_bot_user_role) [source: repo-git-log-part2 | as-of: 2026-11-24]
+- 7b2ed18a/a66f89ec: Feedback 댓글란 대화에서 Clea가 댓글 작성자·알림 발신자가 된다(owner를 비활성 Website User Clea로 바꿈 — 타임라인이 owner를 표시해 Administrator로 보였다) [source: repo-git-log-part2 | as-of: 2026-11-24]
+- 53090a2b/4c90066b: Clea 로고를 화면 제목·답변 아바타·Feedback 메일 서명에 사용 [source: repo-git-log-part2 | as-of: 2026-11-24]

@@ -24,3 +24,7 @@ metadata:
 - `frequency` 값: Once / Weekly / Monthly; `status` 값: Active / Paused / Ended [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: end_date:Date, showcase_posts:Int("Project Showcase Posts"), insight_posts:Int("Insight Posts"), last_run:Datetime("Last Set Made"), theme:Data("Theme / Concept"), direction:Text("Campaign Direction"), posts_html:HTML [source: repo-doctypes | as-of: 2026-12-14]
 - [[doctype-marketing-post]]의 `campaign`이 이 DocType을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)
+- scheduler_events cron `"0 9 * * *"`(매일 09:00)에 `social_media_campaign.run_campaigns`가 등록돼 캠페인의 다음 게시물 묶음을 만든다 [source: repo-hooks | as-of: 2026-12-14]
+- 같은 09:00 줄에 MBR `send_reminders`와 [[doctype-marketing-post]] `send_scheduled_report`가 함께 있다 [source: repo-hooks | as-of: 2026-12-14]

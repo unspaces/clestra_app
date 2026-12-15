@@ -44,3 +44,13 @@ metadata:
 - "더 보기" 색: Green #8DC48E, Pink #D98880, Navy #24365D, Light blue #9CCCDC, Bronze #4A3D33, Stainless #C0C0C0; "문틀도 문 색 따르기" 토글 제안 [source: session-photo-part2 | as-of: 2026-12-08]
 - 2026-12-08 세용님이 2차 분석 네 가지(카메라 시점, 문 색상, 회의실 구성, POD 환기 두 가지 모두)를 모두 넣기로 했고 Clea가 구현 중이었다(AI Image Generation·AI Image Result에 자식 열 2개 + HTML 필드 1개 추가) [source: session-photo-part2 | as-of: 2026-12-08]
 - 분석 원자료: `/home/frappe/backup-local/ai-image-option-scan/`(`scan_1000.jsonl`, `scan2_enclosure_camera_door.jsonl` 1,053줄, manifest, 지시문, 스크립트) [source: session-photo-part2 | as-of: 2026-12-08]
+## DocType 정의 (repo 기준)
+- `AI Image Generation`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `AIIMG-.YYYY.-.#####`, title_field `title` [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-12-14 repo head 기준 권한 역할은 Marketing Manager, System Manager다(2026-12-07 기록의 Design Manager/Design User 권한과 다름) [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 25개; 필수(*): `product` → Link [[doctype-product-name]] ("Product") [source: repo-doctypes | as-of: 2026-12-14]
+- `status` 값: Draft / Queued / Generating / Done / Failed; `resolution`: (빈값)/1K/2K/4K; `aspect_ratio`: (빈값)/16:9/3:2/4:3/1:1/3:4/9:16 [source: repo-doctypes | as-of: 2026-12-14]
+- Table `references` ("Extra References") → [[doctype-ai-image-reference]] (자식 표 3개 필드: image, role, description) [source: repo-doctypes | as-of: 2026-12-14]
+- Table `results` ("All Results") → [[doctype-ai-image-result]] (자식 표 12개 필드, generated_by → [[doctype-user]]) [source: repo-doctypes | as-of: 2026-12-14]
+- 벽 구성 필드: wall_length, wall_height, glass_panels, door_count("Doors"), solid_panels, module_width, rule_check, config(JSON "Options"), include_product_details [source: repo-doctypes | as-of: 2026-12-14]
+- 입력·결과 필드: title, error_message, viewer_html("Configurator"), extra_instructions, model_glb(Attach "Wall Model (GLB)"), input_view, prompt, result_image("Latest Result"), results_gallery(HTML), total_cost_usd [source: repo-doctypes | as-of: 2026-12-14]

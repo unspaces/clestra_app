@@ -110,6 +110,7 @@ metadata:
 - 22ac651a: SO 불러오기 시 po_items `app_country`(Applicable Country)를 서버 `get_sales_order_items`가 현장 국가 → 회사 국가 코드(대문자)로 채운다(FB-00343) — 화면 country 트리거는 값이 바뀔 때만 돌아 같은 국가로 다시 불러오면 빈 채로 남았다; 수동 행 추가의 소문자 코드도 대문자로 [source: repo-git-log-part2 | as-of: 2026-11-19]
 - b71aef51: Add Billing Line으로 추가한(숫자 치수가 없는) 행은 size 문자열을 Size 칸에 인쇄 — Clestra PBM / Clestra PBM EN / PBM Print 3종 sub_items [source: repo-git-log-part2 | as-of: 2026-11-19]
 - PBM 인쇄 서식은 sub_items를 idx 순서로 훑다가 (product_type, print_group)이 바뀌면 표를 끊고 페이지를 넘긴다; 층 열 머리글과 칸 값은 `zone_qty` 키로 찾는다 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- c257d5c8: 키퍼/힌지 반제품 안의 Glass A/B 조건을 keeper/hinge glass(`keeper_/hinge_glass_*`)로 비교한다(FB-00344) — 도어 행 glass_a는 보통 비어 TC-Keeper-SVC의 두께별 부품(TC4013/TC4016) 조건이 무제한 통과해 둘 다 전개됐다; A/B 15건(IN/KR/TC) 중 PBM-TC-26-170만 변경 [source: repo-git-log-part2 | as-of: 2026-11-23]
 
 ## 작업 보고서 2026-03-12 (PBM 기능 개선)
 - detail_bom_items 그룹 선택: `indent_level == 0` 부모 체크박스를 누르면 하위 자녀가 함께 선택/해제되고, 자녀(`indent_level > 0`)는 개별 선택만 되며, 선택 행은 색으로 강조되고 헤더 체크박스 상태가 자동 갱신된다. [source: repo-docs | as-of: 2026-03-12]

@@ -41,4 +41,12 @@ metadata:
 - `_login` 실패는 5분간 기억해 재시도를 막고, 세션 오류 코드 `SESSION_ERRORS={105,106,107,119}`면 다시 로그인한다; `_post` 시간 제한은 30초, SID는 캐시 키 `nas_photo:sid`에 둔다; 접속 주소는 site config `nas_photo_url`에서 읽는다 [source: session-photo-part1 | as-of: 2026-11-28]
 - SO Scan이 `nas.py`의 `open_original`·`_login`·`call`을 재사용하므로, 이 함수들의 시그니처를 바꾸려면 먼저 #2 One Clestra 세션에 알려야 한다 [source: session-photo-part1 | as-of: 2026-11-28]
 - 매일 동기화는 2026-11-27 03:00(KST)에 정상 실행됐다(Job OK, 29분, 새 사진 0장) [source: session-photo-part1 | as-of: 2026-11-28]
-- NAS가 2026-11-27 16시(KST)께부터 Tailscale에서 꺼져 DSM API가 시간 초과됐고, NAS가 돌아오기 전까지는 그날 밤 03:00 동기화와 사진 미리보기·다운로드도 실패할 것으로 안내됐다 [source: session-photo-part1 | as-of: 2026-11-28]
+- NAS가 2026-11-27 16시(KST)께부터 Tailscale에서 꺼졌다고 처음 판단했다(~2026-12-03 정정까지); NAS가 돌아오기 전까지는 03:00 동기화와 사진 미리보기·다운로드도 실패할 것으로 안내됐다 [source: session-photo-part1 | as-of: 2026-11-28]
+- 정정: 중단 구간은 11-27 19:50~24:00 KST 사이에 시작해 NAS가 2026-11-30 00:00 KST께 다시 켜질 때까지였다(One Clestra의 PDF 읽기 기록 10,909건이 19:50까지 실패 0) [source: session-photo-part1 | as-of: 2026-12-03]
+- 11-28·11-29 03:00 동기화는 아무 파일도 읽지 못했지만(files 0, complete False) Job 기록은 OK였다; 11-28 동기화가 성공했다는 다른 세션 말은 출력 결과로 반박됐다(본 traceback은 SO Scan 작업 것) [source: session-photo-part1 | as-of: 2026-12-03]
+- 원인: `walk()`가 NAS 오류를 잡아 `complete=False`를 돌려주고 `sync_all`은 그대로 OK로 끝난다; complete가 False면 삭제는 건너뛴다. `'thumbs': 0, 'failed': 4, 'todo': 4`는 NAS가 켜져 있어도 매번 나와 중단 신호가 아니다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-11-30 03:00부터 동기화는 다시 완전했다(photo 21,576 + pictures 8,736 = 30,312 파일, 추가·삭제 0); 12-01 실행은 2분 만에 끝났지만 complete True였고, 12-02 실행은 03:07에 끝났다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 제안만 하고 요청받지 않은 것: NAS에 닿지 못하면 "Job OK" 대신 오류로 기록되게 바꾸기 [source: session-photo-part1 | as-of: 2026-12-03]
+
+## 변경 이력 (repo-git-log-part2)
+- d0720e8a: 매일 03:00 photo·pictures 폴더를 동기화(목록이 끊긴 날엔 삭제하지 않음, 로그인 실패 5분 재시도 금지); e9a282c5부터 새 앨범의 Project 자동 연결, bf623354부터 연결된 앨범 전체에 Project 납품 제품 전파 [source: repo-git-log-part2 | as-of: 2026-11-23]

@@ -35,3 +35,6 @@ metadata:
 - 필드 6개: meeting_month(필수), result_month("Results For"), meeting_date, reports_html(HTML "Team Reports"), actions(Table "Decisions"), amended_from [source: repo-doctypes | as-of: 2026-12-14]
 - Table `actions` → [[doctype-operation-meeting-action]] (자식 표 4개 필드: action(필수), report_team → [[doctype-operation-report-team]], due_date, status Open/Done) [source: repo-doctypes | as-of: 2026-12-14]
 - [[doctype-team-monthly-report]]의 `operation_meeting`(필수)이 이 DocType을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)
+- scheduler_events cron `"0 9 * * *"`(매일 09:00 KST)에 `monthly_business_review.send_reminders`가 등록돼 있다; 주석은 "운영회의 3일 전, 제출 안 한 팀 작성자에게 보고서 작성 메일"이다 [source: repo-hooks | as-of: 2026-12-14]

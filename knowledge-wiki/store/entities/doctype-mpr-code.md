@@ -19,3 +19,12 @@ metadata:
 - 사용자 "승인합니다" 뒤 Region 선택지에 "Oversea Project"를 넣고 JS 매핑에 `'Oversea Project': '7'`을 더했으며, MPR Code만 reload-doc(삭제 필드 0)하고 재시작은 하지 않았다 [source: session-project | as-of: 2026-12-02]
 - `1V7`·`2V7` 레코드를 DB에 만들고 티켓을 Resolved로 닫았으며 What's New에 한 줄 올렸다; 변경은 commit 6fd6bcad("feat(mpr-code): Region 에 "Oversea Project"(셋째 자리 7) 추가 — FB-00353") [source: session-project | as-of: 2026-12-02]
 - 셋째 자리 숫자를 제한하는 다른 코드는 찾지 못했다 [source: session-project | as-of: 2026-12-02]
+## DocType 정의 (repo 기준)
+- `MPR Code`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 이름 규칙 `field:mpr`(MPR 코드 값이 이름), 번호 체계는 [[code-mpr]] [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Manufacturing Manager, Manufacturing User, Sales Manager, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 5개; 필수(*): `order_type`, `country_code`, `local_currency`("Region") [source: repo-doctypes | as-of: 2026-12-14]
+- `order_type` 값: Partition - New / Ceiling / After Sales (AS) / Clean Room / Interior / Wall Cladding (WC) / Dealer [source: repo-doctypes | as-of: 2026-12-14]
+- `country_code` 값: Gumi / Pune / Taicang / Japan / HongKong / Singapore / France / USA / Germany [source: repo-doctypes | as-of: 2026-12-14]
+- `local_currency`("Region") 값: Without Region / Shanghai / Beijing / Other Cities in China / BOYA Project / Guangzhou / Shenzen / Greenfloor Project / Oversea Project [source: repo-doctypes | as-of: 2026-12-14]
+- 나머지 필드: mpr(Data "MPR Code"), disabled [source: repo-doctypes | as-of: 2026-12-14]
+- 다른 커스텀 DocType(CSO·PBM·DR·One Clestra SO 등)은 MPR을 Link가 아니라 Data 필드(`mpr`, `mpr_code`)로 둔다 [source: repo-doctypes | as-of: 2026-12-14]

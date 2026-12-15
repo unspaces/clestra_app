@@ -97,3 +97,7 @@ metadata:
 - 4de37573: 필드는 SharePoint 리스트 열 그대로(eClestra Page·Issue Type·Status·Priority·Link·Resolution Notes·Design Team Review) + 한글 원문 보존용 `title_original`/`description_original`, 목록은 영문 title [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 4de37573: 이름 규칙 `'FB-.#####'` — `format:FB-{#####}`는 접두 없는 공용 카운터(tabSeries '')를 써서 106부터 시작했었다 [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 4de37573 권한: All 읽기·생성, 본인 것만 수정; status/resolution/requester는 permlevel 1(System Manager) [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 7b2ed18a: 등록자와의 대화를 Feedback 댓글란에서 — apply()에 "comment" 키 추가, 상태가 Additional Details Required로 바뀌면 resolution_notes를 Clea 댓글로 남기고 등록자에게 Mention 알림(종+메일, 링크는 #comment-<name>) [source: repo-git-log-part2 | as-of: 2026-11-23]
+- 7b2ed18a: 등록자 댓글(Comment after_insert)과 메일 회신(Communication after_insert, 제목 FB-xxxxx 매칭, 등록 사용자만)을 담당 Claude 세션 inbox로 push한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- a66f89ec: 댓글 owner를 Clea 사용자(비활성 Website User)로 바꾸고 등록자 알림 from_user를 Clea로 지정 [source: repo-git-log-part2 | as-of: 2026-11-24]
+- FB 번호가 커밋 제목에 남은 수정: FB-00343(PBM app_country), FB-00344(키퍼/힌지 유리 조건), FB-00346(Volume L/M 제출 차단), FB-00347(복제 날짜·통화), FB-00350(표지 Zone CL/Base 짝), FB-00351(빈 SO 제출 차단) [source: repo-git-log-part2 | as-of: 2026-11-25]

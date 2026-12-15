@@ -71,3 +71,19 @@ metadata:
 - CRA 앨범(사진 136장)은 CRA 프로젝트에 연결되지 않았고 Disclosure 값도 없어 Clea가 쓰지 못했다; 일본 Palantir 앨범도 Disclosure 값이 없어 NC(공개 미확인)로 처리되어 AI 편집 후 사용됐다. [source: session-clea | as-of: 2026-12-11]
 - 계획: 먼저 아시아 사진 전부를 Dropbox에 올리게 하고, 그다음 사진 관리자에게 eClestra에서 앨범 폴더-프로젝트 연결과 라벨 수동 지정 작업을 부탁해 더 좋은 사진이 자동 선택되게 한다(소개 메일 기준). [source: session-clea | as-of: 2026-12-11]
 - [[doctype-marketing-post]]는 NAS에 직접 붙지 않고 Photo 세션 `nas.py`의 썸네일 함수 두 개(후보 20장 480px, 사용 사진 1920px)만 쓰며 원본은 받지 않는다; NAS는 서울 사무실 Synology로 Tailscale 연결·읽기 전용 계정이고, 꺼져 있으면 그 사진은 건너뛴다. [source: session-clea | as-of: 2026-12-15]
+## DocType 정의 (repo 기준)
+- `Project Photo`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙 `hash`, title_field `album` [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: 서울 사무소 NAS([[synology-nas]])에 있는 사진 1장이며 레코드는 매일 밤 NAS 동기화([[nas-photo-sync]])가 만든다; eClestra 서버에는 썸네일만 두고 원본은 필요할 때 NAS에서 가져오며, 필터 필드는 연결된 Project References 앨범에서 복사한다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Project Photo Confidential, Projects Manager, Projects User, Sales Manager, Sales Master Manager, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 20개; 필수(*): `album` → Link [[doctype-project-references]] ("Project Reference") [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-project]]: `project`; Link → [[doctype-company]]: `company` [source: repo-doctypes | as-of: 2026-12-14]
+- `division` 값: KR / CN / JP / HK / SG / EU Div [source: repo-doctypes | as-of: 2026-12-14]
+- 필터 사본 필드: year, industry, product_type_filter, door_filter, panel_type_filter, color_filter, additional_features_filter [source: repo-doctypes | as-of: 2026-12-14]
+- 파일 필드: file_name, nas_path, file_size(bytes), nas_mtime, is_primary("Primary Version"), restricted, variant_key, image(Data "Thumbnail"), preview(HTML) [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-marketing-post]]의 `project_photo`가 Project Photo를 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- d0720e8a: Project Photo 신규 — 사진 1장 = 1건, 원본은 NAS에만 두고 Synology가 만든 480px 썸네일만 ~/photo-cache에 캐시(S3 마운트·git·백업 밖), 1920px 미리보기와 원본은 요청 시 DSM API로 바로 전달 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- d0720e8a: nas.py는 Tailscale 경유로 DSM FileStation API(읽기 전용 계정)를 쓰고, 매일 03:00 photo·pictures 폴더를 동기화하며 폴더 이름에서 연도·division·제품을 빈 칸에만 채운다; 목록이 끊긴 날엔 삭제하지 않고, 로그인 실패는 5분간 재시도하지 않는다 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- e9a282c5: Project Photo.`project`는 앨범(Project References)의 Project를 복사해 사진을 Project로 필터한다 [source: repo-git-log-part2 | as-of: 2026-11-23]

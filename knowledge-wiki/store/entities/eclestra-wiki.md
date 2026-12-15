@@ -10,7 +10,7 @@ metadata:
 - 위키는 로그인해야 보이며(비로그인 요청은 301), 로그인한 사용자는 누구나(KC Auditor 포함) 게시된 위키를 볼 수 있어 민감한 화면은 예시 값으로 바꿔 찍는다. [source: session-formula-library-part2 | as-of: 2026-11-30] [source: session-wiki | as-of: 2026-12-03]
 - 2026-12-15부터 비공개 지식 베이스 `wiki-kb/` 페이지는 System Manager에게만 보인다([[wiki-kb]]). [source: session-account | as-of: 2026-12-15]
 - 페이지는 [[session-wiki]](frappe-bench-f6)가 다듬고, 업무 세션(Sales Order·Formula Library·Account·Project·PBM·QR 등)이 본문을 먼저 고치거나 수정을 요청한다. [source: session-sales-order | as-of: 2026-12-03]
-- 위키 페이지·그림 변경은 DB와 public 파일이라 Git 추적 대상이 아니다. [source: session-wiki | as-of: 2026-11-27]
+- 위키 페이지·그림은 DB와 public 파일에 있어 Git으로 추적되지 않는다. [source: session-wiki | as-of: 2026-11-27]
 - 2026-12-03부터 위키 페이지·그림 수정은 [[clea]] 이름으로 기록된다. [source: session-wiki | as-of: 2026-12-03]
 - QR Code 사이드바 그룹은 2026-12-10 기준 Item QR, Packing QR, receiving-packing, qr-lookup 순이다. [source: session-qr | as-of: 2026-12-10]
 - Formula Library 페이지(`wiki-{lang}/formula-library`)는 2026-11-30 게시 뒤 전체 사용 안내로 넓혀졌다. [source: session-formula-library-part2 | as-of: 2026-11-30]

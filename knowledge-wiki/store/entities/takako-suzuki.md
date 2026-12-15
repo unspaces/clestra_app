@@ -1,0 +1,10 @@
+---
+name: takako-suzuki
+description: Takako SUZUKI. Clestra K.K.(일본, CHKK) 쪽 담당자; AI 사진 태그에 CHKK 팀 의견을 보냄
+aliases: ["Takako SUZUKI", "Takako", "Takako Suzuki"]
+metadata:
+  type: person
+---
+## 활동
+- [[clestra-kk]] CHKK 팀 의견(프로젝트·사양별 정리, 색상 코드, 반투명·색·모자이크 유리, 문 종류(힌지, CL300), 손잡이, 바닥, 천장, 장비 패널 개구부, 도면·시공 상세, 국가별 접근)을 이메일로 보냈다 [source: session-photo-part2 | as-of: 2026-12-07]
+- 답장에서 도면·시공 상세는 Project Photo가 아니라 Project의 확장 기능이라고 안내받고, 모자이크 유리·장비 패널 개구부 예시 사진을 부탁받았다 [source: session-photo-part2 | as-of: 2026-12-07]

@@ -5,3 +5,55 @@ aliases: ["NAS", "Synology", "Synology NAS"]
 metadata:
   type: system
 ---
+## 사진 원본
+- 프로젝트 사진 원본은 NAS photo 공유 폴더에 있고 [[doctype-project-photo]]가 매일 [[nas-photo-sync]]로 가져온다; 30,312 파일 [source: session-photo-part2 | as-of: 2026-12-07]
+- eClestra 쪽 연결 코드는 `nas.py`(`open_original`, `_login`, `call`)이며 One Clestra 세션도 이 함수를 쓴다 [source: session-photo-part2 | as-of: 2026-12-07]
+## 위치·연결(Marketing 인계 기준)
+- 서울 사무실의 Synology DS918+이며 eClestra 서버는 Tailscale로 붙는다. [source: session-marketing | as-of: 2026-12-15]
+- [[doctype-marketing-post]]는 NAS에 직접 붙지 않고 [[session-photo]] 소유 `project_photo/nas.py`의 `nas.cached_thumb(photo.name, nas_path)`(480px 캐시 썸네일, Claude에게 후보 20장 보여 줄 때)와 `nas.get_thumb(nas_path, "large")`(1920px, 고른 사진·캐러셀용)만 쓴다; `nas.open_original`(원본 전송)은 쓰지 않는다. [source: session-marketing | as-of: 2026-12-15]
+## 외부 접근 방식(Netflix Seoul 검증 기준)
+- eClestra 서버에서 읽기 전용 NAS 계정으로 Tailscale 호스트를 거쳐 Synology DSM FileStation API(HTTPS, 비표준 포트)에 접근하며, 비밀번호는 메시지로 주고받지 않고 사용자가 권한 600 로컬 파일로 직접 둔다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 로그인은 `SYNO.API.Auth` v6(session=FileStation, format=sid) 후 `_sid`를 붙여 `SYNO.FileStation.List` v2와 `SYNO.FileStation.Download` v2(mode=download)를 쓴다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- DSM 인증서가 IP 주소와 맞지 않아 그 호스트에 한해 인증서 검증을 끈다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- DSM 로그인이 실패하면 반복하지 말고 최소 5분 기다려야 하며, 반복 실패 시 DSM이 접속 IP를 자동 차단한다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- tailnet에서 SMB는 열려 있고 표준 SSH·DSM 웹 포트는 닫혀 있으며, 비표준 포트의 SSH는 호스트 키가 LAN 주소로만 등록돼 tailnet 주소로는 검증 실패한다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+
+## 영업·설계 폴더 구조(Clestra Korea 공유)
+- 견적 폴더: `Clestra Korea/Quotation/# Project (영업_견적)/<가나다 초성>/<고객>/<프로젝트>` (예: 나/넷플릭스 코리아/2025 6-9F) [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- SO 스캔: `Clestra Korea/SO Scan/디자인팀 자료/01. SO Scan/★01-국내SO(from 2014)★/<초성>/<프로젝트> (<job 번호>)` (예: Netflix Seoul (2360), Netflix Seoul-M_up (2360), Netflix Seoul-본물량) [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 설계(디자인팀 DWG) 폴더: `Clestra Korea/SO Scan/디자인팀 자료/03. dwg(backup CD)-편집하지마세요(to 2019)/2021-2030/<연도>/<초성>/<프로젝트>`이며 하위에 `작업`, `접수`, `현장사진(목업)`을 둔다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 설계 폴더는 아직 eClestra 동기화 대상이 아니다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+
+## 도면 자료와 접근 (Drawings management 기준)
+- NAS 이름은 clestra-nas이고 SMB 공유 `Clestra Korea`가 있다. eClestra용 읽기 전용 NAS 계정으로 읽는다. [source: session-drawings-management | as-of: 2026-12-14]
+- [[clestra-server]]에서 tailnet(사무실 LAN 직결)으로 SMB 445 접근 시 읽기 속도는 24MB/s로, AWS에서 DSM API로 받는 것보다 훨씬 빠르다. [source: session-drawings-management | as-of: 2026-12-14]
+- NAS 야간 동기화는 03:00 사진, 04:00 SO 스캔이다. [source: session-drawings-management | as-of: 2026-12-14]
+- 영업 견적 폴더는 `/Clestra Korea/Quotation/# Project (영업_견적)/`이고 DWG가 6,728개 있다([[quotation-drawing-rules]]). [source: session-drawings-management | as-of: 2026-12-14]
+- 디자인팀 자료는 `/Clestra Korea/SO Scan/디자인팀 자료/` 아래에 있다. [source: session-drawings-management | as-of: 2026-12-14]
+- `03. dwg(backup CD)-편집하지마세요(to 2019)`: 프로젝트 설계 원본(2011–2030 연도 폴더), 111,957개 파일(354GB), DWG 78,675개. [source: session-drawings-management | as-of: 2026-12-14]
+- `공용 통신방`: 주고받은 자료, 27,681개(46GB), DWG 2,816개. `01. SO Scan`: 19,623개(대부분 PDF), DWG 979개. [source: session-drawings-management | as-of: 2026-12-14]
+- `13. 디자인팀 dwg`: 제품 단면·도어·부속 블록, 2,792개 파일 중 DWG 2,396개. `19. Revit family`: Revit 패밀리 1,909개. `TOOL Palettes`: 블록 이름의 원본 팔레트 54개(DWG 26개). [source: session-drawings-management | as-of: 2026-12-14]
+- 그 밖에 `02 R&D`, `06 시공매뉴얼`, `12 제품`, `23 Operable wall`에 제품 도면이 있다. [source: session-drawings-management | as-of: 2026-12-14]
+- 설계 폴더 전체 목록은 179,565개 파일, 481GB다. [source: session-drawings-management | as-of: 2026-12-14]
+- 설계 폴더 2021~2026 현재 도면 DWG는 3,873개(18.2GB; 이전·지난·접수 폴더 제외)로 PL 평면도 1,541, EL 입면도 183, DE 상세도 193, S- 유리 도면 372, 기타 1,584개다. 선제작요청서 엑셀 631개, 유리발주서 엑셀 386개가 있다. [source: session-drawings-management | as-of: 2026-12-14]
+- 2011–2020 현재 도면은 7,081개(44GB)다. [source: session-drawings-management | as-of: 2026-12-14]
+
+## 접속 주소·점검 (One Clestra 세션 기준)
+- 실제 접속 주소는 `https://clestra-nas:5591`이며 `frappe.conf.nas_photo_url`로 덮어쓸 수 있다; 5000/5001 포트가 닫혀 있는 것은 정상이다. [source: session-one-clestra | as-of: 2026-12-01]
+- 코드는 `project_photo/nas.py`(`open_original`, `list_dir`, `call`, `_post`, `_login`)이고, 스레드에서 쓰려면 `contextvars.copy_context().run`이 필요하다. [source: session-one-clestra | as-of: 2026-12-01]
+- 읽기 전용 생존 점검 스크립트 `nas_alive.py`를 `sites/`에서 `../env/bin/python`으로 실행한다(One Clestra 세션 스크래치). [source: session-one-clestra | as-of: 2026-12-01]
+- One Clestra 세션은 매일 00:00 KST 점검에서 NAS 응답, SO 스캔 폴더 목록, PDF 한 개 열기를 확인한다. [source: session-one-clestra | as-of: 2026-12-03]
+
+## 썸네일 기능의 한계 (Sales Order 세션, 2026-12-07)
+- NAS 썸네일 기능은 PDF·DWG·엑셀에 대해 404를 돌려 썸네일을 만들지 않고, 사진은 원본을 그대로 돌려준다. 그래서 [[doctype-so-scan]] 미리보기(파일의 98%가 PDF) 생성을 NAS에 맡길 수 없었다 [source: session-sales-order | as-of: 2026-12-07]
+- SO Scan 파일은 평균 1.2MB이고, 문서를 열 때마다 NAS에서 원본을 받아 약 2초 걸린다 [source: session-sales-order | as-of: 2026-12-07]
+
+## 선제작 엑셀 위치 (Sales Order 세션, 2026-12-14)
+- 설계팀 선제작 요청 엑셀은 설계 폴더의 `<연도>/<가나다>/<폴더>/작업/문서/*선제작*.xlsx`에 있고, 2026년 14개 폴더 중 3개에서 약 50개가 나왔다([[preproduction-request]]) [source: session-sales-order | as-of: 2026-12-14]
+- 가나다 폴더 이름은 자모("ㅎ")가 아니라 음절("하", "나")이다 [source: session-sales-order | as-of: 2026-12-14]
+- 3개 폴더 전체를 훑는 NAS 탐색은 120초를 넘겨 백그라운드로 끝났다 [source: session-sales-order | as-of: 2026-12-14]
+
+## 정전·중단 기록
+- NAS 중단 구간은 11-27 19:50 ~ 11-28 00:00 KST로 기록됐다("Job OK" 줄에 속았다가 Photo 세션이 바로잡음). [source: session-one-clestra | as-of: 2026-12-01]
+- 보드 55번(Done) 기준 중단 구간은 11-27 ~ 11-30 00:00이며, 사용자에게 DSM 전원 스케줄 확인을 요청했다. [source: session-one-clestra | as-of: 2026-12-01]
+- 11월 말에는 금요일 저녁부터 월요일 0시까지 꺼져 있어 주말 자동 꺼짐 설정을 의심했으나, 12-05(토) 새벽 동기화와 12-06(일) 0시 응답이 정상이라 의심이 약해졌다; 11월 말 꺼진 원인은 모른다. [source: session-one-clestra | as-of: 2026-12-06]

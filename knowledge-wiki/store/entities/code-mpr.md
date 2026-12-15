@@ -5,3 +5,25 @@ aliases: ["MPR", "MPR 코드"]
 metadata:
   type: code_scheme
 ---
+## 2번째 글자 = 지역 (Project Match 기준)
+- `Project.mpr`(Custom Field, 예 1K0, 1W0, 3V6)의 2번째 글자가 지역을 뜻한다는 것이 [[seyong]]의 규칙이다("MPR 글자=지역") [source: session-photo-part2 | as-of: 2026-12-11]
+- 2번째 글자별 Project 수(회사 기준): K Korea 1637; V China 1054; W HK 455·Korea 81; G Singapore 477·HK 34·Korea 33; J K.K. 385·Korea 41; P India 21·Korea 18; F France [source: session-photo-part2 | as-of: 2026-12-11]
+- 2번째 자리가 숫자인 Project 7건(000, 001, 110, 113 — SG UBS/Prudential/Protelindo, Paris 등)이 있고, MPR이 없는 Project는 735건(그중 Korea 443)이다 [source: session-photo-part2 | as-of: 2026-12-11]
+- 회사와 MPR 글자가 다른 Project가 꽤 있다: Clestra Hong Kong에 G 34건, Clestra Korea에 W 81·J 41·G 33·P 18, Clestra Singapore에 K 2, K.K.에 K 1 [source: session-photo-part2 | as-of: 2026-12-11]
+- division → MPR 2번째 글자 매핑(`DIVISION_MPR`): KR=K, HK=V 또는 W([[seyong]] 지정, 2026-12-11), JP=J, SG=G, CN=V(Photo 세션이 회사별 분포로 정함) [source: session-photo-part2 | as-of: 2026-12-11]
+- CN과 HK가 모두 V를 쓰므로 V 현장은 HK·CN 양쪽 후보에 나온다 [source: session-photo-part2 | as-of: 2026-12-11]
+
+## 값 예와 미등록 코드
+- MPR 값 예: 3K0(한국 APPLE KOREA 아셈타워 01693 계열), 1J0(job 30560) [source: session-project | as-of: 2026-11-27]
+- 중국 프로젝트는 1V1~1V6 중 하나를 골라야 하는데 SO Scan 양식에서 1V0으로 읽힌 4건은 결정 대기다; 미국 01567(3U0)은 코드 등록이 필요하다 [source: session-project | as-of: 2026-11-27]
+- SO Scan job용 새 Project 590건의 MPR은 SO PDF 양식의 고정 위치에서 읽었고, 사용자가 크롭 이미지와 함께 검토해 "MPR 검토 마쳤습니다. 모두 정확하게 입력됐습니다."라고 확인했다. 20건은 MPR = X(미상)이다 [source: session-project | as-of: 2026-11-27]
+
+## 세 자리 구조 (MPR Code 기준, session-project)
+- MPR 세 자리 = 첫째 주문 유형 숫자(예: 1 Partition, 2 Ceiling) + 둘째 국가 글자(예: V = Taicang/중국) + 셋째 지역(Region) 숫자 [source: session-project | as-of: 2026-12-02]
+- 셋째 자리 7 = "Oversea Project"(해외 프로젝트)이며 2026-12-02 FB-00353으로 추가됐다(`1V7` 파티션, `2V7` 천장; 아부다비 목업을 Taicang에 발주하는 용도) [source: session-project | as-of: 2026-12-02]
+- MPR은 [[code-project-number]]의 Project ID(`PROJ-{mpr}-...`), DR, CSO 이름 맨 앞 조각으로 쓰인다(예: `PROJ-3K0-02393-002-001`, `PROJ-1K0-02393-001-001`) [source: session-project | as-of: 2026-12-02]
+
+## 디자인 스케줄 지역 → MPR (eClestra Main 전달, 2026-12-09)
+- MPR 코드 = 주문 종류(1 신규 Partition, 7 Dealer …) + 국가·공장 + 지역 자리이며, [[doctype-fabrication-schedule]]의 지역은 새 칸 없이 Project.mpr과 company로 표현한다 [source: session-eclestra-main | as-of: 2026-12-09]
+- KOREA 1K0 / Clestra Korea, KOREA-DEALER 7K0 / Clestra Korea, CH-PUNE 1P0 / Clestra India, CH-HK 1W0 / Clestra Hong Kong, CH-SGP 1G0 / Clestra Singapore, CH-KK 1J0 / Clestra K.K., CH-TAICANG 1V1~1V7 / Clestra China(지역 자리는 줄마다 정함) [source: session-eclestra-main | as-of: 2026-12-09]
+- 영업팀 월간보고의 Dealer L/M은 MPR이 '7'로 시작하는 Clestra Korea 승인 SO로 집계한다([[doctype-team-monthly-report]]) [source: session-eclestra-main | as-of: 2026-12-03]

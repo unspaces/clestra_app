@@ -1,0 +1,7 @@
+더존 ERP-iU 회계관리 매뉴얼 분량 | 493쪽, 메뉴 약 250개 | 2019년 7월 기준 매뉴얼 | 2026-12-02 | [source: artifact-accounting-plan]
+Clestra Customer 건수 | 6,415건 | eClestra Customer 마스터 | 2026-12-02 | [source: artifact-accounting-plan]
+더존 재무관리(4절) 메뉴 수 | 약 80개 → 입력 doctype 10여 개 + 보고서 약 35개 | 화면 대응 정리 결과 | 2026-12-02 | [source: artifact-accounting-plan]
+회계관리 구축 단계 수 | 0~9단계(10개 단계) | 계획서 3절 | 2026-12-02 | [source: artifact-accounting-plan]
+KR Account 코드 길이 | 기본 5자리, 최대 10자리 | 계정등록 설계 | 2026-12-02 | [source: artifact-accounting-plan]
+KR Account 관리항목 수 | 최대 8개 | 계정별 관리항목 표 | 2026-12-02 | [source: artifact-accounting-plan]
+회계관리 1~3단계 진척 | 뼈대 완성(기준정보, 전표입력·승인·마감, 건별 반제, 장부 5종, 재무제표 양식·재무제표, 메뉴) | eClestra 회계관리 워크스페이스 | 2026-12-02 | [source: artifact-accounting-plan]

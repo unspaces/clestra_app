@@ -1,0 +1,11 @@
+- Taicang 태블릿 중국어 입력기를 영문으로 바꾼 뒤 /pack 손 스캐너 스캔이 정상인지 현장 재시험 결과는 이 자료에는 없음(세션 보드 116번, 12-14 기준 Waiting on Others).
+- Honeywell 1472g가 기본 설정으로 QR(2D)을 읽는지 현장 메모장 시험 결과는 이 자료에는 없음.
+- 태블릿 Pallets 체크박스 수정(fallbackTolerance 8)이 실제 기기에서 확인됐는지는 이 자료에는 없음(터치 에뮬레이션만 확인).
+- 결정 대기: 세션 보드 4번 보류 개선 4건(PBM 재승인 없이 QR 라벨 다시 만들기 버튼, `_detail_print_maps` 역조회, print_group 없는 품목 5개, 중복 qr_token 58건)을 재개할지 — 12-03 보류 결정 뒤 재개 결정은 이 자료에는 없음.
+- 11-11~11-27 Packing QR on_trash 권한 구멍 기간에 실제로 삭제된 Package가 있었는지는 조사하지 않기로 해(12-03) 이 자료에는 없음.
+- Packing QR([[doctype-packing-qr]])와 Project Packing List([[doctype-project-packing-list]])가 같은 DocType(이름 변경)인지 이 자료에는 없음.
+- 0106 팔레트 1의 원래 라벨 "#CUB-01"과 크기 "910*1370*3300"을 현장이 다시 입력했는지는 이 자료에는 없음.
+- OW와 OH가 함께 있는 BOM Items 행은 포장 라벨 Size에 OW만 찍히는 한계가 있는데, 이것을 고칠지 여부는 이 자료에는 없음.
+- 12-15 Wiki 세션 page_renderer 반영 뒤 /pack, /pkg, /pallet, /qr_item과 QR 위키 페이지가 정상으로 열리는지 확인했는지는 이 자료에는 없음.
+- CHKK(Fernando·Daniel 쪽)가 새 위키 안내(receiving-packing, qr-lookup)를 받아 쓰기 시작했는지는 이 자료에는 없음.
+- `manufacturing.json` 워크스페이스의 미커밋 변경(12-02 일괄 export, modified·sequence_id 두 줄)의 주인과 처리 여부는 이 자료에는 없음.

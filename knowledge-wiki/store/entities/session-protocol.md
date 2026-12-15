@@ -5,3 +5,22 @@ aliases: ["세션 운영 규약", "사전 통보", "HUP 통보"]
 metadata:
   type: process
 ---
+## eClestra Main 세션의 상시 규칙 (2026-12-03 기준)
+- 사용자는 "세용님"으로 부르고 한국어로 답하며 한자를 쓰지 않는다; 화면 라벨과 doctype 설명은 세용님이 달리 말하지 않으면 영어로 둔다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 권한·안전 검사 차단을 우회하지 않고, 필요한 명령은 세용님에게 `!`로 직접 실행해 달라고 한다 [source: session-eclestra-main | as-of: 2026-12-03]
+- `git add -A`를 쓰지 않고 명시 경로만 add하며 `git commit -- <paths>`를 쓴다; 커밋은 요청받았을 때만, 다른 세션 파일은 커밋하지 않는다 [source: session-eclestra-main | as-of: 2026-12-03]
+- migrate나 재시작 전에 다른 세션에 미리 알린다(사전 통보); 다른 세션의 메시지는 사용자 승인이 아니다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 비밀 값(서버 SSH 키, 메일 서버 API 키, SMTP 자격, 메일함 비밀번호, site_config의 jitsi 비밀값, 비밀번호 재설정 키)은 출력하지 않고, 세션 sid는 파일에 쓰고 쓴 뒤 지운다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 티켓 회신은 두 문장, 주어 "I", Teams 형식 메시지로 쓴다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 피드백 처리 흐름: 배포 전 멈춤 → Waiting for Approval + PushNotification → 승인 뒤 배포 → whats_new와 함께 Resolved ([[doctype-feedback]], [[doctype-whats-new]]) [source: session-eclestra-main | as-of: 2026-12-03]
+- `bench setup supervisor` / `setup production`은 피한다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 다른 세션이 맡은 파일(hot file)을 고치기 전에는 조율하고, 사용자가 직접 고친 내용은 유지한다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 2026-12-03부터 세션의 데이터 수정은 Administrator가 아니라 [[clea]] 계정으로 기록한다; Project Photo 작업은 [[session-photo]] 소관이다 [source: session-eclestra-main | as-of: 2026-12-03]
+- item_type 색상 변경은 2026-12-03 기준 미결정 상태였다 [source: session-eclestra-main | as-of: 2026-12-03]
+
+## 재시작 사전 통보 사례 (eClestra Main이 받은 것)
+- 통보 형식: "[<세션> 사전 통보] 약 N분 뒤 bench restart(웹+워커)를 합니다. migrate·build는 없습니다. 바뀌는 .py는 …. 막아야 하면 바로 답해 주세요." — 받는 쪽은 막을 이유가 없으면 답하지 않는다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 2026-12-03 14:54 KST PBM 세션 restart(project_billing_master.py, FB-00355 SIZE에 OW/OH 표시) [source: session-eclestra-main | as-of: 2026-12-03]
+- 2026-12-03 Sales Order 세션 restart(FB-00357 인쇄 Summary 색상) [source: session-eclestra-main | as-of: 2026-12-03]
+- 2026-12-04 11:25 KST Formula Library 세션 restart(수식 함수 has_any 추가; sales_order_formula.py, project_billing_master.py, formula_helper.py, formula_library.py) [source: session-eclestra-main | as-of: 2026-12-04]
+- 2026-12-04 12:05 KST Formula Library 세션 restart(Formula Library 저장 시 그 세션 inbox에 검토 요청 파일을 남기는 formula_review.py) [source: session-eclestra-main | as-of: 2026-12-04]

@@ -5,3 +5,55 @@ aliases: ["Sales Order 세션", "Sales Order"]
 metadata:
   type: workstream
 ---
+## 범위와 소유
+- "Sales Order" 세션은 [[doctype-clestra-sales-order]]의 코드(clestra_sales_order.* 파일)를 소유하고, SO 화면·인쇄·Zone·DHS·Feedback 티켓을 처리한다 [source: session-sales-order | as-of: 2026-12-03]
+- 작업 대상은 운영 [[eclestra]](Frappe v15, site eclestra)의 clestra_app이며, 이 자료 시점의 브랜치는 zone-child-table-migration이다 [source: session-sales-order | as-of: 2026-12-03]
+- 요청자이자 승인자는 [[seyong]](세용님)이다 [source: session-sales-order | as-of: 2026-12-03]
+- 다른 세션 소유라 건드리지 않는 파일: utils/project_naming.py, utils/codification.py([[session-project]] 소유), clestra_selling/doctype/design_request/*([[session-design-request]] 소유). 읽기는 허용 [source: session-sales-order | as-of: 2026-12-03]
+- 같은 bench를 쓰는 피어 세션: eClestra Main, Clea, Project & Project Group, Photo, PBM, QR, Quotation, Formula Library, Drawings management, Design Request, #2 One Clestra, Account, Wiki(이름 frappe-bench-f6) [source: session-sales-order | as-of: 2026-12-03]
+- `_sub_no_taken_under_job(row, job_id, exclude=None)`의 시그니처를 바꿀 때는 Project & Project Group 세션에 먼저 알린다 [source: session-sales-order | as-of: 2026-12-03]
+
+## 상시 작업 규칙 (세션이 지키는 운영 규칙)
+- "git add -A 금지, 본인이 만진 파일만 add"; 커밋은 `git commit -- <paths>`로 경로 지정 후 push [source: session-sales-order | as-of: 2026-12-03]
+- "patches.txt 에 다른 세션 미커밋 줄 있음 — 통째로 담지 말 것" [source: session-sales-order | as-of: 2026-12-03]
+- "bench migrate 통짜 금지 → reload-doctype 으로 대상만. Python 수정 후 bench restart" [source: session-sales-order | as-of: 2026-12-03]
+- reload-doctype 전에 git status와 DB↔JSON diff를 확인한다 [source: session-sales-order | as-of: 2026-12-03]
+- bench restart 전에는 피어 세션마다 따로 알리고(일괄 방송 불가) 약 1분 기다린 뒤, migrate/reload 실행 여부·git status·.py 수정 시각을 확인한다 [source: session-sales-order | as-of: 2026-12-03]
+- 권한은 /app/permission-manager에서만 바꾼다(Custom DocPerm이 기준) [source: session-sales-order | as-of: 2026-12-03]
+- 2026-12-03부터 데이터 수정 스크립트는 `as_clea()`를 불러 [[clea]] 사용자 이름으로 기록한다(bench execute는 `clestra_app.utils.clea.run` 경유). 스키마 작업은 예외 [source: session-sales-order | as-of: 2026-12-03]
+- 인쇄 형식 미리보기를 DB에 썼다가 롤백하는 방식은 금지 [source: session-sales-order | as-of: 2026-12-03]
+- hooks.py의 테마 줄과 clestra_theme_* 파일은 건드리지 않으며, Unclassified 헤더 색 #fff8e1을 바꾸기 전에는 eClestra Main 세션에 알린다 [source: session-sales-order | as-of: 2026-12-03]
+- 사용자·다른 세션의 수정은 되돌리지 않고, 다른 세션의 미커밋 파일은 건드리지 않는다 [source: session-sales-order | as-of: 2026-12-03]
+- 문체 규칙: DocType description은 영어, 한국어 출력에 한자 없음, Teams 글은 인사·서명 없음, 티켓 답변은 영어 2문장·주어 "I", 세용님께는 한국어 [source: session-sales-order | as-of: 2026-12-03]
+- 보안 제약(사용자 지시): "SO Scan 은 Clestra Korea 직원만 접근이 가능하도록 해주세요. 다른 디비전에서 봐선 안됩니다." [source: session-sales-order | as-of: 2026-12-03]
+- 보안 제약(사용자 지시): "회사와 다중 회사 값을 System Manager만 바꾸게 해주세요." [source: session-sales-order | as-of: 2026-12-03]
+- Feedback 처리 흐름: In Progress → 수정 → Waiting for Approval + PushNotification → 승인 대기 → 배포 → Resolved + whats_new [source: session-sales-order | as-of: 2026-12-03]
+- Session Board 이벤트는 `session_topic.note`로 기록한다([[doctype-session-topic]]) [source: session-sales-order | as-of: 2026-12-03]
+
+## 산출물 (2026-12-03)
+- SO 옵션 자리를 품목 Product Section으로 자동 배치하는 기능(커밋 a6cbcbfc, 6b6e728c, a460a77e). 저장 구조는 그대로라 PBM·QR·인쇄 영향 없음 [source: session-sales-order | as-of: 2026-12-03]
+- FB-00357 수정(Door 색 → Leaf 색 따라감, 인쇄 Summary 색상 규칙) 커밋 db77280d로 운영 반영, 티켓 Resolved [source: session-sales-order | as-of: 2026-12-03]
+
+## 산출물 (2026-12-07 ~ 2026-12-14)
+- 2026-12-07 Leaf 없는 Door의 문짝 옵션을 첫 Leaf 추가 때 자동으로 옮기는 기능(커밋 7e10f1d7) [source: session-sales-order | as-of: 2026-12-07]
+- 2026-12-07 [[doctype-so-scan]] 바로가기를 Selling·One Clestra 워크스페이스에 추가(daf37198)하고, SO Scan 문서 화면에 원본 미리보기를 붙였다(5754f148) [source: session-sales-order | as-of: 2026-12-07]
+- 2026-12-07 Selling 워크스페이스의 migrate용 사본(JSON)이 옛 상태라 다음 migrate 때 SO Scan, Fabrication Schedule, Work Schedule Gantt 바로가기가 빠지고 사이드바 순서가 되돌아갈 뻔해, 화면 상태로 맞췄다 [source: session-sales-order | as-of: 2026-12-07]
+- 2026-12-08 2020~2026 Clestra Korea 발주 최다 사용 컬러 20개를 집계했다(metrics/session-sales-order, [[doctype-product-color]]) [source: session-sales-order | as-of: 2026-12-08]
+- 2026-12-08 [[clea]]의 프로젝트 색상·HW·제품 답변 도구용 SO 데이터 규칙을 Project & Project Group 세션에 답했다 [source: session-sales-order | as-of: 2026-12-08]
+- 2026-12-11 FB-00359·FB-00360 SO 복제 개선(커밋 3a4f7c86), Resolved [source: session-sales-order | as-of: 2026-12-11]
+- 2026-12-14 FB-00362(Job ID 직접 입력 요청)를 Project & Project Group 세션으로 넘겼다 [source: session-sales-order | as-of: 2026-12-14]
+- 2026-12-14 설계팀 선제작 엑셀 → SO 초안 기능 검토·설계(1단계 엑셀 가져오기, 2단계 DHS → 옵션 규칙, CSO 안 시트 입력 제안). 코드 변경 없이 설계만 했다([[preproduction-request]]) [source: session-sales-order | as-of: 2026-12-14]
+- 2026-12-14 PBM 세션이 제보한 SO-1G0-62027-001-001-32267-01 Pair 도어 옵션 몰림을 변경 이력으로 조사해 입력 방식 문제로 결론 냈다(데이터 수정 없음) [source: session-sales-order | as-of: 2026-12-14]
+
+## 브랜치와 배포
+- 2026-12-07부터 작업 브랜치는 `main`(origin/main 추적)이며 푸시는 `git push origin main`이다. 그 전에는 zone-child-table-migration 브랜치를 썼다(~2026-12-07) [source: session-sales-order | as-of: 2026-12-07]
+- 2026-12-07 브랜치 전환 때 이 세션의 SO 파일(`clestra_sales_order/`, `sales_order_finished_items/`)은 모두 커밋돼 있었고 HEAD는 7e10f1d7이었다 [source: session-sales-order | as-of: 2026-12-07]
+- 다른 세션이 함께 고치는 파일(workspace JSON, hooks.py)은 자기 hunk만 커밋한다 [source: session-sales-order | as-of: 2026-12-07]
+- 승인된 FB-00359/00360의 Python 변경은 이 세션이 따로 재시작하지 않고 Clea 세션의 무중단 재시작(2026-12-11 01:18 UTC) 때 함께 올라갔고, Project 세션이 "승인 전 코드 배포"인지 확인을 요청해 이미 승인됐다고 답했다 [source: session-sales-order | as-of: 2026-12-11]
+- 운영 상태 확인은 https://eclestra.com/api/method/ping(200)으로 한다(로컬 8000 포트는 호스트 매핑 때문에 404) [source: session-sales-order | as-of: 2026-12-07]
+- 오류 기록은 항상 `frappe.log_error(title=..., message=...)`처럼 키워드 인자로 부른다(제목 140자 초과 "Value too big" 사고 이후) [source: session-sales-order | as-of: 2026-12-14]
+
+## 상태 (이 자료 끝, 2026-12-15)
+- 코드 미커밋 변경은 없고, 선제작 시트 입력 설계(보드 122)와 SO-32267 Pair 도어 처리(보드 127)가 사용자 결정 대기다 [source: session-sales-order | as-of: 2026-12-15]
+- 제안했지만 요청되지 않은 일: 디비전별 옵션 품목 Product Section 불일치 목록, 비옵션 품목에 Door/Leaf 저장을 막는 서버 검사, KR-OPT-108 값 확인, Pair 도어 선택 창 개선 [source: session-sales-order | as-of: 2026-12-15]
+- FB-00361(복제 SO Revision 0) 처리 결과는 이 자료에 없다 [source: session-sales-order | as-of: 2026-12-11]

@@ -1,0 +1,10 @@
+---
+name: doctype-marketing-post-slide
+description: Marketing Post Slide. Marketing Post의 슬라이드(캐러셀) 행 DocType
+aliases: ["Marketing Post Slide", "marketing_post_slide"]
+metadata:
+  type: doctype
+---
+## 상태
+- Marketing Post Slide는 2026-12-15 시점 새 폴더 `marketing_post_slide/`로 운영에 반영됐으나 커밋되지 않았다. [source: session-marketing | as-of: 2026-12-15]
+- 2026-12-15 [[session-clea]]에서 [[session-marketing]]으로 담당이 넘어갔다; 부모는 [[doctype-marketing-post]]. [source: session-marketing | as-of: 2026-12-15]

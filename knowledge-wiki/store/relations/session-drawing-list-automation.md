@@ -1,0 +1,6 @@
+[[session-drawing-list-automation]] | builds | [[doctype-detail-drawing]] | valid_from=2026-11-11 | valid_to=open | [source: session-drawing-list-automation]
+[[session-drawing-list-automation]] | requested_by | [[seyong]] | valid_from=2026-11-11 | valid_to=open | [source: session-drawing-list-automation]
+[[doctype-detail-drawing]] | part_of | [[eclestra]] | valid_from=2026-11-11 | valid_to=open | [source: session-drawing-list-automation]
+[[doctype-detail-drawing]] | links_to | [[doctype-product-color]] | valid_from=2026-11-11 | valid_to=open | [source: session-drawing-list-automation]
+[[doctype-detail-drawing]] | linked_from | [[doctype-design-request]] | valid_from=2026-11-11 | valid_to=open | [source: session-drawing-list-automation]
+[[doctype-detail-drawing]] | replaces | [[sharepoint-detail-drawing-list]] | valid_from=2026-11-11 | valid_to=open | [source: session-drawing-list-automation]

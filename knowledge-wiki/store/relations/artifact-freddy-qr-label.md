@@ -1,0 +1,7 @@
+[[seyong]] | authored | [[artifact-freddy-qr-label]] | valid_from=2026-10-13 | valid_to=open | [source: artifact-freddy-qr-label]
+[[artifact-freddy-qr-label]] | replies_to | [[freddy]] | valid_from=2026-10-13 | valid_to=open | [source: artifact-freddy-qr-label]
+[[artifact-freddy-qr-label]] | describes | [[packing-and-qr-labels]] | valid_from=2026-10-13 | valid_to=open | [source: artifact-freddy-qr-label]
+[[doctype-project-billing-master]] | generates | [[packing-and-qr-labels]] | valid_from=2026-10-13 | valid_to=open | [source: artifact-freddy-qr-label]
+[[packing-and-qr-labels]] | uses | [[doctype-item]] | valid_from=2026-10-13 | valid_to=open | [source: artifact-freddy-qr-label]
+[[taicang-factory]] | uses | [[packing-and-qr-labels]] | valid_from=2026-10-13 | valid_to=open | [source: artifact-freddy-qr-label]
+[[clestra-kk]] | uses | [[packing-and-qr-labels]] | valid_from=2026-10-26 | valid_to=open | [source: artifact-freddy-qr-label]

@@ -5,3 +5,17 @@ aliases: ["MPR Code"]
 metadata:
   type: doctype
 ---
+## 레코드
+- "MPR Code" 레코드는 37건이고 `Project.mpr`가 이 DocType으로 가는 Link다 [source: session-project | as-of: 2026-11-27]
+- 1V0과 3U0은 등록되어 있지 않아, 이 값을 넣으면 LinkValidationError "Could not find MPR: 3U0"이 난다. SO Scan 새 Project 생성 때 3U0·1V0인 5개 job은 MPR을 비웠다 [source: session-project | as-of: 2026-11-27]
+
+## 구조와 코드
+- `mpr` = 주문 유형 숫자(order_type) + 국가 글자 + 지역(region) 숫자다. 지역 칸의 필드명은 `local_currency`이고 label이 "Region"이다; Region 값→셋째 자리 숫자 매핑은 `mpr_code.js`에 있다 [source: session-project | as-of: 2026-12-02]
+- 코드 위치: `clestra_manufacturing/doctype/mpr_code/mpr_code.json`·`mpr_code.js`(Manufacturing 모듈, Project 세션 영역 밖) [source: session-project | as-of: 2026-12-02]
+- 레코드 예: `1V7` = Partition - New / Taicang / Oversea Project, `2V7` = Ceiling / Taicang / Oversea Project [source: session-project | as-of: 2026-12-02]
+
+## FB-00353: Region "Oversea Project" 추가 (2026-12-02)
+- [[olivier-fleitz]]가 아부다비 프로젝트 목업(파티션 1, 천장 1)을 [[taicang-factory]]에 발주하려고 셋째 자리 7을 "Oversea project"로 쓰기로 했다며 Region 선택지 추가를 요청했다(FB-00353, 페이지 project-group 목록) [source: session-project | as-of: 2026-12-02]
+- 사용자 "승인합니다" 뒤 Region 선택지에 "Oversea Project"를 넣고 JS 매핑에 `'Oversea Project': '7'`을 더했으며, MPR Code만 reload-doc(삭제 필드 0)하고 재시작은 하지 않았다 [source: session-project | as-of: 2026-12-02]
+- `1V7`·`2V7` 레코드를 DB에 만들고 티켓을 Resolved로 닫았으며 What's New에 한 줄 올렸다; 변경은 commit 6fd6bcad("feat(mpr-code): Region 에 "Oversea Project"(셋째 자리 7) 추가 — FB-00353") [source: session-project | as-of: 2026-12-02]
+- 셋째 자리 숫자를 제한하는 다른 코드는 찾지 못했다 [source: session-project | as-of: 2026-12-02]

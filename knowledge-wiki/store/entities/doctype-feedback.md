@@ -1,0 +1,55 @@
+---
+name: doctype-feedback
+description: Feedback(FB-xxxxx). eClestra 사용자 피드백·요청 티켓; 페이지별 담당 Claude 세션으로 전달되고 상태·회신이 요청자에게 메일로 간다
+aliases: ["Feedback", "피드백", "FB", "FB 티켓", "feedback 티켓"]
+metadata:
+  type: doctype
+---
+## 구조·흐름
+- 티켓 이름은 `FB-00339`, `FB-00341` 형식이고, 모듈/분류(예: Formula Library / Enhancement / Medium), 요청자, 상태, 관련 eClestra 페이지 링크를 가진다 [source: session-formula-library-part1 | as-of: 2026-11-23]
+- 상태 값에 `Additional Details Required`, `In Progress`, `Resolved`, `Rejected`가 있다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- `feedback.py`는 티켓 JSON을 site_config `feedback_inbox`(기본 `/home/frappe/feedback-inbox/<session>/`)에 넣어 담당 세션으로 보낸다; `PAGE_SESSION["Formula Library"] = "formula_library"`처럼 페이지별 담당 세션이 정해진다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 세션 쪽에서의 쓰기는 `feedback.apply()`로만 한다(`bench --site eclestra execute clestra_app.clestra_app.doctype.feedback.feedback.apply`) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- `APPLY_FIELDS` = `title`, `description`, `title_original`, `description_original`, `eclestra_page`, `issue_type`, `priority`, `status`, `resolution_notes`, `assigned_session` [source: session-formula-library-part1 | as-of: 2026-11-24]
+- `on_update`는 등록자 본인(`frappe.session.user == self.raised_by`)이 `title`, `description`, `screenshot`, `eclestra_link` 중 하나를 바꿨을 때만 담당 세션에 "updated by requester"로 다시 알린다; 코멘트나 상태만 바뀐 것은 세션에 가지 않는다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- Notification "Feedback Status Update"는 상태가 `Resolved|Rejected|Additional Details Required`가 될 때 `raised_by`에게 메일을 보낸다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+## 메일 회신 수신
+- 한때 모든 Email Account가 `enable_incoming: 0`이고 Feedback이 `email_append_to=0`이라 요청자의 메일 회신은 시스템에 들어오지 않고 발신 메일함에만 쌓였다(~2026-11-23까지) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 그때의 수동 확인 경로: 상태로 목록 필터, Activity/Versions 탭, 발신 메일함 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 2026-11-23 다른 세션이 수신 경로(`feedback.py`, `feedback_thread.py`, `feedback_channel/server.py`, `hooks.py`)를 붙여, 메일 회신이 Communication으로 FB 문서에 붙고 담당 세션에 `feedback` 채널 이벤트로 전달된다; 제목이 `FB-00341`만이어도 올바른 문서에 매칭된다 [source: session-formula-library-part1 | as-of: 2026-11-23]
+- 수신 메일 본문에 서명 블록이 그대로 붙어 온다 [source: session-formula-library-part1 | as-of: 2026-11-23]
+## 회신 문체
+- 티켓 회신은 2문장, 주어 "I", 인사·서명 없이 쓴다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+## 사례 (Formula Library)
+- FB-00341 "Request to add a condition in Formula Library"(Formula Library / Enhancement / Medium, 2026-11-10 생성, 요청자 Hye Jin Kim): Leaf Glazing 조건 추가 요청; 기술적으로 해결 후 상태를 `Additional Details Required`로 바꾸고 4번 행 under_cut·panel_crh=0 질문 2개를 요청자에게 보냈다 [source: session-formula-library-part1 | as-of: 2026-11-19]
+- 2026-11-23의 FB-00341 메일 회신 이벤트(본문 "test")는 [[seyong]]의 수신 경로 시험이었고 상태·회신은 건드리지 않았다 [source: session-formula-library-part1 | as-of: 2026-11-23]
+- FB-00339: 2차 수식이 1차 leaf_width/leaf_height 문서에서 파생되게 해 달라는 요청(조건 테이블 복제 한계); 진단 후 `base_formula` 방식 제안, 사용자 승인 대기였다(~2026-11-27까지) [source: session-formula-library-part1 | as-of: 2026-11-19]
+- FB-00339는 2026-11-27 승인되어 `base_formula`/`derived_expression`으로 구현·배포되었고 25건이 변환됐다([[doctype-formula-library]]) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 2026-11-27 보류 4건 확인 메일을 문서 작성자([[hye-jin-kim]])에게 `frappe.sendmail(now=True)`로 기본 발신 계정 Clea(SES)에서 보냈다(제목 "Formula Library: 4 offset formulas need your confirmation"); gmail 계정은 `default_outgoing: 0` [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 2026-11-29 기준 그 메일에 대한 회신은 없었다(수신 Communication 조회) [source: session-formula-library-part1 | as-of: 2026-11-29]
+- FB-00341은 2026-11-19부터 "Additional Details Required" 상태로 열려 있었다(~2026-12-04까지); 요청자가 답 없이 `leaf_glazing`을 실제 수식에 쓰기 시작해, 2026-12-04 사용자 지시로 Resolved로 닫았다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- FB-00341 종료 회신에는 Leaf Glazing을 조건으로 쓸 수 있다는 내용과 Half Glazing 도어의 Panel CRH 입력을 확인해 달라는 내용을 넣었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- FB-00352(2026-12-01 배포, PBM 세션): Taicang P95·C45 도어도 Formula Library `Hinge Type - Mplus` 수식으로 Hinge Type을 자동 입력([[doctype-project-billing-master]]) [source: session-formula-library-part2 | as-of: 2026-12-01]
+- FB-00358(2026-12-09, PBM 세션): BOM Creator override와 Draft로 되돌리기 버튼 수정 [source: session-formula-library-part2 | as-of: 2026-12-09]
+## Feedback 채널을 쓰는 비-Feedback 이벤트
+- Formula Library 수식 검토 요청("Review Formula Library: <문서>")과 Session Board daily update는 Feedback 모양으로 feedback 채널에 오지만 Feedback 문서가 아니므로 `feedback.apply`를 쓰지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 수식 검토 요청은 `feedback-inbox/formula_library/` 아래 JSON 파일로 들어가 `feedback_channel/server.py`가 세션에 전달한다([[doctype-formula-library]]) [source: session-formula-library-part2 | as-of: 2026-12-04]
+
+## 처리 흐름과 사례 (Project & Project Group)
+- 세션 처리 흐름: `feedback.apply`(JSON 파일)로 In Progress → 수정 준비 후 Waiting for Approval(PushNotification) → 사용자 승인 뒤 배포 → Resolved + 2문장 회신(주어 "I") + What's New 항목 [source: session-project | as-of: 2026-12-02]
+- FB-00353(Project & Project Group / Other / Medium, 요청자 [[olivier-fleitz]], 2026-12-02 생성): MPR Region에 셋째 자리 7 "Oversea project" 추가 요청 → [[doctype-mpr-code]] 변경 후 같은 날 Resolved [source: session-project | as-of: 2026-12-02]
+- 요청자가 티켓 제목·설명을 고치면 "updated by requester" 이벤트가 담당 세션에 다시 온다(FB-00353에서 제목 끝에 "for MPR" 추가) [source: session-project | as-of: 2026-12-02]
+
+## 처리 규칙과 사례 (Sales Order)
+- In Progress로 바꿀 때 제목·설명을 영어로 쓰고 원문은 `*_original`에 둔다. 다른 세션 담당으로 넘길 때는 `eclestra_page`를 apply한다 [source: session-sales-order | as-of: 2026-12-14]
+- 수정 후 빌드·재시작·커밋·회신 전에 멈추고 Waiting for Approval + PushNotification "FB-xxxxx ready: ..."를 보낸 뒤, 승인되면 커밋·배포하고 resolution_notes와 whats_new와 함께 Resolved로 바꾼다 [source: session-sales-order | as-of: 2026-12-07]
+- whats_new 구조: {title, title_kr, title_cn, title_jp, category, wiki_en/kr/cn/jp "/wiki-en/...", published:1} [source: session-sales-order | as-of: 2026-12-07]
+- 회신은 영어 2문장, 주어 "I", 원인·내부 사정 없이 쓰고, 성별을 모르는 사람은 they/them으로 쓴다 [source: session-sales-order | as-of: 2026-12-07]
+- FB-00357(Sales Order / Bug / Medium, 요청자 Steven ZUO, [[taicang-factory]], 2026-12-03): "Summary appear colors that have been updated" — 색 확정 후에도 인쇄 Summary에 TBC가 남음. Door 색 → Leaf 색 전파, Summary는 Panel/Door/Leaf 색만 모으게 고쳐 커밋 db77280d, 같은 날 Resolved, What's New 4개 언어 [source: session-sales-order | as-of: 2026-12-03]
+- FB-00357 대상 SO-1V3-17837-001-001-42726-02는 승인된 문서라 직접 고치지 않고 amend를 안내했으며, 요청자가 -04로 amend해 2026-12-14 승인되면서 Leaf 10행 모두 SPBS04454(Door와 같은 색)가 됐다 [source: session-sales-order | as-of: 2026-12-14]
+- FB-00359(Sales Order / Enhancement / Medium, 요청자 Dae Chun YUN, 2026-12-11): "SO 복제 시 타겟 프로젝트 선택 시 오리지날 프로젝트을 디폴트값으로" → 복제 창 Target Project 기본값을 원본 프로젝트로, 커밋 3a4f7c86, Resolved [source: session-sales-order | as-of: 2026-12-11]
+- FB-00360(Sales Order / Bug / Medium, 요청자 Dae Chun YUN, 2026-12-11): 같은 프로젝트 복제 때 Spec Code 중복 경고와 "Value too big" 메시지 → DHS 복사 생략과 Error Log 제목 140자 문제 수정, FB-00359와 함께 Resolved [source: session-sales-order | as-of: 2026-12-11]
+- FB-00361(Sales Order / Enhancement / Medium, 요청자 Dae Chun YUN, 2026-12-11): "S/O의 Revision파일을 복제할 경우 Revision 번호 함께 복제되는 현상" — 복제한 SO의 Revision 번호를 0으로 해 달라는 요청. 2026-12-11 필드 `no_copy`를 헤드리스로 시험하는 중이었고 이 자료에는 결과가 없다 [source: session-sales-order | as-of: 2026-12-11]
+- FB-00362(Sales Order / Question / Medium, 요청자 Nam NGUYEN TRINH, 2026-12-14): "Project ID registration" — Project Group Job ID를 자동 대신 직접 입력하고 싶다는 요청(현지 ID 1J0-00556-00 → eClestra 1J0-30556-00 예). Job ID는 Project & Project Group 세션 영역이라 그쪽으로 넘겼다 [source: session-sales-order | as-of: 2026-12-14]
+- FB-00363: SO에서 Equal W를 켠 Pair Leaf의 BOM 부품이 PBM에서 전부 빠지던 문제로, PBM 세션이 2026-12-14 project_billing_master.py 5줄을 고쳤다(BOM Item Check 조건 equal_leaf_w·disassembled가 0이면 조건 없음으로) [source: session-sales-order | as-of: 2026-12-14]
+- 2026-12-08 Clea 세션이 Feedback 문서 유형을 reload해 issue_type 선택지를 하나 추가했다 [source: session-sales-order | as-of: 2026-12-08]

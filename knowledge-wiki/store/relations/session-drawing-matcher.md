@@ -1,0 +1,5 @@
+[[session-drawing-matcher]] | part_of | [[drawing-automation]] | valid_from=2026-04-16 | valid_to=open | [source: session-drawing-matcher]
+[[session-drawing-matcher]] | uses | [[libredwg]] | valid_from=2026-04-16 | valid_to=open | [source: session-drawing-matcher]
+[[session-drawing-matcher]] | links_to | [[doctype-item]] | valid_from=2026-04-16 | valid_to=open | [source: session-drawing-matcher]
+[[session-drawing-matcher]] | part_of | [[eclestra]] | valid_from=2026-04-16 | valid_to=open | [source: session-drawing-matcher]
+[[session-drawing-matcher]] | decided_by | [[seyong]] | valid_from=2026-04-16 | valid_to=open | [source: session-drawing-matcher]

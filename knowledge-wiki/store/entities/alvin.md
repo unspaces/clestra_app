@@ -1,0 +1,13 @@
+---
+name: alvin
+description: Taicang 공장 포장 현장 사용자. 팔레트 QR을 손 스캐너로 찍게 해 달라고 요청한 사람
+aliases: ["Alvin"]
+metadata:
+  type: person
+---
+## 역할
+- Alvin은 [[taicang-factory]] 포장 현장 사용자로, [[seyong]]을 거쳐 [[session-qr]]에 요청을 전달했다. [source: session-qr | as-of: 2026-12-10]
+- 12-10: "now only allow the camera to scan QR code for the pallet", "can`t switch to scan gun"이라고 알려, 팔레트 QR을 손 스캐너(scan gun)로 찍을 수 없는 문제를 제기했다. [source: session-qr | as-of: 2026-12-10]
+- 그 요청으로 [[pack-page]]에 "Scan pallet" 버튼(중국어 "扫描托盘")이 생겼다(커밋 `37426b83`). [source: session-qr | as-of: 2026-12-10]
+- 12-10: 태블릿에서 손 스캐너로 찍은 값이 깨지는 영상을 보냈고, 원인은 태블릿 중국어 입력기(스캐너 글자를 병음으로 조합)로 밝혀졌다. 현장에서 입력기를 영문으로 바꿔야 한다(세션 보드 116번). [source: session-qr | as-of: 2026-12-10]
+- 2026-11-27 [[doctype-packing-qr]]에서 "Check Qty vs Billing" 버튼이 "Method Not Allowed"로 막힌 화면을 보냈고("he said I can't use the "check Qty VS Billing""), [[session-project]]가 whitelist 위치 오류를 고쳤다(commit 47b564d6) [source: session-project | as-of: 2026-11-27]

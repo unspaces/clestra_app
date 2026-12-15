@@ -1,0 +1,10 @@
+- 결정 대기: Marketing Post 이미지 막대 색을 브랜드 가이드 값(Orange #E5A76D, Green #97C7BF)으로 바꿀지, clestra_asia에서 잰 현재 값(#EF9966, #83CAC2 등)을 유지할지.
+- 결정 대기: wiki-kb/brand 페이지를 Marketing Manager 4명(System Manager 아님)에게도 열어 줄지.
+- 결정 대기: 미커밋 Marketing 파일(marketing_post/, marketing_settings.json, social_media_campaign/, marketing_post_slide/, public/fonts/rajdhani/)을 main에 커밋할지.
+- 결정 대기: brand.md·vademecum.md를 wiki-kb 원본 브랜치(claude/nice-dijkstra-tqokft)의 knowledge-wiki/wiki/에 커밋·push할지(안 하면 브랜치 기준 재생성 때 두 페이지가 빠질 수 있음).
+- 결정 대기: 두 문서를 실제 Managed Agents 자동 실행으로 만들어 비교할지(API 비용, 기밀 Vademecum 업로드 문제).
+- 결정 대기: Clea에서 넘어온 Marketing Post 문제 — 다시 만든 게시물들의 막대 색이 같아짐, MKT-2026-0003 회의실 예약 패널 사진이 주인공, 첫 문장 유사.
+- Chris LAI에게 약속한 "HK 프로젝트는 고객명 없이 업종+도시만" 규칙 구현 시점이 이 자료에는 없음.
+- Instagram "API access blocked"의 원인(Meta 앱 차단인지 시스템 사용자 제한인지)과 해결 여부가 이 자료에는 없음.
+- 브랜드 가이드 작성일, 로고 서체 이름, Vademecum의 공장 생산능력 기간 단위는 원문에 없음(Marketing 세션의 빈칸 항목).
+- eClestra 아이콘 색이 2026-12-09 이후 무엇으로 바뀌었는지 이 자료에는 없음.

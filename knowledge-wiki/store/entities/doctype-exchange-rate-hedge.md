@@ -1,0 +1,16 @@
+---
+name: doctype-exchange-rate-hedge
+description: Exchange Rate Hedge. 주문의 공장통화↔현지통화 환율을 고정(헤지)하는 DocType(2026-07-05 신설)
+aliases: ["Exchange Rate Hedge", "exchange_rate_hedge", "환율 헤지"]
+metadata:
+  type: doctype
+---
+
+## 역할
+- 2026-07-05 `66a0755f` 커밋에서 신규 doctype으로 들어갔다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- [[doctype-clestra-sales-order]]는 `find_active_hedge(factory, local)`로 공장통화·현지통화 쌍에 맞는 활성 헤지를 찾는다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+
+## 변경 이력
+- 2026-08-14 이전에는 validate가 연결된 [[doctype-currency-exchange]]의 from/to로 헤지의 factory/local을 무조건 덮어써, KRW→HKD 주문에 유일하게 있는 HKD→KRW 레코드를 연결하면 헤지 통화쌍이 HKD→KRW로 바뀌어 조용히 적용되지 않았다(~2026-08-14까지) [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 `6981a1c5`부터 통화쌍이 이미 있으면 그대로 두고 방향만 판정한다: ce.from==factory & ce.to==local → "Local per Factory", 반대면 역방향; ECOS가 모든 통화를 'X → KRW'로만 적재하므로 역방향 연결이 사실상 기본이다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 같은 커밋에서 환율 안내 문서 EXCHANGE_RATE_GUIDE.md를 갱신했다 [source: repo-git-log-part1 | as-of: 2026-08-14]

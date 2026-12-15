@@ -1,0 +1,50 @@
+---
+name: pack-page
+description: eClestra 웹 페이지 /pack. Taicang 현장에서 바코드·QR을 찍어 상자(패키지)를 만들고 팔레트에 싣는 포장 화면
+aliases: ["/pack", "pack", "www/pack.html", "www/pack.py", "포장 화면", "pack 화면"]
+metadata:
+  type: module
+---
+## 구조
+- /pack은 `apps/clestra_app/clestra_app/www/pack.html`(화면·JS)과 `www/pack.py`(UI_STRINGS 등)로 된 [[eclestra]] 웹 페이지이며, [[taicang-factory]] 포장 현장이 쓴다. [source: session-qr | as-of: 2026-12-10]
+- 화면 문구 `UI_STRINGS`는 서버에서 `clestra_app/translations/<lang>.csv`로 번역된다(zh, ko; ja는 일부만). [source: session-qr | as-of: 2026-12-10]
+- 템플릿만 바뀐 /pack 변경은 clear-cache만으로 반영된다. [source: session-qr | as-of: 2026-12-09]
+- 같은 바코드가 여러 빌링 줄에 걸릴 때 /pack은 size로 줄을 구분한다. [source: session-qr | as-of: 2026-12-03]
+
+## 스캔 동작
+- 손 스캐너(scan gun)는 HID 키보드로 `#manual-code`에 입력하며, `scanStream`은 60ms 미만 간격의 빠른 키 입력을 묶어 120ms 멈추면 한 코드로 처리한다. `handleCode(code)`는 `state.scanMode`('item'/'pallet')에 따라 나눈다. [source: session-qr | as-of: 2026-12-10]
+- 12-10 커밋 `37426b83` 전에는 팔레트 QR을 카메라로만 찍을 수 있었다(~2026-12-10까지). [source: session-qr | as-of: 2026-12-10]
+- 12-10부터 패키지 목록 화면에 "Scan pallet" 버튼(중국어 "扫描托盘", 한국어 "팔레트 스캔")이 있고, 누르고 팔레트 QR을 찍으면 그 팔레트에 싣는 모드가 되며 이어서 패키지 QR을 찍는다. [source: session-qr | as-of: 2026-12-10]
+- 버튼 없이 스캔 창 어디서든 팔레트 QR(`/pallet` 경로 URL)을 찍어도 그 팔레트로 바뀐다. 다른 포장 명세서의 팔레트 QR은 "This pallet QR is for another packing list"로 거절한다. [source: session-qr | as-of: 2026-12-10]
+- 팔레트보다 패키지 QR을 먼저 찍으면 "Scan the pallet QR first"가 뜬다. 팔레트 모드에서 Done을 누르면 "Pallet N" 화면이 열린다. [source: session-qr | as-of: 2026-12-10]
+- 추가 번역(zh/ko): "Scan the pallet QR first" → 请先扫描托盘二维码 / 먼저 팔레트 QR을 스캔하세요, "This pallet QR is for another packing list" → 这个托盘二维码属于另一个装箱单 / 다른 포장 명세서의 팔레트 QR입니다, "Pallet {0} — scan the packages to load" → 托盘 {0} — 扫描要装上的包件 / 팔레트 {0} — 실을 패키지를 스캔하세요. [source: session-qr | as-of: 2026-12-10]
+- 상자를 팔레트에 싣는 길은 두 가지다: 휴대폰 카메라(데스크 Packing QR의 Scan Add에서 팔레트 선택 후 상자 라벨 스캔) 또는 손 스캐너(/pack에서 Scan pallet → 팔레트 QR → 상자 라벨). [source: session-qr | as-of: 2026-12-10]
+
+## QR URL 형식
+- 팔레트 QR URL은 `{site}/pallet?id={ppl}&pallet={n}`이고, /pallet은 Bottom-up 방식에서 `/pack?ppl=..&pallet=N`으로 넘긴다. [source: session-qr | as-of: 2026-12-10]
+- 패키지 QR URL은 `{site}/pkg?t={package name}`이다. [source: session-qr | as-of: 2026-12-10]
+- 패키지를 팔레트에 싣는 서버 기능은 `clestra_app.clestra_manufacturing.package_api.load_onto_pallet(package, pallet_no, packing_qr=None)`이다. [source: session-qr | as-of: 2026-12-10]
+
+## 사용 지침(현장)
+- 중복 기록된 상자 내용은 Freddy가 /pack에서 실제로 없는 쪽 상자에서 빼면 Quantity check 초과가 사라진다. [source: session-qr | as-of: 2026-12-09]
+
+## 반영 방식
+- `www/pack.html`은 no_cache=1 템플릿이라 HUP 없이 바로 반영되고, `pack.py`(UI_STRINGS)와 `package_api.py` 변경은 HUP가 필요하다. [source: session-qr | as-of: 2026-12-10]
+- 화면 오른쪽 위에 버전이 표시된다: v26.12.10 → v26.12.10b → v26.12.10d(12-10). [source: session-qr | as-of: 2026-12-10]
+- `/pkg`·`/pallet` 리다이렉트는 `?lang` 파라미터를 버린다. [source: session-qr | as-of: 2026-12-10]
+
+## 태블릿 중국어 입력기 문제(12-10)
+- Taicang 태블릿(Android)의 중국어 입력기가 손 스캐너(HID)의 글자를 병음으로 조합해 한자로 바꿔, QR 하나가 `http`, 한자 섞인 조각 등 세 조각으로 깨져 들어오고 조각마다 "Packing Package … not found" 오류가 났다. [source: session-qr | as-of: 2026-12-10]
+- 1차 수정 `18da0b80`(v26.12.10)은 스캔 입력칸을 읽기 전용으로 만들어 입력기를 피하려 했으나, 이 태블릿 입력기는 입력칸 설정과 관계없이 키를 브라우저보다 먼저 가져가 효과가 없었다(~2026-12-10까지). [source: session-qr | as-of: 2026-12-10]
+- 2차 수정 `4a4fea2e`(v26.12.10b): 읽기 전용 처리를 되돌려 스캔 화면을 열면 키보드가 자동으로 올라오는 원래 동작으로 돌아갔고, 스캔 값에 ASCII 밖 글자(`/[^\x20-\x7e]/`)가 섞이면 처리하지 않고 "输入法现在是中文。请切换为英文后再扫描。"(영문 원문 "The keyboard is in Chinese mode. Switch it to English and scan again.")를 띄운다. [source: session-qr | as-of: 2026-12-10]
+- 오류 창(bootstrap modal)이 닫히면 커서를 스캔 칸(`#manual-code`)으로 되돌린다(`hidden.bs.modal` 핸들러, `frappe.ready(boot)` 안에서 등록). [source: session-qr | as-of: 2026-12-10]
+- 웹 쪽에서는 막을 수 없어 현장 조치가 필요하다: 태블릿 키보드를 영문으로(키보드의 中/英 탭 또는 설정 > 언어 및 입력에서 Gboard 같은 영문 키보드를 기본으로). [source: session-qr | as-of: 2026-12-10]
+
+## 보기 전용 모드(12-10, 커밋 556ee75e)
+- [[seyong]] 결정(12-10): 받는 쪽(CHKK, [[clestra-kk]])은 박스·팔레트 QR로 내용을 보기만 하고, 고치는 것은 그 Packing QR을 고칠 수 있는 사람(Taicang)만 한다. [source: session-qr | as-of: 2026-12-10]
+- `pack.py` get_context: `context.read_only = bool(ppl) and not frappe.has_permission("Packing QR", "write", doc=ppl)`; read_only이면 `#pack-app`에 `data-ro`가 붙어 작업 버튼(.pk-actions, .pk-unload, #btn-new, #btn-scan-pallet)과 이름 편집이 숨겨진다. [source: session-qr | as-of: 2026-12-10]
+- 서버 가드 `package_api._check_write(packing_qr)`가 create_package, copy_package, rename_package, `_editable`(add_item·set_item_qty), load_onto_pallet, delete_package에서 불리고, 권한이 없으면 "You can view this package but not change it."(PermissionError)를 낸다. print_package_label은 가드하지 않는다(K.K.는 프린터 선택에서 이미 실패). [source: session-qr | as-of: 2026-12-10]
+- `frappe.has_permission("Packing QR", "write", doc=...)`는 DocPerm과 Company User Permission을 함께 본다. Packing Package.company는 Taicang이고 CHKK 사용자는 K.K. Company 권한만 있어 쓰기가 안 된다. Taicang 포장 사용자 3명은 Taicang Packing QR 4건 모두에 쓰기 권한이 있다. [source: session-qr | as-of: 2026-12-10]
+- 확인 스크립트 `clestra_manufacturing/test_package_readonly.py`는 save·insert·db_set·delete_doc·commit·set_value를 모두 예외로 stub한 채, K.K. 사용자는 get_package만 되고 나머지는 PermissionError, 포장 사용자는 `_check_write` 통과를 검사한다. [source: session-qr | as-of: 2026-12-10]
+- `52bb4d08`(v26.12.10d): 팔레트 화면에서 상자 줄(`.pk-line`)을 탭하면 그 상자를 연다(보기 전용 사용자도 내용 확인 가능). [source: session-qr | as-of: 2026-12-10]
+- `translations/ja.csv`에 /pack 문구 17줄(예: Loaded=積載済, LABEL OUT OF DATE (reprint)=ラベルが古い(再印刷が必要), Pallet {0}=パレット {0})을 더해 일본어 화면을 보강했다. [source: session-qr | as-of: 2026-12-10]

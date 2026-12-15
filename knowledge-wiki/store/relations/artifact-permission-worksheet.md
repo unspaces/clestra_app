@@ -1,0 +1,6 @@
+[[artifact-permission-worksheet]] | describes | [[eclestra]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-permission-worksheet]
+[[artifact-permission-worksheet]] | covers | [[doctype-project]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-permission-worksheet]
+[[artifact-permission-worksheet]] | covers | [[doctype-project-group]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-permission-worksheet]
+[[artifact-permission-worksheet]] | covers | [[doctype-design-request]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-permission-worksheet]
+[[artifact-permission-worksheet]] | covers | [[doctype-clestra-sales-order]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-permission-worksheet]
+[[doctype-design-request]] | follows_workflow_of | [[doctype-clestra-sales-order]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-permission-worksheet]

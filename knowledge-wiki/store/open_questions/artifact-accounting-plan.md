@@ -1,0 +1,8 @@
+결정 대기: 전자세금계산서 발행 경로(Bill36524 대체, 팝빌 같은 발행 사업자 API 계약) — 5단계 전 [source: artifact-accounting-plan]
+결정 대기: 은행·법인카드 거래내역 수집 수단(더존 CMS 대체 조회 서비스 계약 또는 은행 엑셀 업로드) — 7단계 전 [source: artifact-accounting-plan]
+결정 대기: 세무 서식·감가상각 규칙을 확인할 세무 대리인 지정 — 5단계 전 [source: artifact-accounting-plan]
+결정 대기: KC그린홀딩스 회계 담당자 중 화면 검토자 지정 — 1단계 전 [source: artifact-accounting-plan]
+결정 대기: 더존 자료 이관 방식(DB 백업 또는 엑셀 내보내기)과 이관 범위(회계단위·사업장 수, 사용자 수, 기수 수)는 개발 후 정하기로 했음 [source: artifact-accounting-plan]
+KC그린홀딩스가 실제로 제출하는 부가세 특수 서식(부동산 임대, 재활용폐자원 등)이 무엇인지 이 자료에는 없음 [source: artifact-accounting-plan]
+Clestra Asia 연결 재무제표용 그룹 공통 계정 대응 보고서를 만들지 여부가 이 자료에는 없음 [source: artifact-accounting-plan]
+일본(회계연도·소비세), 싱가포르(기본 통화 HKD·GST), 인도(USD/INR·회계연도·GST), 중국(Taicang HKD/RMB·发票) 모듈의 선결 사항이 미정 [source: artifact-accounting-plan]

@@ -1,0 +1,16 @@
+---
+name: doctype-operation-report-team
+description: Operation Report Team. Monthly Business Review 팀 월간보고의 팀 목록과 팀별 작성자(Report Writers) 설정
+aliases: ["Operation Report Team", "Operation Report Team Writer", "팀별 작성자", "Report Writers"]
+metadata:
+  type: doctype
+---
+## 구조
+- 팀마다 `writers` Table MultiSelect(라벨 "Report Writers")가 있고, 자식 DocType `Operation Report Team Writer`는 `user` Link 하나를 가진다(2026-12-03 신설) [source: session-eclestra-main | as-of: 2026-12-03]
+- `validate`는 작성자에게 [[role-kr-team-leader]]가 없으면 경고한다 [source: session-eclestra-main | as-of: 2026-12-03]
+- `can_edit(team, user)`: 작성자 목록이 비어 있으면 모두 편집 가능, Administrator·System Manager는 항상 가능; [[doctype-team-monthly-report]]가 이 규칙을 쓴다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 2026-12-04 기준 문서 10건(팀 10개)이고 [[business-review-kr]]의 Setup 카드에 링크가 있다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 팀 코드: SALES, SUPPORT, A.M.T, IT, DESIGN, PM, GUMI, TECH, PRODUCTION, GUMI_SUPPORT [source: session-eclestra-main | as-of: 2026-12-03]
+
+## 작성자 지정 상태
+- 2026-12-03 팀별 작성자 후보 목록이 제안됐고 SALES와 SUPPORT는 계정을 확정하지 못했다; 작성자 확정은 세용님 결정 대기였다 [source: session-eclestra-main | as-of: 2026-12-03]

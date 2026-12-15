@@ -1,0 +1,6 @@
+[[artifact-formula-code-sets]] | describes | [[doctype-formula-code-set]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-formula-code-sets]
+[[doctype-formula-code-set]] | feeds | [[doctype-formula-library]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-formula-code-sets]
+[[doctype-formula-library]] | feeds | [[doctype-sales-order-formula]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-formula-code-sets]
+[[doctype-formula-library]] | feeds | [[bom-explosion]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-formula-code-sets]
+[[artifact-formula-code-sets]] | applies_to | [[clestra-korea]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-formula-code-sets]
+[[artifact-formula-code-sets]] | applies_to | [[taicang-factory]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-formula-code-sets]

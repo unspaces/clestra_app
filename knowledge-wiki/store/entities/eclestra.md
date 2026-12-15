@@ -5,3 +5,53 @@ aliases: ["eClestra", "이클레스트라", "eclestra.com"]
 metadata:
   type: system
 ---
+
+## 변경 이력
+- 2026-02-06 커밋 `0136c5c0` "Complete Snapshot: Core modifications included, logs excluded"로 bench 전체(코어 수정분 포함, 로그 제외)가 GitHub `unspaces/eClestra` 저장소에 처음 올라갔다 [source: repo-git-log-part1 | as-of: 2026-02-06]
+- 2026-05-13~05-15 upstream restoration(Wave 1~14) 작업으로 [[frappe-erpnext]] 코어 파일에 직접 넣었던 Clestra 수정을 clestra_app(Custom Field·Property Setter 패치, doctype_js 훅, app_include_js monkey-patch, CSS)으로 옮기고 코어 파일을 upstream-pristine으로 되돌렸다 [source: repo-git-log-part1 | as-of: 2026-05-15]
+- 2026-05-13 `9f5f75ed` ground-state 커밋: hooks.py·patches.txt가 참조하지만 디스크에만 있던 clestra_app 파일(utils, patches, public/, templates)을 버전관리에 넣었다; 이 커밋 전에는 fresh clone에서 hook 콜백·패치 모듈 import 실패로 bench migrate가 실패했다 [source: repo-git-log-part1 | as-of: 2026-05-13]
+- 2026-07-05 bench update(v15.33→v15.110)를 했고 "upstream 본체 무수정 정책"을 유지한다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- 2026-07-05 2026-02-12자 clestra_app 백업 스냅샷 폴더를 저장소에서 제거했다(`ca6adc61`) [source: repo-git-log-part1 | as-of: 2026-07-05]
+- 2026-07-05 apps/wiki는 독립 git 저장소라 bench 루트 저장소에서 ignore 처리했다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- 2026-08-09 `f9eea9bd` 누적 작업 일괄 커밋: finished_items 계층(indent_level) 리팩터와 데이터 패치의 롤백 기준점으로 남긴 스냅샷이며, oc_forms/([[one-clestra]] 역분석 산출물)를 .gitignore로 제외했다 [source: repo-git-log-part1 | as-of: 2026-08-09]
+- 2026-08-09부터 bench 루트 저장소 커밋 다수가 별도 apps/clestra_app 저장소의 커밋(예: eaf73a4, 730254d)을 "(bench 루트 반영)"으로 옮겨 싣는 형태다 [source: repo-git-log-part1 | as-of: 2026-08-09]
+
+## 권한 설계·API 접근
+- 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
+- 2026-12-14 외부 분석용으로 역할 "Read Only API"의 읽기 전용 API 키 계정이 만들어졌다: Clestra Quotation, Quotation Master, PCS, Clestra Sales Order, Design Request, Door Hardware Spec만 읽기 가능, 쓰기·생성·삭제 없음, 회사는 Clestra Korea로 제한 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 그 계정으로 Project와 Item은 403이다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- REST 호출은 Frappe API 헤더 "Authorization: token <api_key>:<api_secret>" 방식이며, 키는 메시지로 보내지 않고 사용자가 권한 600 로컬 파일로 둔다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 사용자 결정(Sales Order 세션에서 요청): User의 company·multi-company 값은 System Manager만 바꿀 수 있다; 2026-12-01 User `validate` 훅 `clestra_app.utils.user_permissions.block_company_change`로 구현됐다. [source: session-one-clestra | as-of: 2026-12-01]
+- 회사 빈칸 계정이 2개 있다: 하나는 로그인한 적이 있고 Company 권한이 없어 Korea 직원이면 사용자가 Company를 Clestra Korea로 정해야 하며, 다른 하나는 로그인한 적 없는 Taicang 프린터 계정으로 보여 그대로 둬도 된다. [source: session-one-clestra | as-of: 2026-12-01]
+- One Clestra 계열 문서(One Clestra SO 등)는 회사별로 나뉘어 보인다(예: 중국 법인 직원은 중국 주문만). [source: session-one-clestra | as-of: 2026-12-07]
+
+## One Clestra 모듈
+- clestra_app의 `one_clestra` 모듈에 [[doctype-so-scan]], [[doctype-oc-hardware-spec]](+자식 OC Hardware Spec SO), One Clestra SO 관련 doctype이 있고, 사이드바 'One Clestra' 워크스페이스에 One Clestra SO·SO Scan 바로가기가 있다. [source: session-one-clestra | as-of: 2026-12-07]
+- `eclestra.com/oneclestra/` 경로는 2026-07-31부터 [[oc-mirror]]로 쓰였고 2026-12-14 nginx 설정에서 제거됐다(적용은 nginx reload 대기). [source: session-one-clestra | as-of: 2026-12-14]
+
+## 도면 변환
+- 서버 도면 변환 모듈 `drawing_converter`는 [[libredwg]]의 `dwg2dxf`·`dwg2SVG`를 쓰고, 8MB 넘는 DWG 미리보기는 SVG로 바꾸며 미리보기 용량 한도는 25MB다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+
+## UI 테마 (블루그레이)
+- 2026-11-30 06:42 UTC 블루그레이 상단바·표 머리글 시험판이 Administrator와 사용자 1명 계정에만 보이게 올라갔다([[session-eclestra-main]], hooks.py `app_include_js` 한 줄) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 전체 적용은 16:00 KST 예정이었다가 [[seyong]] 지시로 18:00 KST로 미뤄졌고, 2026-11-30 09:00 UTC(18:00 KST) 블루그레이 테마 v2가 전체 사용자에게 적용됐다(라이트 화면의 상단바와 표·목록·리포트 머리글, 커밋 `b2c0c2cf`, 웹 시작 09:00:24 UTC) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 테마 파일은 hooks.py 테마 줄과 `clestra_theme_*.css/js`이며, 테마를 고칠 일은 eClestra Main 세션에 먼저 알린다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 커밋 `5280f33c`, `d6e16935`의 hooks.py는 문법 오류가 있어 `5d2e48fa`에서 바로잡았다; 앞의 두 커밋으로 되돌리거나 checkout하지 않는다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 시험판 파일은 `public/css/clestra_theme_v1.css`와 `public/js/clestra_theme_trial_v1.js`(hooks.py `app_include_js`)였고, 전체 적용판은 hooks.py `app_include_css` 끝의 `clestra_theme_v2.css`다. [source: session-quotation | as-of: 2026-11-30]
+- v2는 HTML 칸 안의 표 머리글(thead th), 목록·리포트 머리글, PCS 시트(pcs-sheet thead)까지 같은 색으로 바꾸고(글자 대비 최소 6.8:1), 견적 Print 보기의 `cqs-table`은 제외한다. [source: session-quotation | as-of: 2026-11-30]
+
+## 사용자 회사 권한 (session-quotation 관찰)
+- 2026-12-01 Sales Order 세션 작업으로 User의 `company`와 `custom_multi_company` 값은 System Manager만 바꿀 수 있게 됐다. 기존 사용자의 두 값 중 하나가 바뀔 때만 확인하며, 이름·비밀번호 변경과 새 사용자 생성은 막지 않는다. [source: session-quotation | as-of: 2026-12-01]
+- 그 전에는 사용자가 자기 회사를 직접 바꿔 다른 회사 권한까지 얻을 수 있었다(~2026-12-01까지). 회사별 열람 범위를 쓰는 PCS 원가 보호에도 필요한 규칙이다. [source: session-quotation | as-of: 2026-12-01]
+- 회사 권한(Company User Permission)은 보통 사용자의 회사에 맞춰 자동 등록되지만, 다중 회사(Multi-Company)가 켜진 사용자는 직접 등록해야 한다. 2026-12-01 기준 다중 회사 사용자는 Administrator 제외 10명이고 그중 8명만 회사 권한이 있다. [source: session-quotation | as-of: 2026-12-01]
+- 2026-12-01 기준 회사 제한이 없는 계정 3개가 있다: 다중 회사가 켜졌지만 회사 권한이 등록되지 않은 2명(Clestra China 1, Taicang Factory 1)과 사용자 정보에 회사가 빈 1명. 이들은 모든 회사의 회사별 문서를 볼 수 있다. [source: session-quotation | as-of: 2026-12-01]
+- 2026-12-01 기준 회사가 Clestra Korea인 활성 사용자는 27명이다. [source: session-quotation | as-of: 2026-12-01]
+
+## 로고 (eClestra Main, 2026-12-09)
+- 2026-12-09 [[seyong]]이 올린 민트색 로고 `eClestra_logo_A_FreshMint`(PNG·SVG)로 eClestra 로고를 바꿨다: desk 왼쪽 위(SVG, 28px), 로그인 화면, 브라우저 탭 아이콘(파비콘), /apps 앱 선택 화면 eClestra 타일 [source: session-eclestra-main | as-of: 2026-12-09]
+- 로그인 전에도 보여야 해서 공개 `/files/` 폴더에 사본(SVG, 원본 PNG, 150px PNG 로그인 배너·시작 화면용, 192px PNG 파비콘용)을 만들어 쓰고, 원본은 비공개 폴더에 남겼다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 규칙: SVG에 그림 크기 값(width/height)이 없으면 Frappe가 폭을 0으로 계산해 상단 메뉴에 로고가 안 보이므로, 로고 SVG에는 크기 값이 있어야 한다(공개 사본에 1080×1080을 넣음) [source: session-eclestra-main | as-of: 2026-12-09]
+- Website Settings는 Clea 이름으로 바꾸고 예전 값은 따로 저장했다; /apps 타일 로고는 `erpnext/hooks.py` 한 줄(ERPNext 코어)이라 웹 무중단 재시작으로 반영했고 ERPNext 업데이트 때 다시 적용해야 한다(커밋 `cca48c0c`) [source: session-eclestra-main | as-of: 2026-12-09]
+- 가로형 로고 `eClestra_lockup_1_horizontal`(SVG·PNG)은 로그인·위키·포털 화면 맨 위 흰 막대에 135×22로 넣었다(공개 사본 SVG에 704.96×114.75 크기 값 추가) [source: session-eclestra-main | as-of: 2026-12-09]
+- desk 상단 메뉴는 짙은 블루그레이 배경에서 가로형 로고의 짙은 "CLESTRA" 글자가 안 보여 아이콘 로고를 유지했고, 로그인 화면 가운데 로고도 같은 설정을 써서 아이콘이다(흰 글자 버전이 있으면 가로형 가능) [source: session-eclestra-main | as-of: 2026-12-09]
+- 레터헤드·인쇄 서식·메일 서명에 쓰는 회사 "CLESTRA" 로고는 다른 로고라 바꾸지 않았다 [source: session-eclestra-main | as-of: 2026-12-09]

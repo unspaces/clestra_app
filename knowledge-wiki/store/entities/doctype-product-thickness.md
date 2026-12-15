@@ -1,0 +1,17 @@
+---
+name: doctype-product-thickness
+description: Product Thickness. 유리·리프 두께 값 마스터(Panel Glass/Leaf Glass/Leaf 등 유형별)
+aliases: ["Product Thickness"]
+metadata:
+  type: doctype
+---
+## DocType 정의
+- `Product Thickness`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname): `field:thk` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+## 필드
+- 필드 3개 [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: thk:Data, is_active:Check [source: repo-doctypes | as-of: 2026-12-14]
+## 구조와 쓰임
+- `type` 값: Panel Glass / Leaf Glass / Leaf / Panel & Leaf Glass / Glass PO (KR) [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 참조하는 커스텀 DocType(47곳): [[doctype-project-billing-master-item]](`glass_a`), [[doctype-project-billing-master-item]](`glass_b`), [[doctype-project-billing-master-item]](`keeper_glass_a`), [[doctype-project-billing-master-item]](`keeper_glass_b`), [[doctype-project-billing-master-item]](`hinge_glass_a`), [[doctype-project-billing-master-item]](`hinge_glass_b`), [[doctype-project-billing-master-item]](`leaf_glass_a`), [[doctype-project-billing-master-item]](`leaf_glass_b`), [[doctype-project-billing-master-item]](`leaf_b_glass_a`), [[doctype-project-billing-master-item]](`leaf_b_glass_b`), [[doctype-project-billing-master-sub-item]](`leaf_glass_a`), [[doctype-project-billing-master-sub-item]](`leaf_glass_b`), [[doctype-project-billing-master-sub-item]](`glass_a`), [[doctype-project-billing-master-sub-item]](`glass_b`), [[doctype-project-billing-master-sub-item]](`keeper_glass_a`), [[doctype-project-billing-master-sub-item]](`keeper_glass_b`), [[doctype-project-billing-master-sub-item]](`hinge_glass_a`), [[doctype-project-billing-master-sub-item]](`hinge_glass_b`), [[doctype-design-request-finished-items]](`leaf_thk`), [[doctype-design-request-finished-items]](`leaf_glass_a`), [[doctype-design-request-finished-items]](`leaf_glass_b`), [[doctype-design-request-finished-items]](`leaf_b_thk`), [[doctype-design-request-finished-items]](`leaf_b_glass_a`), [[doctype-design-request-finished-items]](`leaf_b_glass_b`), [[doctype-design-request-finished-items]](`glass_a`), [[doctype-design-request-finished-items]](`glass_b`), [[doctype-design-request-finished-items]](`keeper_glass_a`), [[doctype-design-request-finished-items]](`keeper_glass_b`), [[doctype-design-request-finished-items]](`hinge_glass_a`), [[doctype-design-request-finished-items]](`hinge_glass_b`), [[doctype-design-request-product]](`leaf_glass_a`), [[doctype-design-request-product]](`leaf_glass_b`), [[doctype-design-request-product]](`leaf_b_glass_a`), [[doctype-design-request-product]](`leaf_b_glass_b`), [[doctype-door-hardware-spec]](`door_leaf_thk`), [[doctype-sales-order-finished-items]](`leaf_thk`), [[doctype-sales-order-finished-items]](`leaf_glass_a`), [[doctype-sales-order-finished-items]](`leaf_glass_b`), [[doctype-sales-order-finished-items]](`leaf_b_thk`), [[doctype-sales-order-finished-items]](`leaf_b_glass_a`), [[doctype-sales-order-finished-items]](`leaf_b_glass_b`), [[doctype-sales-order-finished-items]](`glass_a`), [[doctype-sales-order-finished-items]](`glass_b`), [[doctype-sales-order-finished-items]](`keeper_glass_a`), [[doctype-sales-order-finished-items]](`keeper_glass_b`), [[doctype-sales-order-finished-items]](`hinge_glass_a`), [[doctype-sales-order-finished-items]](`hinge_glass_b`) [source: repo-doctypes | as-of: 2026-12-14]

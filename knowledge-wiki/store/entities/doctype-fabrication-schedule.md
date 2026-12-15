@@ -1,0 +1,65 @@
+---
+name: doctype-fabrication-schedule
+description: Fabrication Schedule. 디자인팀 엑셀 "Expected Fabrication Schedule"을 옮긴 문서; 디자인팀 Team Monthly Report의 원천
+aliases: ["Fabrication Schedule", "Expected Fabrication Schedule", "디자인팀 스케줄", "2026-43WK"]
+metadata:
+  type: doctype
+---
+## 구조 (2026-12-04 신설)
+- 디자인팀이 쓰던 스케줄 엑셀(2026-43WK 10.14.xlsx의 Expected Fabrication Schedule)을 옮긴 문서이고, 프로젝트와 제품 종류마다 한 건이다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 필드: 지역, 계약 상태(C/AC/W/D), 예상 색상, 종류, Total/Produced, 주차별 물량; Balance는 엑셀처럼 자동 계산된다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 주차는 `49`나 `2027-1`처럼 적는다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 디자인팀 [[doctype-team-monthly-report]]의 "Fill from Fabrication Schedule" 버튼 원천이고, 생산 기록이 없는 주의 생산팀 L/M 대체값으로도 쓰인다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 11-30 엑셀 자료 36줄을 Clea 이름으로 넣었고, 이 자료를 디자인팀이 이어서 쓸지 지울지는 결정 대기(보드 102번)였다 [source: session-eclestra-main | as-of: 2026-12-04]
+
+## 필드와 규칙
+- autoname `FS-.#####`, title_field project_name, track_changes; 자식 표 `Fabrication Schedule Week`(week Data, week_start Date 읽기 전용, qty Float) [source: session-eclestra-main | as-of: 2026-12-04]
+- region Select: KOREA, KOREA-DEALER, CH-PUNE, CH-FRANCE CIC, CH-HK, CH-SGP, CH-KK, CH-TAICANG [source: session-eclestra-main | as-of: 2026-12-04]
+- status: 빈 값, Contracted, Almost Contracted, Waiting, Delay, Completed, Cancelled(엑셀의 C/AC/W/D 계약 상태) [source: session-eclestra-main | as-of: 2026-12-04]
+- category: PTN (L/M), OPW (M2), Ceiling (M2), W/C (M2); product_type은 Product Type Link [source: session-eclestra-main | as-of: 2026-12-04]
+- 기타 필드: project_name(필수), sales_person, project Link, so_received, color, total_qty, produced_qty, scheduled_qty(읽기 전용), balance_qty(읽기 전용), weeks, remarks [source: session-eclestra-main | as-of: 2026-12-04]
+- 계산: 주를 정규화·정렬하고 같은 주가 두 번이면 오류; scheduled = 주별 합계, balance = total - produced - scheduled [source: session-eclestra-main | as-of: 2026-12-04]
+- 월간보고 행 분류 `row_key`: OPW→opw, Ceiling→clg, W/C→wc, 그 밖에 status Waiting이면 waiting, region이 KOREA·KOREA-DEALER면 ptn_kr(국내), 나머지는 ptn_ov(해외); Cancelled는 합계에서 뺀다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 권한: System Manager·Design Manager 전체, Design User 읽기·쓰기, Manufacturing User·KR Team Leader 읽기 [source: session-eclestra-main | as-of: 2026-12-04]
+- 주 표기는 `clestra_app/utils/week.py`의 `parse_week`로 읽어 월요일 날짜로 바꾸고(연도 없으면 올해 ±1 중 가까운 쪽) `week_label`은 `2026-W49` 형식이다; ISO 주는 목요일이 속한 달에 속한다(2026-W53=12월, 2027-W01~04=1월) [source: session-eclestra-main | as-of: 2026-12-04]
+- 엑셀 대조: 디자인 주별 합계가 46~4주 모두 S-T 183행과 같았다(예: 49주 282, 50주 555, OPW 17/21/18) [source: session-eclestra-main | as-of: 2026-12-04]
+
+## 바로가기
+- 2026-12-04 [[seyong]] 요청으로 Fabrication Schedule 바로가기를 Selling 워크스페이스의 Design Request 옆에 넣었다(Clea 이름, 재시작 없음) [source: session-eclestra-main | as-of: 2026-12-04]
+- 열람 가능 역할: Design User/Manager, Manufacturing User, KR Team Leader [source: session-eclestra-main | as-of: 2026-12-04]
+
+## 현황 리포트 Fabrication Schedule Status (2026-12-04)
+- 2026-12-04 [[seyong]] 요청("엑셀 파일처럼 현황을 볼 수 있는 dashboard나 gantt chart")으로 만든 리포트이며, 프로젝트마다 한 줄, 주차마다 한 칸이고 물량 있는 칸을 막대로 칠해 간트처럼 보인다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 표는 엑셀처럼 PTN을 지역별로 묶고 OPW, Ceiling, W/C를 따로 묶으며, 칸 순서는 Total, Produced, Scheduled, Balance, 주차 칸(달마다 S-T 칸)이다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 아래 합계는 S-T(종류별), 국내, 해외, W-T(Waiting), G-T; 위쪽 카드는 이번 주·이번 달·다음 달 PTN 물량과 주차 미정 잔량; 차트는 주차별 국내·해외 누적 막대 [source: session-eclestra-main | as-of: 2026-12-04]
+- 필터: 주차 범위(기본 4주 전~8주 뒤, 엑셀과 같음), 지역, 상태; 계약 상태는 색(C/AC/W/D)으로 보이고 프로젝트 이름을 누르면 문서가 열린다 [source: session-eclestra-main | as-of: 2026-12-04]
+- Selling 워크스페이스와 Business Review KR의 Team Schedules 카드에서 열고 Export로 엑셀을 받을 수 있다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 주차별 합계가 엑셀 S-T 행과 같다(45주 178, 49주 282, 다음 해 4주 370) [source: session-eclestra-main | as-of: 2026-12-04]
+- 디자인 엑셀 58행(CH-PUNE, 프로젝트 이름 없는 Mplus 70, 주차 없음)이 가져오기에서 빠져 Total·Balance가 엑셀보다 70 적다(4,105 대 4,175); 프로젝트 이름 확인 대기 [source: session-eclestra-main | as-of: 2026-12-04]
+- 시작~끝 한 줄 막대 Gantt 보기는 주차별 물량을 못 보여 만들지 않았다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 2026-12-04 기준 Fabrication Schedule 36건 모두 project 칸이 비어 있어 Project 화면 Activity에는 디자인 기록이 아직 나오지 않았다(Project 세션이 Activity·heatmap에 스케줄을 읽기 전용으로 표시) [source: session-eclestra-main | as-of: 2026-12-04]
+
+## 2026년 전체 재구축 (2026-12-09)
+- 2026-12-09 [[seyong]]이 "프로젝트 단위로 문서를 열어서 수정한다면 사용자 기준에서 엑셀 파일이 더 편리 … Fabrication Schedule Status 에서 문서를 편집하고 수정할 수 있는게 … 더 직관적"이라며 /private/files/에 2026-1WK~50WK 엑셀(11WK는 연휴로 없음, 49개)을 올리고 문서 갱신을 요청했다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 49개 파일에서 프로젝트 줄 181개를 만들었다(기존 36건 수정, 145건 신규; 진행 중 38줄은 50WK 표와 같고 완료 143줄은 올해 이미 만든 줄) [source: session-eclestra-main | as-of: 2026-12-09]
+- 규칙: 각 주의 물량은 그 주가 마지막으로 나온 파일의 값을 쓴다(파일마다 약 3개월만 보이기 때문); 이렇게 하면 주별 합계가 엑셀 맨 아래 합계와 같다(7WK·29WK 한 칸씩 차이는 엑셀 합계 수식 범위가 줄 하나를 빠뜨린 것) [source: session-eclestra-main | as-of: 2026-12-09]
+- 같은 이름이 몇 주 뒤 다른 수량으로 다시 나온 8개 프로젝트(SOLTA MEDICAL, ITB Nigeria 등)는 새 주문으로 보고 줄을 나눴다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 엑셀의 PRODUCED는 표 구간에서 지나간 주들의 합이라, 지난 주를 문서에 직접 넣은 뒤로 Produced는 거의 0이고 Balance는 엑셀과 같다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 이름 없는 엑셀 58행(CH-PUNE Mplus 70)은 "(No project name)" 줄로 넣었고, `2025-4WK 01.16.xlsx`는 파일 안 날짜가 2026-01-16이라 2026년 4WK로 처리했다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 이 변경은 2026-12-09 커밋 `9336cdf1`로 GitHub에 올라갔다 [source: session-eclestra-main | as-of: 2026-12-09]
+
+## Status 리포트에서 바로 편집 (2026-12-09)
+- 프로젝트 줄 칸을 더블클릭하거나 고르고 Enter로 고치고, Enter를 누르면 저장되며 합계가 다시 계산된다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 고칠 수 있는 칸: 주 칸(0이나 빈칸이면 그 주 삭제), Status(C/AC/W/D/Done/X), Sales, S/O, Color, Type, Total, Produced, 프로젝트 이름; Scheduled, Balance, 지역 합계, 달 합계는 계산 칸이라 고칠 수 없다 [source: session-eclestra-main | as-of: 2026-12-09]
+- "Add Project Line" 버튼으로 새 줄을 추가하고, From/To Week를 바꾸면 지난 기간(예: 2026-W01~W13)과 그 기간의 완료 줄(Done 표시)도 본다 [source: session-eclestra-main | as-of: 2026-12-09]
+
+## Project 연결 재설계 (2026-12-09 결정, 진행 중)
+- 2026-12-09 [[seyong]] 제안("Project 중 하나를 클릭하면 Project 로 연결 … 없는 필드는 Project에 Detail 탭에 추가")에 따라 정한 방향: Fabrication Schedule은 Project 하나당 문서 하나, 문서에는 Quantity 표(종류별 한 행: Type, Total, Produced, Scheduled, Balance)와 Weeks만 남기고 나머지 칸은 [[doctype-project]] Details 탭으로 옮기며, 리포트에서 프로젝트를 누르면 Project가 열린다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 스케줄 프로젝트 164개 1차 분류: 같은 이름 Project 있음 54개(후보 하나 47개, CIC·NAVER 1784·ETRI처럼 여러 개), 비슷한 이름만 26개("NAVER 1784 - 4F" ↔ "NAVER 1784 8F" 같은 틀린 짝 포함), 새로 만들 것 84개(진행 중 29개 포함) [source: session-eclestra-main | as-of: 2026-12-09]
+- [[session-project]]의 2차 짝짓기(Project의 project_name·oc_project_name·project_name_region, CSO·OC SO project_name, 같은 회사, 2025-10 이후 SO 여부 비교) 결과는 keep Main match 36, use second pass 41(그중 Main이 new로 본 18건은 기존 Project를 찾음) 등이었다 [source: session-eclestra-main | as-of: 2026-12-09]
+- Project 쪽 일(칸 추가, 새 Project 생성)은 Project & Project Group 세션이 맡는다; 지역은 새 칸 없이 Project.mpr과 company로 표현하고, 새 칸 3개(Sales 사용자 선택, 계약 상태 Waiting/Almost Contracted/Contracted, 계획 색상 엑셀 글자 그대로)를 Details 탭에 두며 취소는 Project 상태 Cancelled, S/O 받음은 주문 유무로 계산한다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 지역 → MPR/회사: KOREA 1K0 / Clestra Korea, KOREA-DEALER 7K0 / Clestra Korea(MPR 첫 자리 7=Dealer), CH-PUNE 1P0 / Clestra India, CH-HK 1W0 / Clestra Hong Kong, CH-SGP 1G0 / Clestra Singapore, CH-KK 1J0 / Clestra K.K., CH-TAICANG 1V1~1V7 / Clestra China(지역 자리는 줄마다) [source: session-eclestra-main | as-of: 2026-12-09]
+- 아시아(CH-*) 줄은 같은 프로젝트가 한국 회사 Project와 자회사(HK, SG 등) Project로 둘 다 있는 경우가 많아, 2차 짝짓기는 SO가 붙은 자회사 쪽을 추천했다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 짝 고르기 화면 [[fabrication-project-match]]를 위해 "Create New Project" 체크(`create_project`)와 숨은 후보 목록 칸이 추가됐다; Project 세션은 create_project=1이고 project가 빈 줄을 생성 큐로 읽고 만든 Project를 그 그룹 줄 전부에 채운다 [source: session-eclestra-main | as-of: 2026-12-09]
+- Sales 이니셜 → 사람 제안: KSG Sun Geun KIM, KKW Kil Woo KIM, LJK Jae Kwon Lee, JHB Hyun Bin JUN, SWS Won Sung SONG, LSJ·Jenny = Jenny LEE, J.L은 불분명(Jimmy LEE, John LEUNG, Jenny LEE 중 하나) [source: session-eclestra-main | as-of: 2026-12-09]
+- 2026-12-09 기준 Project 세션이 세용님께 물을 결정: 새 Project 칸 3개 승인, CH-FRANCE CIC 회사가 Clestra Illkirch인지 Clestra Paris인지, Delay·Completed를 Fabrication Schedule 자체 상태로 둘지, 고객 모르는 줄을 [[unknown-migrated]]로 둘지 [source: session-eclestra-main | as-of: 2026-12-09]

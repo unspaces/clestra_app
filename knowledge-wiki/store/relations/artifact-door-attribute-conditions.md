@@ -1,0 +1,5 @@
+[[artifact-door-attribute-conditions]] | describes | [[doctype-formula-library]] | valid_from=2026-09-15 | valid_to=open | [source: artifact-door-attribute-conditions]
+[[doctype-formula-library]] | uses | [[doctype-item]] | valid_from=2026-09-15 | valid_to=open | [source: artifact-door-attribute-conditions]
+[[doctype-formula-library]] | uses | [[doctype-formula-code-set]] | valid_from=2026-09-10 | valid_to=open | [source: artifact-door-attribute-conditions]
+[[artifact-door-attribute-conditions]] | applies_to | [[clestra-korea]] | valid_from=2026-09-15 | valid_to=open | [source: artifact-door-attribute-conditions]
+[[artifact-door-attribute-conditions]] | follows | [[artifact-formula-code-sets]] | valid_from=2026-09-15 | valid_to=open | [source: artifact-door-attribute-conditions]

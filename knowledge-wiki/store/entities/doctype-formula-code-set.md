@@ -1,0 +1,25 @@
+---
+name: doctype-formula-code-set
+description: Formula Code Set. 같은 수식 규칙을 따르는 도어 프레임 item code 묶음. Formula Library 조건 행이 프레임 목록 대신 세트 이름을 쓴다
+aliases: ["Formula Code Set", "Formula Code Sets", "코드 세트", "code set"]
+metadata:
+  type: doctype
+---
+## 역할과 사용
+- [[doctype-formula-library]] 조건 행에서 `door_frame in {LEAF_H_42}`처럼 세트 이름을 써서 여러 도어 프레임을 한 번에 가리킨다 [source: artifact-formula-code-sets | as-of: 2026-09-10]
+- 세트에 item code를 추가하고 저장하면 그 세트를 쓰는 모든 수식이 다시 만들어지며, 수식과 BOM은 열지 않는다 [source: artifact-formula-code-sets | as-of: 2026-09-10]
+- 프레임은 보통 계산되는 치수(leaf width, leaf height, open width)마다 세트 하나씩에 속한다 [source: artifact-formula-code-sets | as-of: 2026-09-10]
+- 리터럴 item code(`door_frame == "…"`)와 세트, Item 속성 조건을 한 수식에 섞어 쓸 수 있다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
+
+## 이름 규칙
+- `LEAF_W_`/`LEAF_H_` = 값을 주는 치수, `_GIVEN_` = 손으로 입력한 값 통과, `SGL`/`PAIR` = 단일/양개 리프, `B`/`P` = 6 mm 또는 7 mm 잼 공제, `TC_` = Taicang 전용 [source: artifact-formula-code-sets | as-of: 2026-09-10]
+- 예: LEAF_H_42, LEAF_H_44, LEAF_H_TRH, LEAF_W_GIVEN_AL40T_110, TC_LEAF_W_C2SG_MP, LEAF_H_GIVEN_AT_C32_TYPO(오타 행 때문에 생긴 세트) [source: artifact-formula-code-sets | as-of: 2026-09-10]
+
+## 도입 규모(2026-09-10)
+- 코드 세트 82개가 만들어졌고, 조건 행이 2,242 → 561로 줄었으며 74개 수식(KR 50, TC 24)이 세트를 쓰도록 다시 쓰였다 [source: artifact-formula-code-sets | as-of: 2026-09-10]
+- 2026-09-15부터 [[clestra-korea]] 도어 폭 수식 일부는 세트 대신 도어 프레임 Item 속성 조건으로 다시 바뀌었다 ([[artifact-door-attribute-conditions]]) [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
+## part2 (2026-11-30~12-11)
+- 위키 안내 기준 Formula Code Set은 Item 코드 목록이 꼭 필요할 때 조건에 `{SET_NAME}`으로 쓰고, 기본은 도어 속성 조건을 쓴다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- Formula Code Set 저장이 수식 문서를 다시 저장하므로, 파생 수식을 매 저장마다 베이스에서 다시 복사하면 사용자가 거절한 업데이트가 이 경로로 조용히 덮인다(그래서 Base Formula는 동의 모델을 쓴다) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-12-03부터 Formula Code Set에는 Custom DocPerm이 있어 권한은 Role Permission Manager(`/app/permission-manager`)에서만 바꾼다 [source: session-formula-library-part2 | as-of: 2026-12-03]
+- 2026-12-11 FL 세션의 아티팩트 [[artifact-formula-code-sets]] 변경 감시 연결이 끊겼고 다시 걸지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-11]

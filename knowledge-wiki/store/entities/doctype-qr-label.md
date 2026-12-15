@@ -1,0 +1,19 @@
+---
+name: doctype-qr-label
+description: QR Label. PBM 승인 시 완제품 단위로 만들어지는 품목 QR 라벨 문서(QR 세션 담당)
+aliases: ["QR Label", "QR 라벨", "qr_label", "qr_token"]
+metadata:
+  type: doctype
+---
+## 역할
+- QR Label은 [[session-qr]]이 권한을 맡는 네 doctype(Packing QR, Packing Package, QR Label, Print Group) 중 하나다. [source: session-qr | as-of: 2026-12-03]
+- 품목 QR 라벨은 `token=` 파라미터가 들어간 URL이며, 데스크 Packing QR의 Scan Add는 이 토큰으로 품목을 찾는다. [source: session-qr | as-of: 2026-12-10]
+
+## 알려진 데이터 문제(보류)
+- 중복 qr_token 58건이 있다는 점과 "PBM 재승인 없이 QR 라벨 다시 만들기 버튼" 제안이 세션 보드 4번(제안만 한 개선 4건)에 들어 있고, 12-03 세용님이 보류했다. [source: session-qr | as-of: 2026-12-03]
+
+## 권한
+- 12-03 Custom DocPerm 전환 때 기존 권한이 그대로 복사되고 읽기 전용 KC Auditor 한 줄만 더해졌다. 이후 권한은 Role Permission Manager에서만 바꾼다. [source: session-qr | as-of: 2026-12-03]
+## 이력 (Formula Library 세션 관찰)
+- 2026-11-10 무렵 `qr_label/`·`qr_label_bundle/` doctype 폴더는 워킹트리에서 미추적 상태였지만 DB에는 이미 설치돼 있었다(Quotation 세션이 DB DocField와 대조해 차이 0 확인) [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 같은 시기 Quotation 세션의 `git mv`(폴더 이동) 계획은 결국 전부 되돌려졌다(커밋 69508a2f) [source: session-formula-library-part1 | as-of: 2026-11-10]

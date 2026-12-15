@@ -5,3 +5,122 @@ aliases: ["Project", "프로젝트"]
 metadata:
   type: doctype
 ---
+## 필드와 제약
+- `tabProject.project_name`은 UNIQUE 키다. 병합 때 살아남는 쪽 이름은 원본을 지운 뒤에 바꿔야 한다(먼저 바꾸면 "Duplicate entry ... for key 'project_name'" IntegrityError) [source: session-project | as-of: 2026-11-27]
+- DB collation utf8mb4_unicode_ci는 대소문자를 구분하지 않고 U+3000을 U+0020과 같게 본다. 공백만 다른 이름으로 rename하면 rename_doc가 대상이 있다고 판단하므로 임시 이름을 거친 2단계 rename을 쓰고, 검증은 `binary` 비교로 한다 [source: session-project | as-of: 2026-11-27]
+- `customer`, `project_group_name`, `job_id`, `company`는 read-only `fetch_from project_group_id.*` 필드다(값의 원천은 [[doctype-project-group]]) [source: session-project | as-of: 2026-11-27]
+- `Project.mpr`은 "MPR Code"([[doctype-mpr-code]])로 가는 Link다 [source: session-project | as-of: 2026-11-27]
+- `oc_proj_no`는 [[one-clestra]] 원래 프로젝트 번호(`PRJ` + 4자리 연도로 시작)이고, `project_name_region`은 현지어 이름 칸이다 [source: session-project | as-of: 2026-11-27]
+- Custom Field `oc_project_name`(Data, read_only, insert_after `oc_proj_no`, label "OC Original Project Name")을 patch `add_project_oc_project_name`(commit bc467622)으로 추가하고, `CR_PROJECT.csv`의 PROJ_NM(앞뒤 공백 제거)으로 3,955행을 채웠다 [source: session-project | as-of: 2026-11-27]
+- Custom Field `project_year`(Data, length 4, insert_after `contract_no`)를 patch `add_project_year_search_fields`로 추가했다. backfill 식: `if(oc_proj_no regexp '^PRJ[0-9]{4}', substr(oc_proj_no,4,4), year(creation))` [source: session-project | as-of: 2026-11-27]
+- Property Setter로 Project `search_fields` = "project_name,contract_no,project_year,customer,status" [source: session-project | as-of: 2026-11-27]
+- 이름 표시 형식은 rename 대신 "이름 옆에 계약번호·연도 표시" 방식으로 사용자가 정했다("위 추천(이름 옆에 계약번호·연도 표시)으로 가죠") [source: session-project | as-of: 2026-11-27]
+- Details 탭에 납품 제품 5칸이 있다(patch `add_project_delivered_products_tab`, [[session-photo]] 작업에서 Project References 값을 옮긴 것) [source: session-project | as-of: 2026-11-30]
+- Details 탭 납품 제품 아래에 "Reference" 구역 4칸을 추가했다: Disclosure(Visible/Hidden), Industry(앨범과 같은 선택지), Reference Link(SharePoint 폴더 등), Reference Remark(비고). patch `add_project_reference_fields` [source: session-project | as-of: 2026-11-30]
+- 이미 Project에 연결된 앨범 14개의 값은 Project의 빈 Reference 칸에 복사했다(9개 Project에 값이 들어감). NAS 경로·사진 수는 폴더 단위 값이라 옮기지 않았다 [source: session-project | as-of: 2026-11-30]
+- `Project.disclosure`를 읽는 코드는 없다. 사진 비공개(`Project Photo.restricted`)와 사진 업종 필터는 아직 앨범([[doctype-project-references]]) 값을 쓰므로, Disclosure·Industry 설명을 그 내용으로 고쳤다 [source: session-project | as-of: 2026-11-30]
+- 새 DocType [[doctype-pcs]](예산서)가 Project를 Link로 쓰고 mpr·job_id·contract_no·project_name·company·customer·general_contractor·contact_person·mobile_number·expected_start_date·expected_end_date 11칸을 읽기만 한다. 이 필드 이름을 바꿀 때는 Quotation 세션에 알려야 한다 [source: session-project | as-of: 2026-11-30]
+
+## 이름·번호 자동 처리
+- `Project.autoname`은 `assign_contract_no`를 불러 빈 contract_no에 자동 번호(001)를 매기고 `project_year`를 채운다(비어 있을 때). 빈 값으로 만들려면 일회성 스크립트 프로세스 안에서만 monkeypatch한다 [source: session-project | as-of: 2026-11-27]
+- `project_naming.py`의 `clean_spaces(value)`: `re.sub(" {2,}", " ", re.sub(r"[^\S ]", " ", value)).strip()` — 일반 공백이 아닌 모든 공백 문자를 일반 공백으로 바꾸고 연속 공백을 하나로 줄인다 [source: session-project | as-of: 2026-11-27]
+- `clean_project_names`가 `project_name`, `project_name_region`에 `clean_spaces`를 적용하며, hooks.py Project.validate의 첫 항목으로 등록됐다("뒤 훅들이 정리된 이름을 보게 맨 앞"), commit 55598634 [source: session-project | as-of: 2026-11-27]
+
+## 병합 방법
+- 병합은 `frappe.rename_doc(dt, old, new, merge=True, force=True)`로 Link·Dynamic Link·첨부를 옮긴 뒤 `frappe.delete_doc(old)`한다. 원본의 필드 값과 child table은 버려지므로 사전 diff(preflight)가 필요하다 [source: session-project | as-of: 2026-11-27]
+- Project 이름 복사본(CSO 등의 project_name fetch 복사)은 병합 전에 동기 상태였던 행만 맞춘다. One Clestra 세션의 baseline(기존 불일치 47건)은 제외한다 [source: session-project | as-of: 2026-11-27]
+- 승인(submitted)된 CSO의 project_name을 바꾸는 것은 결정되지 않아, APPLE 054 병합 때 바뀐 `SO-3K0-01693-054-076-01123-00`의 project_name을 'APPLE KOREA 아셈타워 39F'로 되돌렸다 [source: session-project | as-of: 2026-11-27]
+
+## 건수 변화
+- Project 병합으로 4,400건→4,352건이 됐고(새 생성 전), 이어 SO Scan job용 590건을 새로 만들었다 [source: session-project | as-of: 2026-11-27]
+- 앨범 재대조 시점 Project는 4,949건이었다 [source: session-project | as-of: 2026-11-30]
+- 공백 정리 대상 Project는 72건이었다 [source: session-project | as-of: 2026-11-27]
+- 2026-12-14 읽기 전용으로 내보낸 eClestra Project는 4,986건이었다(도곽 현장명 대조용). [source: session-drawings-management | as-of: 2026-12-14]
+- 설계 DWG 도곽에서 현장명이 나오는 파일은 58%이고 그중 Project 이름과 맞는 것은 34%이며, 도곽에 Job ID가 없어 도면→Project 연결이 불확실하다([[design-drawing-standard]]). [source: session-drawings-management | as-of: 2026-12-14]
+
+## 변경 이력
+- f1c6b852: `contract_no`(reqd)를 저장 전에 폼에 미리 채운다 — 서버 whitelist `next_contract_no(job_id, project_group_id)`가 `assign_contract_no`를 빈 _dict에 그대로 돌려 값만 꺼내고(규칙 단일화), 확정은 여전히 autoname; create 권한 검사(Guest 차단) [source: repo-git-log-part2 | as-of: 2026-09-18]
+- f1c6b852: 클라이언트는 project_group_id/job_id 변경 시 미리보기를 채우되 사용자가 직접 넣은 값은 덮지 않는다(`__contract_no_auto` 플래그로 구분) — Project Group의 Job ID 미리보기와 같은 모양 [source: repo-git-log-part2 | as-of: 2026-09-18]
+- 6934b256: Project rename 실패 시 절반만 반영된 채 커밋되던 문제를 savepoint로 막았다 — merge/retarget/move_projects 세 곳이 `frappe.rename_doc` 예외를 삼키고 커밋했는데, rename_doc은 본 행→자식표→Link 83곳→동적 링크→첨부·코멘트를 차례로 UPDATE하고 중간 문장이 잠금 대기 초과(1205)로 실패해도 MariaDB 트랜잭션은 살아 있다 [source: repo-git-log-part2 | as-of: 2026-09-21]
+- 사고(6934b256 계기): 2026-09-21 ExxonMobil을 job 01800 그룹으로 옮기다 PROJ-X-99999-X-739 → PROJ-X-01800-X-739 이름은 바뀌었는데 `__global_search`는 옛 이름으로 남고 "renamed from" 기록도 없었다 [source: repo-git-log-part2 | as-of: 2026-09-21]
+- a9c9614d: 그룹 이동 시 job_id 캐스케이드 — Project/DR/CSO 셋 다 이름에 job_id가 박혀 있어 `fetch_from(project_group_id.job_id)`로 값만 바뀌면 이름과 어긋났다(라이브 Project 3건·DR 1건·CSO 2건, 예: PROJ-1P0-60014-000-001인데 job_id=50018) [source: repo-git-log-part2 | as-of: 2026-09-23]
+- a9c9614d: `guard_job_id_change`(validate) — 제출된 CSO가 달린 Project는 그룹 이동을 막는다(제출된 SO 번호 SO-{mpr}-{job_id}-…는 고객·공장에 이미 나간 값); 정상 경로는 Cancel → Amend; 훅 `propagate_job_id_change`가 Project·DR·CSO rename을 캐스케이드 [source: repo-git-log-part2 | as-of: 2026-09-23]
+- 55721de2: 캐스케이드를 `rekey_project_name()`으로 추출(훅과 백필이 같은 경로) + 패치 `backfill_stale_project_job_id` — 이름의 job 세그먼트 != job_id인 Project를 전부 찾아 처리(이름이 어긋난 Project 3건 백필) [source: repo-git-log-part2 | as-of: 2026-09-23]
+- 01cb96b3: a9c9614d 회귀로 신규 Project를 만들 때마다 "Job ID updated" 창이 뜨던 문제 수정 — on_update 시점엔 `doc.is_new()`가 False이고 `has_value_changed`는 이전 문서가 없으면 True라 가드가 신규 insert를 막지 못했다(2026-09-23 신고) [source: repo-git-log-part2 | as-of: 2026-09-23]
+
+## Reference 구역 상세 (commit d8c2e99a, 2026-12-02)
+- patch `add_project_reference_fields`(patches.txt에서 `add_project_year_search_fields` 다음, Quotation의 `seed_pcs_cost_codes` 앞)가 Details 탭 `delivered_add_feat` 뒤에 필드를 만든다: `reference_section`(Section Break "Reference"), `disclosure`(Select, 선택지는 Project References meta에서 읽음), `industry`(Select), `reference_column`, `reference_link`(Data, URL, length 500), `reference_remark`(Small Text) [source: session-project | as-of: 2026-12-02]
+- `disclosure` 설명: "Whether this project may be shown as a reference. Photo visibility is still set on the album (Project References), not here." [source: session-project | as-of: 2026-12-02]
+- `industry` 설명: "Industry of the end client. Photo filters still use the album (Project References) value." [source: session-project | as-of: 2026-12-02]
+- 앨범→Project 복사 매핑 `COPY = {"disclosure": "disclosure", "industry": "industry", "reference_remark": "remark", "reference_link": "link"}`; Project의 `delivered_*` 5칸은 앨범으로 합집합 복사된다 [source: session-project | as-of: 2026-12-02]
+- 패치는 DB에 손으로 먼저 실행했고, 사용자 "커밋해주세요"에 따라 2026-12-02 commit d8c2e99a로 커밋했다(그 전까지 미커밋, push 안 함) [source: session-project | as-of: 2026-12-02]
+
+## 계약번호(contract_no) 변경 문제와 3안 (2026-12-02)
+- 계기: 2026-12-02 Sales Order 세션이 사용자 요청으로 `PROJ-3K0-02393-001-001`을 `PROJ-3K0-02393-002-001`(CIC 분체 도장 단납, 계약 002)로 rename했다; 계약 001은 같은 그룹 `KR-CIC-02393`의 `PROJ-1K0-02393-001-001`(CIC Office)이 쓰고 있었고, 계약번호 칸은 사용자가 이미 002로 고쳐 둔 상태였다 [source: session-project | as-of: 2026-12-02]
+- 2026-12-02 당시 상태: 계약번호는 저장 후에도 누구나 고칠 수 있고, 고쳐도 Project·DR·CSO 이름은 따라가지 않았다(Job ID를 바꿀 때만 이름이 따라감) [source: session-project | as-of: 2026-12-02]
+- 2026-12-02 당시 상태: 새 Project는 같은 job 안에서 가장 큰 번호+1을 자동으로 받지만, 직접 입력한 번호는 중복 검사 없이 통과했다 [source: session-project | as-of: 2026-12-02]
+- 이미 어긋난 데이터: 이름 속 번호와 계약번호 칸이 다른 Project 13건(그중 6건은 제출된 SO 있음), 같은 job·회사 안에서 계약번호가 겹치는 묶음 132개(그중 19개는 MPR이 다른 Project끼리 같은 번호) [source: session-project | as-of: 2026-12-02]
+- 사용자 요청: "계약번호 수정 시 동일한 문제가 발생하지 않도록 조치를 취해주세요" — 1안(자동 생성 후 수정 버튼), 2안(수정 시 중복 안내 표시) 외 아이디어 제안 요청 [source: session-project | as-of: 2026-12-02]
+- 결정(2026-12-02 07:53 사용자 "3안으로 진행해주세요"): ① 저장 후 계약번호 칸 잠금(생성 때는 자동 번호) ② "Change Contract No" 버튼으로만 변경(이 job에서 쓰는 번호 목록과 다음 빈 번호 표시, 겹치는 번호 차단) ③ 확인 시 Project·DR·미제출 CSO 이름을 Job ID 변경 코드로 한 번에 rename ④ 제출된 CSO가 있으면 변경 차단(Cancel 후 Amend 안내) ⑤ 새로 만들 때도 같은 job 안 중복 번호를 서버에서 차단(기존 132개 묶음은 건드리지 않음) [source: session-project | as-of: 2026-12-02]
+- 2안(경고만)은 권하지 않았다: 경고를 넘기고 저장하면 이름이 어긋난 채 남고, 가져오기·다른 문서에서 생성 같은 화면 밖 경로는 경고를 거치지 않기 때문이다 [source: session-project | as-of: 2026-12-02]
+- 중복 차단 범위는 "같은 job 안에서 전부 막기"로 만들기로 했다(같은 MPR 안에서만 막을지는 사용자 결정 사항으로 제시됨) [source: session-project | as-of: 2026-12-02]
+
+## Change Contract No 동작 (2026-12-02 08:01 배포, commit a4980cf6)
+- 잠금: 저장된 Project의 Contract No. 칸은 읽기 전용이며, 화면 밖에서 직접 고쳐도 서버(hooks의 `guard_contract_no`)가 막는다 [source: session-project | as-of: 2026-12-02]
+- "Change Contract No" 버튼 창은 현재 번호, 다음 빈 번호(미리 입력), 같은 job에서 이미 쓰는 번호 목록을 보여 준다 [source: session-project | as-of: 2026-12-02]
+- 바꾸면(`propagate_contract_no_change`) Project, [[doctype-design-request]](제출본 포함), 미제출 Sales Order 이름의 계약번호 자리가 함께 바뀌고, 바뀐 이름 목록이 창과 Project 댓글에 남는다. 취소된 Sales Order는 번호를 유지한다 [source: session-project | as-of: 2026-12-02]
+- 중복 차단: 같은 Project Group 안에서 이미 쓰는 번호는 새로 만들 때도 바꿀 때도 막히고 다음 빈 번호를 알려 준다 [source: session-project | as-of: 2026-12-02]
+- 제출된 Sales Order가 있으면 변경 불가이며 Cancel 후 Amend를 안내한다(화면 안내문 "The Contract No cannot be changed because these Sales Orders are submitted…"와 서버 오류 문구가 다르지만 제목 "Submitted Sales Order exists"는 같아 그대로 뒀다) [source: session-project | as-of: 2026-12-02]
+- 계약번호가 빈 Project 1,311건은 잠그지 않는다(필수 칸이라 잠그면 저장 불가). 번호를 넣어 저장하면 이름의 `X` 자리가 그 번호로 바뀐다 [source: session-project | as-of: 2026-12-02]
+- 코드 파일: `project_naming.py`, `hooks.py`, `project.js`; 2026-12-03 사용자 "커밋"에 따라 commit a4980cf6(push 안 함) [source: session-project | as-of: 2026-12-03]
+- 시험: `PROJ-1K0-02402-001-001`(DR 3건, 미제출 SO 1건)로 001→009 변경을 끝까지 돌려 이름이 모두 따라가는 것을 확인하고 되돌렸다; `PROJ-3K0-02393-002-001`은 제출 SO 때문에 막히는 것을 확인했다 [source: session-project | as-of: 2026-12-02]
+- [[eclestra-wiki]] 4개 언어 project 페이지에 "Contract No" 절(자동 채움·저장 후 잠김·중복 금지, Change Contract No 3단계, 취소 SO 번호 유지, 제출 SO 있으면 불가, 오류 3종 표)과 스크린샷 2장이 추가되고, project-codification §3·project-registration 표에 한 줄씩 안내가 들어갔다 [source: session-project | as-of: 2026-12-02]
+
+## 이름-계약번호 불일치 정리 (2026-12-03)
+- 사용자 결정(보드 87 댓글): "커밋. 이름-계약번호 불일치 건 바로 잡아줄래요? 기존 중복은 그대로 둘게요." [source: session-project | as-of: 2026-12-03]
+- 13건 중 10건은 Project 이름만 계약번호 칸에 맞췄다(달린 SO·DR은 이미 그 번호를 씀, 끊어진 링크 0건): `PROJ-1G0-62006-001-001`→`-000-001`, `PROJ-1K0-02382-000-001`→`-001-001`, `PROJ-1K0-02383-000-001`→`-001-001`, `PROJ-1V1-17787-X-001`→`PROJ-1V1-17787-001-002`, `PROJ-1V2-17823-002-001`→`-000-001`, `PROJ-1V5-17802-001-001`→`-000-001`, `PROJ-3K0-01926-008-001`→`-001-001`, `PROJ-3K0-02183-000-001`→`-004-001`, `PROJ-X-01800-X-739`→`PROJ-3K0-01800-003-739`, `PROJ-X-99994-X-001`→`PROJ-1W0-99994-001-001` [source: session-project | as-of: 2026-12-03]
+- 01926(Allen&Overy)은 SO·DR이 없어 계약번호 칸(001)을 기준으로 삼았다; 17787은 테스트 그룹이고 같은 번호 001 Project가 이미 있어 끝자리가 002가 됐다 [source: session-project | as-of: 2026-12-03]
+- 각 Project에 변경 내역 댓글을 남기고 목록을 `backup-local/contract-name-fix-20261203/renames.json`에 두었다 [source: session-project | as-of: 2026-12-03]
+- 남은 3건(결정 대기): `PROJ-3J0-00149-122-001`(Apple 39F HWT PH1; 계약번호 칸·One Clestra SO는 121, eClestra SO 2건은 122), `PROJ-3K0-99999-1000-001`·`PROJ-3K0-99999-1001-001`(MPR·계약번호·DR·SO 번호가 엇갈림; 99999 그룹은 따로 두기로 한 묶음) [source: session-project | as-of: 2026-12-03]
+
+## MPR 변경 시 이름 연동 (보드 48, FB-00349 후속, 2026-12-03)
+- [[session-design-request]]가 "Project의 mpr을 바꿔도 Project 이름이 따라가지 않는 문제"(보드 48)를 넘겼고, 사용자가 주제 48에 "진행해주세요"라고 남겼다 [source: session-project | as-of: 2026-12-03]
+- 구현: MPR을 바꿔 저장하면 Project, Design Request(제출본 포함), 미제출 Sales Order 이름의 MPR 자리가 따라 바뀐다(계약번호 변경과 같은 코드). MPR 칸은 잠그지 않고 저장 시 자동으로 따라가게 했다 [source: session-project | as-of: 2026-12-03]
+- 제출된 Sales Order가 있으면 MPR 변경을 막는다 [source: session-project | as-of: 2026-12-03]
+- 같이 고친 빈틈: 미제출 SO 이름을 바꿀 때 SO 번호 대장의 MPR·계약번호가 옛 값으로 남아 나중에 개정본이 새 일련번호를 받을 수 있었다(12-02 배포 이후 실제로 이 경로를 탄 건 없음) [source: session-project | as-of: 2026-12-03]
+- 이름의 MPR 자리와 MPR 칸이 다른 Project는 19건이었다(DR 세션 집계는 21건). 18건(대부분 이관 때 이름에 `X`가 남은 13건, 그 외 `PROJ--02340--001`, `PROJ-1KO-02047-000-002`(영문 O), `PROJ-1K0-02266-000`, `PROJ-1K0-02387-001-426`, `PROJ-1V1-17421-000-001`)을 이름만 MPR 칸에 맞추려 했으나 권한 확인에서 막혀 사용자 확인을 기다렸다 [source: session-project | as-of: 2026-12-03]
+
+## MPR 변경 연동 배포와 기존 18건 정정 (2026-12-03)
+- MPR 변경 연동은 2026-12-03 약 10:30 KST 재시작으로 배포됐고, 위키 project 페이지에 "Changing the MPR" 소절이 추가됐다 [source: session-project | as-of: 2026-12-03]
+- 사용자 결정(2026-12-03 04:56 UTC): "1. MPR칸을 기준으로 ID를 업데이트 해주세요. 2. … PROJ-3J0-00149-122-001 는 121이 맞겠어요. 3. 그대로 둘게요. 4. 커밋해주세요." [source: session-project | as-of: 2026-12-03]
+- 18건의 ID를 MPR 칸에 맞춰 바꿨다; 이후 ID와 MPR 칸이 다른 Project는 그대로 두기로 한 99999 그룹 1건뿐이고, 옛 이름을 가리키는 SO·DR 링크는 0건이다 [source: session-project | as-of: 2026-12-03]
+- 주요 rename: `PROJ--02340--001`→`PROJ-1K0-02340-000-001`, `PROJ-1K0-02266-000`→`PROJ-3K0-02266-001-001`, `PROJ-1K0-02387-001-426`→`PROJ-7K0-02387-001-426`, `PROJ-1KO-02047-000-002`(영문 O)→`PROJ-1K0-02047-000-002`, `PROJ-1V1-17421-000-001`→`PROJ-1V2-17421-000-001`, `PROJ-X-00531-000-001`→`PROJ-2J0-00531-000-001`, `PROJ-X-00539-000-001`→`PROJ-2J0-00539-000-001`; 나머지 11건은 `PROJ-X-…`의 X 자리에 MPR이 들어갔다 [source: session-project | as-of: 2026-12-03]
+- `DR-1K0-02387-001-01`은 7K0으로 바꾸면 이미 있는 `DR-7K0-02387-001-01`과 겹쳐 Design Request 세션에 넘겼다 [source: session-project | as-of: 2026-12-03]
+- `PROJ-3J0-00149-122-001`→`PROJ-3J0-00149-121-001`로 바꾸며 Draft SO는 `SO-3J0-00149-121-001-12067-01`로 따라갔고 취소된 SO `SO-3J0-00149-122--12067-00`은 규칙대로 번호를 유지했다 [source: session-project | as-of: 2026-12-03]
+- MPR 변경 코드는 commit d49747a8(`project_naming.py`, `hooks.py`)로 커밋됐고, a4980cf6과 함께 원격 `zone-child-table-migration`에 올라갔다 [source: session-project | as-of: 2026-12-03]
+- 2026-12-03 하루 Project 이름 변경 29건(오전 10, 오후 19)은 Clea 기록 규칙이 오기 전이라 Administrator 이름으로 남았다 [source: session-project | as-of: 2026-12-03]
+- 18건 일괄 rename은 auto-mode 분류기가 "Destructive or Unwanted Actions"로 거부해 우회하지 않고 사용자 확인을 받은 뒤 실행했다 [source: session-project | as-of: 2026-12-03]
+
+## MPR 칸 잠금 (2026-12-03)
+- 사용자 요청: "프로젝트 생성 후 mpr 필드로 readonly 상태로 처리해주세요." [source: session-project | as-of: 2026-12-03]
+- 저장됐고 MPR 값이 있는 Project에서 MPR 칸을 읽기 전용으로 보이게 했다(`project.js`만, 재시작 불필요). 새로 만드는 중에는 자유롭게 고를 수 있다 [source: session-project | as-of: 2026-12-03]
+- MPR이 빈 Project(이관분 약 20건)는 저장 뒤에도 채울 수 있게 두고, 한 번 채워 저장하면 잠긴다 [source: session-project | as-of: 2026-12-03]
+- 화면에서만 잠그고 서버 쪽 차단은 넣지 않았다; 필요하면 세션에 요청해 바꾸며 그때 이름 자동 변경이 따라간다. "Change MPR" 버튼+서버 차단 여부와 project.js 커밋 여부는 보드 97로 결정 대기 [source: session-project | as-of: 2026-12-03]
+
+## 코드 구조: project_naming.py와 Project 훅 (2026-12-03)
+- hooks.py Project doc_events — validate: `clean_project_names`, `pad_contract_no`, `guard_job_id_change`, `guard_contract_no`, `guard_mpr_change`; on_update: `propagate_job_id_change`, `propagate_id_change`(옛 이름 `propagate_contract_no_change`) [source: session-project | as-of: 2026-12-03]
+- `_job_scope`: 같은 job = 같은 project_group_id, 그룹이 없으면 job_id+company [source: session-project | as-of: 2026-12-03]
+- `guard_contract_no`(validate): 비어 있지 않은 contract_no의 직접 수정을 `doc.flags.contract_no_change` 없이는 막고, 제출 CSO가 있으면 막고, 새 값·바뀐 값은 같은 그룹 내 중복이면 막는다; 빈 값→값 입력은 허용; install/migrate/patch 중에는 건너뛴다 [source: session-project | as-of: 2026-12-03]
+- `_SEGMENT = {"mpr": 1, "contract_no": 3}`(이름에서 바꿀 조각 위치), `_swap_segments`, `_bump_series`(DR prefix의 tabSeries 올림) [source: session-project | as-of: 2026-12-03]
+- `_rename_children(project, swaps)`: 모든 DR(제출본 포함)을 rename하고 Info Comment·series 갱신; CSO는 Draft만 `_sub_no_taken_under_job` 확인 뒤 rename하고 `refresh_serial_snapshot` 후 [[doctype-so-archive-index]] 행의 mpr/contract_no를 직접 고친다; Draft [[doctype-project-billing-master]]의 contract_no도 고친다 [source: session-project | as-of: 2026-12-03]
+- `propagate_id_change`(on_update): mpr 또는 contract_no가 바뀌면 `_canonical_project_name`으로 Project rename → 자식 rename → Project Info Comment → msgprint 제목 "Project ID updated" [source: session-project | as-of: 2026-12-03]
+- whitelist: `contract_no_dialog_data(project)`, `change_contract_no(project, new_contract_no)`(숫자만, 3자리로 채움, 플래그 설정 뒤 `doc.save()`) [source: session-project | as-of: 2026-12-03]
+- `project.js`: refresh에서 저장된 non-blank contract_no를 잠그고 "Change Contract No" 버튼 → 창(Current/New Contract No, "Numbers already used in this job", 기본 버튼 "Change") → `change_contract_no` 호출 뒤 새 이름으로 이동 [source: session-project | as-of: 2026-12-03]
+- Sales Order 세션의 `_sub_no_taken_under_job`·`refresh_serial_snapshot`을 import해 쓰므로 그 시그니처가 바뀌면 알려 달라고 했다 [source: session-project | as-of: 2026-12-03]
+- Project의 Additional Features(`delivered_add_feat`) 선택 목록 값 "Auto Blind"가 2026-12-03 Photo 세션에 의해 "Blind"로 rename됐다(그 값을 쓰는 Project 0건, 앨범 2개) [source: session-project | as-of: 2026-12-03]
+
+## One Clestra 연결 (session-one-clestra)
+- Project Connections 탭에 [[doctype-so-scan]]이 들어가 있고(2026-11-27 사용자 요청), [[doctype-oc-hardware-spec]]도 Project 단위로 묶인다. [source: session-one-clestra | as-of: 2026-12-07]
+- 쌍둥이 Project가 99쌍 있다: 기본 이름과 "-001" 이름이 같은 job·계약번호·연도이며, "-001"은 대부분 06-10 One Clestra 이관 때 생겼다; 병합 여부는 Project 세션 또는 세용님 결정 사항이다. [source: session-one-clestra | as-of: 2026-12-14]
+- job 99999는 서로 무관한 소규모 프로젝트를 묶는 번호라 이름·job 기반 자동 연결에서 job 단위로 고르지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
+- 2026-12-09 새 Project IGIS(job 02405, 이름 IGIS(Parc1_261210))가 생겨 같은 이름 IGIS 파일의 자동 연결이 모호해졌다. [source: session-one-clestra | as-of: 2026-12-14]

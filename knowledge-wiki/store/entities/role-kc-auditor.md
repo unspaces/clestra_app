@@ -1,0 +1,35 @@
+---
+name: role-kc-auditor
+description: KC Auditor 역할. 모회사 KC그린홀딩스 감사인용 eClestra 계정 역할(사진 열람은 되고 원본 다운로드는 막힘)
+aliases: ["KC Auditor", "KC 감사 계정", "모회사 감사인", "감사 계정"]
+metadata:
+  type: team_role
+---
+## 권한
+- 모회사 [[kc-green-holdings]]의 감사인용 역할이다; 사진은 보지만 원본은 받지 못한다(2026-12-03 [[seyong]] 결정) [source: session-photo-part2 | as-of: 2026-12-03]
+- [[doctype-project-photo]]에서 역할에 KC Auditor가 있고 System Manager가 없으면 원본 다운로드가 거부된다 [source: session-photo-part2 | as-of: 2026-12-03]
+- 감사 계정은 두 개이며 역할은 KC Auditor뿐이다 [source: session-photo-part2 | as-of: 2026-12-07]
+- 감사인 미리보기 크기를 1920px로 둘지 480px로 줄일지는 보드 92번 주제로 세용님 결정 대기다(Photo 세션은 480px 권고) [source: session-photo-part2 | as-of: 2026-12-07]
+
+## 회계관리(Accounting KR) 권한 (Account 세션)
+- [[seyong]]이 KC그린홀딩스 감사인 2명의 계정을 요청했고, [[session-eclestra-main]]이 이 역할을 만들어 다른 모듈 업무 doctype 297개에 Custom DocPerm으로 읽기를 주었다(Accounting KR 제외). 요구 수준: 회계관리 워크스페이스 doctype은 읽기·쓰기, 나머지는 읽기. [source: session-account | as-of: 2026-12-03]
+- 사용자 결정 "읽기 + 수정"에 따라 [[accounting-kr]] 문서 26종에 읽기·보고서·인쇄·내보내기, 그중 23종에 수정 권한을 doctype JSON DocPerm으로 넣었다(커밋 `6bf30ced`). [source: session-account | as-of: 2026-12-03]
+- 회계환경설정·전표마감·회계기수 3종은 읽기 전용이며, 생성·삭제·공유·메일·가져오기는 막혀 있다. [source: session-account | as-of: 2026-12-03]
+- KR 보고서 19개 열람, 회계관리 워크스페이스·메뉴 블록 표시가 허용되며, 감사인 계정의 회사가 Clestra Korea라 보고서 회사 조건이 자동으로 채워진다. [source: session-account | as-of: 2026-12-03]
+- 생성 권한이 없어 새 전표 입력·이카운트 빠른입력·승인·승인해제는 못 하고, 미결 전표 수정은 가능하다. [source: session-account | as-of: 2026-12-03]
+- 권한 반영에는 웹 재적재 없이 캐시 비우기만 했다; 완료 후 eClestra Main에 초대 메일 진행 가능을 알렸다. [source: session-account | as-of: 2026-12-03]
+- [[clea]] 계정은 업무 역할 전부를 갖지만 KC Auditor는 제외된다. [source: session-account | as-of: 2026-12-03]
+
+## One Clestra 계열 문서 (One Clestra 세션)
+- KC Auditor의 읽기·인쇄·보고서 대상 297개 doctype에는 One Clestra SO, One Clestra Signature, [[doctype-so-scan]]이 포함된다. [source: session-one-clestra | as-of: 2026-12-03]
+- 감사인 2명은 회사가 Clestra Korea이지만 Korea Company User Permission이 없어 SO Scan이 0건 보인다; Korea UP를 더하면 모든 SO Scan이 보이게 되며 이는 사용자 결정 대기다. [source: session-one-clestra | as-of: 2026-12-03]
+- [[doctype-oc-hardware-spec]]에서 처음에 열려 있던 엑셀 내보내기를 2026-12-07 export=0으로 막아 원래 정책(보기·인쇄·보고서만)으로 되돌렸다. [source: session-one-clestra | as-of: 2026-12-07]
+
+## QR·포장 doctype (QR 세션)
+- 2026-12-03 Custom DocPerm 전환으로 [[doctype-packing-qr]], [[doctype-packing-package]], [[doctype-qr-label]], [[doctype-print-group]]에는 기존 권한에 읽기 전용 KC Auditor 한 줄만 더해졌다. [source: session-qr | as-of: 2026-12-03]
+
+## Formula Library 계열 doctype (Formula Library 세션)
+- 2026-12-03 eClestra Main 세션 통보: KC Auditor 읽기 권한 부여로 Clestra doctype 27개에 Custom DocPerm이 생겼고, Formula Library 세션 영역에서는 [[doctype-formula-code-set]], [[doctype-formula-variable]], [[doctype-sales-order-formula]]가 포함된다 [source: session-formula-library-part2 | as-of: 2026-12-03]
+- 이 doctype들의 권한은 이후 JSON이 아니라 Role Permission Manager(`/app/permission-manager`)에서만 바꾼다; 기존 사용자의 접근 권한은 바뀌지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-03]
+## 권한 전환 영향 (session-project)
+- 2026-12-03 eClestra Main이 KC Auditor 역할을 만들면서 Project References와 Project Photo를 포함한 Clestra doctype 27개의 권한이 Role Permission Manager(Custom DocPerm) 기준으로 바뀌었다고 Project 세션에 알렸다 [source: session-project | as-of: 2026-12-03]

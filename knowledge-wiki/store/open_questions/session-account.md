@@ -1,0 +1,22 @@
+---
+name: session-account
+description: session-account 자료를 읽다 생긴 빈틈과 결정 대기 항목
+---
+- 결정 대기: KC그린홀딩스 더존 자료 표본(ERP-iU DB 백업 또는 계정등록·관리항목·거래처·전표 한 달 치 엑셀) 제공 — 이관 가능 여부 판단과 4단계 착수에 필요하다. [source: session-account | as-of: 2026-12-02]
+- 결정 대기: 이관 범위(회계단위·사업장 수, 사용자 수, 옮길 기수)는 회계 시스템 개발 후 정하기로 미뤄졌다. [source: session-account | as-of: 2026-12-02]
+- 결정 대기: 결의서관리를 eClestra 기존 승인 흐름에 붙일지 따로 만들지. [source: session-account | as-of: 2026-12-02]
+- 결정 대기: KR Accounting Manager(승인) 역할을 어느 사용자에게 줄지 — 사용자가 추후 직접 부여하기로 함. [source: session-account | as-of: 2026-12-02]
+- 결정 대기: 감가상각 계산법(취득월·처분월 1개월, 정률 기준 금액 갱신 시점 등) 설정 변경 — 사용자가 추후 변경하겠다고 함. [source: session-account | as-of: 2026-12-02]
+- 결정 대기: 사이드바 변경으로 생긴 frappe·erpnext·hrms·clestra 워크스페이스 JSON(30여~36개) 커밋 여부. [source: session-account | as-of: 2026-12-03]
+- 결정 대기: 전자세금계산서 발행 경로, 은행 연동 수단(펌뱅킹 또는 조회 서비스), 세무 대리인 — 해당 단계(5·7단계) 전에 정하기로 함. [source: session-account | as-of: 2026-12-02]
+- 결정 대기: Clestra Asia 전체 연결 재무제표를 별도 단계로 만들지. [source: session-account | as-of: 2026-12-02]
+- 실제 이관 때 새로 구축할 서버의 일정·구성은 이 자료에는 없음. [source: session-account | as-of: 2026-12-02]
+- 매뉴얼이 2019년 7월 기준이라 부가세 신고서 서식·세율을 현행 법령으로 다시 확인해야 한다. [source: session-account | as-of: 2026-12-02]
+- 에이전트가 정한 감가상각 규칙이 더존 실제 동작과 같은지 확인되지 않았다. [source: session-account | as-of: 2026-12-02]
+- 화면에서 직접 눌러 검증하지 않은 기능: 역분개, 차기이월, 결산전표 생성, 지급전표 생성, 빠른입력 저장 버튼, 자산 목록 일괄 버튼(로직은 selfcheck로만 확인). [source: session-account | as-of: 2026-12-03]
+- 미구현 기능: 재무제표 전기 비교 열, 더존식 승인 옵션(회계번호 재채번·번호 지정·일자 변경 승인), 매각 처분손익 전표 자동 생성, 예적금 계좌별 기초 잔액, 어음·차입금·대여금의 전표 자동 연결, 부가세·어음·자산·차입금 연동 보조창. [source: session-account | as-of: 2026-12-03]
+- 재무제표 양식 행과 관리항목 코드(A06 외)는 더존 실제 계정과목·양식이 있어야 채울 수 있다. [source: session-account | as-of: 2026-12-02]
+- 9단계(Clestra Korea·Gumi 실제 적용)와 다른 나라(일본·홍콩·싱가포르·인도·중국) 회계 doctype 착수 시기는 이 자료에는 없음. [source: session-account | as-of: 2026-12-02]
+- KC그린홀딩스 Company 레코드 생성 시점(더존 자료 투입 시점)이 정해지지 않았다. [source: session-account | as-of: 2026-12-02]
+- Clestra Korea 회사에 들어 있는 가상 표본 회계 데이터(Administrator 이름으로 생성)를 언제 지울지는 이 자료에는 없음. [source: session-account | as-of: 2026-12-03]
+- 영어 계정에서 Save·Add Row·Status 등 Frappe 코어 문구가 영어로 남는다(계정 언어를 한국어로 바꾸면 해결) — 사용자 계정 언어 정책은 이 자료에는 없음. [source: session-account | as-of: 2026-12-02]

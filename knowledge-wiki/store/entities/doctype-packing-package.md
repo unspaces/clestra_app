@@ -1,0 +1,23 @@
+---
+name: doctype-packing-package
+description: Packing Package. Taicang Bottom-up 포장에서 바코드를 찍어 만드는 상자(패키지) 문서. 팔레트에 실리고 패키지 QR 라벨을 가진다
+aliases: ["Packing Package", "Packing Package Item", "패키지", "상자", "package", "box"]
+metadata:
+  type: doctype
+---
+## 역할·구조
+- Packing Package는 [[taicang-factory]]의 Bottom-up 포장 방식(포장할 때 바코드를 찍어 상자를 만드는 방식)에서 만드는 상자 문서이며, 자식 표 Packing Package Item에 품목과 qty가 들어간다. [source: session-qr | as-of: 2026-12-10]
+- 상자는 [[doctype-packing-qr]](Packing QR)의 팔레트에 `package_api.load_onto_pallet(package, pallet_no, packing_qr=None)`로 실린다. [source: session-qr | as-of: 2026-12-10]
+- 패키지 QR(상자 라벨) URL은 `{site}/pkg?t={package name}`이다. [source: session-qr | as-of: 2026-12-10]
+- Packing QR Quantity check의 "packed" 수량은 취소되지 않은 Packing Package의 Packing Package Item qty 합이다. [source: session-qr | as-of: 2026-12-09]
+- 다른 포장 명세서에 속한 상자를 싣으려 하면 "That package belongs to another packing list"로 거절된다. [source: session-qr | as-of: 2026-12-10]
+
+## 권한
+- 12-03 Custom DocPerm 전환 때 기존 권한이 그대로 복사되고 읽기 전용 KC Auditor 한 줄만 더해졌다. 이후 권한은 Role Permission Manager에서만 바꾼다. [source: session-qr | as-of: 2026-12-03]
+- Packing Package에는 `packing_qr`(소속 포장 명세서)와 `company` 칸이 있고, Taicang 상자의 company는 Taicang이다. [source: session-qr | as-of: 2026-12-10]
+- 12-10 커밋 `556ee75e`부터 상자 만들기·복사·이름 바꾸기·품목 추가·수량 변경·팔레트 싣기·삭제는 소속 Packing QR 쓰기 권한이 있어야 하며(`package_api._check_write`), 없으면 "You can view this package but not change it."가 뜬다. CHKK처럼 받는 쪽은 보기만 한다. [source: session-qr | as-of: 2026-12-10]
+- 패키지 QR(`/pkg`)로 여는 Taicang 박스 화면은 로그인이 필요하다. [source: session-qr | as-of: 2026-12-10]
+
+## 사례
+- 0106의 Package #60 "C2SG 1083*2294"(11-27 포장, 15개 품목)와 #87 "accy box4"(12-09 포장, 9개 품목)에 TC-SCREW-M4x8 M/C-C2SG 7개와 TC-SCREW-M4x19 Flat Self-Drilling-C2SG 5개가 중복 기록돼, PBM 청구(7·5)보다 포장이 두 배(14·10)로 나왔다. [source: session-qr | as-of: 2026-12-09]
+- 12-10 15:28 중복 나사가 상자 #87에서 빠져 #60에만 남았다(세션 보드 111번 Done). [source: session-qr | as-of: 2026-12-10]

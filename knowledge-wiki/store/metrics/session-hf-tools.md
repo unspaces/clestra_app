@@ -1,0 +1,6 @@
+qwen3:30b-a3b 모델 크기 | 18GB (다운로드 약 18.56GB) | ollama list 표시 | 2026-12-05 | [source: session-hf-tools]
+qwen3:30b-a3b 생성 속도 | 약 74 토큰/초 | M2 Max 32GB, 100% GPU(Metal) | 2026-12-05 | [source: session-hf-tools]
+qwen3:30b-a3b 로드 메모리 | 24GB | 컨텍스트 65,536 기준 | 2026-12-05 | [source: session-hf-tools]
+qwen3:30b-a3b 첫 로딩 시간 | 10초 (전체 응답 30초) | 한국어 자기소개 테스트 | 2026-12-05 | [source: session-hf-tools]
+모델 다운로드 속도 | 약 10MB/s | 8초간 측정 | 2026-12-05 | [source: session-hf-tools]
+맥북 디스크 여유 | 395GB | 다운로드 전 | 2026-12-05 | [source: session-hf-tools]

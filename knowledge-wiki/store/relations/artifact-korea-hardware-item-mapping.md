@@ -1,0 +1,8 @@
+[[artifact-korea-hardware-item-mapping]] | links_to | [[doctype-selection-library]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[artifact-korea-hardware-item-mapping]] | uses | [[doctype-door-hardware-spec]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[artifact-korea-hardware-item-mapping]] | links_to | [[doctype-item]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[artifact-korea-hardware-item-mapping]] | uses | [[doctype-item-price]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[artifact-korea-hardware-item-mapping]] | part_of | [[clestra-korea]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[doctype-door-hardware-spec]] | uses | [[doctype-selection-library]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[doctype-selection-library]] | links_to | [[doctype-item]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]
+[[artifact-korea-hardware-item-mapping]] | uses | [[code-item-code]] | valid_from=2026-09-28 | valid_to=open | [source: artifact-korea-hardware-item-mapping]

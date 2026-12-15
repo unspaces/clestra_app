@@ -5,3 +5,25 @@ aliases: ["BOM 전개", "BOM explosion", "BOM Creator"]
 metadata:
   type: process
 ---
+
+## 변경 이력
+- 146b5a9a: BOM Creator Values 다이얼로그에서 값을 지우고 Save해도 클리어가 서버에 도달하지 않던 문제 수정 — `frappe.prompt`의 get_values()가 빈 필드를 빼고 서버 edit_values는 전달된 필드만 갱신했다; 값 필드 17종을 명시해 빈 값("")도 전송(KR-MP-AL-70FGDA-02 #26 제보, bom_configurator.bundle.js) [source: repo-git-log-part2 | as-of: 2026-09-18]
+- 38f8a48b: hinge/keeper 반제품 전개 시 Item 마스터의 `door_open_type`·`door_set_type`이 지정돼 있으면 도어 유닛 값과 대조해 불일치면 전개에서 제외한다 — BC 헤더(=Item) 속성이 전개 판정에 관여; 빈 값은 제한 없음, OSP 필드는 게이트 제외 [source: repo-git-log-part2 | as-of: 2026-09-22]
+- 38f8a48b 계기: 전 계열 Item에 Swing이 기설정된 Swing 전용 힌지가 frame_code 빈 슬라이딩 도어에 전개되던 문제(PBM-KR-26-134 old_idx 1-1~1-8); A/B 재전개 8문서에서 슬라이딩 유닛의 Hinge-DV 자식만 제거, Swing 유닛·TC는 불변 [source: repo-git-log-part2 | as-of: 2026-09-22]
+
+## 조건 매칭 규칙 (`matches_bom_details`, PBM 세션)
+- 전개는 [[doctype-project-billing-master]]의 모듈 함수 `get_sub_assembly_items`와 그 안의 `matches_bom_details`가 한다; `imported_values_from_so`(SO에서 가져온 값)와 `FRAME_MATCH_FIELDS`의 각 키를 BOM Item 값과 쉼표로 나눈 집합끼리 비교한다 [source: session-pbm | as-of: 2026-12-14]
+- BOM 쪽이 빈 집합이면 통과하고, PBM 쪽 값이 None이거나 비면 제한을 두지 않는다 — 그래서 PBM `hinge_type`이 비면 모든 Hinge Type 변형 행이 함께 나온다 [source: session-pbm | as-of: 2026-12-01]
+- 예외: `door_closer`는 PBM 값이 비면 "N"으로 본다 [source: session-pbm | as-of: 2026-12-01]
+- 사례(FB-00352): `TC-REIN.-CL300-P95C32-70`(조건 CL-300)과 `TC-REIN.-CL300AS-P95C32-70`(조건 CL-300AS)이 있는 BOM에서 PBM Hinge Type이 비면 둘 다 2행씩, CL-300이면 CL-300만 2행, CL-300AS면 CL-300AS만 2행이 나온다 [source: session-pbm | as-of: 2026-12-01]
+- BOM Item의 Check 조건 필드 `BOM_CHECK_CONDITION_FIELDS = ("equal_leaf_w", "disassembled")`: 값 0(기본값)은 "조건 없음", 1이면 PBM 값도 1이어야 통과한다(29a75f81, 2026-12-14부터) [source: session-pbm | as-of: 2026-12-14]
+- 29a75f81 이전에는 Check 필드 0을 값 조건으로 비교해, SO에서 Equal W를 켠 Pair Leaf(PBM 값 1)의 BOM 자식이 전부 빠졌다(~2026-12-14까지); BOM의 Equal Leaf Width 칸은 거의 모두 0이고 1인 행은 없었다 [source: session-pbm | as-of: 2026-12-14]
+- 이 규칙 변경은 사용자 요청으로 KR 문서에서도 검증했다: Equal W가 켜진 BMP-KR-26-161 Pair Active Leaf #49가 17→64행(집계 108→144), Equal W가 꺼진 KR PBM 6건(166·157·153·143·142·125)은 완전히 같음 [source: session-pbm | as-of: 2026-12-14]
+- BOM 값 1 시험(BOM-KR-MP-AL-70FGDA-006의 KR-FGD70T-SIDE-SQUARE 행을 시험 중에만 1로): Equal W 켜진 Leaf는 0·1 모두 나오고, 꺼진 Leaf(PBM-KR-26-153)는 0이면 나오고 1이면 빠진다 [source: session-pbm | as-of: 2026-12-14]
+- `resolve_active_bom`은 행의 bom_no가 취소·비활성이면 조용히 가장 새 활성 BOM으로 바꿔 쓴다(최상위·자식 BOM 모두); 그래서 시뮬레이션은 PBM 행의 bom_no(예: 취소된 BOM-KR-MP-AL-70FGDA-005)가 아니라 엔진이 실제 쓰는 BOM(-006)을 고쳐야 한다 [source: session-pbm | as-of: 2026-12-14]
+- OSP(Option·Sub Contract·Price Study) 전개는 product section 가드(약 3158행 `if not is_osp_field and sub_assembly_product_section != current_product_section: continue`)를 건너뛰고, 힌지·키퍼 같은 비OSP 하드웨어는 섹션이 정확히 같아야 한다 — Item Product Section에 "Door/Leaf"를 넣으면 힌지·키퍼가 BOM Items에서 빠진다 [source: session-pbm | as-of: 2026-12-03]
+- [[doctype-billing-master-preview]] 생성은 `flags.skip_missing_bom`을 켜고 같은 엔진(`get_sub_assembly_items`, `generate_billing`)을 돈다 [source: session-pbm | as-of: 2026-12-14]
+
+## BOM 설정상 미해결 관찰
+- Top Cover: 도어클로저가 있는 CL-300AS 도어에는 일반 커버와 CL-300AS용 커버가 둘 다 나온다; 확인한 pivot BOM(P95 4개, Mplus 2개)의 Door Closer=Y 일반 커버 행에 Hinge Type 조건이 없기 때문이며 [[taicang-factory]] 확인이 필요하다(회신에는 넣지 않음) [source: session-pbm | as-of: 2026-12-01]
+- 비드 길이: [[hye-jin-kim]]이 2026-11-09~10 45T Leaf 계열 BOM 12개와 비드 BOM(CL-13·CL-37)의 Open Width/Open Height 칸에 자르는 길이 수식을 넣었다 [source: session-pbm | as-of: 2026-12-03]

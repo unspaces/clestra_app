@@ -1,0 +1,6 @@
+결정 대기: 다섯 수식(COND (AL40T_AC_leaf_width)-7 · -80 · -110 · COND ((((leaf_width*2)+(ch*2))*1.1)/1000)*qty · COND ((leaf_width*qty)/1000)*1.1)의 2행에 leaf_width 공란 가드를 넣어 입력 폭을 반영할지 [source: artifact-formula-code-sets]
+결정 대기: COND (leaf_width)-7의 31행 프레임을 KR-MP-P1B-C32-44-P에서 KR-MP-P1B-P-C32-44-P로 바꿀지 [source: artifact-formula-code-sets]
+결정 대기: COND (AL40T_AC_leaf_width) 49~62행의 astragal 순서를 Y 먼저로 바꿀지 [source: artifact-formula-code-sets]
+결정 대기: COND ((leaf_height)/1000*1.1)*qty 5행 오타 `qtyeight`를 고칠지 [source: artifact-formula-code-sets]
+확인 대기: COND-TC(C2SG_leaf_width) 계열 1행 `(leaf_width > 0) → leaf_width` catch-all이 C2SG만이 아니라 모든 프레임에 적용되도록 의도된 것인지 [source: artifact-formula-code-sets]
+이 일곱 행이 이후 실제로 고쳐졌는지는 이 자료에는 없음 [source: artifact-formula-code-sets]

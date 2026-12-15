@@ -1,0 +1,7 @@
+결정 대기: 상세도 목록을 eClestra Detail Drawing으로 갈지(SharePoint 대안) — 브랜치 `claude/bold-lamport-linfxg`의 구현이 테스트 사이트·운영에 반영됐는지 이 자료에는 없음 [source: session-drawing-list-automation]
+리스트 컬럼 "KLPKLS"의 의미가 확인되지 않았다 [source: session-drawing-list-automation]
+Column12를 "Handing"(RH/LH)으로 이름 붙이고 빈 Column13·16·17을 뺀 임의 결정이 확인되지 않았다 [source: session-drawing-list-automation]
+Sales 팀원 모두에게 eClestra 계정이 있는지, 없으면 읽기 전용 계정과 공개 검색 페이지 중 무엇으로 할지 정해지지 않았다 [source: session-drawing-list-automation]
+기존 PDF 파일명이 DETAIL CODE와 정확히 일치하는지 확인되지 않았다 [source: session-drawing-list-automation]
+PDF 약 5GB를 담을 서버 디스크·백업 여유와 10MB 넘는 도면 존재 여부가 확인되지 않았다 [source: session-drawing-list-automation]
+도면 006·012의 기술 검토 결과는 이 자료에는 없음 [source: session-drawing-list-automation]

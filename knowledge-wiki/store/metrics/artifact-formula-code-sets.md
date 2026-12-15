@@ -1,0 +1,8 @@
+Formula Library 조건 행 수 | 2,242 → 561 | Formula Code Set 도입 전후 | 2026-09-10 | [source: artifact-formula-code-sets]
+재작성 수식 수 | 74개 (KR 50, TC 24) | Formula Code Set 사용으로 변환 | 2026-09-10 | [source: artifact-formula-code-sets]
+Formula Code Set 수 | 82개 | 도입 시 생성 | 2026-09-10 | [source: artifact-formula-code-sets]
+변환 검증 입력 조합 | 10,560개, 차이 0 | 수식마다 이전 버전과 비교 | 2026-09-10 | [source: artifact-formula-code-sets]
+COND (leaf_height) 행 수 | 86 → 4 | 43개 프레임 × 2 → 세트 3개 + 1 | 2026-09-10 | [source: artifact-formula-code-sets]
+KR-MP-P1B-C26-4054-P 프레임 손입력 폭 billing 행 | 541행 중 27행 | 입력 폭 무시 오류의 영향 범위 | 2026-09-10 | [source: artifact-formula-code-sets]
+결정 대기 행 | 7개 (수정 4, 확인 1 범주) | 변환 중 발견 | 2026-09-10 | [source: artifact-formula-code-sets]
+astragal N을 먼저 둔 행 대비 Y 먼저 행 | 60행이 Y 먼저, 3개 프레임(49~62행)이 N 먼저 | COND (AL40T_AC_leaf_width) | 2026-09-10 | [source: artifact-formula-code-sets]

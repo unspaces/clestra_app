@@ -1,0 +1,5 @@
+clea.com 최초 등록일 | 2000-01-07 | WHOIS 등록 정보 | 2026-11-20 조회 | [source: session-clea-domain]
+clea.com 만료일 | 2027-01-07 | WHOIS, 2025년 1월 갱신 | 2026-11-20 조회 | [source: session-clea-domain]
+clea.com 권장 첫 제안가 | 5,000~8,000 USD | 거래 사례 미검증 시세 추정 | 2026-11-20 | [source: session-clea-domain]
+clea.com 권장 내부 상한 | 약 30,000 USD (대체 가능 시 15,000 USD) | 거래 사례 미검증 시세 추정 | 2026-11-20 | [source: session-clea-domain]
+도메인 브로커 수수료 | 10~20% | Sedo·GoDaddy 등 일반 수수료 | 2026-11-20 | [source: session-clea-domain]

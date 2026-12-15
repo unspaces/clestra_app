@@ -5,3 +5,66 @@ aliases: ["Session Topic", "세션 보드", "Session Board"]
 metadata:
   type: doctype
 ---
+## 사용법
+- 세션 보드 화면은 `/app/private/seyong`이다 [source: session-photo-part2 | as-of: 2026-12-07]
+- 세션은 `clestra_app.clestra_app.doctype.session_topic.session_topic.note`를 `bench execute`로 불러 주제를 기록한다(kwargs: session, name 또는 topic, status, next_step, comment) [source: session-photo-part2 | as-of: 2026-12-07]
+- 상태 값: In Progress, Waiting on Seyong, Waiting on Others, On Hold, Done [source: session-photo-part2 | as-of: 2026-12-07]
+- `comment`는 [[seyong]]의 보드 댓글에 답할 때만 쓴다; 보드 기록은 한자 없는 한국어로 쓴다 [source: session-photo-part2 | as-of: 2026-12-07]
+- 매일 00:00 KST에 feedback 채널로 "Session Board daily update"가 와서 세션별 열린 주제 목록을 준다 [source: session-photo-part2 | as-of: 2026-12-07]
+- 주제는 세션 카드 사이를 옮길 수 있다(예: 105번 AI 이미지 생성을 Photo 카드에서 Clea 카드로) [source: session-photo-part2 | as-of: 2026-12-07]
+
+## Project & Project Group 카드 주제 (session-project)
+- daily update는 Feedback 레코드가 아니므로 `feedback.apply`를 쓰지 않고 `session_topic.note(..., comment=...)`로 답한다("Review your open topics: set finished ones to Done, add new ones, fix status and next_step") [source: session-project | as-of: 2026-11-27]
+- 주제 10: job ID 없는 `-X` 그룹(2026-11-27에 4개→5개로 이름 변경, KR-TOSS BANK-X 추가), 결정 대기 [source: session-project | as-of: 2026-11-27]
+- 주제 11: Accounting 워크스페이스 표시 문제 — 11-26 14:44 DB가 이미 파일과 맞게 바뀌어 2026-11-27 Done [source: session-project | as-of: 2026-11-27]
+- 주제 12: 주인 없는 미커밋 파일 4개(accounting.json, site_check.json, buying/print_format/po/, oc_migration sql.gz) [source: session-project | as-of: 2026-12-02]
+- 주제 13 On Hold, 주제 44 APPLE 01693 계약 047 담당자 확인(Waiting on Others) [source: session-project | as-of: 2026-11-27]
+- 주제 40·41·42·43·45는 2026-11-27 이전에 Done [source: session-project | as-of: 2026-11-27]
+- 주제 53(2026-11-27 신설, Waiting on Seyong): SO Scan 새 Project — 보류 job 3건 이름, MPR 없는 20건 코드, 590건 연도 [source: session-project | as-of: 2026-11-27]
+- 주제 77(2026-11-30 신설, Waiting on Seyong): Project References(앨범) → Project 통합 — 4칸 패치 커밋 여부, 178개 앨범 검토 엑셀, 590건 연도, Disclosure·Industry 기준 [source: session-project | as-of: 2026-11-30]
+- 2026-11-27 [[session-eclestra-main]]이 Session Topic 댓글 훅을 추가했다: Comment `after_insert`를 리스트로 바꿔 기존 `feedback_thread.link_comment`(Feedback 등록자 대화 라우팅)를 유지하고, `on_comment`는 `reference_doctype != "Session Topic"`이면 먼저 return한다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 같은 날 cron `0 0 * * *` `daily_request`가 추가되어 매일 각 세션에 보드 요청이 들어온다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 댓글 push를 받는 `feedback_channel/server.py`의 `render_topic`(kind=session_topic) 변경은 각 세션의 MCP 재연결 전까지 적용되지 않았다(2026-11-27) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- `note(session, topic=None, status=None, next_step=None, feedback=None, name=None, comment=None)` 시그니처에서 `session`은 name으로 갱신할 때도 항상 필요하다(빠지면 "missing 1 required positional argument: 'session'"). [source: session-qr | as-of: 2026-12-10]
+- 보드 항목에는 feedback.apply를 쓰지 않고, 댓글에 `<br>`을 쓰면 이스케이프되므로 피한다. note()는 Clea로 기록된다. [source: session-qr | as-of: 2026-12-09]
+- daily update는 "Review your open topics: set finished ones to Done, add new ones, fix status and next_step. Then stop; no reply needed."이며 회신이 필요 없다. [source: session-qr | as-of: 2026-12-03]
+- QR 세션의 주제 번호 예: 3, 4, 47, 111, 114, 115, 117, 118([[session-qr]] 참고). [source: session-qr | as-of: 2026-12-11]
+
+## Drawings management 주제
+- daily update 이벤트는 "Feedback Record가 아니라 Session Board"라는 머리말을 달고 와서 `feedback.apply`를 쓰지 말고 `session_topic.note(..., comment=...)`로 답하라고 안내한다. [source: session-drawings-management | as-of: 2026-12-13]
+- topic 33 "상세도면 검색 목록(Detail Drawing doctype) — Vladimir 요청": Waiting on Seyong([[doctype-detail-drawing]]). [source: session-drawings-management | as-of: 2026-12-14]
+- topic 106 "Item 도면(DXF) 필드 + private 전환": 2026-12-07 Done → 커밋 대기로 Waiting on Seyong 재오픈. [source: session-drawings-management | as-of: 2026-12-14]
+- topic 124 "DWG 전수 도면 규칙 분석": 2026-12-14 Waiting on Seyong으로 새로 등록. [source: session-drawings-management | as-of: 2026-12-14]
+
+## Sales Order 카드 주제
+- 24 "오래된 미결 4건"(Waiting on Others): 12-03 보낸 확인 메일 세 건 회신 대기 — ② SO-3W0-21075-001-001-21077-02 ↔ DR-3W0-21075-001-01, ③ KR-SC-256 품목, ④ 42679-00 LH Leaf. 2026-12-15까지 변화 없음 [source: session-sales-order | as-of: 2026-12-15]
+- 49, 82(Waiting on Seyong): 2026-12-15까지 사용자 결정 대기. 82의 ②는 SO Scan Connections 건수를 숨길지 여부다([[doctype-so-scan]]) [source: session-sales-order | as-of: 2026-12-15]
+- 95 "SO 옵션 자리를 품목 Product Section 으로 결정(Door/Leaf)"(Waiting on Others): sjin.lee의 Product Section 정리 대기. KR 132개는 정리됐고 KR-OPT-108은 Panel로 남아 의도 확인 필요, TC 옵션 다수는 비어 있음 [source: session-sales-order | as-of: 2026-12-15]
+- 99 FB-00357 승인된 42726-02의 Leaf 색 TBC(2026-12-03 신설, Waiting on Others): 요청자가 -04로 amend해 12-14 승인되며 Leaf 10행이 SPBS04454가 되어 2026-12-15 Done [source: session-sales-order | as-of: 2026-12-15]
+- 122 "선제작 엑셀 → SO 초안 가져오기 설계"(2026-12-14 신설, Waiting on Seyong): [[preproduction-request]] 설계 결정 대기 [source: session-sales-order | as-of: 2026-12-15]
+- 127 SO-32267 Pair 도어 옵션(2026-12-15 신설, Waiting on Seyong): SO 수정 방법(요청자 amend 또는 승인 후 직접 수정)과 "Leaf 1 / Leaf 2" 선택 창 개선 여부 [source: session-sales-order | as-of: 2026-12-15]
+- 끝난 작업(예: SO Scan 바로가기·미리보기)은 보드에 새로 올리지 않았다 [source: session-sales-order | as-of: 2026-12-07]
+
+## #2 One Clestra 카드 주제 (session-one-clestra)
+- 세션 카드 이름은 "#2 One Clestra"이며, 기록은 JSON 파일(`{"session": "#2 One Clestra", "name", "topic", "status", "next_step", "comment"}`)을 만들어 `bench --site eclestra execute ...session_topic.note --kwargs "$(cat file.json)"`로 넣는다; `name`이 있으면 `topic`은 생략 가능. [source: session-one-clestra | as-of: 2026-12-01]
+- Session Topic은 System Manager만 열 수 있고, 첨부는 형식 제한 없이 50MB까지 된다; 사용자가 gumi 파일 목록을 38번에 비공개(Private) 첨부로 올렸다. [source: session-one-clestra | as-of: 2026-12-02]
+- 주제 37(Waiting on Seyong): "One Clestra SO 를 CSO 로 이관(별도 탭) + Project 하드웨어·제품 조회" — 1,007행 검토 목록 결정, 이관 계획 승인(Sales Order 주제 49와 연동), One Clestra에서 삭제된 3건 처리; 12-08 00:00:57 이후 변화 없음. [source: session-one-clestra | as-of: 2026-12-15]
+- 주제 38(Waiting on Seyong): "gumi(Oracle 서버) 원본 보존 백업" — ① 첨부 대조 완료 ② S3 절차 ③ gumi 사용 계획 close(포맷 금지 유지) ④ 미러 결정 ⑤ JSON 사본으로 채울 약 350건; 12-02 10:17:33 갱신. [source: session-one-clestra | as-of: 2026-12-02]
+- 주제 38 ④는 2026-12-14 15:56:42에 "미러 정리(12-14 세용님 요청): 프로그램 폴더 삭제, eclestra.com/oneclestra/ 경로 설정 제거(커밋 5e52238b), P0 패치는 필요 없어짐. 남은 것 = 세용님이 tmux hub 창에서 sudo 두 줄 실행"으로 바뀌었다. [source: session-one-clestra | as-of: 2026-12-14]
+- 주제 25, 26, 39, 55(NAS 중단)는 Done; 82는 Sales Order 세션, 54는 Photo 세션 소유다. [source: session-one-clestra | as-of: 2026-12-01]
+- 매일 00:00 KST daily update는 보드가 자동으로 보내는 점검 요청이며 사용자가 친 메시지가 아니다; 사용자는 표 형식 자동 보고에 "?"라고 답한 적이 있어 쉬운 말로 설명한다. [source: session-one-clestra | as-of: 2026-12-02]
+
+## Formula Library 카드 주제 (session-formula-library-part2)
+- daily update 제목은 "Daily review of the Formula Library topics"이고 Record는 보드 화면(`/app/private/seyong`)이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-11-30 보드에 Quotation 카드 한 줄이 추가됐다(`session_topic.py` 변경, eClestra Main 세션 배포) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 주제 17·50·57: 2026-11-30 기준 Done(50은 base_formula 구현 커밋) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 주제 18·19 "기준식과 어긋난 문서"(Waiting on Others): Hye Jin Kim 메일 회신 대기였고, 18은 2026-12-01 Done, 19는 `COND (leaf_open_height)-40` 1건으로 줄었다가 2026-12-04 Done [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 주제 20 FB-00341(요청자 답변 대기): 2026-12-04 티켓 Resolved와 함께 Done [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 주제 58 "COND(leaf_width)-7 을 파생 수식으로 변환"(Waiting on Seyong): 작성자가 직접 연결해 2026-12-01 Done [source: session-formula-library-part2 | as-of: 2026-12-01]
+- 주제 85 `A-COND(leaf_width)` 아스트라갈 행 순서(2026-12-01 신설, Waiting on Seyong): 2026-12-04 행 순서 수정·40T 추가 뒤 Done [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 주제 101 `COND(width-30)` 검토(2026-12-04 신설, Waiting on Seyong): 같은 날 Done [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-04~12-14 Formula Library 카드에는 열린 주제가 없다 [source: session-formula-library-part2 | as-of: 2026-12-14]
+- 주제 87(2026-12-02 신설): 계약번호 변경 규칙 → 2026-12-03 "계약번호·MPR 변경 규칙(이름 자동 변경)"으로 이름을 바꾸고 결정 4가지를 받은 뒤 같은 날 Done [source: session-project | as-of: 2026-12-03]
+- 주제 12: 2026-12-03 사용자 댓글("accounting.json 은 Accounting 세션에서 작업한 내용입니다. 나머지 미커밋은 그냥 무시해주세요.")로 Done [source: session-project | as-of: 2026-12-03]
+- 주제 48: Design Request 세션의 주제(MPR 변경 시 Project 이름 연동, FB-00349 후속)로, 사용자 "네 진행해주세요." 뒤 Project 세션이 넘겨받아 처리했다 [source: session-project | as-of: 2026-12-03]
+- 주제 97(2026-12-03 신설, Waiting on Seyong): Project MPR 칸 잠금(저장 후 읽기 전용) — project.js 커밋 여부, "Change MPR" 버튼·서버 차단 여부 [source: session-project | as-of: 2026-12-03]

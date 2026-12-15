@@ -1,0 +1,8 @@
+[[seyong]] | authored | [[artifact-taicang-packing-reply]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[artifact-taicang-packing-reply]] | replies_to | [[freddy]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[artifact-taicang-packing-reply]] | describes | [[pack-page]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[artifact-taicang-packing-reply]] | describes | [[doctype-packing-qr]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[pack-page]] | used_by | [[taicang-factory]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[doctype-packing-package]] | part_of | [[doctype-packing-qr]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[alvin]] | works_at | [[taicang-factory]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]
+[[artifact-taicang-packing-reply]] | links_to | [[eclestra-wiki]] | valid_from=2026-11-09 | valid_to=open | [source: artifact-taicang-packing-reply]

@@ -1,0 +1,27 @@
+---
+name: doctype-sales-order-finished-items
+description: Clestra Sales Order의 finished_items 자식 테이블(Sales Order Finished Items). 완제품 행 트리(Door·Leaf·Panel·Option 등)와 VP·금액 계산의 단위
+aliases: ["Sales Order Finished Items", "finished_items", "SO finished_items", "FG 행"]
+metadata:
+  type: doctype
+---
+## 주요 필드 (도면 자동화 분석 기준)
+- 필드: zone_name, item_type(Door/Leaf/Panel/Option), item_code, width, height, ch, ph, planned_qty, 색상 8종(color_*), door_hw_spec, 힌지·키퍼 방향(hinge, keeper), 리프 치수(leaf_height 등), handle_direct, under_cut, 유리 A/B. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- Design Request Finished Items도 거의 같은 필드라 SO의 "Get Items from Design Request" 버튼으로 옮겨지고, 높이·폭 공식은 [[doctype-sales-order-formula]], BOM 전개는 [[doctype-project-billing-master]]가 맡는다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 한국 SO의 zone_name은 공간이 아니라 발주 차수(예: 선제작2차-R2, PC add)다([[preproduction-request]]). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+
+## 변경 이력
+- 2026-03-11 sales_order_finished_items에 VP 금액·총계 계산이 들어갔다 [source: repo-git-log-part1 | as-of: 2026-03-11]
+- 2026-04-10 새 doctype `SalesOrderFinishedItemsNew`를 만들어 판매 주문 완제품 행을 관리하게 했다 [source: repo-git-log-part1 | as-of: 2026-04-10]
+- 2026-07-06 CSO 복제 시 자식 fg_reference_id에 임시 이름이 남던 문제를 parent_row_no 기반 resync로 보정했다 [source: repo-git-log-part1 | as-of: 2026-07-06]
+- 2026-08-09 계층 리팩터: indent_level을 트리 깊이(fg_reference_id 부모 사슬)에서 파생하게 했다(롤백 기준점 커밋 f9eea9bd 직후, apps/clestra_app 커밋 730254d·6dcb0af) [source: repo-git-log-part1 | as-of: 2026-08-09]
+- OSP(Option/Sub Contract/Price Study) 규칙(2026-08-12): Option·Sub Contract는 항상 말단이고, Price Study는 최상위(indent 0) 메인 아이템이면 컨테이너가 되어 서브아이템을 받는다; 라이브에는 indent 0 OSP가 Price Study 7, Sub Contract 26, Option 1건 있었다 [source: repo-git-log-part1 | as-of: 2026-08-12]
+- 2026-08-12 형제 정렬: 부모 직속 OSP를 Leaf 같은 컨테이너보다 앞에 둔다(서버 `reorder_items_hierarchically`, 화면 `_reorder_finished_items_dfs`) [source: repo-git-log-part1 | as-of: 2026-08-12]
+- 2026-08-14 OSP 치수 산정이 Item.stock_uom 기준이 됐다(LM: width 상속, M2: width·height 상속; 그 외 dimension_rule 폴백) [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 드래그로 부모 행을 옮기면 후손이 함께 이동한다(`_fi_pull_descendants_after`, `_fi_sync_dom_order`) [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2d0d7470: `lm`/`square_m` 필드 precision을 3으로 올렸다(DB decimal(21,3)) — vp_amount를 3자리 측정치로 계산하므로 저장·표시 자리수를 맞춤 [source: repo-git-log-part2 | as-of: 2026-09-17]
+- b6b74354: `vp`·`unit_price`·`price_amount` precision을 1(decimal(21,1))에서 2로 올렸다 — 감사(2026-09-17) 결함: Item Price의 소수 둘째자리 요율이 저장 때 반올림됐다(0.75→0.8, 6.7% 과대; 21.15→21.2), 당시 영향 행 0건(잠재 결함) [source: repo-git-log-part2 | as-of: 2026-09-17]
+- dfaa3b1e: 숨김 Check 필드 `dim_override` 추가 — 부속 행이 부모에서 상속한 Width/Height를 사용자가 고쳤는지 기억하는 플래그; 개정(amend)은 모든 행이 새 행으로 들어와 전후 비교 추론이 불가능해 행에 명시, 개정·복제 때 복사된다 [source: repo-git-log-part2 | as-of: 2026-09-18]
+- `fg_reference_id`는 부모 행을 '행 이름'으로 가리키고, 예전 복구 수단 `parent_row_no`는 부모 idx다 [source: repo-git-log-part2 | as-of: 2026-09-17]
+- 행 계층: Door/Panel(최상위) 아래 Leaf·Option·Sub Contract·Price Study 부속 행이 붙고, 2026-09-17부터 Leaf 밑 서브아이템은 자식을 받지 않는다 [source: repo-git-log-part2 | as-of: 2026-09-17]
+- 081fdd82: `astragal` Select(Y/N) 기본 Y, hidden 필드 추가 — DHS astragal이 N일 때만 N으로 동기화 [source: repo-git-log-part2 | as-of: 2026-09-23]

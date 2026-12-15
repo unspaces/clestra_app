@@ -2,7 +2,7 @@
 결정 대기: PBM-TC-26-152 Leaf 방향 데이터 수정 — 명시적 승인 전에는 적용하지 않기로 함 [source: session-pbm]
 결정 대기: SO-1G0-62027-001-001-32267-01 Pair 도어 — Inactive Leaf에도 도어클로저·드롭씰이 붙어야 하는지(요청자 확인 질문으로 Sales Order 세션이 올림, 보드 123 대기) [source: session-pbm]
 Taicang 도어클로저 있는 CL-300AS 도어에 일반 Top Cover와 CL-300AS용 Top Cover가 둘 다 필요한지 — BOM 일반 커버 행에 Hinge Type 조건이 없음, Taicang 확인 필요 [source: session-pbm]
-Formula Library "COND (leaf_open_height)" 4번 행(Half Glazing)이 `under_cut` 대신 `panel_crh`를 빼는 것이 의도인지(보드 29 제안은 닫혔고 답은 이 자료에는 없음) [source: session-pbm]
+Formula Library "COND (leaf_open_height)" 4번 행(Half Glazing)이 `under_cut` 대신 `panel_crh`를 빼는 것이 의도인지(보드 29 제안은 닫혔고 답은 이 자료에는 없음) [source: session-pbm] → 미해결(resolver): 요청자 답 없이 FB-00341이 2026-12-04 Resolved로 닫혔고, 요청자가 직접 다시 짠 `A-COND(leaf_open_height)` Half Glazing 행(사용자 예시 `(leaf_height+under_cut)-panel_crh`)이 옛 4행을 대체했다; 옛 행의 의도는 확인되지 않음 [source: session-formula-library-part2 | as-of: 2026-12-04]
 PBM-TC-26-177 Get BOM Items마다 2번씩 나오는 `name 'a' is not defined`(width 계산) 오류를 내는 수식이 어느 것인지 찾지 않았음 [source: session-pbm]
 FB-00352 회신 메일이 실제로 발송됐는지 확인되지 않음(Email Queue 조회가 SQL 오류 1052로 실패) [source: session-pbm]
 2026-12-01 15:46 이후 생긴 "Formula Evaluation Error" Error Log 4행의 owner를 확인하지 않았고 지우지 않았음 [source: session-pbm]

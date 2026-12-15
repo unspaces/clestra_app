@@ -54,6 +54,9 @@ metadata:
 ## SO Serial No 자동 부여 (hooks.py, 2026-12-14)
 - CSO `before_insert` 훅 `codification.assign_serial_to_sales_order`가 회사(발행국)+공장 기준 다음 가용 Serial No를 지정한다("Project Codification Asia"); SO autoname에 serial_no가 포함되므로 이름 생성 전에 정한다 [source: repo-hooks | as-of: 2026-12-14]
 - Revision(같은 job_id + contract + sub)은 원 주문의 serial을 재사용한다 [source: repo-hooks | as-of: 2026-12-14]
+- 코드 기준 정밀화: 원 주문 serial 재사용은 `amended_from`이 있는 개정본(Amend)에만 적용된다 — `_find_revision_row`는 amended_from이 없으면 None을 돌려주고, 개정 판정(`_is_revision_of`)은 MPR+Job ID+Contract+Sub 일치다 [source: repo-code:utils/codification.py | as-of: 2026-12-14]
+- 신규·복제(Duplicate) 문서는 MPR+Job+Contract+Sub가 같아도 새 serial을 받고, 문서에 이미 들어 있는(손입력·복제) serial도 같은 해 다른 주문이 점유 중이면 버리고 자동 재부여한다 [source: repo-code:utils/codification.py | as-of: 2026-12-14]
+- 개정본 이름의 revision_no는 `before_naming`에서 원본+1(두 자리)로 올리고, 복제 문서는 revision_no가 no_copy·기본값 `00`이라 00부터 시작한다(FB-00361, 2026-12-11 `5f42b69f`) [source: repo-code:clestra_selling/doctype/clestra_sales_order/clestra_sales_order.py | as-of: 2026-12-14]
 - `after_insert` `bind_serial_to_sales_order`가 Serial No 레지스트리 행에 SO 스냅샷을 남기고 바인딩해 고유성을 강제하며, `on_trash` `release_serial_on_trash`는 다른 revision이 없으면 serial을 Available로 해제하고 있으면 최신 revision으로 다시 지정한다 [source: repo-hooks | as-of: 2026-12-14]
 - 매일(`daily`) `codification.notify_serial_integrity`가 CSO ↔ Serial No 정합성을 검사한다; serial 32099·22041 불일치가 몇 주 뒤 사용자 제보로 발견된 것이 계기다 [source: repo-hooks | as-of: 2026-12-14]
 - Project의 MPR·contract_no가 바뀌면 `propagate_id_change`가 Project·DR·Draft CSO 이름의 그 자리를 맞추고, 제출된 CSO가 있으면 `guard_mpr_change`가 MPR 변경을 막는다 [source: repo-hooks | as-of: 2026-12-14]

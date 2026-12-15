@@ -102,6 +102,8 @@ metadata:
 - Clestra Bot Tool Call(필드 8개)은 message(필수)→Clestra Bot Message, conversation→Clestra Bot Conversation, status(Success/Denied/Error), tool_input(JSON), row_count, duration_ms를 가진다 [source: repo-doctypes | as-of: 2026-12-14]
 - Clestra Bot Settings(필드 14개)는 enabled, provider(Select 값 Anthropic 하나), model(Select), api_key(Password 필드), max_rows_per_tool·max_tool_iterations(필수), monthly_budget, 토큰 단가 4개, 자식 표 allowed_doctypes·excluded_fields·excluded_companies를 가진다 [source: repo-doctypes | as-of: 2026-12-14]
 - README 2단계 설계의 Clestra Bot Pending Action은 2026-12-14 repo head DocType 목록에 없음 [source: repo-doctypes | as-of: 2026-12-14]
+- (해결 단계 보충) 없는 이유: Pending Action은 2026-12-11 Clea 세션이 마케팅 기능과 함께 운영에 올렸지만 커밋 승인 대기로 미커밋이라 repo head에 없다(2026-12-15까지 승인 대기, 보드 113) — [[doctype-clestra-bot-pending-action]] [source: session-clea | as-of: 2026-12-15]
+- 2단계는 자료 기준으로 마케팅 범위로만 구현됐다: 도구 `propose_campaign`·`propose_post`·`propose_approval`이 Pending Action(action: Create Campaign / Create Post / Approve Post)을 만들고 사용자 Confirm 때 `marketing.apply`가 실행된다; README의 범용 `propose_change`·`apply_pending_action`이 구현됐다는 기록은 자료에 없다 [source: session-clea | as-of: 2026-12-11]
 
 ## Clea Page 역할 (2026-11-24)
 - 2026-11-24 [[session-clea]]이 Clea `access.py`(커밋 dc3b04b8)를 웹 서버만 재시작(`supervisorctl restart frappe-bench-web:`)해 반영했다; Page `clea.json` 역할은 DB `tabHas Role`에 `['Administrator', 'Clestra Bot User']`로 JSON과 이미 일치해 reload-doc이 필요 없었다 [source: session-formula-library-part1 | as-of: 2026-11-24]

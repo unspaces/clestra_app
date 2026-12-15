@@ -57,3 +57,6 @@ metadata:
 - 코드 미커밋 변경은 없고, 선제작 시트 입력 설계(보드 122)와 SO-32267 Pair 도어 처리(보드 127)가 사용자 결정 대기다 [source: session-sales-order | as-of: 2026-12-15]
 - 제안했지만 요청되지 않은 일: 디비전별 옵션 품목 Product Section 불일치 목록, 비옵션 품목에 Door/Leaf 저장을 막는 서버 검사, KR-OPT-108 값 확인, Pair 도어 선택 창 개선 [source: session-sales-order | as-of: 2026-12-15]
 - FB-00361(복제 SO Revision 0) 처리 결과는 이 자료에 없다 [source: session-sales-order | as-of: 2026-12-11]
+- (해결 단계 보충) FB-00361은 2026-12-11 01:23 UTC 커밋 `5f42b69f`로 반영됐다: Clestra Sales Order `revision_no`에 no_copy와 기본값 `00`을 주어 복제한 SO는 00부터 시작하고, Amend는 `before_naming`이 원본+1로 올리는 기존 동작 그대로다 [source: repo-git-log-part2 | as-of: 2026-12-11]
+- repo head(2026-12-14)의 `clestra_sales_order.json`에서 `revision_no`는 Data, default `00`, no_copy=1이다 [source: repo-code:clestra_selling/doctype/clestra_sales_order/clestra_sales_order.json | as-of: 2026-12-14]
+- (해결 단계 보충) 넘긴 FB-00362는 Project & Project Group 세션이 2026-12-14 Resolved로 닫았다: 12개 그룹 Job ID를 현지 ID로 바꿀 수는 있으나 공장 Project Billing Master도 바꿔야 하므로 공장과 먼저 협의한 뒤 재요청하라고 답했고, 재요청 대비 매핑과 순서를 저장하고 보드 121(Waiting on Others)로 올렸다([[code-job-id]]) [source: session-project | as-of: 2026-12-14]

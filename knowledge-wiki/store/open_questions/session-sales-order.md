@@ -14,6 +14,6 @@ Netflix 2차·3차 SO와 DHS(GEN-01)의 CDCM 키 실린더 검정/표준 불일�
 Netflix 2차 2000폭 양개 도어가 SO에서 SW-P-GEN-01을 쓰는데 엑셀 태그는 SW-P-GEN-2000이다; 어느 쪽이 정본인지 이 자료에는 확정이 없다.
 C가 붙은 컬러 코드(C9104, C9123 등)의 C가 무엇을 뜻하는지 확인되지 않았다.
 보드 24의 확인 메일 세 건(SO 21077-02 ↔ DR-3W0-21075-001-01, KR-SC-256, 42679-00 LH Leaf)의 회신과 결론이 이 자료에는 없다.
-FB-00361(복제한 SO의 Revision 번호를 0으로) 처리 결과가 이 자료에는 없다.
-FB-00362(Project Group Job ID 직접 입력)의 Project 세션 처리 결과가 이 자료에는 없다.
+FB-00361(복제한 SO의 Revision 번호를 0으로) 처리 결과가 이 자료에는 없다. → 답: 2026-12-11 커밋 `5f42b69f`로 반영 — revision_no에 no_copy와 기본값 00을 주어 복제 SO는 00부터 시작하고 Amend는 원본+1 그대로다(repo head JSON에서 확인) [source: repo-git-log-part2 | as-of: 2026-12-11]
+FB-00362(Project Group Job ID 직접 입력)의 Project 세션 처리 결과가 이 자료에는 없다. → 답: Project 세션이 2026-12-14 Resolved로 닫음 — 12개 그룹 Job ID 변경은 가능하나 공장 Project Billing Master도 바꿔야 하므로 공장 협의 후 재요청하라고 답했고, 재요청 대비 매핑·순서를 저장하고 보드 121(Waiting on Others)로 올렸다 [source: session-project | as-of: 2026-12-14]
 Leaf 색이 Door를 따르는 기능을 실제 브라우저에서 Door 색을 바꿔 확인한 기록이 이 자료에는 없다.

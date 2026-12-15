@@ -12,6 +12,8 @@ metadata:
 - `site_check` 폴더가 `clestra_app/site_operations/doctype/site_check/`(89필드, 정본)와 `clestra_app/clestra_app/doctype/site_check/`(76필드, stale) 두 곳에 있다; 모듈을 `clestra_app`으로 잘못 지정해 reload하면 13개 필드가 DB에서 삭제된다 [source: session-formula-library-part1 | as-of: 2026-11-26]
 - stale JSON의 `modified`가 옛날이라 `import_file`이 건너뛰어 지금까지 사고가 없었을 뿐이고, 누가 그 파일을 저장하면 다음 migrate에서 13필드가 날아갈 수 있다; `git rm` 정리를 권고했다(2026-11-26 기준 미처리) [source: session-formula-library-part1 | as-of: 2026-11-26]
 - 2026-12-14 repo head의 DocType 정의 목록에는 Site Check가 `site_operations` 폴더에만 나온다(이 목록에서 두 폴더에 중복된 것은 Inspection Items·Inspection List Builder뿐) [source: repo-doctypes | as-of: 2026-12-14]
+- (해결 단계 보충) stale 폴더는 2026-11-26 01:50 UTC 커밋 `b2315b9a`(After-sales Site Check 기능 커밋)에서 지워졌다: 커밋 본문에 "쓰지 않는 clestra_app/doctype/site_check 중복 폴더 삭제(모듈 Clestra App, 그 경로로 reload 시 After-sales 13필드 삭제 위험)"가 있고 그 폴더의 site_check.js·json·py·test 4개 파일이 삭제됐다 — 13필드 삭제 위험은 이때부터 없다 [source: repo-git-log-part2 | as-of: 2026-11-26]
+- 같은 위험 유형(clestra_app·site_operations 두 모듈 폴더에 같은 DocType 정의)은 repo head에서 Inspection Items·Inspection List Builder에 남아 있다(site_operations 쪽 JSON의 modified가 더 새것: 2024-11-01·2025-10-19 대 2024-09-25) [source: repo-code:clestra_app/doctype/inspection_items | as-of: 2026-12-14]
 ## DocType 정의 (repo 기준)
 - `Site Check`는 Site Operations 모듈(폴더 `site_operations`)의 제출형(is_submittable) 커스텀 DocType이다; 이름 규칙 `Site Check-.proj_name.-.##`, title_field `proj` [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할: Projects Manager, Projects User, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]

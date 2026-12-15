@@ -12,7 +12,7 @@
 - 결정 대기: (주제 80) PCS 문서 번호의 `CHI-26/`, `PCS-XXXX`가 뜻하는 것과, 요청 메시지에 "아래 Formula Library 수식"이라 했지만 메시지·엑셀에 없던 수식 목록. [source: session-quotation | as-of: 2026-12-13]
 - 결정 대기: (주제 81) 해외 법인이 PCS를 쓸지, 쓴다면 나라별 기준(부가세 10%, AE96 3억 기준, 할증률은 한국 기준). [source: session-quotation | as-of: 2026-12-13]
 - 결정 대기: (주제 126) 2026-12-14 만들어진 읽기 전용 API 계정(`Read Only API`, Clestra Korea 제한)이 PCS까지 읽어야 하는지. [source: session-quotation | as-of: 2026-12-14]
-- 읽기 전용 API 계정을 어느 세션이 만들었는지 이 자료에는 없음. [source: session-quotation | as-of: 2026-12-14]
+- 읽기 전용 API 계정을 어느 세션이 만들었는지 이 자료에는 없음. [source: session-quotation | as-of: 2026-12-14] → 답: eClestra Main 세션이 2026-12-14 Netflix Seoul 검증 세션의 읽기 전용 로그인 요청에 세용님이 "New read-only user"를 고르자 Clea 이름으로 만들었다(역할 `Read Only API`, 6개 문서 read·report만, Clestra Korea 회사 제한, API 키) [source: session-eclestra-main | as-of: 2026-12-14]
 - 견적 변수 개수가 Quotation 세션 집계 74개, Formula Library 세션 집계 75개로 다른 이유는 확인되지 않았다. [source: session-quotation | as-of: 2026-11-30]
 - 운영 화면에서 실제 Save 버튼으로 PCS를 저장한 결과, 견적·SO 저장에서 PCS 자동 갱신의 실제 끝까지 동작, 46행 인쇄의 새 PDF는 검증되지 않았다(첫 문서 저장 때 금액 확인 요청). [source: session-quotation | as-of: 2026-11-30]
 - 새 테마 v2를 적용한 견적 Grid·Print 보기의 실제 표 모양은 확인되지 않았다. [source: session-quotation | as-of: 2026-11-30]

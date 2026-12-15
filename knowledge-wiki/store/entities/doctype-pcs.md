@@ -130,6 +130,7 @@ metadata:
 - PCS 문서는 2026-12-15까지 0건이다(71번 승인자와 79번 계정 결정 전에는 사용 시작을 미루도록 요청). [source: session-quotation | as-of: 2026-12-15]
 - PCS Custom DocPerm 행 수: 2026-11-30 10행 → 2026-12-03 KC Auditor 읽기(read·report·print) 한 줄이 더해져 11행 → 2026-12-14 `Read Only API` 역할 한 줄이 더해져 12행. [source: session-quotation | as-of: 2026-12-14]
 - 2026-12-14 만들어진 읽기 전용 API 계정(역할 `Read Only API`, 회사 Clestra Korea로 제한)은 PCS를 읽고 내보낼 수 있다. 이 계정이 PCS까지 읽어야 하는지는 결정 대기(Quotation 보드 126)다. [source: session-quotation | as-of: 2026-12-14]
+- (해결 단계 보충) 이 계정은 [[session-eclestra-main]]이 만들었다: Netflix Seoul 검증 세션(세용님 MacBook)의 eClestra 읽기 전용 로그인 요청에 세용님이 "New read-only user"를 고르자, 역할 `Read Only API`(desk_access 1)와 Custom DocPerm(read=1·report=1만; Clestra Quotation, Quotation Master, PCS, Clestra Sales Order, Design Request, Door Hardware Spec), Clestra Korea 회사 User Permission을 가진 System User와 API 키를 Clea 이름으로 만들었다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 견적 계산 엔진은 formula_helper나 formula_library 모듈에 의존하지 않는다(import는 math, re, frappe, flt, safe_eval, safe_exec). 그래서 Formula Library 코드 변경은 견적·PCS 원가 계산에 영향을 주지 않는다. [source: session-quotation | as-of: 2026-12-09]
 - 2026-12-11 SO 복제 시 기존 DHS 재사용(FB-00359) 변경에서도 PCS가 쓰는 SO Computation 함수 `get_computation_data`는 바뀌지 않았다. [source: session-quotation | as-of: 2026-12-11]
 ## Formula Library와의 관계 (Quotation 세션 통보)

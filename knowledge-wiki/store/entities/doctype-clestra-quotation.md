@@ -12,6 +12,14 @@ metadata:
 - 이름 규칙(autoname)은 `QTN-.YY.-.MM.-.DD.-.#`이고 제목 필드는 title이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할은 System Manager 하나다 [source: repo-doctypes | as-of: 2026-12-14]
 
+## 실제 권한: Custom DocPerm (해결 단계 보충)
+- 실제 권한은 DocType JSON이 아니라 DB의 Custom DocPerm(Role Permission Manager)에 있다; Custom DocPerm이 한 줄이라도 있으면 JSON의 표준 권한은 무시되며, 세션 규칙상 권한은 Role Permission Manager로만 바꾼다 [source: session-quotation | as-of: 2026-11-30]
+- 2026-11-27 기준 Custom DocPerm을 쓰는 DocType은 47개였다(권한 자동 병합 없음) [source: session-project | as-of: 2026-11-27]
+- 2026-11-30 PCS 권한 대상 활성 사용자 86명 중 31명은 견적 조회 권한이 있었고 55명은 없었다 — 즉 Clestra Quotation 조회 권한은 System Manager 밖의 역할에도 DB 쪽에서 열려 있다(역할 목록은 자료에 없음) [source: session-quotation | as-of: 2026-11-30]
+- 2026-12-03 KC Auditor 역할에 Clestra Quotation·PCS·PCS Cost Code·Quotation Master 읽기(read·report·print) Custom DocPerm이 더해졌다 [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-14 `Read Only API` 역할에 Clestra Quotation·Quotation Master·PCS·Clestra Sales Order·Design Request·Door Hardware Spec 읽기(read·report만) Custom DocPerm이 더해졌다 [source: session-eclestra-main | as-of: 2026-12-14]
+- PCS는 2026-11-30 Custom DocPerm 10행으로 Design·Sales·Projects 계열 9개 역할에 조회·작성·수정·리포트·내보내기·인쇄·이메일을 열었다(삭제·공유는 System Manager만; 상세 [[doctype-pcs]]) [source: session-quotation | as-of: 2026-11-30]
+
 ## 필드 (repo 기준)
 - 필드 38개이며 필수 필드는 quotation_to(Link→DocType), transaction_date, order_type, company(→[[doctype-company]]), currency(→[[doctype-currency]]), items, status이다 [source: repo-doctypes | as-of: 2026-12-14]
 - party_name은 quotation_to를 따르는 Dynamic Link다 [source: repo-doctypes | as-of: 2026-12-14]

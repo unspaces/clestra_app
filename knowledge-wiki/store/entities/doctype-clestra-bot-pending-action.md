@@ -15,3 +15,8 @@ metadata:
 - Approve Post 카드의 payload에는 게시물 `modified`가 들어 있어, 준비 뒤 게시물이 바뀌면 승인이 실행되지 않는다. [source: session-clea | as-of: 2026-12-11]
 - 2026-12-12 이후 2026-12-14까지 Clea가 준비한 카드는 없었다. [source: session-clea | as-of: 2026-12-14]
 - 2026-12-11 Clea 채팅에 마케팅 작업(캠페인·게시물 만들기, 게시물 승인=실제 게시)이 들어가며 이 확인 대기 문서가 생겼다; 사용자가 카드에서 Confirm을 눌러야 그 사용자 계정·권한으로 실행되고, 문서 권한은 System Manager에게만 있다. Clea는 이때부터 읽기 전용이 아니게 됐다 [source: session-project | as-of: 2026-12-11]
+
+## 저장소 상태 (해결 단계 보충)
+- 이 DocType은 운영 사이트에는 있으나 파일이 커밋되지 않아 2026-12-14 repo head에는 없다: Clea 세션의 커밋 대기 목록(Marketing 3~6차 + Clea 마케팅 기능)에 `clestra_bot/doctype/clestra_bot_pending_action/`, `clestra_bot/marketing.py` 등이 들어 있고 커밋은 사용자 승인 대기다 [source: session-clea | as-of: 2026-12-11]
+- 2026-12-15에도 보드 113의 "커밋 승인"은 세용님 답 대기(Waiting on Seyong)였다 [source: session-clea | as-of: 2026-12-15]
+- repo head(2026-12-14) `clestra_bot/doctype/`에는 allowed_doctype·conversation·excluded_company·excluded_field·message·settings·tool_call 7개만 있고 `marketing.py`도 없다 [source: repo-code:clestra_bot/doctype | as-of: 2026-12-14]

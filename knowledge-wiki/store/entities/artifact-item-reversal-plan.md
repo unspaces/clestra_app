@@ -10,6 +10,9 @@ metadata:
 - 문서 상태 표기: "검토용 · 미실행" — 백업 확인 → 3개 GO 게이트를 거쳐야만 실행된다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 - 계획은 여러 리뷰어(BOM, item-naming, item-price, formula, PBM)가 확인(CONFIRMED)한 위험 지점을 반영해 쓰였다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 - 이 문서 자체는 실행 결과를 담지 않는다; 실행 이후 상태는 [[code-item-code]]의 변경 이력을 본다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- (해결 단계 보충) 계획은 같은 날 실행됐다: 2026-08-13 01:55 UTC 커밋 `15e3451f`가 Item 14,074건 전량 item_code := name(rename 489건 cascade + blanket flip 13,682건)을 적용했고 참조 재정합(PBM CSV, Formula·CFD 리터럴, BOM door_frame)은 라이브 데이터에 1회성으로 적용했다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 같은 커밋이 `overrides/importer_patch.py`·`overrides/item_price.py`와 Item Price `item_code_display` 필드·패치를 지우고, `_resolve_item_code`를 passthrough로 바꾸고, CFD condition/result_formula를 Data→Small Text로 바꿨다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 커밋의 rename 건수(489)는 계획서의 rename 376건과 다르다; §6 검증 게이트(item_code != name = 0, orphan 0, SOF drift 0)의 실행 결과는 커밋 기록에 없다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 ## 결정 확정 (2026-08-13)
 - 전략: "prefix 전면 통일 — item_code = name = {abbr}-{pure_code}, resolver passthrough" [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 - <VERIFY> ① door_frame CSV → prefixed 마이그(D4) 실행: YES [source: artifact-item-reversal-plan | as-of: 2026-08-13]

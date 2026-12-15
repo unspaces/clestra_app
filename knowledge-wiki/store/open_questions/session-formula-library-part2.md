@@ -5,7 +5,7 @@
 - 미해결: `qtyeight` 오타 건은 열린 제안으로 남아 있고, 이 자료에는 처리 결과가 없음 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 빈틈: PBM `safe_globals`에 `sqrt`가 없어 빌더 함수 목록과 어긋나는 문제를 고칠지 이 자료에는 결정 없음 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 빈틈: 견적 문서 공급 변수 수가 74개(Quotation 세션)와 75개(FL 세션)로 다르게 세어지는 기준 차이가 무엇인지 이 자료에는 없음 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 빈틈: `A-COND(leaf_open_height)` Half Glazing 행이 `under_cut`을 빼지 않는 것이 의도인지(FB-00341 질문 1) 요청자 답 없이 티켓이 닫혔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 빈틈: `A-COND(leaf_open_height)` Half Glazing 행이 `under_cut`을 빼지 않는 것이 의도인지(FB-00341 질문 1) 요청자 답 없이 티켓이 닫혔다 [source: session-formula-library-part2 | as-of: 2026-12-04] → 미해결(resolver): 자료 끝까지 요청자 답 없음; 요청자가 12-03~04 직접 다시 짠 A-COND Half Glazing 행(사용자 예시 `(leaf_height+under_cut)-panel_crh`)이 옛 4행 패턴을 대체했을 뿐 의도 확인은 없다 — 요청자(Hye Jin Kim)가 정할 일 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 빈틈: Half Glazing 도어의 `panel_crh` 입력 누락(PBM-KR-26-157 등 0값)이 실제로 보완되었는지 이 자료에는 없음 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 빈틈: `has_any`를 견적(Quotation) 수식과 빌더에도 넣을지 이 자료에는 결정 없음 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 빈틈: FL 세션의 ping 확인 기록(:8000에 `Host: eclestra.com`이면 404)과 Account 세션의 확인 방식(`Host: eclestra.com`으로 /login 200)이 달라, 경로별 Host 헤더 차이인지 이 자료로는 확인되지 않음 [source: session-formula-library-part2 | as-of: 2026-11-30]

@@ -35,6 +35,7 @@ metadata:
 - leaf_glazing 공급 전에는 R3이 NameError로 공란이었으나 공급 후엔 그럴듯한 틀린 값이 나오게 되어 즉시 수정했다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 수정 후 검증(ch=2395, cv=0, uc=10, crh=0): All Glazed/Vision Light 2069(R3), Half Glazing 2214.5(R4), Flush Glazing 공란, M1·C32 공란, leaf_glazing 공란 → 공란, open_height 1800 → 1800, leaf_height 2100 → 1829 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - Half Glazing 행(R4)은 `-271` 대신 `panel_crh`를 빼고 `-135.5`를 빼는 다른 패턴이며 `under_cut`을 공제하지 않는다; 의도 여부는 요청자 확인 대기 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- (해결 단계 보충) 이 R4 의도 질문(under_cut 미공제, -135.5 패턴)에 요청자는 끝내 답하지 않았고, FB-00341은 2026-12-04 사용자 지시로 Resolved로 닫혔다; 요청자가 2026-12-03~04 `leaf_glazing`으로 `A-COND(leaf_open_height)`를 직접 다시 짰고, 사용자가 보인 그 Half Glazing 행 결과식은 `(leaf_height+under_cut)-panel_crh`(오타 `penel_crh` 수정 후)다 — 옛 R4 패턴의 의도는 확인되지 않은 채 대체됐다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 기존 PBM 문서의 저장값은 누군가 Get Sub Assembly Items를 다시 돌릴 때까지 바뀌지 않는다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 ## 오프셋 문서 복제와 드리프트 (FB-00339)
 - leaf 오프셋 문서(`-7`, `-55`, `-80`, `-110`, `-111`, `-121` 등)는 베이스 문서의 조건행을 복제하고 결과식에 오프셋만 붙인다; 계산값이 자식 스코프로 전달되지 않아 복제가 강제된다 [source: session-formula-library-part1 | as-of: 2026-11-19]

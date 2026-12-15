@@ -126,3 +126,11 @@ metadata:
 - PBM이 SO `billing_status`를 바꿀 때는 `frappe.db.set_value`로 직접 써서 PCS 갱신이 일어나지 않는다 [source: session-pbm | as-of: 2026-11-30]
 - 2026-11-30 Quotation 세션이 PCS·PCS Cost Code·PCS 인쇄 서식을 reload-doc한 뒤 `pcs.py`만 올리는 웹 재시작을 했고, 이어 PCS에서 견적을 추가·변경하는 사람은 그 견적의 읽기 권한이 있어야 한다는 권한 검사(자동 업데이트 때는 예외)를 넣었다; PCS 권한은 Role Permission Manager로 추가했다 [source: session-pbm | as-of: 2026-11-30]
 - 2026-11-30 Quotation 세션의 hooks.py 미커밋 변경에는 PCS 훅과 eClestra Main의 SO Scan 권한 훅이 섞여 있어 커밋을 나누라는 요청이 있었다 [source: session-pbm | as-of: 2026-11-30]
+
+## 변경 이력 (repo-git-log-part2)
+- 7e23f50a: 예산서(PCS) 신규 — 견적·SO 원가를 단계별(Initial→Agreed→Revised n→Final)로 비교, 프로젝트당 한 문서, 금액은 단계 × 제품 × Cost Code, 수기로 고친 칸은 자동 갱신이 덮어쓰지 않음; 인쇄 서식 PCS(열이 많으면 가로) [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 7e23f50a 금액 원천: 견적 = 엔진 Cost Code 결과 × 수량, SO = Computation(공장 할인 후, 통화 환산, 최신 리비전만); 비율 AB52 4%, AE96 0.7%/0.5%(3억), SP1 2%, SO 매핑은 [[doctype-pcs-cost-code]] 마스터에서 관리 [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 7e23f50a: 승인 시 단계 잠금, 다음 단계는 직전 금액을 이관, AE96은 영업만 수정 [source: repo-git-log-part2 | as-of: 2026-11-30]
+- b3bc89f7: Clestra Quotation / Clestra Sales Order 저장(on_change) 시 커밋 뒤 백그라운드 작업으로 예산서의 승인 전 단계를 갱신(저장을 막지 않음, 이어지는 SO 자동 저장은 대기 작업 하나로 합침, 첫 초안 SO는 제외, 개정된 견적은 작업이 직접 찾아감) [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 0173cb82: 엑셀형 입력 시트 — PCS Cost Code 전체 46줄(엑셀 A21:B66)을 새 문서에서도 표시, 프로젝트·견적을 고르면 저장 전에 금액 계산, Initial·Agreed·Revised·Final 열 항상 표시(시작 전 단계는 열 머리 Start), Enter·방향키·Tab 이동·엑셀 범위 붙여넣기·Alt+↓ 출처 선택, 고객·물량·환율은 Details 탭 [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 0d100f27: 견적을 지정·변경할 때 견적 조회 권한을 확인 — 견적 권한이 없어도 견적 번호만 보내면 원가를 볼 수 있던 문제; 이미 연결된 견적은 다시 확인하지 않아 공사팀도 그 PCS를 열고 고칠 수 있다 [source: repo-git-log-part2 | as-of: 2026-11-30]

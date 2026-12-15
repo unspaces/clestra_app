@@ -34,3 +34,6 @@ metadata:
 ## MPR 둘째 글자와 회사 불일치 (session-project, 2026-12-11)
 - Photo 세션이 앨범 후보를 MPR 둘째 글자(KR=K, HK=V·W, JP=J, SG=G, CN=V; KR·HK는 2026-12-11 사용자 지정)로 거르게 바꿀 때, Project 세션이 회사와 MPR 글자가 다른 Project(Clestra Korea에 W 81·J 41·G 33·P 18, Clestra Hong Kong에 G 34)와 둘째 자리가 숫자인 Project 7건을 알렸다 [source: session-project | as-of: 2026-12-11]
 - 둘째 자리가 숫자인 MPR(`000`, `001`, `110`, `113`) 7건은 Singapore UBS·Prudential·Protelindo, Paris BOSCH, 테스트 Project 3건이며 MPR 코드 자체가 잘못 들어간 것이다; Photo 세션은 이 경우 빈 MPR처럼 회사 기준으로 후보를 낸다. 테스트 3건 삭제와 4건 MPR 정정은 결정 대기(보드 120) [source: session-project | as-of: 2026-12-11]
+
+## 변경 이력 (repo-git-log-part2)
+- 6fd6bcad: MPR Code Region에 "Oversea Project"(셋째 자리 7) 추가(FB-00353) — Taicang이 해외(아부다비) 프로젝트 목업을 1V7·2V7로 등록할 수 있게; MPR Code 1V7(Partition - New)·2V7(Ceiling) 레코드는 DB에 직접 생성 [source: repo-git-log-part2 | as-of: 2026-12-02]

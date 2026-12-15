@@ -36,3 +36,12 @@ metadata:
 - 2026-11-09 시점 현장은 여전히 데스크 화면에서 품목 행을 손으로 넣는 top-down 방식으로 일했고 시스템의 Package는 0개였다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 - 포장 팀은 솔리드 패널, 프로파일, 부속, 도어 리프 4팀이며, Seyong은 packing 문서마다 소유자 1명, 팀별 자기 Package에서만 폰 작업, 데스크 품목 표 포장 금지를 요구했다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 - 오류·로딩 실패는 Teams로 즉시(스크린샷과 화면 이름) 알리고 메일은 결정 사항에만 쓰도록 Seyong이 요청했다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+
+## PBM·BOM 규칙 (PBM 세션)
+- Taicang [[doctype-project-billing-master]]의 Hinge Type은 2026-12-01(8ca7678d, FB-00352)부터 DHS가 있는 모든 도어에서 [[doctype-formula-library]] "Hinge Type - Mplus"로 채워진다; 그 전에는 Mplus 도어만 채워져 Align(P95)·C45 도어는 빈 값이었다(~2026-12-01까지) [source: session-pbm | as-of: 2026-12-01]
+- Hinge Type이 비면 PBM이 BOM 조건을 적용하지 않아 CL-300과 CL-300AS 자재가 함께 나온다(PBM-TC-26-177, [[alvin]] 제보) [source: session-pbm | as-of: 2026-12-01]
+- Taicang `hinge_num`은 Leaf `leaf_height`가 2500 초과면 4, 아니면 3이다 [source: session-pbm | as-of: 2026-12-01]
+- Top Cover: 도어클로저가 있는 CL-300AS 도어에 일반 커버와 CL-300AS용 커버가 둘 다 나온다 — BOM의 도어클로저용 일반 커버 행에 Hinge Type 조건이 없기 때문이며, 둘 다 필요한지는 Taicang(Alvin) 확인이 필요하다 [source: session-pbm | as-of: 2026-12-01]
+- hooks.py `app_include_js`의 `pbm_print_default_v3.js`로 Taicang Factory 사용자는 PBM 인쇄 기본 포맷이 "Clestra PBM EN"이다(새로고침에도 유지) [source: repo-hooks | as-of: 2026-12-14]
+- Taicang 사용자는 회사 국가가 한국이 아니라 BOM Creator "Back to Draft" 버튼 등 `clestra.t` 문구를 영어로 본다 [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-14 PBM-TC-26-200을 Clea 이름으로 Get BOM Items → Generate Billing 다시 실행했다(FB-00363); SO-32267 쪽 수정 뒤 재생성은 보드 123으로 Sales Order 세션을 기다린다 [source: session-pbm | as-of: 2026-12-14]

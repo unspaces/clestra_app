@@ -100,3 +100,22 @@ metadata:
 - `_delete_file_on_disk`는 content_hash가 있고 같은 해시의 다른 File이 없을 때만 디스크 파일을 지운다. [source: session-clea | as-of: 2026-12-11]
 - Desk는 워크스페이스 페이지 데이터를 전체 새로고침 전까지 메모리(`this.pages`)에 캐시하므로 바로가기가 안 보일 수 있다; `get_desktop_page`가 사용자별 서버 기준 값을 보여 준다. [source: session-clea | as-of: 2026-12-11]
 - Role Profile을 저장하면 그 사용자들의 역할 동기화가 큐 작업으로 처리된다. [source: session-clea | as-of: 2026-12-11]
+
+## 동작 주의 (PBM 세션 관찰, 2026-11-30 ~ 12-09)
+- `check_if_latest` → `load_doc_before_save`는 자식 표까지 문서 전체를 읽지만 `modified`와 `docstatus`만 쓴다 [source: session-pbm | as-of: 2026-11-30]
+- `frappe.db.get_value(doctype, None, ...)`는 tabSingles를 조회한다; `grid.reset_grid()`는 상태를 비우고 `refresh()`를 부르며 이어지는 `frm.refresh_field`가 그리드를 다시 그린다; jQuery `.show()`는 행마다 computed style을 읽어 레이아웃을 강제한다 [source: session-pbm | as-of: 2026-11-30]
+- `doc.db_set`은 같은 객체에 `run_method("on_change")`를 부르고 `_doc_before_save`는 그대로 남는다 [source: session-pbm | as-of: 2026-12-03]
+- `frappe.enqueue(deduplicate=True, enqueue_after_commit=True)`는 호출 시점에 중복을 확인하지만 실제 등록은 commit 뒤라 한 요청 안의 여러 호출은 막지 못한다(BMP 중복 생성 원인) [source: session-pbm | as-of: 2026-12-03]
+- 표준 Print Format은 앱 JSON 파일과 DB `format_data` 두 곳에 있고, developer_mode=1에서 `doc.save()`는 파일을 다시 내보내므로 DB는 `frappe.db.set_value` 후 `frappe.clear_document_cache`로 고친다 [source: session-pbm | as-of: 2026-12-03]
+- `frappe.handler.run_doc_method`: `docs`로 부르면 `get_doc(docs)`와 `check_if_latest()`를 돌려 docstatus 2 문서에 "Cannot edit cancelled document"를 내고, `dt`/`dn`로 부르면 최신 확인 없이 `get_doc(dt, dn)`만 한다; `frm.call`은 `docs` 경로를 쓴다 [source: session-pbm | as-of: 2026-12-09]
+- Frappe는 `after_insert`를 부르고 `on_insert`는 부르지 않는다 [source: session-pbm | as-of: 2026-12-09]
+- autoname "prompt"에서 `__newname`이 있으면 `set_new_name`이 일찍 끝나 자식 행 이름이 `before_save`에서 임시 이름으로 남는다; `submit()`은 validate + before_submit을 돌리고 before_save는 돌리지 않는다 [source: session-pbm | as-of: 2026-12-09]
+- 브라우저는 doctype을 modified 키로 localStorage에 캐시하고, `frappe.clear_cache(doctype=X)`가 `reset_metadata_version()`으로 이를 비운다 [source: session-pbm | as-of: 2026-12-09]
+
+## hooks.py 기준 ERPNext 대체·우회 (2026-12-14 main 5e52238b)
+- `override_doctype_class`로 BOM Creator·BOM Creator Item을 Clestra 포크 클래스(`clestra_app.overrides.bom_creator`)로 바꿨다; 도어·리프·패널 도메인 로직(크기 전파, 해시 기반 BOM 중복 제거 등) 전체를 clestra_app으로 옮겨 ERPNext 소스를 upstream 원본으로 되돌릴 수 있게 했다([[doctype-bom-creator]]) [source: repo-hooks | as-of: 2026-12-14]
+- `override_whitelisted_methods`로 bom_creator.js 등이 부르는 upstream BOM Creator RPC 11개를 Clestra 포크로 돌린다 [source: repo-hooks | as-of: 2026-12-14]
+- `override_doctype_dashboards`로 Customer(`customer_dashboard.get_dashboard_data`, erpnext customer_dashboard.py 대체)와 Project 대시보드를 바꾼다 [source: repo-hooks | as-of: 2026-12-14]
+- scheduler `daily`에 ERPNext v15.29.0 upstream 버그 우회로 `erpnext.assets.doctype.asset_maintenance_log.asset_maintenance_log.update_asset_maintenance_log_status`를 직접 등록했다 — upstream 경로가 잘못돼 ImportError가 나기 때문이며, Asset Maintenance를 쓰지 않으면 이 줄은 지워도 된다고 주석에 적혀 있다 [source: repo-hooks | as-of: 2026-12-14]
+- 환율 cron 등 scheduler 항목은 원래 erpnext/hooks.py에 넣었던 것을 upstream 병합을 위해 clestra_app으로 옮긴 것이다 [source: repo-hooks | as-of: 2026-12-14]
+- hooks.py에 `doctype_css` 항목(PBM, Item QR)이 있다(2026-07-09 커밋 기록은 doctype_css가 실존하지 않는 훅이라고 적었다) [source: repo-hooks | as-of: 2026-12-14]

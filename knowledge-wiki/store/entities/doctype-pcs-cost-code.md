@@ -20,3 +20,6 @@ metadata:
 - `PCS Cost Code`는 Clestra Quotation 모듈(폴더 `clestra_quotation`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `field:code`, title_field `description`, DocType JSON 권한 역할은 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 12개: code(필수), description, guide, sort_order, is_active("Active"), source("Default Source": Manual / Quotation / % of Sales), so_codes("Sales Order Cost Codes"), rate(%), threshold("Sales Threshold"), rate_above("Rate from Threshold", %), is_labor("Labor Cost"), sales_only("Sales Team Only") [source: repo-doctypes | as-of: 2026-12-14]
 - [[doctype-pcs-cost]] 자식 표의 `cost_code`가 이 DocType을 Link로 참조한다; [[doctype-pcs]] 노드의 alias "PCS Cost Code"는 이 별도 마스터 DocType을 가리킨다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 7e23f50a/b3bc89f7: PCS Cost Code 시드 패치가 patches.txt에 등록됐고, SO→Cost Code 매핑과 비율(AB52 4%, AE96 0.7%/0.5%(3억), SP1 2%)을 이 마스터에서 관리한다 [source: repo-git-log-part2 | as-of: 2026-11-30]

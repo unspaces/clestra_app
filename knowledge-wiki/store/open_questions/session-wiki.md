@@ -1,0 +1,16 @@
+- 결정 대기: wiki-kb System Manager 전용 표시 코드(`hooks.py` page_renderer 한 줄, `utils/kb_wiki.py`)를 main에 커밋할지(hooks.py에 다른 세션의 파일 mode 변경이 함께 들어감).
+- 결정 대기: Clea 전용 위키 페이지를 새로 만들지(Clea 채팅 마케팅 요청 안내는 Marketing Post 페이지에만 들어감).
+- 결정 대기: Marketing Post 위키 CN/JP 페이지를 언제 만들지.
+- 결정 대기: 회계관리(Accounting KR) 위키 EN/CN/JP 페이지를 만들지, 실제 회계 자료가 들어오면 가상 데이터 화면을 다시 찍을지.
+- 결정 대기: 위키 사이드바 묶음 이름 "운영회의"를 "Monthly Business Review"로 바꿀지.
+- 결정 대기: 블루그레이 테마 이전 색으로 남은 기존 위키 스크린샷을 일괄 재촬영할지.
+- 결정 대기: 개념 페이지(job-id, revision-no, project-codification, mpr-code, point-value)에 스크린샷을 넣을지.
+- 결정 대기: 팀 월간보고 Submit 뒤 수정 방법을 위키대로 Cancel → Amend로 운영할지.
+- 결정 대기: Marketing Post 검토 화면 그림에 보이는 실제 프로젝트 이름·사진(P&G Beijing, VISA Korea, Police HQ HK 2024)을 가릴지(로그인한 누구나 위키를 볼 수 있음).
+- 결정 대기: wiki-kb를 나중에 공개할 때 감사 계정 등 역할별 차단을 어떻게 할지(위키에 역할별 차단 기능이 없어 코드 변경 필요).
+- Send Report Now가 System Manager 전용인지 코드 확인 결과가 이 자료에는 없음.
+- Banner Template 위에서 Product Focus Pointer를 그리는지 코드 확인 결과가 이 자료에는 없음.
+- Panel 아래에 넣은 Door/Leaf/Panel 옵션이 묻지 않고 그대로 남는지 화면 시험 결과가 이 자료에는 없음.
+- Clea 카드 Confirm 뒤 결과·새 문서 링크가 나오는지 실제 확인 결과가 이 자료에는 없음.
+- Knowledge-wiki 클라우드 세션이 Wiki 세션의 wiki-kb 변경 통보를 받아 원본 브랜치에 반영했는지 이 자료에는 없음.
+- 2026-12-03 MPR 변경 규칙 배포 뒤 Project 세션 재시작이 실제로 완료됐는지 Wiki 세션 확인 결과가 이 자료에는 없음.

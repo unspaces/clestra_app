@@ -26,6 +26,8 @@ metadata:
 - 21e9ded9: 화상회의 진입점 /meet — [[jitsi-meet]] 시범 서버용 JWT 발급 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - 507b0474: [[doctype-m365-account-request]] doctype과 IT Admin 워크스페이스·IT Admin 역할 추가(System Manager도 접근) [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 8f277706: /apps 앱 선택 타일을 eClestra 로고·이름으로 바꿨다 — ERPNext 코어 수정이라 erpnext 업데이트 시 재적용해야 한다 [source: repo-git-log-part2 | as-of: 2026-11-26]
+- 5bcb09e9: User의 회사·다중 회사 값은 System Manager만 바꿀 수 있다 — 사용자가 자기 User 문서에서 회사를 바꿔 다른 회사 권한(SO Scan 열람 포함)을 얻을 수 있었다; validate에서 저장 전 값과 비교해 막고, 다른 값만 바꾼 저장과 새 사용자 생성은 통과 [source: repo-git-log-part2 | as-of: 2026-12-01]
+- b2c0c2cf: 블루그레이 테마를 전체 사용자에게 적용(clestra_theme_v2.css) — 상단바 #33414e, 표 머리글 #465767(자식 표, CSO Zone 목록, Computation·Codes Sum·Hardwares·PCS·DR HTML 표, 목록, 리포트 머리글), 라이트 화면만, 제외: CSO Unclassified 노란 머리글, Item QR pbm-table, 견적 cqs-table [source: repo-git-log-part2 | as-of: 2026-11-30]
 
 ## 권한 설계·API 접근
 - 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]

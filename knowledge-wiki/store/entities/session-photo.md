@@ -39,3 +39,19 @@ metadata:
 - Disclosure 문제(62번)에 대해서는 [[seyong]]이 정할 때까지 `nas.py`를 바꾸지 않는다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 답장·메시지 기본 형식은 Teams 스타일, 주어 "I"; 세용님에게는 한국어, 외부 초안은 영어 [source: session-photo-part2 | as-of: 2026-12-07]
 - 문서 유형·필드 설명은 영어로 쓴다; 보드 기록은 한자 없는 한국어 [source: session-photo-part2 | as-of: 2026-12-07]
+
+## 이 자료(part1)가 다루는 기간
+- session-photo-part1은 2026-11-26 02:03 ~ 2026-12-07 01:59(UTC)의 Photo 세션 기록이다(중간에 두 번의 SUMMARY 포함) [source: session-photo-part1 | as-of: 2026-12-07]
+- 세션 보드에서 이 세션의 이름은 "Photo"이고, 매일 00:00 KST 일일 점검 알림이 feedback 채널로 온다; 보드 댓글(Administrator)은 세용님 요청으로 받아 `session_topic.note(...)`의 comment로 답한다 [source: session-photo-part1 | as-of: 2026-12-03]
+
+## 주요 산출물 (part1)
+- 2026-11-26 NAS 수동 동기화(pictures 3,334장 추가, 새 앨범 42개)와 매일 03:00 동기화 Scheduled Job Type 등록([[nas-photo-sync]]) [source: session-photo-part1 | as-of: 2026-11-26]
+- 비공개 규칙에 `/Hidden/` 하위 폴더 추가(커밋 ca651138), 이미지 보기 여러 장 선택 수정(커밋 0facfca6), 썸네일 3,144장 JPEG 변환(4.98GB → 87MB)과 BMP→JPEG 자동 변환(커밋 8798e4c3) ([[doctype-project-photo]]) [source: session-photo-part1 | as-of: 2026-11-28]
+- AI 사진 태그 시험 v1·v2·v3(각 100장)과 v4 준비·실행([[photo-ai-labeling]]) [source: session-photo-part1 | as-of: 2026-12-07]
+- 중복 Project 병합·이름 정리 기준 정리와 Project & Project Group 세션([[session-project]])으로 넘김(2026-11-27), Project Match 후보에 contract_no·project_year 표시(커밋 e813390d) [source: session-photo-part1 | as-of: 2026-11-28]
+- NAS DSM 보안 점검(CVE-2026-123007 등): DS918+ DSM 7.3.2-86009 Update 6로 본체 패치 확인, 사용자의 PHP 8.2·Node.js 삭제 뒤 보드 54번 Done([[synology-nas]]) [source: session-photo-part1 | as-of: 2026-12-03]
+- Additional Features 값 Auto Blind → Blind 변경(백업 포함), KC Auditor 원본 다운로드 차단 인수·커밋 `70c5533f`, Project Match 중복 저장 수정 커밋 `ea6f416f`·푸시 [source: session-photo-part1 | as-of: 2026-12-03]
+
+## 상태 (part1 끝, 2026-12-07)
+- 보드 Photo 주제: 5 AI 사진 태그 재시험 v4(결과 검토 대기), 6 새 앨범 42개 Project 연결(42개 중 2개), 9 AI 사진 태그 권한(On Hold), 62 Project의 Disclosure 칸이 사진 숨김에 반영되지 않음, 92 KC 감사 계정 미리보기 크기; 54 NAS 보안 업데이트 확인은 2026-12-03 Done [source: session-photo-part1 | as-of: 2026-12-07]
+- 마지막 사용자 지시는 v4 결과를 반영한 Chris·Takako 답장을 단체 발송이라 한 통으로 합치라는 것이었다 [source: session-photo-part1 | as-of: 2026-12-07]

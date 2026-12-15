@@ -17,6 +17,9 @@ metadata:
 - 주제 1 "Item QR 위키 4개 언어 스크린샷 + 버그 2건(Remark <br>, Zone 수량)"은 고친 파일 3개(`item_qr.js`, `zebra_print.py`, `www/qr_item.html`) 커밋 결정 대기로 Waiting on Seyong이었다(2026-11-27~). [source: session-wiki | as-of: 2026-11-29]
 - 주제 2 "Job ID 법인 표기: COMPANY_COUNTRY 에 Clestra Crissier·UK 추가"는 2026-11-27 Administrator 댓글 "목록에서 제외해 주세요. done 처리 해주세요"로 Done 처리됐다. [source: session-wiki | as-of: 2026-11-27]
 - 보드 댓글은 feedback 채널로 세션에 전달되고, 매일 15:00 UTC(00:00 KST)에 "Session Board daily update"가 와서 세션이 열린 주제 상태를 점검한다. [source: session-wiki | as-of: 2026-11-27]
+- 주제 1은 Waiting on Seyong이었다(~2026-12-03까지); 2026-12-03 00:20 UTC Administrator 댓글 "커밋"에 따라 3파일을 커밋 `d176754e`로 커밋하고 Done이 됐다. [source: session-wiki | as-of: 2026-12-03]
+- Wiki 보드의 다른 주제: 61 Formula Library 위키 4개 언어(2026-11-30 Done), 88 Project Contract No 위키(2026-12-02 Done), 89 회계관리 감사인용 위키(Waiting on Seyong → 2026-12-03 Done), 93 팀 월간보고 위키(2026-12-03 Done), 96 SO 옵션 자리 위키 검토(2026-12-03 Done); 2026-12-09~12-14 일일 점검 때 열린 주제는 없었다. [source: session-wiki | as-of: 2026-12-14]
+- `session_topic.note(session, topic=None, status=None, next_step=None, feedback=None, name=None, comment=None)`로 주제를 기록하며, 새 주제에는 `topic`이 필수다(없으면 MandatoryError); 2026-12-03부터 note는 자동으로 Clea 이름으로 기록된다. [source: session-wiki | as-of: 2026-12-03]
 - 2026-11-27 eClestra Main이 Session Topic 댓글 훅을 추가했고, `hooks.py`의 `session_topic.on_comment`·`daily_request`가 웹에 반영됐다(#2 One Clestra 세션의 `bench restart --web` 때). [source: session-wiki | as-of: 2026-11-27]
 
 ## Project & Project Group 카드 주제 (session-project)
@@ -124,3 +127,6 @@ metadata:
 ## 변경 이력 (repo-git-log-part2)
 - 442709f2: Session Topic 신규 — 세션·상태(In Progress/Waiting on Seyong/Waiting on Others/On Hold/Done)·주제·다음 할 일·Feedback; `note()`로 세션이 bench execute로 자기 주제를 추가/갱신(session+topic 기준) [source: repo-git-log-part2 | as-of: 2026-11-27]
 - 442709f2: `get_board()`가 세션 12개 카드(~/.claude/sessions에서 실시간 상태, 열린 Feedback 수, 열린 주제)를 만들고, [[seyong]] 워크스페이스의 Custom HTML Block "Session Board"(DB)가 1분마다 그 HTML을 넣는다 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- b4939ca3: 세용님이 Session Topic에 단 댓글을 그 세션의 Feedback inbox로 보낸다(on_comment, Clea 답장 제외; 세션은 `note(..., comment=)`로 답) [source: repo-git-log-part2 | as-of: 2026-11-27]
+- b4939ca3: `daily_request`(매일 0시 KST)가 세션마다 열린 주제 점검 요청 1건을 보내고 못 받은 지난 요청은 지운다; 알림 통로(claude-fb) 없이 뜬 세션 카드에 "do not reach this session" 경고 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- d6e16935: 세션 보드에 Quotation 세션 추가(카드 순서 Sales Order 다음, 받은편지함 quotation) [source: repo-git-log-part2 | as-of: 2026-11-30]

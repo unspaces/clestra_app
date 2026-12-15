@@ -35,3 +35,6 @@ metadata:
 
 ## 이카운트 방식 입력
 - 이카운트 입력 화면(입금보고서, 지출결의서, 매출전표 I, 매입전표 I; Page `kr-fast-entry`)도 저장하면 같은 KR Voucher를 만든다. [source: session-account | as-of: 2026-12-02]
+
+## 변경 이력 (repo-git-log-part2)
+- c4ce093c: 전표입력 화면 — 분개 라인을 선택하면 그 계정의 관리항목을 아래 패널에서 입력(필수 표시), 적요 선택, 반제 계정은 원인전표 잔액을 조회해 일부·여러 건 반제(서버가 잔액 초과·계정 불일치 차단), 단축키 F5 라인 추가 / Alt+A 차액채움 / Alt+S 전표추가 / Alt+C 전표복사(Frappe가 Alt+A를 Save에 배정해 capture 단계에서 먼저 처리) [source: repo-git-log-part2 | as-of: 2026-12-02]

@@ -55,6 +55,7 @@ metadata:
 - bc467622: project_group_merge `_canonical_project_name`의 병합 시 이름 훼손 결함 수정 [source: repo-git-log-part2 | as-of: 2026-11-27]
 - 2026-11-27 `project_naming.clean_spaces`: 특수 공백(U+3000 전각·NBSP·탭) → 일반 띄어쓰기, 연속 공백 한 칸, 앞뒤 공백 제거 — Project validate 맨 앞에서 project_name·project_name_region 정리(일본어 입력기가 넣은 전각 공백이 K.K. 이름에 있었다); 기존 데이터 Group 46·Project 이름 72·지역 15 일회성 정리 [source: repo-git-log-part2 | as-of: 2026-11-27]
 - e813390d: Project Match·앨범 Find Project 후보에 Project.project_year·contract_no를 보이고 같은 job 계약은 앨범 연도 가까운 쪽 우선 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- d8c2e99a: Details 탭에 Reference 4칸(Disclosure·Industry·Reference Link·Remark) — Project References(앨범)에만 있던 칸; 연결된 앨범 값은 Project 빈 칸에만 복사, 사진 비공개·필터는 아직 앨범 값을 쓴다(nas_path·photo_count는 폴더 단위라 옮기지 않음) [source: repo-git-log-part2 | as-of: 2026-12-02]
 
 ## Reference 구역 상세 (commit d8c2e99a, 2026-12-02)
 - patch `add_project_reference_fields`(patches.txt에서 `add_project_year_search_fields` 다음, Quotation의 `seed_pcs_cost_codes` 앞)가 Details 탭 `delivered_add_feat` 뒤에 필드를 만든다: `reference_section`(Section Break "Reference"), `disclosure`(Select, 선택지는 Project References meta에서 읽음), `industry`(Select), `reference_column`, `reference_link`(Data, URL, length 500), `reference_remark`(Small Text) [source: session-project | as-of: 2026-12-02]

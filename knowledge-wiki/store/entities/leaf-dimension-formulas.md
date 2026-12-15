@@ -92,3 +92,4 @@ metadata:
 - da1b80f3: 통합 Leaf 수식 초안 생성 스크립트(utils/leaf_formula_unified_draft.py)로 라이브에 FL 문서 2개(UNIFIED leaf_height/leaf_width)를 만들었다 — 당시 아무 BOM/SOF도 참조하지 않음 [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 8eabbdc0: 통합 초안을 Clestra Korea 수식만으로 좁혀 `UNIFIED-KR (leaf_height)` 10행 / `UNIFIED-KR (leaf_width)` 19행, company=Clestra Korea로 만들었다 — Korea가 작성한 Leaf 수식 10종(COND(leaf_height)/COND(leaf_width)/AL40T/AL44T 등) 통합, TC는 대상 아님 [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 081fdd82: Leaf 폭 수식(KR AL40T/44T, TC AL40T)은 `astragal == "Y"/"N"`으로 Pair 분기한다 [source: repo-git-log-part2 | as-of: 2026-09-23]
+- b153764d: 2단계 오프셋 문서는 2026-11-30부터 `base_formula` + `derived_expression`({BASE}-110 등)으로 베이스 문서 조건행에서 파생 생성된다(29쌍 중 25건 변환, FB-00339) [source: repo-git-log-part2 | as-of: 2026-11-30]

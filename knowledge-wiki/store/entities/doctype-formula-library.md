@@ -174,6 +174,9 @@ metadata:
 - d687cd2f: Formula Library 브레드크럼을 'Clestra Manufacturing' 워크스페이스로(`breadcrumbs.preferred`), 모듈은 Clestra App 유지 [source: repo-git-log-part2 | as-of: 2026-10-01]
 - 4167d082: 결과식 허용 변수(`GENERAL_ALLOWED_VARS`)에 `open_width`/`open_height` 추가 — 조건절에는 있는데 결과식에 없어 `open_width > 0 → open_width` 패스스루 행이 저장할 때마다 "Uses potentially unallowed variables" 오탐을 띄웠다; 두 변수 모두 PBM SIZE_FIELDS / SOF가 공급한다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 23ca2776: PBM/SOF가 공급하는 Leaf 속성 4종(leaf_thk/leaf_act_status/leaf_material/leaf_glazing)을 수식 빌더 변수 목록과 허용 집합에 합류 — 정본 `sales_order_formula.LEAF_ATTRIBUTE_FIELDS`를 복제하지 않고 읽는다(없으면 leaf_glazing 조건이 저장마다 오탐) [source: repo-git-log-part2 | as-of: 2026-11-10]
+- b153764d: `base_formula`(Link) + `derived_expression`({BASE}-110 등) 필드 — 2단계 오프셋 문서는 베이스 조건행에서 생성: 저장 시 베이스 조건행을 복사하고 결과식만 derived_expression으로 감싼다, 연쇄 파생 차단; 29쌍 중 25건 변환, PBM process_field 동일 경로 336회 비교 차이 0(FB-00339) [source: repo-git-log-part2 | as-of: 2026-11-30]
+- f434f5d5: 베이스 저장 후 어긋난 파생 수식이 있으면 확인창을 띄워 동의할 때만 반영('아니오'면 기존 행 유지 + 업데이트 버튼) — on_update 자동 재생성은 제거; 이미 베이스로 쓰이는 문서는 파생이 될 수 없음, base_formula가 있으면 Conditions 필수 해제, 파생 문서에서는 조건/결과 빌더 차단 [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 200cceda: 수식 빌더 연산자 그룹 이름·변수 툴팁을 Clestra Korea 외 사용자에게 영어로(get_variable_catalog 응답을 User.company 기준으로) [source: repo-git-log-part2 | as-of: 2026-11-30]
 
 ## Formula Code Set 도입 (2026-09-10, 안내 문서)
 - 2026-09-10 조건부 수식이 도어 프레임 item code를 한 행씩 나열하던 방식이 [[doctype-formula-code-set]] 이름(`door_frame in {LEAF_H_42}`)을 쓰는 방식으로 바뀌었다: 조건 행 2,242 → 561, 수식 74개(KR 50, TC 24) 재작성, 코드 세트 82개 [source: artifact-formula-code-sets | as-of: 2026-09-10]
@@ -208,3 +211,9 @@ metadata:
 - 2026-12-04 `formula_library.py`의 on_update 4줄과 새 파일 `formula_review.py`가 배포됐다 [source: session-pbm | as-of: 2026-12-04]
 - `COND (leaf_open_height)` 4행(Half Glazing)이 3행과 달리 `under_cut` 대신 `panel_crh`를 빼는 것이 의도인지는 사용자만 답할 수 있다고 PBM 세션이 제안했으나, 그 제안(보드 29)은 2026-11-30 사용자가 닫았다 [source: session-pbm | as-of: 2026-11-30]
 - PBM-TC-26-177 width 수식 중 하나에서 `name 'a' is not defined` 오류가 난다(Get BOM Items마다 2건, 어느 수식인지 미확인) [source: session-pbm | as-of: 2026-12-01]
+
+## 사용 안내 위키 (Wiki 세션)
+- 2026-11-30부터 [[eclestra-wiki]] `wiki-{en,kr,cn,jp}/formula-library`(제목 "Formula Library", 사이드바 Others 그룹)가 이 DocType의 사용 안내다; 세용님이 이 주소를 Teams로 공유해 주소는 바꾸지 않는다. [source: session-wiki | as-of: 2026-11-30]
+- 위키의 "/" 품목 선택 팝업 설명: Condition 칸에서 `==`, `!=`, `in` 또는 따옴표 뒤에서만 뜨며 품목만 고른다; 입력 자동 교정은 AND/OR와 빠진 `*`도 고친다. [source: session-wiki | as-of: 2026-11-30]
+- 위키 예시로는 Base Formula에 연결된 `COND(AL40T_INA_leaf_width)` 계열만 쓰고, 연결 전인 `COND(leaf_width)-7`은 연결 예시로 쓰지 않는다; 스크린샷 때 실제 수식을 저장하거나 업데이트 확인창에서 Yes를 누르지 않는다(운영 데이터). [source: session-wiki | as-of: 2026-11-30]
+- `has_any` 함수 안내(door_leaf_thk 안내 아래 문단과 Functions 목록)가 2026-12-10 이전에 4개 언어 페이지에 추가됐다. [source: session-wiki | as-of: 2026-12-10]

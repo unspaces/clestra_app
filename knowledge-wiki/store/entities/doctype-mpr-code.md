@@ -28,3 +28,6 @@ metadata:
 - `local_currency`("Region") 값: Without Region / Shanghai / Beijing / Other Cities in China / BOYA Project / Guangzhou / Shenzen / Greenfloor Project / Oversea Project [source: repo-doctypes | as-of: 2026-12-14]
 - 나머지 필드: mpr(Data "MPR Code"), disabled [source: repo-doctypes | as-of: 2026-12-14]
 - 다른 커스텀 DocType(CSO·PBM·DR·One Clestra SO 등)은 MPR을 Link가 아니라 Data 필드(`mpr`, `mpr_code`)로 둔다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 6fd6bcad: Region 선택지에 "Oversea Project"(셋째 자리 7) 추가, 1V7(Partition - New)·2V7(Ceiling) 생성(FB-00353) [source: repo-git-log-part2 | as-of: 2026-12-02]

@@ -1,7 +1,7 @@
 ---
 name: seyong
 description: eClestra 변경을 결정·승인하는 사용자. 각 작업 세션의 요청자
-aliases: ["세용님", "Seyong", "세용", "Mr EOM", "Seyong EOM"]
+aliases: ["세용님", "Seyong", "세용", "Mr EOM", "Seyong EOM", "Se Yong EOM"]
 metadata:
   type: person
 ---
@@ -83,3 +83,22 @@ metadata:
 - 2026-12-11 "추천: Clea 채팅에 마케팅 기능 세 가지(캠페인 만들기, 게시물 만들기, 승인·게시)를 넣어주세요."로 Clea 쓰기 기능을 승인했다. [source: session-clea | as-of: 2026-12-11]
 - 2026-12-11 Chris 회신 방향을 정했다: AI-edited 표시는 규정 준수용이나 빼거나 작게 할 수 있음, HK 고객 기밀 존중·적용, Facebook·LinkedIn 가능하나 Instagram 먼저 검토. [source: session-clea | as-of: 2026-12-11]
 - 2026-12-15 Marketing 관련 담당을 Marketing 세션으로 넘기라고 지시했다. [source: session-clea | as-of: 2026-12-15]
+
+## 별칭 근거와 hooks.py 기록
+- clestra_app hooks.py의 `app_publisher`는 "Se Yong EOM"이다 [source: repo-hooks | as-of: 2026-12-14]
+- hooks.py 주석에 남은 요청: Notifications의 What's New 탭을 frappe.io 소식 대신 eClestra What's New로(2026-12-03, `extend_bootinfo`), Project Activity에 공사·디자인·구미공장 일정 표시(2026-12-04, `additional_timeline_content`) [source: repo-hooks | as-of: 2026-12-14]
+
+## PBM·BOM 관련 결정 (session-pbm)
+- 2026-11-30 PBM 속도에 대해 "지금 속도로 충분, 진행 안 함"으로 결정해 보드 29(제안)·56(남은 느린 부분)이 Done이 됐다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 보드 28(FB-00344 Keeper 조건 설명)은 사용자 미회신으로 닫고, 52(단계 버튼 속도)는 진행하라고 했으며 "FB-00344 건 승인합니다. 사용자가 잘못 설정한 조건에 대해 반드시 설명해주시기 바랍니다."라고 했다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 블루그레이 테마 시험판(Administrator와 본인 계정만)을 요청했고 같은 날 전체 적용을 승인했다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-12-01 PBM 세션에 "한글로 말해주세요."라고 요청했다(사용자에게 보이는 글은 한국어, 한자 없이; 티켓 회신 등 정해진 영어 문구는 영어 유지) [source: session-pbm | as-of: 2026-12-01]
+- 2026-12-03 BMP 중복 생성 처리를 eClestra Main을 거쳐 PBM 세션에 지시했고, 데이터 쓰기를 Clea 이름으로 남기라는 규칙도 이날 전달됐다 [source: session-pbm | as-of: 2026-12-03]
+- 2026-12-03 보드 84(Door Cover hinge 개수): "실제 갯수는 담당자 판단에 따라 다르게 입력하므로 고치지 않습니다."로 결정해 다시 제안하지 않기로 했다 [source: session-pbm | as-of: 2026-12-03]
+- 결정 대기: 보드 100 — PBM이 이미 있는 SO는 BMP 메일을 보내지 않을지(2026-12-03 PBM 세션 제안, 2026-12-14 기준 Waiting on Seyong) [source: session-pbm | as-of: 2026-12-14]
+- 2026-12-04 Manufacturing 워크스페이스에 "Production Schedule" 바로가기를 요청했다 [source: session-pbm | as-of: 2026-12-04]
+- 2026-12-04 수식 함수 `has_any`(예: `has_any(door_leaf_thk, ["40T", "43T"])`)를 요청했다 [source: session-pbm | as-of: 2026-12-04]
+- 2026-12-09 BOM Creator 취소 문서를 같은 이름 그대로 Draft로 되돌리는 기능을 요청했고(Amend는 이름이 -1로 바뀜), 버튼 이름은 "2개 언어가 다 표시되기 보다 Clestra Korea 소속 사용자에게만 한글"로 하라고 고쳐 요청했다([[doctype-bom-creator]]) [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-09 /apps 화면 ERPNext 로고를 새 eClestra 로고로 바꾸라고 요청했다 [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-14 계정 요청 메일 발신자를 본인 계정으로 했다가 다시 Clea 발신 + "Seyong EOM" 서명으로 돌렸다([[clea]]) [source: session-pbm | as-of: 2026-12-14]
+- PBM 세션 승인 방식: FB-00352는 "네", FB-00356·FB-00358은 "승인합니다", BMP 중복 정리(596건 삭제, 19건 재생성, 오류 메일 104건 삭제)는 AskUserQuestion으로 승인했다 [source: session-pbm | as-of: 2026-12-09]

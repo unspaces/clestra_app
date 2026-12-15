@@ -156,3 +156,12 @@ metadata:
 - Business Review KR 워크스페이스는 왼쪽 메뉴에서 회계관리(Accounting KR) 바로 아래에 둔다([[business-review-kr]]) [source: session-eclestra-main | as-of: 2026-12-03]
 - 번역 주의: accounting_kr의 ko.csv가 "Add Line"을 "분개라인 추가"로 번역해 다른 앱 버튼에도 적용되므로, Production Schedule 화면 버튼은 "Add Order Line"으로 이름을 바꿨다 [source: session-eclestra-main | as-of: 2026-12-09]
 - 회계 계획 문서와 이카운트 안내 문서는 [[artifact-accounting-plan]], [[artifact-ecount-accounting-guide]]에 정리했다 [source: artifact-accounting-plan | as-of: 2026-12-03]
+
+## 변경 이력 (repo-git-log-part2)
+- 9cd29ce1: 한국 회계 앱 accounting_kr 첫 커밋 — [[douzone-erp-iu]] 회계관리 매뉴얼 기준, ERPNext 회계 doctype은 쓰지 않는다; doctype 15개(KR Account, KR Partner, KR Voucher 등), 역할 2개, 보고서 5개(분개장·원장·거래처원장·시산표 등) [source: repo-git-log-part2 | as-of: 2026-12-02]
+- 9cd29ce1 전표 규칙: 대차 일치, 입금·출금 자동 현금 분개, 계정별 관리항목 필수, 미결→승인, 전표마감; 장부 = 승인 전표 라인 + 초기이월; 점검 `bench --site eclestra execute accounting_kr.selfcheck.run`(전부 rollback) [source: repo-git-log-part2 | as-of: 2026-12-02]
+- 1792546e: KR Statement Format(행: 계정코드 범위·수식·당기순이익)으로 재무상태표·손익계산서 구성, KR Financial Statement 보고서, 전표 목록 선택 승인·승인해제(api.approve_many) [source: repo-git-log-part2 | as-of: 2026-12-02]
+- ec3ac471: 워크스페이스를 더존 메뉴 구성의 Custom HTML Block 메뉴 하나로(setup.sync_menu, 미구현 메뉴는 회색), 일반 단어 라벨은 doctype 문맥 번역으로만 넣어 사이트 전체 번역을 덮지 않음, 표본 데이터 sampledata.create / delete_all [source: repo-git-log-part2 | as-of: 2026-12-02]
+- b034d04a: KR Cash Book(현금출납장), KR Voucher History(입력·수정·승인·삭제 이력: Version + Deleted Document), 전표복사, 화면 전체 한글 표기(en.csv를 ko.csv에 연결해 영어 계정에도 적용) [source: repo-git-log-part2 | as-of: 2026-12-02]
+- 68d022b9: 고정자산(KR Asset Type / KR Asset / KR Asset Change) — 정액법·정률법(세법 상각률), 비망가액 1,000원, 감가상각은 등록 값에서 매번 계산(월별 저장 없음), 상각 결산전표 생성(source_key로 같은 기간 중복 차단) [source: repo-git-log-part2 | as-of: 2026-12-02]
+- 56b1b00c: 결산(역분개·차기이월·외화평가·기간비용 결산전표·결산자료입력·부속명세서·관리항목별 손익)·지급(지급조건·지급내역입력 → 지급전표)·자금(자금계획·자금일보·예적금·어음·차입금)·예산(신청/배정/조정 승인·예실대비) 메뉴와 [[ecount]] 방식 메뉴·빠른입력(입금보고서·지출결의서·매출/매입전표 I, 저장 즉시 승인 설정) 추가 [source: repo-git-log-part2 | as-of: 2026-12-02]

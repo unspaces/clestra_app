@@ -13,3 +13,6 @@ metadata:
 - 감가상각 계산(assets.schedule): 월할, 취득월·처분월 1개월, 정률 상각률은 세법 표(5년 0.451), 비망가액 1,000원, 정률 기준 금액은 회계연도 시작 때만 갱신, 매각 처분손익 전표 자동 생성 없음. [source: session-account | as-of: 2026-12-02]
 - 상각 결산전표는 감가상각비현황(KR Depreciation Schedule)의 버튼으로 미결 Closing 전표를 만들며 `source_key="DEPR|from|to"`로 중복을 막는다. [source: session-account | as-of: 2026-12-02]
 - 자산 목록 일괄 버튼은 서버 처리만 확인했고 UI 클릭은 검증하지 않았다(2026-12-02 기준). [source: session-account | as-of: 2026-12-02]
+
+## 변경 이력 (repo-git-log-part2)
+- 68d022b9: 정액법·정률법(세법 상각률), 비망가액 1,000원, 자본적지출·매각·폐기·전부이동; 감가상각은 `assets.schedule`이 등록 값에서 매번 계산; 보고서 KR Depreciation Schedule(감가상각비현황·고정자산명세서)·KR Asset Changes, 자산 목록 일괄이동·일괄매각폐기 [source: repo-git-log-part2 | as-of: 2026-12-02]

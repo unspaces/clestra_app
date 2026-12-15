@@ -17,6 +17,9 @@ metadata:
 - 2026-12-14: [[clestra-server]]에 [[libredwg]] 0.15와 수량 산출 도구(`~/opt/takeoff`)를 사용자 공간에 설치했다. [source: session-drawings-management | as-of: 2026-12-14]
 - 2026-12-14: clestra-server 야간 작업으로 2011–2026 DWG 15,168개를 전수 분석해 레이어 표준·블록 계보·도어 태그·PC 위치·유리 공제·견적 LM 대비·도곽 결과를 채팅으로 보고했다([[design-drawing-standard]], [[code-cad-block-name]], [[code-door-tag]]). [source: session-drawings-management | as-of: 2026-12-14]
 - 사용자 지시에 따라 야간 전수 분석 결과는 분석 문서가 아니라 채팅에 남겼다("규칙 대로 진행하고 분석은 이 곳에 남겨주세요. duet 으로 전달하지 않아도 돼요."). [source: session-drawings-management | as-of: 2026-12-14]
+- 2026-12-14 야간 작업으로 제안·수행한 분석 6가지: ① 설계 레이어·블록 표준 ② Netflix 설계 규칙 검증(SCOPE 길이, PC 1,085/1,385mm, 도어 태그) ③ 입면 판넬 분할 규칙 ④ 유리 치수 공제 ⑤ 견적 대비 최종 LM ⑥ 도곽→Project 연결; 여기에 사용자가 가리킨 `13. 디자인팀 dwg` 블록 라이브러리 분석을 더했고, 사용자는 `디자인팀 자료` 폴더 전체를 봐도 된다고 했다. [source: session-drawings-management | as-of: 2026-12-14]
+- 야간 작업은 약 3시간·동시 8개로 계획됐고, 중간에 멈춰도 이어 돌 수 있게 했으며, 세션이 완료 알림을 받아 이어 정리하도록 새벽까지 세션을 열어 두게 했다. [source: session-drawings-management | as-of: 2026-12-14]
+- 2026-12-07 eClestra Main이 세용님 요청이라며 모든 세션에 미커밋 변경을 커밋하고 `main`에 푸시하라고 전했다(저장소 브랜치가 `main`이 됨, 커밋 위치 `7e10f1d7`, 옛 `zone-child-table-migration`에는 더 커밋하지 않음). 이 세션은 그때 저장소 코드를 건드리지 않아 커밋하지 않았다. [source: session-drawings-management | as-of: 2026-12-07]
 
 ## 상태 (이 자료 끝 시점)
 - Session Board topic 106 "Item 도면(DXF) 필드 + private 전환"은 2026-12-07 Done이었다가, 커밋이 남아 Waiting on Seyong으로 다시 열렸다. [source: session-drawings-management | as-of: 2026-12-14]

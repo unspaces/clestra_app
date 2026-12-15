@@ -23,6 +23,9 @@ metadata:
 - 결정(2026-12-07): DXF 관리용 새 doctype은 만들지 않는다. 46개가 아이템과 1:1이고 7개월간 바뀌지 않아 Item 첨부로 충분하다는 판단이다. [source: session-drawings-management | as-of: 2026-12-07]
 - 새 doctype이 맞는 조건으로 제시된 것: 도면 개정(Rev A→B) 이력, 한 아이템에 여러 도면 또는 한 도면을 여러 아이템이 공유, 승인·배포 상태, 수백 개 이상으로 늘어 도면 자체 검색이 필요할 때. [source: session-drawings-management | as-of: 2026-12-07]
 - 기존 `drawing_converter`로 DXF의 PNG 미리보기를 붙일 수 있다는 선택지가 제시됐다(미구현). [source: session-drawings-management | as-of: 2026-12-07]
+- private 전환 뒤 처음 올린 두 사용자 계정 기준으로 읽기 권한이 있음을 확인했지만 실제 다운로드까지는 시험하지 않았다. 폼 확인 때 테스트 파일은 고르기만 하고 올리지 않았다. [source: session-drawings-management | as-of: 2026-12-07]
+- [[eclestra-wiki]]의 Item 페이지는 4개 언어 모두 이미지·첨부 필드를 다루지 않아, Drawing (DXF) 필드 추가 때 위키는 고치지 않았다. [source: session-drawings-management | as-of: 2026-12-07]
+- `drawing_dxf` 변경 파일(패치·`item.js`·`patches.txt` 한 줄)은 웹 재시작(HUP)과 무관하다: 패치는 이미 실행돼 다시 돌려도 바뀌는 것이 없고 migrate 때만 실행되며, `item.js`는 폼 JS라 이미 반영돼 있다. [source: session-drawings-management | as-of: 2026-12-15]
 
 ## 규모
 - Item 전체는 15,301건이고, Drawing (DXF) 있음 46건, 없음 15,255건이다. [source: session-drawings-management | as-of: 2026-12-07]

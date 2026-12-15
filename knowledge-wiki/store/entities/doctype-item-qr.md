@@ -55,3 +55,7 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - d176754e: 태블릿·PBM 형식 화면에서 Remark의 `<br>`을 줄바꿈으로 표시(Zebra 라벨 한 줄에서는 " / "), /qr-item의 Zone별 수량이 [object Object]로 나오던 것 수정 [source: repo-git-log-part2 | as-of: 2026-12-03]
+
+## hooks.py 연결 (repo-hooks, main 5e52238b)
+- hooks.py `doctype_css`로 Item QR 폼에 `public/css/item_qr.css`가 붙는다 [source: repo-hooks | as-of: 2026-12-14]
+- patches.txt에 Item 쪽 QR 인쇄 예외 패치 `add_item_qr_print_exception`이 등록돼 있다 [source: repo-hooks | as-of: 2026-12-14]

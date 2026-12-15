@@ -9,6 +9,7 @@ metadata:
 - 2026년 9월 회장(Chairman)이 IT에 Clestra가 AI를 어떻게 도입할지 발표하라고 요청했다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 제안자는 IT의 [[seyong]]이고, 2026-11 [[excom]] 발표용 덱이 둘 있다: [[artifact-ai-adoption-plan]](2026-11-16)과 [[artifact-ai-excom]](2026-11-17). [source: artifact-ai-excom | as-of: 2026-11-17]
 - 직원들이 규칙 없이 개인 AI를 업무에 쓰고 있고 회사 메일함을 ChatGPT에 연결해 달라는 요청이 IT에 왔다는 점이 도입 이유로 제시됐다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 2026-11-17 덱 메모에 따르면 중국 밖 전 직원에게 [[chatgpt-business]] 좌석을 1년 주어 친숙도를 높인 뒤 Clea로 옮기자는 다른 제안이 있었고, IT는 "Clea first"로 답했다. [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 기본 방향
 - 2026-11-16 덱의 방향은 "Standardize our data first, then put AI to work on it."이었다: Select → Standardize → Pilot → Expand. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
@@ -49,5 +50,7 @@ metadata:
 - EXCOM 결정 결과는 이 자료에는 없음. [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 제약
-- IT는 1명이며 Defender 보안 운영 시작 때문에 표준화·이전·파일럿·Clea를 차례로 진행해야 한다; 시작 시점은 2026-11-16 덱에서 11월, 2026-11-17 덱 메모에서 10월로 적혀 있다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- IT는 1명이며 Defender 보안 운영 때문에 표준화·이전·파일럿·Clea를 병행하지 않고 차례로 진행해야 한다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- CONFLICT: Defender 보안 운영 시작 시점을 2026-11-16 덱은 11월로 적었다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- CONFLICT: Defender 보안 운영 시작 시점을 2026-11-17 덱 메모는 10월로 적었다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 설계자 PC의 반복 CAD 작업 기록·분석은 설계자 동의와 사전 고지가 필요하다. [source: artifact-ai-excom | as-of: 2026-11-17]

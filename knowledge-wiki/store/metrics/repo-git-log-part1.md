@@ -17,7 +17,7 @@ Wave 11 Frappe JSON drift 복원 | 4개 중 3개 | Website Theme Standard 1개�
 Wave 12 Frappe form 코어 JS 복원 | 6개 파일 | v15.33.0 | 2026-05-14 | [source: repo-git-log-part1]
 Wave 13 Frappe CSS/SCSS 복원 | 4개 파일 | bootstrap.css, grid.scss, global.scss, index.scss | 2026-05-14 | [source: repo-git-log-part1]
 PBM detail_bom_items filter row 어긋남 | 약 28px | Wave 12 이후 | 2026-05-14 | [source: repo-git-log-part1]
-Frappe/ERPNext 버전 | v15.33 → v15.110 | bench update | 2026-07-05 | [source: repo-git-log-part1]
+Frappe/ERPNext 버전 | v15.33 → v15.110 | bench update 뒤 upstream 트리 스냅샷 커밋 1e7c4726 기준(업데이트 실행일은 이 자료에 없음) | 2026-07-05 | [source: repo-git-log-part1]
 nginx keepalive | 75초 | ALB idle 60초 대응 | 2026-07-05 | [source: repo-git-log-part1]
 QR Item Lookup→Item QR rename 검증 | 6/146/146 | 테이블·자식 parenttype·File 참조 | 2026-07-09 | [source: repo-git-log-part1]
 Project Packing List→Packing QR rename 검증 | 1/97/3 | 테이블·자식 parenttype·File 참조 | 2026-07-09 | [source: repo-git-log-part1]

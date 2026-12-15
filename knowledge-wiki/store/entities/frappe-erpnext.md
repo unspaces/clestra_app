@@ -7,8 +7,8 @@ metadata:
 ---
 
 ## 버전
-- 2026-05 기준 upstream-pristine 복원 기준은 Frappe v15.33.0, ERPNext v15.29.0이었다(~2026-07-05까지) [source: repo-git-log-part1 | as-of: 2026-05-13]
-- 2026-07-05 bench update로 v15.33→v15.110이 되었고 frappe/erpnext/hrms upstream 트리 스냅샷을 갱신했다; upstream 본체 무수정 정책을 유지한다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- 2026-05 기준 upstream-pristine 복원 기준은 Frappe v15.33.0, ERPNext v15.29.0이었다(bench update 전까지; 업데이트 뒤 트리를 저장소에 반영한 커밋은 2026-07-05 `1e7c4726`) [source: repo-git-log-part1 | as-of: 2026-05-13]
+- 2026-07-05 커밋 `1e7c4726`이 bench update(v15.33→v15.110) 이후의 frappe/erpnext/hrms upstream 트리 스냅샷을 저장소에 반영했다(업데이트를 실행한 날짜는 커밋 기록에 없음); upstream 본체 무수정 정책을 유지한다 [source: repo-git-log-part1 | as-of: 2026-07-05]
 - UPSTREAM_DRIFT.md에 따르면 실제 bench update(Option B-full)는 2026-06-08에 했고, frappe v15.33.0·erpnext v15.29.0 → 둘 다 v15.110.0(frappe 약 3,679커밋, erpnext 약 6,302커밋), hrms는 `develop`(17.0.0-dev, v15 erpnext와 비호환)에서 `version-15`(v15.60.4)로 바꿨다. [source: repo-docs | as-of: 2026-07-05]
 - update 뒤 최종 상태: frappe 15.110.0(`dc1301d95c Clestra local drift`가 upstream 위에), erpnext 15.110.0(`24a327cb0e Clestra local drift`), hrms 15.60.4(clean). [source: repo-docs | as-of: 2026-07-05]
 

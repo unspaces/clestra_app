@@ -5,3 +5,4 @@
 [[one-clestra]] | used_by | [[clestra-india]] | valid_from=2026-05-28 | valid_to=open | [source: artifact-one-clestra-project]
 [[seyong]] | uses | [[one-clestra]] | valid_from=2026-07-30 | valid_to=open | [source: artifact-one-clestra-project]
 [[dae-chun-yun]] | sales_for | [[pune-factory]] | valid_from=2026-07-06 | valid_to=open | [source: artifact-one-clestra-project]
+[[artifact-one-clestra-project]] | describes | [[code-mpr]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-one-clestra-project]

@@ -37,3 +37,6 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - 6fd6bcad: Region 선택지에 "Oversea Project"(셋째 자리 7) 추가, 1V7(Partition - New)·2V7(Ceiling) 생성(FB-00353) [source: repo-git-log-part2 | as-of: 2026-12-02]
+
+## patches.txt (repo-hooks, main 5e52238b)
+- patches.txt post_model_sync에 MPR Code 관련 패치 `disable_bogus_mpr_codes`가 등록돼 있다(내용·실행일은 이 자료에는 없음) [source: repo-hooks | as-of: 2026-12-14]

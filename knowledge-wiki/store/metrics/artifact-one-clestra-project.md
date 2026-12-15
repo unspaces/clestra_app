@@ -3,3 +3,7 @@ One Clestra Project 목록 열 수 | 28개 | Project List 그리드 | 2026-07-30
 Project 고객 슬롯 수 | 7개(Main + Sub 1~6) | Client Info | 2026-07-30 | [source: artifact-one-clestra-project]
 Project 수량 슬롯 | Expected/Quotation/Contract × 7(Main + Sub 1~6) | Project Information | 2026-07-30 | [source: artifact-one-clestra-project]
 2026-07 접수 Project 번호 최댓값 | PRJ202607-0055 | Reg Number 일련번호 | 2026-07-30 | [source: artifact-one-clestra-project]
+Project 목록 Sales 담당별 행 수 | Sun Geun KIM 20, Kil Woo KIM 11, Hyun Bin JUN 6, Eun Ju CHO 5, Jae Uk KIM 3, India user 2, Dae Chun YUN 2, Jenny Sujin LEE 1 | 화면에 보이는 50행 | 2026-07-30 | [source: artifact-one-clestra-project]
+Project 목록 Status별 행 수 | Win - Contract 20, Sales Lead 14, Running - Quotation 11, Running - Proposal 3, Running - Meeting 2 | 화면에 보이는 50행 | 2026-07-30 | [source: artifact-one-clestra-project]
+Project 목록 New/AS별 행 수 | AS - Partition 26, NEW - Partition 18, AS - Interior 4, AS - Clean Room 2 | 화면에 보이는 50행 | 2026-07-30 | [source: artifact-one-clestra-project]
+Job ID가 있는 Project 행 | 36 / 50행(MPR 3K0 25, 1K0 5, 1P0 3, 7K0 3) | 화면에 보이는 50행 | 2026-07-30 | [source: artifact-one-clestra-project]

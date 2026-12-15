@@ -32,3 +32,6 @@ metadata:
 - `Label Printer`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `field:company`(회사당 1건), 권한 역할 Manufacturing Manager, System Manager [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 12개: company(필수) → [[doctype-company]], enabled, transport(Agent / Direct / Relay), label_width_mm, label_height_mm, printer_dpi(203 / 300), font, printer_ip, printer_port, relay_url, agent_token(Data), note_html [source: repo-doctypes | as-of: 2026-12-14]
 - 인쇄 작업 큐는 [[doctype-label-print-job]](Queued / Printing / Printed / Error, ZPL 저장)이다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## patches.txt (repo-hooks, main 5e52238b)
+- 라벨 프린터 초기값은 패치 `seed_label_printers`로 넣는다(patches.txt post_model_sync 등록) [source: repo-hooks | as-of: 2026-12-14]

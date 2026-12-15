@@ -10,7 +10,7 @@ metadata:
 - 2026-02-06 커밋 `0136c5c0` "Complete Snapshot: Core modifications included, logs excluded"로 bench 전체(코어 수정분 포함, 로그 제외)가 GitHub `unspaces/eClestra` 저장소에 처음 올라갔다 [source: repo-git-log-part1 | as-of: 2026-02-06]
 - 2026-05-13~05-15 upstream restoration(Wave 1~14) 작업으로 [[frappe-erpnext]] 코어 파일에 직접 넣었던 Clestra 수정을 clestra_app(Custom Field·Property Setter 패치, doctype_js 훅, app_include_js monkey-patch, CSS)으로 옮기고 코어 파일을 upstream-pristine으로 되돌렸다 [source: repo-git-log-part1 | as-of: 2026-05-15]
 - 2026-05-13 `9f5f75ed` ground-state 커밋: hooks.py·patches.txt가 참조하지만 디스크에만 있던 clestra_app 파일(utils, patches, public/, templates)을 버전관리에 넣었다; 이 커밋 전에는 fresh clone에서 hook 콜백·패치 모듈 import 실패로 bench migrate가 실패했다 [source: repo-git-log-part1 | as-of: 2026-05-13]
-- 2026-07-05 bench update(v15.33→v15.110)를 했고 "upstream 본체 무수정 정책"을 유지한다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- 2026-07-05 커밋 `1e7c4726`이 bench update(v15.33→v15.110) 뒤의 upstream 앱 트리 스냅샷을 저장소에 반영했다(업데이트 실행일은 커밋 기록에 없음); "upstream 본체 무수정 정책"을 유지한다 [source: repo-git-log-part1 | as-of: 2026-07-05]
 - 2026-07-05 2026-02-12자 clestra_app 백업 스냅샷 폴더를 저장소에서 제거했다(`ca6adc61`) [source: repo-git-log-part1 | as-of: 2026-07-05]
 - 2026-07-05 apps/wiki는 독립 git 저장소라 bench 루트 저장소에서 ignore 처리했다 [source: repo-git-log-part1 | as-of: 2026-07-05]
 - 2026-08-09 `f9eea9bd` 누적 작업 일괄 커밋: finished_items 계층(indent_level) 리팩터와 데이터 패치의 롤백 기준점으로 남긴 스냅샷이며, oc_forms/([[one-clestra]] 역분석 산출물)를 .gitignore로 제외했다 [source: repo-git-log-part1 | as-of: 2026-08-09]

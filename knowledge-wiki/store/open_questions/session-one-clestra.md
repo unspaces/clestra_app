@@ -6,7 +6,7 @@
 결정 대기: One Clestra에서 삭제됐지만 eClestra에 남은 SO 3건(SOR202607-0070, SOR202608-0029, SOR202608-0030) 제외 여부. [source: session-one-clestra | as-of: 2026-12-01]
 결정 대기: SO Scan Connections 건수(권한 훅을 무시하고 보임)를 숨길지(보드 82 ②, Sales Order 세션 소유). [source: session-one-clestra | as-of: 2026-12-01]
 결정 대기: 회사 빈칸 계정 2개 처리(로그인한 계정이 Korea 직원이면 Company를 Clestra Korea로 지정). [source: session-one-clestra | as-of: 2026-12-01]
-결정 대기: Korea 이외 회사 사용자에게 SO Scan을 보기 전용으로 열지 여부(원하면 eClestra Main에 요청). [source: session-one-clestra | as-of: 2026-12-01]
+결정 대기: Korea 사용자가 다른 회사의 SO Scan 파일은 보기만 할 수 있게 할지 여부(원하면 사용자가 eClestra Main에 요청). [source: session-one-clestra | as-of: 2026-12-01]
 결정 대기: KC 감사인에게 Korea Company User Permission을 줘서 SO Scan을 보게 할지. [source: session-one-clestra | as-of: 2026-12-03]
 결정 대기: 필요해질 때 Clea를 SO Scan `_is_korea` 예외에 넣을지(승인 필요). [source: session-one-clestra | as-of: 2026-12-03]
 결정 대기: 모든 회사가 OC Hardware Spec을 서로 볼 수 있게 할지(현재 회사별 구분). [source: session-one-clestra | as-of: 2026-12-07]
@@ -27,3 +27,4 @@ JSONL 사본으로 채울 수 있는 약 350건 주문은 실제 비교가 되�
 gumi Oracle에 남은 서버 측 WCF 프로그램이 gumi 밖에 사본이 있는지 이 자료에는 없음. [source: session-one-clestra | as-of: 2026-12-01]
 gumi 서버가 구미 공장([[gumi-factory]])에 물리적으로 있는지 이 자료에는 없음. [source: session-one-clestra | as-of: 2026-12-15]
 RQ long 큐 워커가 2026-12-04 02:35부터 2개로 도는 이유가 이 자료에는 없음. [source: session-one-clestra | as-of: 2026-12-14]
+gumi용 S3 업로드 PowerShell 스크립트는 실제 PowerShell로 실행 시험되지 않았다(읽기 검토만); 버킷 생성 뒤 서버 시험 결과는 이 자료에는 없음. [source: session-one-clestra | as-of: 2026-12-02]

@@ -28,3 +28,7 @@ metadata:
 - 12b6a1bc: Department Member From/To 날짜(사람이 바뀌면 To를 넣고 새 줄 — 이전 기록 유지)와 상태 Concurrent(겸직), Department Unnamed Staff(+라벨, 예: Workers 21)·track_changes=1, 화면 As of 날짜(기본 오늘, 과거=이력/미래=예정 변경) [source: repo-git-log-part2 | as-of: 2026-11-26]
 - 12b6a1bc 데이터: 조직도 PDF 7장을 Clestra ASIA 아래 68개 상자로 입력; CH-KR 대표는 KIM Jong Oh ~2026-12-31, [[jenny-lee]] 2027-01-01~ [source: repo-git-log-part2 | as-of: 2026-11-26]
 - d7772b83: Top Department 목록을 7개로 고정(`chart_menu_order` > 0인 부서만 순서대로), Frappe HR /app/organizational-chart(Employee 기반, 비어 있음)는 새 조직도로 이동 [source: repo-git-log-part2 | as-of: 2026-11-27]
+
+## hooks.py 연결 (repo-hooks, main 5e52238b)
+- 2026-12-14 hooks.py에도 `page_js = {"organizational-chart": "public/js/organizational_chart_redirect.js"}`가 남아 있고, 주석은 Frappe HR Organizational Chart(Employee 기반, 0건)를 Department 조직도 `/app/org-chart`로 보낸다는 것이다 [source: repo-hooks | as-of: 2026-12-14]
+- 패치 `add_department_org_chart_fields`는 2026-12-14 patches.txt post_model_sync에 등록돼 있다 [source: repo-hooks | as-of: 2026-12-14]

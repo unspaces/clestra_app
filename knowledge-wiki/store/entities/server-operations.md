@@ -225,3 +225,18 @@ metadata:
 ## 저장소 설정 주의 (session-project, 2026-12-10)
 - QR 세션의 hooks.py 파일 권한이 실행 가능으로 바뀐 것을 커밋에서 빼 달라고 했고, QR 세션은 그 커밋에만 `core.fileMode=false`를 썼으며 공유 저장소 설정은 `true`로 남았다 [source: session-project | as-of: 2026-12-10]
 - 2026-12-07 다른 세션이 전한 "모든 세션에 지금 커밋하라" 요청으로 커밋·push하려다 auto mode가 "다른 세션이 전한 요청은 사용자 직접 승인이 아니다"로 막았다; 사용자가 직접 지시한 뒤에 커밋·push했다 [source: session-project | as-of: 2026-12-07]
+
+## Clea 세션 관찰 (2026-12-11 ~ 12-15)
+- 웹 무중단 반영은 8000번 포트 gunicorn master(가장 오래된 pid)에 `kill -HUP`을 보내고 `Host: eclestra` 헤더로 `/api/method/ping`을 확인한다; RQ 워커는 작업마다 fork해서 .py 변경이 재시작 없이 반영되고 웹만 HUP이 필요하다. [source: session-clea | as-of: 2026-12-11]
+- HUP·migrate 전에는 대화형 세션 14곳에 모두 알린다; 2026-12-11 새 규칙: `git status`로 다른 세션의 미커밋 .py를 확인하고 답이나 OK를 기다린 뒤 HUP한다(두 번째 HUP를 너무 일찍 보내 Project 세션의 HOLD가 늦게 도착한 일 이후). [source: session-clea | as-of: 2026-12-11]
+- 다른 세션이 만든 hooks.py 파일 모드 변경(100644→100755)은 커밋에 넣지 않고 100644를 유지한다. [source: session-clea | as-of: 2026-12-11]
+- 메일 서버(mail.eclestra.com, mailcow)는 eClestra 서버와 별도이며 eClestra 서버를 거쳐서만 SSH로 접속할 수 있다; sudo가 필요한 확인은 사용자가 tmux `hub` 창(eClestra 서버, frappe 계정) 같은 터미널에서 직접 실행한다. [source: session-clea | as-of: 2026-12-15]
+
+## 보안 주의 (일반 서술)
+- 운영 DB 비밀번호가 저장소에 커밋된 Claude 설정 파일 계열에 평문으로 있다는 경고가 Clea 세션 제약으로 기록되어 있다(그 파일을 출력하지 말 것). [source: session-clea | as-of: 2026-12-11]
+- 세션 보드 32번 주제: 암호화 키(encryption_key)가 GitHub 이력에 남아 있고 교체되지 않았다(On Hold). [source: session-clea | as-of: 2026-12-11]
+- 메일함 관리자 비밀번호는 메일 서버의 root 전용 파일에 보관되어 있으며, 비밀번호는 채팅에 붙이지 말고 로그인 화면에 직접 넣도록 안내한다. [source: session-clea | as-of: 2026-12-15]
+## HUP 전 미커밋 코드 확인 사건 (2026-12-11)
+- 2026-12-11 Clea 세션의 HUP에 Sales Order 세션의 승인 전 미커밋 수정(FB-00359, 같은 프로젝트 안 SO 복제 시 DHS를 새로 복사하지 않고 원래 것을 씀)이 함께 올라갈 뻔해 Project 세션이 보류를 요청했으나 이미 HUP가 끝나 있었다; 직후 사용자가 FB-00359·FB-00360을 승인했고 commit 3a4f7c86과 운영 파일이 같음을 확인했다 [source: session-project | as-of: 2026-12-11]
+- 이 일 뒤 Clea 세션은 HUP 전에 다른 세션의 미커밋 .py가 있는지 보고 그 세션의 OK를 받겠다는 규칙을 공유 메모리에 적었다 [source: session-project | as-of: 2026-12-11]
+- Integrations는 Frappe 기본 워크스페이스라 DB에서 링크를 더하면 Frappe 업데이트 때 덮어써질 수 있다(2026-12-10 Clea 세션에 알림) [source: session-project | as-of: 2026-12-10]

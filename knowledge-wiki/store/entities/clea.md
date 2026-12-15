@@ -60,6 +60,13 @@ metadata:
 - 2026-12-07 Clea 세션이 AI Image 도크타입 3개를 reload-doc하고 `ai_image_core.py` 변경으로 gunicorn HUP를 여러 번 보냈다(migrate·워커 재시작 없음). [source: session-drawings-management | as-of: 2026-12-07]
 - 2026-12-07 Clea 세션이 세용님 요청으로 nginx 업로드 한도를 50MB에서 150MB로 올렸다(커밋 `f22c9320`, `/drawing-matcher/` location 포함). [source: session-drawings-management | as-of: 2026-12-07]
 
+## Quotation 세션에서 본 Clea 계정
+- Clea 사용자는 꺼져 있고(enabled=0), 회사가 없고 User Permission도 없으며, System Manager와 업무 역할을 가지되 KC Auditor는 없다. [source: session-quotation | as-of: 2026-12-09]
+- `as_clea()`는 Administrator로 실행되는 CLI·스크립트만 Clea로 바꾸며, 웹 요청을 한 사용자는 그대로 둔다. [source: session-quotation | as-of: 2026-12-09]
+- 2026-12-03부터 Quotation 세션은 문서를 만들거나 고칠 때 Administrator 대신 Clea 이름으로 남긴다(eClestra Main이 전한 규칙); `feedback.apply`와 `session_topic.note`는 이미 자동으로 Clea로 기록된다. [source: session-quotation | as-of: 2026-12-03]
+- Clea 계정은 회사가 지정돼 있지 않고 회사 제한도 없어 PCS처럼 회사별로 나뉘는 문서를 모든 회사 것까지 다룰 수 있다. [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-04 Formula Library 세션 통보: 견적 수식(Quotation 카테고리)을 사람이 저장하면 Formula Library 세션에 검토 요청이 가지만, 스크립트로 `as_clea()` 저장하면 요청이 생기지 않는다. [source: session-quotation | as-of: 2026-12-04]
+
 ## Clea 시스템 계정 (eClestra Main, 2026-12-03)
 - 2026-12-03 [[seyong]] 요청("eClestra 시스템 관리자로 Clea 계정을 만들고 … Clea 계정으로 처리해서 Administrator로 남지 않게")으로, 피드백 댓글 작성자로 쓰던 기존 Clea 계정을 System Manager로 바꿨다 [source: session-eclestra-main | as-of: 2026-12-03]
 - System Manager만으로는 Item, Customer, BOM을 고칠 수 없어 자동 역할이 아닌 업무 역할을 모두 줬다(KC Auditor 제외, 합계 68개 역할, System User) [source: session-eclestra-main | as-of: 2026-12-03]

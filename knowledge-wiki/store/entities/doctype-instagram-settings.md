@@ -22,3 +22,4 @@ metadata:
 - DocType 설명: 승인된 Marketing Post([[doctype-marketing-post]])가 게시되는 Instagram 계정이다 [source: repo-doctypes | as-of: 2026-12-14]
 ## 필드 (repo 기준)
 - 필드 3개: account_id:Data("Instagram Account ID"), access_token:Password("Access Token"), api_host:Select("Login Type": graph.facebook.com / graph.instagram.com) [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-12-10 Clea 세션이 Marketing Settings의 Instagram 칸 3개(계정 ID, API 주소, 액세스 토큰)를 새 Instagram Settings로 떼어 낼 때, Project 세션이 칸을 지우기 전에 값을 옮기고 새 화면에서 읽히는지 확인하라고 했고, 토큰은 비밀번호 칸이라 일반 칸과 다른 곳에 저장된다는 점을 짚었다 [source: session-project | as-of: 2026-12-10]

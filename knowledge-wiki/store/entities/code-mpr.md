@@ -31,3 +31,6 @@ metadata:
 - MPR 코드 = 주문 종류(1 신규 Partition, 7 Dealer …) + 국가·공장 + 지역 자리이며, [[doctype-fabrication-schedule]]의 지역은 새 칸 없이 Project.mpr과 company로 표현한다 [source: session-eclestra-main | as-of: 2026-12-09]
 - KOREA 1K0 / Clestra Korea, KOREA-DEALER 7K0 / Clestra Korea, CH-PUNE 1P0 / Clestra India, CH-HK 1W0 / Clestra Hong Kong, CH-SGP 1G0 / Clestra Singapore, CH-KK 1J0 / Clestra K.K., CH-TAICANG 1V1~1V7 / Clestra China(지역 자리는 줄마다 정함) [source: session-eclestra-main | as-of: 2026-12-09]
 - 영업팀 월간보고의 Dealer L/M은 MPR이 '7'로 시작하는 Clestra Korea 승인 SO로 집계한다([[doctype-team-monthly-report]]) [source: session-eclestra-main | as-of: 2026-12-03]
+## MPR 둘째 글자와 회사 불일치 (session-project, 2026-12-11)
+- Photo 세션이 앨범 후보를 MPR 둘째 글자(KR=K, HK=V·W, JP=J, SG=G, CN=V; KR·HK는 2026-12-11 사용자 지정)로 거르게 바꿀 때, Project 세션이 회사와 MPR 글자가 다른 Project(Clestra Korea에 W 81·J 41·G 33·P 18, Clestra Hong Kong에 G 34)와 둘째 자리가 숫자인 Project 7건을 알렸다 [source: session-project | as-of: 2026-12-11]
+- 둘째 자리가 숫자인 MPR(`000`, `001`, `110`, `113`) 7건은 Singapore UBS·Prudential·Protelindo, Paris BOSCH, 테스트 Project 3건이며 MPR 코드 자체가 잘못 들어간 것이다; Photo 세션은 이 경우 빈 MPR처럼 회사 기준으로 후보를 낸다. 테스트 3건 삭제와 4건 MPR 정정은 결정 대기(보드 120) [source: session-project | as-of: 2026-12-11]

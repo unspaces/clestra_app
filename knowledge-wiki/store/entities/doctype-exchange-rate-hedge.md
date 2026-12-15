@@ -14,3 +14,11 @@ metadata:
 - 2026-08-14 이전에는 validate가 연결된 [[doctype-currency-exchange]]의 from/to로 헤지의 factory/local을 무조건 덮어써, KRW→HKD 주문에 유일하게 있는 HKD→KRW 레코드를 연결하면 헤지 통화쌍이 HKD→KRW로 바뀌어 조용히 적용되지 않았다(~2026-08-14까지) [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 2026-08-14 `6981a1c5`부터 통화쌍이 이미 있으면 그대로 두고 방향만 판정한다: ce.from==factory & ce.to==local → "Local per Factory", 반대면 역방향; ECOS가 모든 통화를 'X → KRW'로만 적재하므로 역방향 연결이 사실상 기본이다 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 같은 커밋에서 환율 안내 문서 EXCHANGE_RATE_GUIDE.md를 갱신했다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+
+## DocType 정의 (repo 기준)
+- `Exchange Rate Hedge`는 Clestra Selling 모듈(폴더 `clestra_selling`)의 커스텀 DocType이다; 이름 규칙 `HEDGE-.YYYY.-.#####.` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Sales Manager, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 13개; 필수(*): `company`, `factory_currency`, `local_currency`, `fixed_rate`, `start_date`, `end_date` [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-company]]: `company`; Link → [[doctype-project]]: `project`; Link → [[doctype-currency]]: `factory_currency`, `local_currency`; Link → [[doctype-currency-exchange]]: `currency_exchange`; Link → [[doctype-user]]: `created_by` [source: repo-doctypes | as-of: 2026-12-14]
+- `fixed_rate`("Fixed Exchange Rate (as quoted)"), `fixed_rate_basis`("Rate Basis": Local per Factory / Factory per Local), `fixed_rate_multiplier`("Conversion Factor (Factory → Local)"), is_active, note [source: repo-doctypes | as-of: 2026-12-14]

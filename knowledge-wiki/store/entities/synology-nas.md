@@ -16,6 +16,10 @@ metadata:
 - 로그인은 `SYNO.API.Auth` v6(session=FileStation, format=sid) 후 `_sid`를 붙여 `SYNO.FileStation.List` v2와 `SYNO.FileStation.Download` v2(mode=download)를 쓴다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - DSM 인증서가 IP 주소와 맞지 않아 그 호스트에 한해 인증서 검증을 끈다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - DSM 로그인이 실패하면 반복하지 말고 최소 5분 기다려야 하며, 반복 실패 시 DSM이 접속 IP를 자동 차단한다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 2026-12-14 eClestra Main이 서버에서 읽기 전용 NAS 계정으로 로그인해 확인한 공유 폴더: photo(폴더 618개, Project Photo가 씀), pictures(23), Clestra Korea(4, 안의 SO Scan 폴더 31), dwg(3), docker(3), home(이 계정 전용, 비어 있음) [source: session-eclestra-main | as-of: 2026-12-14]
+- 서버는 Tailscale로 NAS에 붙어 DSM HTTPS API를 쓰며, 공유 폴더를 SMB 네트워크 드라이브로 연결하는 방식은 아니다; 비밀번호는 서버에만 저장돼 있고 바꿀 때는 미리 알려야 한다(여러 번 틀리면 서버 IP가 자동 차단될 수 있음) [source: session-eclestra-main | as-of: 2026-12-14]
+- dwg와 docker 폴더도 이 읽기 전용 계정에 열려 있어, 의도한 것이 아니면 NAS에서 권한을 빼라고 권했다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 사용자 승인으로 이 계정의 자격 파일을 사용자 MacBook으로 복사해 Mac 세션(Netflix 검증)이 NAS를 직접 읽을 수 있게 했다 [source: session-eclestra-main | as-of: 2026-12-14]
 - tailnet에서 SMB는 열려 있고 표준 SSH·DSM 웹 포트는 닫혀 있으며, 비표준 포트의 SSH는 호스트 키가 LAN 주소로만 등록돼 tailnet 주소로는 검증 실패한다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 
 ## 영업·설계 폴더 구조(Clestra Korea 공유)
@@ -58,3 +62,14 @@ metadata:
 - NAS 중단 구간은 11-27 19:50 ~ 11-28 00:00 KST로 기록됐다("Job OK" 줄에 속았다가 Photo 세션이 바로잡음). [source: session-one-clestra | as-of: 2026-12-01]
 - 보드 55번(Done) 기준 중단 구간은 11-27 ~ 11-30 00:00이며, 사용자에게 DSM 전원 스케줄 확인을 요청했다. [source: session-one-clestra | as-of: 2026-12-01]
 - 11월 말에는 금요일 저녁부터 월요일 0시까지 꺼져 있어 주말 자동 꺼짐 설정을 의심했으나, 12-05(토) 새벽 동기화와 12-06(일) 0시 응답이 정상이라 의심이 약해졌다; 11월 말 꺼진 원인은 모른다. [source: session-one-clestra | as-of: 2026-12-06]
+- Photo 세션 기록: NAS는 2026-11-27 오후 4시(KST)쯤부터 Tailscale에서 응답이 없어 연결 시도가 모두 시간 초과였고, NAS 자체가 꺼졌는지 Tailscale만 멈췄는지는 구분할 수 없었다(DSM 업데이트 재시작 뒤 Tailscale 패키지가 안 켜지는 경우가 흔함) [source: session-photo-part1 | as-of: 2026-11-27]
+- NAS가 끊기면 Project Photo 목록 썸네일(서버 저장)은 보이지만 큰 미리보기와 원본 다운로드는 안 되고 03:00 동기화는 실패한다 [source: session-photo-part1 | as-of: 2026-11-27]
+
+## 썸네일 특성 (Photo 세션)
+- NAS(Synology)가 아직 처리하지 않은 새 사진은 일반 썸네일 대신 매우 큰 원본급 이미지(목록 썸네일 약 2MB, 미리보기 약 8MB)를 돌려주므로, eClestra가 받은 썸네일을 일반 JPEG로 변환해 저장한다(2026-11-27 재시작부터 자동) [source: session-photo-part1 | as-of: 2026-11-27]
+
+## DSM 보안 패치 점검 (2026-11-27)
+- DSM 웹 서버 nginx의 HTTP/2 원격 취약점(CVE-2026-123007 "NGINX2Root", Synology SA-26:20)과 11월 동반 취약점(OAuth CVE-2026-120382, SA-26:19 로그인 API)에 대해 필요한 DSM 버전은 7.4 → 7.4.1-90080-2 이상, 7.3 → 7.3.2-86009-6 이상, 7.2.x는 수정본이 없어 7.3.2-86009-6 이상으로 올리는 것이다 [source: session-photo-part1 | as-of: 2026-11-27]
+- 즉시 업데이트가 어려우면 HTTP/2 끄기(제어판 > 네트워크 > 연결)와 OAuth 서비스 끄기가 임시 조치이며, 9월 공지 SA-26:13 적용 여부도 확인이 필요하다 [source: session-photo-part1 | as-of: 2026-11-27]
+- NAS가 오프라인이라 DSM 버전을 확인하지 못해 보드에 "Waiting on Seyong"으로 올렸다 [source: session-photo-part1 | as-of: 2026-11-27]
+- eClestra 서버의 nginx 1.18.0(Ubuntu)은 HTTP/2가 켜져 있지 않아 이 취약점의 영향을 받지 않는다 [source: session-photo-part1 | as-of: 2026-11-27]

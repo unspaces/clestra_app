@@ -56,3 +56,18 @@ metadata:
 - `Project Photo.restricted`는 `nas.propagate()`가 정하고, 권한 쿼리(`project_photo.py`)와 has_permission이 이 값을 써서 역할 "Project Photo Confidential"(`_can_see_restricted`)만 비공개 사진을 본다 [source: session-photo-part1 | as-of: 2026-11-26]
 - 2026-11-26 전까지는 앨범 이름이 Hidden 표시이거나 [ND]를 포함할 때만 숨겼다(~2026-11-26까지) [source: session-photo-part1 | as-of: 2026-11-26]
 - 2026-11-26부터 앨범 안 `Hidden` 하위 폴더 사진도 숨긴다: `p.restricted = (ifnull(r.disclosure, '') = 'Hidden' or ifnull(r.nas_path, '') like '%%[ND]%%' or p.nas_path like '%%/Hidden/%%')`(커밋 ca651138); EY KOREA 앨범에서 187장이 비공개, 10장이 공개로 확인됐다 [source: session-photo-part1 | as-of: 2026-11-26]
+
+## 썸네일 용량 문제와 변환 (2026-11-26~27)
+- NAS가 아직 처리하지 않은 새 사진은 목록 썸네일 약 2MB, 미리보기 약 8MB의 원본급 이미지로 받아져, 20장씩 불러오는 이미지 보기가 느렸다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 2026-11-26 저장된 썸네일 3,144장을 일반 JPEG로 바꿔 4.98 GB → 87 MB가 됐고 디스크 약 5GB를 확보했다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 자동 변환 코드는 2026-11-27 서버 재시작으로 반영되어, 이후 동기화로 들어오는 새 사진도 작은 JPEG 썸네일·미리보기로 저장된다 [source: session-photo-part1 | as-of: 2026-11-27]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- `permission_query_conditions`·`has_permission` → `clestra_app.clestra_app.doctype.project_photo.project_photo`의 `get_permission_query_conditions`·`has_permission`: Hidden·[ND] 앨범 사진은 Project Photo Confidential 역할만 본다(hooks.py 주석) [source: repo-hooks | as-of: 2026-12-14]
+- cron `0 3 * * *`(매일 03:00) → `project_photo.nas.enqueue_sync`: 서울 NAS 사진 폴더 → Project Photo 동기화를 long 큐에 넣기만 한다([[nas-photo-sync]]) [source: repo-hooks | as-of: 2026-12-14]
+
+## 마케팅 관점의 앨범 상태 (Clea 세션, 2026-12-11)
+- 홍콩 앨범 155개 중 프로젝트에 연결된 것은 5개뿐이다. [source: session-clea | as-of: 2026-12-11]
+- CRA 앨범(사진 136장)은 CRA 프로젝트에 연결되지 않았고 Disclosure 값도 없어 Clea가 쓰지 못했다; 일본 Palantir 앨범도 Disclosure 값이 없어 NC(공개 미확인)로 처리되어 AI 편집 후 사용됐다. [source: session-clea | as-of: 2026-12-11]
+- 계획: 먼저 아시아 사진 전부를 Dropbox에 올리게 하고, 그다음 사진 관리자에게 eClestra에서 앨범 폴더-프로젝트 연결과 라벨 수동 지정 작업을 부탁해 더 좋은 사진이 자동 선택되게 한다(소개 메일 기준). [source: session-clea | as-of: 2026-12-11]
+- [[doctype-marketing-post]]는 NAS에 직접 붙지 않고 Photo 세션 `nas.py`의 썸네일 함수 두 개(후보 20장 480px, 사용 사진 1920px)만 쓰며 원본은 받지 않는다; NAS는 서울 사무실 Synology로 Tailscale 연결·읽기 전용 계정이고, 꺼져 있으면 그 사진은 건너뛴다. [source: session-clea | as-of: 2026-12-15]

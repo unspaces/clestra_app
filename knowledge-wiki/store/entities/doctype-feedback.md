@@ -53,4 +53,38 @@ metadata:
 - FB-00362(Sales Order / Question / Medium, 요청자 Nam NGUYEN TRINH, 2026-12-14): "Project ID registration" — Project Group Job ID를 자동 대신 직접 입력하고 싶다는 요청(현지 ID 1J0-00556-00 → eClestra 1J0-30556-00 예). Job ID는 Project & Project Group 세션 영역이라 그쪽으로 넘겼다 [source: session-sales-order | as-of: 2026-12-14]
 - FB-00363: SO에서 Equal W를 켠 Pair Leaf의 BOM 부품이 PBM에서 전부 빠지던 문제로, PBM 세션이 2026-12-14 project_billing_master.py 5줄을 고쳤다(BOM Item Check 조건 equal_leaf_w·disassembled가 0이면 조건 없음으로) [source: session-sales-order | as-of: 2026-12-14]
 - 2026-12-08 Clea 세션이 Feedback 문서 유형을 reload해 issue_type 선택지를 하나 추가했다 [source: session-sales-order | as-of: 2026-12-08]
+
+## 사례 (Design Request)
+- feedback.py는 "Design Request"와 "Door Hardware Spec" 페이지 티켓을 design_request 세션으로 보낸다 [source: session-design-request | as-of: 2026-12-02]
+- apply JSON 키: name, title, description, title_original, description_original, eclestra_page, issue_type, priority, status, resolution_notes, whats_new{title, title_kr, title_cn, title_jp, category, published, wiki_en/kr/cn/jp} [source: session-design-request | as-of: 2026-12-02]
+- 처리 단계: 번역 → In Progress → 조사 → 수정 후 멈춤 → Waiting for Approval + PushNotification → 사용자 승인 후 배포 → Resolved와 영어 2문장 회신. 화면에 보이는 변경은 whats_new와 4개 언어 위키 확인을 함께 한다 [source: session-design-request | as-of: 2026-12-02]
+- FB-00166(DHS를 Project Group 단위로): On Hold(SharePoint 가져오기)였고 이전 해결 메모 "fixed"가 사실이 아니었다. DHS에 읽기 전용 Project Group 필드·목록 필터를 넣어 Resolved, What's New 항목 생성([[doctype-door-hardware-spec]]) [source: session-design-request | as-of: 2026-12-02]
+- FB-00349: Project MPR이 바뀌었는데 DR 이름이 따라가지 않은 문제. DR 1건 이름을 고쳐 Resolved, 남은 Project·DR 이름 불일치는 보드 48로 Project 세션에 넘겨 2026-12-03 정리 완료([[doctype-design-request]]) [source: session-design-request | as-of: 2026-12-03]
 - 2026-12-08 Clea 세션이 Feedback을 reload-doc해 `issue_type`에 "Document Request"를 추가했다(DB·JSON 필드 목록 동일) [source: session-project | as-of: 2026-12-08]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- Communication `after_insert` → `feedback.feedback_thread.link_email_reply`: 등록자의 메일 회신을 그 피드백 담당 세션에 알린다 [source: repo-hooks | as-of: 2026-12-14]
+- Comment `after_insert` → `feedback.feedback_thread.link_comment`: 등록자의 댓글을 담당 세션에 알린다 [source: repo-hooks | as-of: 2026-12-14]
+- `feedback_link_newtab_v1.js`(app_include_js): Help 드롭다운의 "eClestra Feedback" 링크를 새 탭으로 연다 [source: repo-hooks | as-of: 2026-12-14]
+
+## 사례 (Project Billing Master / BOM Creator, session-pbm)
+- 채널 이벤트 형식: "Feedback FB-xxxxx (new) — <모듈> / <유형> / <우선순위>", Requester, Record, Page, Title, Description; 중국어 원문 그대로 오기도 한다(FB-00352 "PBM 数据错误") [source: session-pbm | as-of: 2026-12-01]
+- FB-00344 "Keeper 조건 설정 설명"([[alvin]]): 11-23부터 Resolved, 요청자 미회신으로 2026-11-30 보드에서 종료 [source: session-pbm | as-of: 2026-11-30]
+- FB-00009는 Rejected, FB-00274는 Canceled(2026-12-01 기준 PBM/BOM 담당) [source: session-pbm | as-of: 2026-12-01]
+- FB-00352(Project Billing Master / Bug / Medium, Alvin ZHAO, 2026-12-01 15:24 KST, PBM-TC-26-177): CL-300·CL-300AS 자재 동시 출력 → Hinge Type 자동 채움 확장(8ca7678d), Resolved + What's New itlmeaoudk(EN/KR/CN/JP, 한국어 위키 링크) [source: session-pbm | as-of: 2026-12-01]
+- FB-00355([[hye-jin-kim]], PBM-KR-26-174 BOM Items SIZE 공란): 73329c41, Resolved; 사용자 지시로 "원래 LW/LH만 표시한 것은 사용자 요청이었고 이번 요청으로 OW/OH를 표시하게 바꿨다"는 추가 안내를 Clea 이름 댓글로 보냈다 [source: session-pbm | as-of: 2026-12-03]
+- FB-00356(Hye Jin Kim, "PBM 인쇄물 SIZE 누락"): 인쇄 양식 4개 수정(6836b9d3), Resolved + What's New 2peafjnitr; SIZE 표기 위키 페이지는 없음 [source: session-pbm | as-of: 2026-12-03]
+- FB-00358(BOM Creator / Bug / Medium, Hye Jin Kim, 2026-12-09 17:00 KST, KR-M1-KSVO1850): Back to Draft 버튼 경로·after_insert 수정(ca64e8f0), Resolved + What's New ci1hai0ob3 [source: session-pbm | as-of: 2026-12-09]
+- FB-00363([[alvin]], PBM-TC-26-200): Equal Leaf Width BOM 필터 수정(29a75f81), Resolved + What's New h3k9a5i4h7(위키 링크 없음) [source: session-pbm | as-of: 2026-12-14]
+- PBM 세션은 수정을 준비한 뒤 배포·커밋·회신 전 사용자 승인을 기다리고, 승인 뒤 배포 → 브라우저 확인 → Resolved 회신 → What's New 4개 언어 등록 순으로 처리한다 [source: session-pbm | as-of: 2026-12-03]
+- FB-00352 회신 뒤 Notification Log(앱 알림)는 확인했지만 Email Queue로 메일이 나갔는지는 확인하지 못했다 [source: session-pbm | as-of: 2026-12-01]
+## DocType 정의 (repo 기준)
+- `Feedback`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `FB-.#####`, title_field `title` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: All, System Manager; DocType 설명은 "eClestra 버그·데이터 오류·변경 요청이며 모든 사용자가 모든 피드백을 볼 수 있다" [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 15개; 필수(*): `title`; Link → [[doctype-user]]: `raised_by` ("Requester (User)") [source: repo-doctypes | as-of: 2026-12-14]
+- `eclestra_page` 값: Sales Order / Quotation / Design Request / Door Hardware Spec / Project & Project Group / Project Billing Master / BOM Creator / BOM [source: repo-doctypes | as-of: 2026-12-14]
+- `issue_type` 값: Bug / Data Error / Enhancement / Question / User Error / Document Request / Other; `priority`: Low / Medium / High / Critical [source: repo-doctypes | as-of: 2026-12-14]
+- `status` 값: New / In Progress / Waiting for Approval / Additional Details Required / KR Design Review Needed / Under Revision / On Hold / Resolved [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: raised_by_name, eclestra_link, description(Text Editor), screenshot(Attach Image), title_original·description_original(원문), resolution_notes, design_team_review, assigned_session [source: repo-doctypes | as-of: 2026-12-14]
+- Feedback을 Link로 참조: [[doctype-session-topic]](`feedback`), [[doctype-whats-new]](`feedback`) [source: repo-doctypes | as-of: 2026-12-14]

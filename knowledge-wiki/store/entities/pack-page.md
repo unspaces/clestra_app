@@ -11,6 +11,13 @@ metadata:
 - 템플릿만 바뀐 /pack 변경은 clear-cache만으로 반영된다. [source: session-qr | as-of: 2026-12-09]
 - 같은 바코드가 여러 빌링 줄에 걸릴 때 /pack은 size로 줄을 구분한다. [source: session-qr | as-of: 2026-12-03]
 
+## 2026-11-26 재설계와 다국어 (Wiki 세션 관찰)
+- 2026-11-26 packing 커밋 15개 이상으로 /pack UI가 크게 바뀌었다: Close/Reopen 버튼 폐지(라벨 인쇄 = 봉함 封包, 담으면 자동 재오픈), 스캔 패널 하단, 카메라 기본 꺼짐 + 토글, 수량 ± 버튼(모달), 박스 복사(Copy), LH/RH 라벨, 화면 버전 표시, Select length / color, Extra(빌링 외 아이템), 인쇄된 박스는 삭제 대신 Cancelled, 팔레트 적재 화면. [source: session-wiki | as-of: 2026-11-27]
+- 11-26 시점 작업자 화면 버튼: Scan item · Load to pallet · Print label · Copy · + New package; 마지막 /pack 커밋은 11-26 03:07이었다. [source: session-wiki | as-of: 2026-11-27]
+- /pack은 Taicang 중국어 작업자용이라 중국어는 완전했고(zh.csv 139줄), 한국어는 상태만 한글이고 버튼은 영문이었다(~2026-11-27까지). [source: session-wiki | as-of: 2026-11-27]
+- 2026-11-27 `translations/ko.csv`에 /pack 문구 78줄(72→150줄)을 더해 화면을 완전 한글화했다(Scan item→아이템 스캔, Print label→라벨 인쇄, New package→새 패키지, Load to pallet→팔레트에 적재, Closed→닫힘, Select length / color→길이 / 색 선택); 커밋 `29554354`(ko.csv만). [source: session-wiki | as-of: 2026-11-27]
+- 화면 문구: `pack.py`의 `UI_STRINGS`(약 65개, JS 동적 문구)와 `pack.html`의 jinja `_()`; SUPPORTED_LANGS=(zh, ko, ja, en). [source: session-wiki | as-of: 2026-11-27]
+
 ## 스캔 동작
 - 손 스캐너(scan gun)는 HID 키보드로 `#manual-code`에 입력하며, `scanStream`은 60ms 미만 간격의 빠른 키 입력을 묶어 120ms 멈추면 한 코드로 처리한다. `handleCode(code)`는 `state.scanMode`('item'/'pallet')에 따라 나눈다. [source: session-qr | as-of: 2026-12-10]
 - 12-10 커밋 `37426b83` 전에는 팔레트 QR을 카메라로만 찍을 수 있었다(~2026-12-10까지). [source: session-qr | as-of: 2026-12-10]

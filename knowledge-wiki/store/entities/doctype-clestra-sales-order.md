@@ -38,6 +38,9 @@ metadata:
 - Leaf 손잡이 방향은 Door를 따르며 화면과 서버 모두 맞춘다. Leaf 색은 화면에서만 Door를 따르고 서버 동기화가 없어 의도적인 차이가 남을 수 있다 [source: session-sales-order | as-of: 2026-12-07]
 - 인쇄 Summary 색상은 Print Format "Clestra Sales Order"의 format_data에서 `get_print_zone_colors()`(clestra_sales_order.py)를 불러 만들며, 2026-12-03부터 item_type이 Panel/Door/Leaf인 행만 zone별로 모은다 [source: session-sales-order | as-of: 2026-12-07]
 
+## 제출 시 행 정렬
+- 2026-12-03부터 SO를 제출할 때 품목 행을 출력물 Zone 순서로 한 번 정렬한다(clestra_sales_order.py, 사용자 승인, 12:10 KST bench restart로 반영) [source: session-design-request | as-of: 2026-12-03]
+
 ## 자식 테이블
 - 완제품 행 자식 테이블은 "Sales Order Finished Items"(`tabSales Order Finished Items`), zone 테이블은 "Sales Order Zone"이다 [source: session-sales-order | as-of: 2026-12-07]
 - `_REORG_is_osp_type`은 Option, Sub Contract, Price Study를 OSP로 본다 [source: session-sales-order | as-of: 2026-12-07]

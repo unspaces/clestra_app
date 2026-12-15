@@ -56,3 +56,5 @@ metadata:
 - LM은 P열에 있거나, L열 수식 `=ROUNDUP((47.234-…)*2.7,1)`의 상수로 들어 있다. [source: session-drawings-management | as-of: 2026-12-14]
 - 부속 표 배치는 코드/단가/수량 또는 코드/수량/단가 두 가지다. [source: session-drawings-management | as-of: 2026-12-14]
 - 2023년 견적 템플릿 이름은 "견적_… 시스템칸막이 견적서 (YYYY. MM. DD).xlsx"이고 물량 시트가 있다. [source: session-drawings-management | as-of: 2026-12-14]
+- Netflix 견적 엑셀의 유리 수량 식: `ROUNDUP((LM − 단일도어×1.1 − 양개도어×1.5 − PC×0.3 [− 라운드])×2.65, 1)`, LM은 P열에 손으로 넣는다(eClestra Main 확인) [source: session-eclestra-main | as-of: 2026-12-14]
+- 도면 GLASS 12T 치수 합으로 구한 유리 길이는 견적 대비 −0.6~−0.9%였고, 파티션 선 길이 합은 LM이 아니다(7F 122m 대 38m) [source: session-eclestra-main | as-of: 2026-12-14]

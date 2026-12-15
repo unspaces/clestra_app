@@ -123,4 +123,16 @@ metadata:
 - 이 생성 뒤 One Clestra 세션이 SO Scan을 다시 동기화해 PDF 3,110개가 붙었고, 연결 안 된 SO Scan은 2,095개→115개로 줄었다 [source: session-project | as-of: 2026-11-27]
 - 보류된 01745 OLD에는 PDF 96개가 있다 [source: session-project | as-of: 2026-11-27]
 - 2026-11-27 collect_mpr_crops 스크립트가 읽기 뒤 commit을 안 해 SO Scan에 metadata lock을 잡고 One Clestra 세션의 ALTER를 막았다; 프로세스를 죽이고 commit을 넣어 재개했다 [source: session-project | as-of: 2026-11-27]
+
+## 생성 (2026-11-27, Photo 세션이 받은 통보)
+- 2026-11-27 One Clestra 세션이 새 DocType "SO Scan"을 reload_doc(신규)으로 만들고 restart했다(migrate 아님); NAS의 SO 스캔 폴더 3,213개를 보여 주며, `utils/project_dashboard.py`의 Project Connections Sales 묶음에 추가됐다 [source: session-photo-part1 | as-of: 2026-11-27]
+- NAS 연결은 Photo 세션의 `nas.py`(`open_original`, `_login`, `_SSL`)를 그대로 재사용하고 목록은 스레드 8개로 읽는다 [source: session-photo-part1 | as-of: 2026-11-27]
+- 같은 날 Sales Order 세션이 CSO Connections에도 SO Scan을 넣었다(`clestra_sales_order_dashboard.py`, 커밋 1de9404d) [source: session-photo-part1 | as-of: 2026-11-27]
+- Photo 세션 주의: 두 기능이 NAS 로그인 하나를 같이 써 만료 때 동시 재로그인이 생길 수 있으니 문제가 보이면 동시 읽기 수를 줄이고, SO Scan 정기 작업은 03:00 사진 동기화와 시간을 비키며, `nas.py`를 바꾸면 Photo 세션이 먼저 알린다 [source: session-photo-part1 | as-of: 2026-11-27]
 - 2026-12-10 commit af96d765 이전에는 SO Scan이 발주서·BQ 파일을 같은 이름의 Project 쌍 사이에서 밤마다 바꿔 연결했고, 수정 뒤에는 이름이 앞서는 Project 하나에 계속 연결된다 [source: session-project | as-of: 2026-12-10]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- `permission_query_conditions`·`has_permission` → `clestra_app.one_clestra.doctype.so_scan.so_scan`의 두 함수: Clestra Korea 직원만 본다; company 필드가 ignore_user_permissions라 이 훅을 빼면 모두에게 전부 보인다(hooks.py 주석) [source: repo-hooks | as-of: 2026-12-14]
+- cron `0 4 * * *`(매일 4시 KST) → `so_scan.enqueue_sync`: NAS SO 폴더 → SO Scan 동기화 + 새 PDF의 발행 시각 읽기; 03:00 사진 동기화와 겹치지 않게 4시로 둔다 [source: repo-hooks | as-of: 2026-12-14]
+- 모듈은 `clestra_app.one_clestra`(One Clestra 모듈)이다 [source: repo-hooks | as-of: 2026-12-14]
+- 2026-12-01 Sales Order 세션 재시작(웹+워커)으로 열람 제한이 Clestra Korea 직원으로 적용됐고, 그때 `hooks.py`, `so_scan.py`, `test_so_scan.py`가 바뀌었다 [source: session-pbm | as-of: 2026-12-01]

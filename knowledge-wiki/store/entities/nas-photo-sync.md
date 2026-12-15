@@ -30,3 +30,7 @@ metadata:
 - 2026-11-26 수동 동기화: photo 공유 21,576 파일(추가 0), pictures 공유 8,736 파일 중 3,334 추가(`/pictures/2022` 101, `2023` 1,004, `2024` 1,303, `2025` 756, `2026` 170) → 새 앨범 42개, 자동 Project 연결 0, 썸네일 3,336 성공·4 실패, 전체 Project Photo 30,312장 [source: session-photo-part1 | as-of: 2026-11-26]
 - 새 앨범 예: 20240610_쇼룸오프닝이벤트 350, Volkswagen (2023) 293, 202305 MITSUBISHI (2023) 279, Seoul Showroom 248, 2310_DLA PIPER 207, 2501_S&I Corp 205, EY KOREA 197, JYP Entertainment, 2506_SYNOPSYS [source: session-photo-part1 | as-of: 2026-11-26]
 - 이 동기화에서 `/pictures/2024/EY KOREA/Hidden/` 사진 187장이 모두에게 보이게 들어온 문제가 드러나 비공개 규칙을 고쳤다([[doctype-project-photo]]) [source: session-photo-part1 | as-of: 2026-11-26]
+
+## hooks.py 현재 등록 (repo, 2026-12-14)
+- 2026-12-14 hooks.py `scheduler_events.cron`에 `"0 3 * * *": ["clestra_app.clestra_app.doctype.project_photo.nas.enqueue_sync"]`가 있고 주석은 "매일 03:00 — 서울 NAS 사진 폴더 → Project Photo 동기화(long 큐에 넣기만 한다)"다 [source: repo-hooks | as-of: 2026-12-14]
+- 같은 NAS를 쓰는 SO Scan 동기화(`so_scan.enqueue_sync`)는 겹치지 않게 매일 4시(KST)에 돈다([[doctype-so-scan]]) [source: repo-hooks | as-of: 2026-12-14]

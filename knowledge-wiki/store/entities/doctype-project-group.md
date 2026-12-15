@@ -51,3 +51,6 @@ metadata:
 - APPLE 01693 Project끼리의 병합은 8/24 질문("한 층에 계약이 여러 개 붙는 게 정상인지, SO 가 잘못 연결된 건지") 답이 올 때까지 보류다 [source: session-photo-part1 | as-of: 2026-11-27]
 - job_id가 같고 회사가 다른 73개는 회사별 별도 그룹으로 두자는 제안이 있었다(사용자 확인 대기) [source: session-photo-part1 | as-of: 2026-11-27]
 - 결정: 99999 그룹은 그대로 둔다 [source: session-photo-part1 | as-of: 2026-11-27]
+## Job ID 편집 규칙과 FB-00362 (session-project, 2026-12-14)
+- 새 Project Group은 처음 저장 전까지 Job ID 뒤 4자리를 고칠 수 있고(국가 첫 자리는 고정), 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
+- FB-00362(K.K.)의 Job ID 현지 번호 맞추기 요청은 공장 PBM까지 바꿔야 하므로 공장 협의 뒤 재요청하도록 하고 Resolved로 닫았다(상세: [[code-job-id]]) [source: session-project | as-of: 2026-12-14]

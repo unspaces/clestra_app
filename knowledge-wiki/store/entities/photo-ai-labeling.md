@@ -52,3 +52,7 @@ metadata:
 - v2 100장 시험 비용 $0.02; 점검 결과 KB증권 폰부스 → POD, Farfetch → French Window·Switchable Glass, GSK 이동벽 → Operable Wall, 경찰청 → Switchable Glass [source: session-photo-part1 | as-of: 2026-11-26]
 - 전체 실행 비용 추정: 26,345장 기준 약 $6(Batch 약 $3), 이후 30,312장 기준 $3~7로 안내했다 [source: session-photo-part1 | as-of: 2026-11-26]
 - 결정 대기(2026-11-26): 전체 실행 여부, 태그 권한을 Projects User·Sales 역할에 줄지 [source: session-photo-part1 | as-of: 2026-11-26]
+- v3 무작위 100장(2026-11-26): 85장이 태그 1개 이상, 오류 0, 비용 $0.02; 많이 나온 태그 Silver 37, White 24, Glass Film 24, Black 22, Handle 19, Wood 12, Detail Close-up 10, Switchable Glass 6, Auto Blind 6, Room Booking 5, Curved Glass 4 [source: session-photo-part1 | as-of: 2026-11-26]
+- v3 드문 태그 12개를 눈으로 보니 10개가 맞았고(Curved Glass(Baosteel), French Window, Operable Wall 등), 틀린 2개는 벽·문의 작은 흰 상자를 예약 패널로 본 Room Booking이었다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 검토 방식: 사용자가 CSV 마지막 칸에 틀린 줄은 N, 빠진 태그는 직접 적으면 정의를 고친다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 태그 권한은 사용자가 정할 때까지 바꾸지 않는다(사용자: 나중에 정함) [source: session-photo-part1 | as-of: 2026-11-27]

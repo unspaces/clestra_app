@@ -16,5 +16,8 @@ metadata:
 - 스트라스부르 공장 부지는 1962~2011년이었다(knowledge-wiki 정리의 기간 예시). [source: session-marketing | as-of: 2026-12-15]
 - 공장 생산능력의 기간 단위는 문서에 없다(빈칸 항목). [source: session-marketing | as-of: 2026-12-15]
 
+## 사용 규칙 (Clea 세션)
+- Vademecum PDF는 CONFIDENTIEL이라 내용을 인용하지 않는다는 규칙을 Clea 세션이 지킨다; Marketing Post는 Vademecum(FR Rev2)의 브랜드 메시지를 기준 자료로 삼는다([[doctype-marketing-post]]). [source: session-clea | as-of: 2026-12-11]
+
 ## 위키 게시
 - 2026-12-15 `/wiki-kb/vademecum` 페이지로 게시됨(System Manager만 열람, 출처 줄 16개); 기밀이라 로그인 사용자만 보게(allow_guest=0) 요청했다([[wiki-kb]]). [source: session-marketing | as-of: 2026-12-15]

@@ -11,3 +11,11 @@ metadata:
 - [[doctype-so-scan]] 열람 제한(Clestra Korea 직원만)도 사용자 회사 값을 기준으로 2026-12-01 적용되었다(Sales Order 세션) [source: session-formula-library-part2 | as-of: 2026-12-01]
 ## 변경 제한
 - 2026-12-01 [[seyong]] 지시로 User의 회사·다중 회사 값을 System Manager만 바꿀 수 있게 막았다(Sales Order 세션 배포, 웹+워커 재시작) [source: session-formula-library-part2 | as-of: 2026-12-01]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- `validate` → `clestra_app.utils.user_permissions.block_company_change` [source: repo-hooks | as-of: 2026-12-14]
+- `after_insert`·`on_update` → `user_permissions.sync_user_company_permission`: 사용자 본인 회사 격리 — `User.company` 기준으로 User Permission을 자동 등록한다 [source: repo-hooks | as-of: 2026-12-14]
+- 옛 회사의 User Permission 행은 다중 회사 사용자를 보호하려고 자동 삭제하지 않는다 [source: repo-hooks | as-of: 2026-12-14]
+- 기존 사용자 일괄 등록은 패치 `bulk_register_user_company_permissions`로 했고, 다중 회사 필드는 패치 `add_user_multi_company_field`로 추가됐다 [source: repo-hooks | as-of: 2026-12-14]
+- `boot_session`(`utils/boot.py`)이 `User.company` → Company.country로 `frappe.boot.clestra_is_korea`를 정하고, `clestra.t(en, ko)`(`clestra_kr_text_v1.js`)가 이 값으로 한글/영어 문구를 고른다 [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-09 기준 활성 사용자 중 회사 국가가 한국인 곳은 Clestra Korea(30명)뿐이다 [source: session-pbm | as-of: 2026-12-09]

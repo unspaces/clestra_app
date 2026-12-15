@@ -23,7 +23,20 @@ metadata:
 - CJK 마크다운에서 닫는 `**` 앞이 `）` 같은 문장부호이고 뒤가 글자이면 굵게가 깨져 `**`가 그대로 보인다. 괄호를 굵게 밖으로 빼서 고친다(12-10 중국어 packing-qr·item-qr 3곳 수정). [source: session-qr | as-of: 2026-12-10]
 - Packing QR 스크린샷은 보류했다: 작업자 화면(`/pack`)이 [[session-qr]]에서 하루 5번 커밋될 만큼 바뀌고 있었고, 위키에 적힌 Close / Reopen 버튼이 현재 화면에 없었다. [source: session-wiki-old | as-of: 2026-11-26]
 
+## 스크린샷 작업 (Wiki 세션, 2026-11-26~27)
+- 2026-11-27까지 Item QR 4개 언어에 스크린샷 6장씩이 들어갔다. [source: session-wiki | as-of: 2026-11-27]
+- 2026-11-27 packing-qr 4개 언어의 상향식(Bottom-up) 포장 절을 11-26 재설계된 [[pack-page]]에 맞게 다시 썼다(Close/Reopen 폐지 → 라벨 인쇄 = 봉함, 담으면 자동 재오픈; 카메라 토글, 수량 −/+, 박스 복사, Select length / color, Extra(빌링 외 아이템), 인쇄된 박스는 삭제 대신 Cancelled, 팔레트 적재 화면); KR을 먼저 쓰고 EN/CN/JP는 번역. [source: session-wiki | as-of: 2026-11-27]
+- packing-qr "### 2) 작업자 화면" 절에 /pack 스크린샷 4개 언어 × 3화면(문서 목록 → Package 목록 → Package 상세) = 12장(`wiki-packing-qr-{pick,doc,pkg}-{kr,en,cn,jp}.png`)을 넣었다; 촬영 문서는 Bottom-up `PPL-PROJ-1J0-30560-001-001-0106`(패키지 53개). [source: session-wiki | as-of: 2026-11-27]
+- 같은 날 폼 스크린샷을 넣었다: project·item·design-request(각 1장, 4개 언어 공용), sales-order-creation-2~6(Hardwares, Items, Computation, Codes Sum, Print Settings 탭, 샘플 SO-1K0-02390), sales-order-approval(Draft + Submit 워크플로 버튼), item-price, door-hardware-spec(HW Spec Code·Spec Status·Provided By), sales-order-archive(SO Archive Index 리스트뷰). [source: session-wiki | as-of: 2026-11-27]
+- 스크린샷 원칙: 공개 페이지(/pack)는 `?lang`으로 언어별 4벌, clestra.t로 번역되지 않는 데스크 폼(project/item/design_request)과 SO 폼은 영문 라벨 1벌을 4개 언어가 공용; Customer/SO/PBM처럼 clestra.t로 번역된 폼만 한/영 2벌이 필요하다. [source: session-wiki | as-of: 2026-11-27]
+- 스크린샷 삽입 형식: `<img src="/files/{name}.png" class="screenshot" style="max-width:100%;">`; public 파일은 File 문서와 관계없이 `/files/`로 서빙된다. [source: session-wiki | as-of: 2026-11-27]
+- 함정: 같은 내용의 File을 insert하면 content_hash로 물리 파일 하나를 공유해, KR 파일을 교체하다 EN 그림이 한글로 오염되고 공유되지 않은 URL은 404가 났다; 12개 물리 파일을 직접 쓰고 file_url을 맞춰 고쳤다(2026-11-27). [source: session-wiki | as-of: 2026-11-27]
+- 위키 페이지·그림 변경은 DB와 public 파일이라 Git 추적 대상이 아니다. [source: session-wiki | as-of: 2026-11-27]
+- 개념 페이지(job-id, revision-no, project-codification, mpr-code, point-value)는 폼이 아니라 스크린샷을 보류했고, 사용자가 "여기까지 할게요"로 작업을 마쳤다(2026-11-27). [source: session-wiki | as-of: 2026-11-27]
+- 스크린샷은 서버에서 playwright headless 브라우저로 Administrator 로그인 세션을 열어 찍었고(데스크 폼은 대시보드·사이드바를 숨기고 필드 영역만 자름, 탭은 하나씩 활성화), 방법은 세션 메모리에 정리됐다. [source: session-wiki | as-of: 2026-11-27]
+
 ## Job ID 관련 페이지
+- 2026-11-27 `wiki-kr/job-id` 페이지를 새로 만들어 사이드바 Project 그룹(Project 바로 뒤)에 두었다: Job ID = 연속성 + 같은 잡(같은 사양) 식별, 출처 두 가지(① One Clestra 번호 계속 사용 — 진행 중 프로젝트는 이미 eClestra에 있어 Project 리스트뷰 필터로 조회 ② eClestra 자동 생성 규칙 — 신규는 반드시 자동 Job ID), "같은 건물 = 같은 사양" 해설과 공장·관련자에게 미리 공유하면 여러 건물을 Job ID 하나로 관리 가능, project·project-codification·one-clestra-so 페이지 링크([[code-job-id]]). [source: session-wiki | as-of: 2026-11-27]
 - `wiki-kr/job-id` 페이지는 Job ID 표를 0 Korea, 1 China, 2 Hong Kong, 3 Japan, 5 India, 6 Singapore로 두고 France/USA 행을 지웠다(2026-11-26). [source: session-wiki-old | as-of: 2026-11-26]
 - `wiki-{kr,en,cn,jp}/project-codification`의 "## 2. Job ID" 표를 옛 매핑(1 Japan/4 China/6 India)에서 새 매핑으로 바꾸고, 인라인 예시(`10001` = 중국 1번)와 Singapore 코드 예시(`1G0 - 30001 - …` → `1G0 - 60001 - …`)를 고쳤다; "## 5" Serial No 표는 별개 체계라 그대로 두었다. [source: session-wiki-old | as-of: 2026-11-26]
 - Region 표의 "Shanghai (China)" 항목은 그대로 두었다. [source: session-wiki-old | as-of: 2026-11-26]

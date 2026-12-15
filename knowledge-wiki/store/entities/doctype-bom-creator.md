@@ -22,7 +22,14 @@ metadata:
 - 2026-07-05 bench update 뒤 BOM Creator 점검 메모(BOM_CREATOR_POST_UPDATE_NOTES.md)를 남겼다 [source: repo-git-log-part1 | as-of: 2026-07-05]
 - 2026-08-13 BOM Configurator: Conditions/Values 다이얼로그를 열기 전 해당 행을 DB에서 새로 읽어 병합한다 — Duplicate(Include Conditions) 직후 낡은 노드 데이터 때문에 복제 값이 빈 것처럼 보였다(복제 저장 자체는 정상) [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 그 fresh 조회에서 `frappe.db.get_list`에 parent 대신 parent_doctype을 넘기도록 고쳤다(TypeError) [source: repo-git-log-part1 | as-of: 2026-08-13]
-- 2026-08-13 BOM 트리 노드 툴바 버튼을 상시 표시하고 배경·테두리를 항상 그린다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-13 BOM 트리 노드 툴바 버튼을 상시 표시하고 배경·테두리를 항상 그렸다(~2026-08-24까지) [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-24 위 툴바 상시 표시를 되돌려 코어 기본(클릭한 노드만)으로 복귀했다 — bom_conditions 버튼 요청을 트리 툴바로 오해해 넣은 것이었고 실제 대상(PBM 그리드 Details 버튼 상시 표시)은 따로 구현됐다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-24 Condition Settings(Panel 섹션 Glass B 아래)에 CL/CH Type·Base Type Link(Selection Library) 필드와 조건 pill 라벨(CL/CH, Base)을 추가했다; BOM Creator Item은 Custom Field, BOM Item은 코어 JSON DocField로 연계하고 get_children/BOM 변환/duplicate/PBM 매칭 전 경로에 반영; 루트 노드 Conditions 저장 후 pill 미갱신도 고쳤다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-25 BOM Creator Item 조회를 doc.company 단일 필터로 통일했다(items 그리드 item_code/fg_item set_query에 company 필터 신설; India→Korea+India, Gumi→Korea 확대 조회 특례 폐지, Gumi BOM Creator 문서 0건 확인) [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-25 New BOM Creator 다이얼로그: Company 필드 편집 허용(기본값 User.company), Company 변경 시 Currency를 Company.default_currency로 자동 갱신 [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-25 Multi-level BOM Creator 다이얼로그: Item Code 선택 시 Name에 같은 값을 자동 입력하고 이미 있으면 -01, -02… 순번으로 유일화 [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-25 BOM Tree Add Item에 'Search All Companies' 체크박스: 체크하면 회사 필터를 풀고 전 회사 카탈로그를 검색한다(기본은 doc.company) [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-21 equal_leaf_w(Check) 필드가 BOM Creator Item에도 있다 [source: repo-git-log-part1 | as-of: 2026-08-21]
 
 ## 담당과 후속 변경 (session-pbm 노드에서 옮김)
 - [[session-pbm]]이 BOM Creator 영역을 맡는다 [source: session-pbm | as-of: 2026-12-14]

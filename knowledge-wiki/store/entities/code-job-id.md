@@ -25,6 +25,17 @@ metadata:
 - 1번은 사용자 요청으로 잠시 "Shanghai"로 표기했다가(2026-11-26) 같은 날 "China"로 되돌려 통일했다; 동작은 같다. [source: session-wiki-old | as-of: 2026-11-26]
 - 전수조사(2026-11-26): 8개 국가 코드 모두 매핑 일치, 전 회사의 다음 job_id 첫 자리 OK. [source: session-wiki-old | as-of: 2026-11-26]
 
+- 2026-11-27 (Wiki 세션 보고) `COUNTRY_CODE` 변경은 신규 Job ID에만 적용되고 기존 데이터는 그대로이며, 계산상 다음 번호는 Korea 02376, China 17787, Hong Kong 21058, Japan 30001, India 50001(5xxxx 없음), Singapore 62002, France 70001, USA 88889였다. [source: session-wiki | as-of: 2026-11-27]
+- 결정(2026-11-27, 세션 보드 주제 2 댓글 "목록에서 제외해 주세요. done 처리 해주세요"): Clestra Crissier·Clestra UK는 `COMPANY_COUNTRY`에 넣지 않는다(코드 변경 없음). [source: session-wiki | as-of: 2026-11-27]
+- `COMPANY_COUNTRY`에 있는 회사: Korea, Japan, HK, Singapore, India, China, Gumi, Taicang, Pune 계열(2026-11-27 확인). [source: session-wiki | as-of: 2026-11-27]
+- 위키 `job-id` 페이지의 운용 원칙: Job ID는 연속성과 같은 잡(같은 사양)을 식별하며, "같은 건물 = 같은 사양"이 기준이고, 공장·관련자에게 미리 공유하면 여러 건물을 Job ID 하나로 관리할 수 있다; One Clestra 번호는 계속 쓰고 신규는 반드시 자동 Job ID를 쓴다([[eclestra-wiki]]). [source: session-wiki | as-of: 2026-11-27]
+
+## stale preview 충돌 (2026-11-27 수정)
+- 원인: job_id는 read_only + 자동 부여였고, 회사를 고르면 JS `refill_job_id_if_auto`가 미리보기 번호를 채웠는데 before_insert가 `if doc.get("job_id"): return`으로 재예약을 건너뛰어, 폼을 열어 둔 사이 그 번호가 소진되면 저장 때 `_enforce_unique_job_id`가 "Job ID already used"로 막았다. [source: session-wiki | as-of: 2026-11-27]
+- 수정: job_id가 비었거나 이미 있으면 `next_job_id`로 새 번호를 재예약하고, 유일하면 유지한다; 검증 stale 02376 → 02377 자동 재예약, 자유 값 09998 유지. [source: session-wiki | as-of: 2026-11-27]
+- 사용자가 의도적으로 기존 번호(예: One Clestra 번호)를 새 그룹에 넣으려 한 경우의 차단은 정상이며, 이미 있는 그룹을 찾아야 한다는 안내를 description에 넣었다. [source: session-wiki | as-of: 2026-11-27]
+- description은 Property Setter로 즉시 반영하고(JSON과 DB 10개 필드 일치 확인 후, reload-doctype 회피) `project_group.json` 원문도 함께 고쳤다; 이때는 0~8(France·USA 포함) 매핑이었다가 이후 6개 국가로 줄었다(2026-11-26~27 [[session-wiki-old]] 기록). [source: session-wiki | as-of: 2026-11-27]
+
 ## 편집 규칙
 - 새 Project Group에서 job_id는 자동 부여(회사 선택 시 preview + before_insert 채번)되지만, 첫 자리(국가)는 고정이고 뒤 4자리만 편집할 수 있다; 저장 뒤에는 잠긴다(2026-11-26부터). [source: session-wiki-old | as-of: 2026-11-26]
 - 저장 뒤 job_id 편집은 이름(job_id 임베드)과 자식 링크가 어긋나므로 막고, 기존 그룹 변경은 merge/rename 도구를 쓴다. [source: session-wiki-old | as-of: 2026-11-26]
@@ -55,3 +66,8 @@ metadata:
 - Project Group `before_insert` 훅 `codification.assign_job_id_to_project_group`이 국가 코드 규칙대로 다음 Job ID를 자동 부여한다([[doctype-project-group]]) [source: repo-hooks | as-of: 2026-12-14]
 - Job ID는 2026-07-20 수기 입력으로 한 번 바뀌었다가 2026-07-21 자동 생성으로 원복됐고, 2026-12-14 hooks.py에도 자동 부여가 켜져 있다 [source: repo-hooks | as-of: 2026-12-14]
 - Project의 job_id가 바뀌면 `propagate_job_id_change`(on_update, 마지막 훅)가 Project·DR·CSO 이름을 따라 바꾸고, 제출된 CSO가 달린 Project는 `guard_job_id_change`가 그룹 이동을 막는다 [source: repo-hooks | as-of: 2026-12-14]
+## FB-00362: Japan Job ID를 현지 ID에 맞추기 (session-project, 2026-12-14)
+- [[nam-nguyen-trinh]]([[clestra-kk]])가 Job ID를 자동 번호 대신 현지 번호에 맞춰 넣고 싶다고 요청했다(예: 현지 ID `1J0-00556-00` → eClestra `1J0-30556-00`); 티켓은 Sales Order에서 Project & Project Group으로 재배정됐다 [source: session-project | as-of: 2026-12-14]
+- 이미 되는 것: 새 Project Group은 처음 저장하기 전에 Job ID를 고칠 수 있다(Japan은 맨 앞 3 고정, 뒤 4자리만 변경); 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
+- 충돌 예: Shirleyley 그룹(현재 30564)에 30556을 주려면 이미 30556을 쓰는 "Mckinsey Azabudai" 그룹(09-29 생성, 제출된 SO 2건)을 먼저 비워야 한다; 제출된 SO가 있는 그룹의 번호를 바꾸면 이미 발행된 SO 시리얼에 옛 Job ID가 남는다 [source: session-project | as-of: 2026-12-14]
+- 결론(2026-12-14, 사용자 지시에 따른 회신): 12개 그룹의 Job ID를 현지 ID에 맞춰 바꿀 수는 있지만 공장의 [[doctype-project-billing-master]]도 같이 바꿔야 하므로 공장과 먼저 협의한 뒤 다시 요청하라고 답하고 Resolved로 닫았다; 요청된 12건 매핑과 순서가 필요한 4쌍(서로 번호를 비워 줘야 하는 쌍)을 기록해 두었다(보드 121, Waiting on Others) [source: session-project | as-of: 2026-12-14]

@@ -92,3 +92,11 @@ metadata:
 - 3: `frappe.call` monkey-patch는 전역 상태로 다루고 `(...args)`를 그대로 넘긴다(객체형과 `frappe.call("method", args, callback)` 단축형 둘 다 쓰이며, 두 번째 인자를 버리면 목록 화면이 깨진다). [source: repo-docs | as-of: 2026-07-05]
 - 4: 이관 시험 전에 운영 데이터의 깨끗한 상태를 스냅숏한다. 5: 실제 문서로 UI 스모크 매트릭스(열기·전체 펼치기·접기·수량/조건 편집·루트/하위 추가·삭제·복제·저장)를 돌린다. 6: 방어 분기(고아 처리, 재귀 종료, 빈 데이터)를 실제로 시험한다. [source: repo-docs | as-of: 2026-07-05]
 - 7: 목록·폼 레이아웃 Property Setter를 조사한다 — Customize Form으로 만든 Property Setter는 DB 행에만 있어 "upstream JSON 복원 + Custom Field 패치" 루프에서 보이지 않으므로, 필드 단위(in_standard_filter, in_list_view, length 등)와 DocType 단위(allow_rename, naming_rule, autoname 등)를 `add_<doctype>_property_setters.py` 패치로 코드화한다(멱등, 끝에 commit + clear_cache). [source: repo-docs | as-of: 2026-07-05]
+
+## 파일·워크스페이스 동작 (Clea 세션 관찰, 2026-12-11)
+- Clea 세션 요약은 운영 버전을 Frappe 15.33 / ERPNext 15.29로 적었다. [source: session-clea | as-of: 2026-12-11]
+- private 파일은 `Cache-Control: private,max-age=3600,stale-while-revalidate=86400`으로 내려가고, 폼 미리보기만 `?v=modified`를 붙이므로 같은 파일 이름을 재사용하면 사이드바·직접 링크에 옛 이미지가 보인다 → 파일 이름을 고유하게 만든다. [source: session-clea | as-of: 2026-12-11]
+- File insert는 `strip_exif_metadata_from_uploaded_images=1`일 때 .jpg를 기본 품질(75)로 다시 저장한다; 피하려면 디스크에 직접 쓰고 `flags.copy_from_existing_file=True`, `file_url`, `content_hash`로 File을 넣는다. [source: session-clea | as-of: 2026-12-11]
+- `_delete_file_on_disk`는 content_hash가 있고 같은 해시의 다른 File이 없을 때만 디스크 파일을 지운다. [source: session-clea | as-of: 2026-12-11]
+- Desk는 워크스페이스 페이지 데이터를 전체 새로고침 전까지 메모리(`this.pages`)에 캐시하므로 바로가기가 안 보일 수 있다; `get_desktop_page`가 사용자별 서버 기준 값을 보여 준다. [source: session-clea | as-of: 2026-12-11]
+- Role Profile을 저장하면 그 사용자들의 역할 동기화가 큐 작업으로 처리된다. [source: session-clea | as-of: 2026-12-11]

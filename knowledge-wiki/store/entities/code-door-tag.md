@@ -19,3 +19,9 @@ metadata:
 ## 규칙
 - 태그 유무는 '발송' 파일 여부와 상관없다(발송본도 그 외 파일도 27%). Netflix에서 본 "도어 태그는 최종 송부본에만 있다"는 규칙은 전체로는 맞지 않는다. [source: session-drawings-management | as-of: 2026-12-14]
 - 2026년 형식은 [[doctype-door-hardware-spec]] 필드에 거의 그대로 대응하므로, 2026 도어 태그 파서 → Door Hardware Spec이 설계 자동화 우선순위 2로 제안됐다. [source: session-drawings-management | as-of: 2026-12-14]
+
+## Netflix Seoul 도면의 예 (eClestra Main 검증)
+- 도어 태그 예: `[GEN] / FRAME:C26 FSDU / LEAF:N54T FGD / UW:1100 <LH> / UC:12 (LH:2578) / K:PC / H:WC / DATE:260701`; 레이어 `-CLESTRA-DOOR(TYPE)`의 MTEXT로 들어 있다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 도어 블록에는 속성(ATTRIB)이 없어서 도어 사양(프레임, 폭, 열림 방향, 힌지·키퍼 위치, 하부 틈, 도어 높이)은 이 태그 글자에서 읽어야 한다 [source: session-eclestra-main | as-of: 2026-12-14]
+- Clestra 도면 레이어: -CLESTRA-PARTITION, -CLESTRA-ELEVATION, -CLESTRA-DIM, -CLESTRA-DIM(GLASS 12T), -CLESTRA-DIM(GLASS 10T), -CLESTRA-HATCH(GLASS), -CLESTRA-DOOR(TYPE), -CLESTRA-PC NOTE(A/B/C), -CLESTRA-VIEW, -CLESTRA NOTE (ROUND) [source: session-eclestra-main | as-of: 2026-12-14]
+- 블록 예: `[M+ DOOR-S] c26-54T FGD(new)`, `[M+ D.A] C26(WC.A)`, `[M+] KABDV`, `[M+] KT1DV-PC`, `[M+] PC Panel`, `[M+] ABM30-PC-`, `_CL DOOR(1600)`, `_CL_PC240` — 모두 속성 없음([[code-cad-block-name]]) [source: session-eclestra-main | as-of: 2026-12-14]

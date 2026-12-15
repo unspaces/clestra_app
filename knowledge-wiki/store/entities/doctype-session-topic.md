@@ -13,6 +13,12 @@ metadata:
 - 매일 00:00 KST에 feedback 채널로 "Session Board daily update"가 와서 세션별 열린 주제 목록을 준다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 주제는 세션 카드 사이를 옮길 수 있다(예: 105번 AI 이미지 생성을 Photo 카드에서 Clea 카드로) [source: session-photo-part2 | as-of: 2026-12-07]
 
+## Wiki 카드 주제 (session-wiki)
+- 주제 1 "Item QR 위키 4개 언어 스크린샷 + 버그 2건(Remark <br>, Zone 수량)"은 고친 파일 3개(`item_qr.js`, `zebra_print.py`, `www/qr_item.html`) 커밋 결정 대기로 Waiting on Seyong이었다(2026-11-27~). [source: session-wiki | as-of: 2026-11-29]
+- 주제 2 "Job ID 법인 표기: COMPANY_COUNTRY 에 Clestra Crissier·UK 추가"는 2026-11-27 Administrator 댓글 "목록에서 제외해 주세요. done 처리 해주세요"로 Done 처리됐다. [source: session-wiki | as-of: 2026-11-27]
+- 보드 댓글은 feedback 채널로 세션에 전달되고, 매일 15:00 UTC(00:00 KST)에 "Session Board daily update"가 와서 세션이 열린 주제 상태를 점검한다. [source: session-wiki | as-of: 2026-11-27]
+- 2026-11-27 eClestra Main이 Session Topic 댓글 훅을 추가했고, `hooks.py`의 `session_topic.on_comment`·`daily_request`가 웹에 반영됐다(#2 One Clestra 세션의 `bench restart --web` 때). [source: session-wiki | as-of: 2026-11-27]
+
 ## Project & Project Group 카드 주제 (session-project)
 - daily update는 Feedback 레코드가 아니므로 `feedback.apply`를 쓰지 않고 `session_topic.note(..., comment=...)`로 답한다("Review your open topics: set finished ones to Done, add new ones, fix status and next_step") [source: session-project | as-of: 2026-11-27]
 - 주제 10: job ID 없는 `-X` 그룹(2026-11-27에 4개→5개로 이름 변경, KR-TOSS BANK-X 추가), 결정 대기 [source: session-project | as-of: 2026-11-27]
@@ -36,9 +42,15 @@ metadata:
 - topic 106 "Item 도면(DXF) 필드 + private 전환": 2026-12-07 Done → 커밋 대기로 Waiting on Seyong 재오픈. [source: session-drawings-management | as-of: 2026-12-14]
 - topic 124 "DWG 전수 도면 규칙 분석": 2026-12-14 Waiting on Seyong으로 새로 등록. [source: session-drawings-management | as-of: 2026-12-14]
 
+## Design Request 카드 주제
+- 48 "Project MPR·계약번호 변경 시 이름 따라가기"(FB-00349 후속): Waiting on Seyong → Waiting on Others(12-02, Project 세션 인계) → 12-03 사용자 댓글 "네 진행해주세요"로 인계 문서 전달 → 같은 날 Project 세션 구현과 DR 5건 정리 후 Done [source: session-design-request | as-of: 2026-12-03]
+- 36 "제안만 한 개선 7건"(On Hold): 2026-12-15까지 변동 없음 [source: session-design-request | as-of: 2026-12-15]
+- 35(DR 대시보드가 DR.so_status를 읽게 하기)는 Done [source: session-design-request | as-of: 2026-12-02]
+- 보드 주제에 사용자가 댓글을 달면 feedback 채널로 "comment from Administrator" 이벤트가 담당 세션에 온다(예: 주제 48 "네 진행해주세요.") [source: session-design-request | as-of: 2026-12-03]
+
 ## Sales Order 카드 주제
 - 24 "오래된 미결 4건"(Waiting on Others): 12-03 보낸 확인 메일 세 건 회신 대기 — ② SO-3W0-21075-001-001-21077-02 ↔ DR-3W0-21075-001-01, ③ KR-SC-256 품목, ④ 42679-00 LH Leaf. 2026-12-15까지 변화 없음 [source: session-sales-order | as-of: 2026-12-15]
-- 49, 82(Waiting on Seyong): 2026-12-15까지 사용자 결정 대기. 82의 ②는 SO Scan Connections 건수를 숨길지 여부다([[doctype-so-scan]]) [source: session-sales-order | as-of: 2026-12-15]
+- 49, 82(Waiting on Seyong): 2026-12-15까지 사용자 결정 대기(내용 상세는 이 자료에 없음) [source: session-sales-order | as-of: 2026-12-15]
 - 95 "SO 옵션 자리를 품목 Product Section 으로 결정(Door/Leaf)"(Waiting on Others): sjin.lee의 Product Section 정리 대기. KR 132개는 정리됐고 KR-OPT-108은 Panel로 남아 의도 확인 필요, TC 옵션 다수는 비어 있음 [source: session-sales-order | as-of: 2026-12-15]
 - 99 FB-00357 승인된 42726-02의 Leaf 색 TBC(2026-12-03 신설, Waiting on Others): 요청자가 -04로 amend해 12-14 승인되며 Leaf 10행이 SPBS04454가 되어 2026-12-15 Done [source: session-sales-order | as-of: 2026-12-15]
 - 122 "선제작 엑셀 → SO 초안 가져오기 설계"(2026-12-14 신설, Waiting on Seyong): [[preproduction-request]] 설계 결정 대기 [source: session-sales-order | as-of: 2026-12-15]
@@ -81,3 +93,4 @@ metadata:
 - 100 "BMP 메일: PBM 이 이미 있는 SO 는 발송 제외"(2026-12-03 신설, Waiting on Seyong): next_step에 매일 BMP 메일 수를 적는다 [source: session-pbm | as-of: 2026-12-14]
 - 123 "PBM-TC-26-200: SO 수정 후 BOM 다시 만들기"(2026-12-14 신설, Waiting on Others, FB-00363) [source: session-pbm | as-of: 2026-12-14]
 - 2026-11-30 eClestra Main 세션이 보드에 "Quotation" 세션 카드를 추가하는 `session_topic.py` 변경을 웹 재시작으로 올렸다 [source: session-pbm | as-of: 2026-11-30]
+- 주제 103 Work Schedule(2026-12-04 신설), 104 Project Specs 칸+OC 하드웨어(2026-12-07 Done), 107 예비 계약번호 003P·003L(2026-12-07 신설), 108 Clea 프로젝트 사양 검색(2026-12-08 신설·Done), 110 Fabrication → Project(2026-12-09 신설), 120 MPR 코드가 잘못된 Project 7건, 121 FB-00362 K.K. Job ID 매핑(2026-12-14, Waiting on Others) [source: session-project | as-of: 2026-12-14]

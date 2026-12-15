@@ -1,23 +1,38 @@
 ---
 name: doctype-project-group
-description: Project Group. 프로젝트 묶음(Job ID 계층)
-aliases: ["Project Group"]
+description: Project Group. 같은 Job ID(5자리 job_id)의 Project를 묶는 상위 단위로, Job ID 자동 채번·국가 접두 규칙과 Project의 customer·company·job_id 값의 원천이다
+aliases: ["Project Group", "프로젝트 그룹", "project_group"]
 metadata:
   type: doctype
 ---
+## Current picture
+- Project Group은 같은 job_id의 Project를 묶는 상위 단위이며(2026-11-27 기준: job_id가 같으면 한 그룹), [[doctype-project]]의 customer·project_group_name·job_id·company가 여기서 read-only로 fetch된다 [source: session-photo-part1 | as-of: 2026-11-27] [source: session-project | as-of: 2026-11-27]
+- 필수 칸은 company·project_group_name·customer이고, 운영 이름은 `{국가 prefix}-{그룹 이름}-{job_id}`(예 "KR-APPLE KOREA 아셈타워-01693")로 JSON autoname 식(`{job_id}-{그룹 이름}`)과 다르다 [source: repo-doctypes | as-of: 2026-12-14] [source: session-project | as-of: 2026-11-27]
+- Job ID는 before_insert 훅 `assign_job_id_to_project_group`이 국가 첫 자리 + 4자리 순번으로 자동 부여한다(0 Korea, 1 China, 2 Hong Kong, 3 Japan, 5 India, 6 Singapore; [[code-job-id]]) [source: session-wiki-old | as-of: 2026-11-26] [source: repo-hooks | as-of: 2026-12-14]
+- 새 그룹은 첫 저장 전까지 뒤 4자리만 고칠 수 있고 저장 뒤 잠긴다; 국가 접두·5자리 모양 검사는 신규(is_new)에만 적용된다(매 저장 검사는 ~2026-08-24까지) [source: session-project | as-of: 2026-12-14] [source: repo-git-log-part1 | as-of: 2026-08-24] [source: repo-git-log-part2 | as-of: 2026-09-28]
+- `from_oracle_migration` 그룹은 국가 prefix·유일성 검사를 건너뛰고, 같은 job_id를 가진 기존 그룹을 새 번호로 밀어내며 알림을 보낸다 [source: session-project | as-of: 2026-11-27] [source: session-wiki-old | as-of: 2026-11-26]
+- `job_id_pending`(2026-09-07~): 계약 미확정 그룹은 번호 발급을 미루고 이름 끝이 `X`가 되며, 저장 뒤에는 Issue Job ID 버튼만 번호를 채운다 [source: repo-git-log-part1 | as-of: 2026-09-07]
+- `-X` 그룹은 2026-11-27 5개였고(~2026-12-07까지) 2026-12-07 KR-HERMES-X로 6건이 됐다; 관행 승인 여부는 결정 대기(보드 10) [source: session-project | as-of: 2026-11-27] [source: session-project | as-of: 2026-12-14]
+- 2026-11-27 결정: 01693·02337 그룹 병합, 99999 그룹은 그대로; 같은 job_id·다른 회사 73개는 회사별 그룹으로 두자는 제안이 확인 대기다 [source: session-photo-part1 | as-of: 2026-11-27]
+- 회사별 폴백 그룹(KR-CLESTRA OFFICE-99999, CN-CLESTRA OFFICE-19999 등)에 Job ID 없는 Project를 둔다(2026-08-21 정리) [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 그룹 이름의 특수 공백은 autoname·validate에서 정리된다(2026-11-27부터) [source: repo-git-log-part2 | as-of: 2026-11-27]
+- FB-00362(K.K. Job ID 현지 번호 맞추기)는 공장 PBM까지 바뀌어야 해 공장 협의 뒤 재요청하도록 하고 닫았다 [source: session-project | as-of: 2026-12-14]
+- 이 노드의 다른 절: DocType 정의 · 구조와 규칙 · job_id 채번·검증 코드 · Job ID 편집 규칙과 FB-00362 · hooks.py 연결 · 그룹 병합 결정 · 병합과 정리 이력 · 변경 이력 · 권한 배정 워크시트 [source: session-project | as-of: 2026-12-14]
+
 ## DocType 정의 (repo 기준)
 - `Project Group`은 Clestra Project 모듈(폴더 `clestra_project`)의 커스텀 DocType이다; 이름 규칙 `expression:f"{doc.job_id}-{doc.project_group_name}"`, title_field `project_group_name` [source: repo-doctypes | as-of: 2026-12-14]
 - JSON autoname 식은 `{job_id}-{그룹 이름}` 순서인데, 운영 이름 기록은 `{국가 prefix}-{그룹 이름}-{job_id}`(아래 구조와 규칙 절)로 순서·접두어가 다르다 — 실제 이름은 JSON autoname 식이 아닌 다른 경로로 정해지는 것으로 보이며, 그 코드는 이 자료에 없다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할: Projects Manager, Projects User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 7개: company(필수) → [[doctype-company]], project_group_name(필수), job_id(Data), job_id_pending(Check "Job ID Pending"), abbr("Company Abbr."), building_address → [[doctype-address]]("Building"), customer(필수) → [[doctype-customer]] [source: repo-doctypes | as-of: 2026-12-14]
 - Project Group을 Link로 참조: [[doctype-project-billing-master]]·[[doctype-billing-master-preview]](`project_group`), [[doctype-door-hardware-spec]](`project_group`) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 구조와 규칙
 - Project Group 이름 형식 예: "KR-APPLE KOREA 아셈타워-01693", "KR-CGB 차병원 판교-02337" = {국가 prefix}-{그룹 이름}-{job_id} [source: session-project | as-of: 2026-11-27]
 - [[doctype-project]]의 `customer`, `project_group_name`, `job_id`, `company`는 Project Group에서 `fetch_from project_group_id.*`로 가져오는 read-only 값이다 [source: session-project | as-of: 2026-11-27]
 - `from_oracle_migration` 플래그가 켜진 그룹은 국가 prefix 검사와 유일성 검사를 건너뛴다 [source: session-project | as-of: 2026-11-27]
 - `assign_job_id_to_project_group`은 같은 job_id를 가진 기존 그룹을 (전역으로) 다시 키잉(re-key)하므로, 그룹을 넣을 때마다 그 전에 다시 확인해야 한다 [source: session-project | as-of: 2026-11-27]
 - autoname에서 `group_name()` 전에 `self.project_group_name = clean_spaces(self.project_group_name)`를 하고, `validate()` 시작에서도 같은 정리를 한다(commit 55598634) [source: session-project | as-of: 2026-11-27]
-- job ID 없이 이름 끝이 `-X`인 그룹(job_id 발급 전 그룹) 관행이 있다. 2026-11-27 기준 5개(11-24에 만든 `KR-TOSS BANK-X` 포함)이며 이 관행을 승인할지 결정 대기 중이다 [source: session-project | as-of: 2026-11-27]
+- job ID 없이 이름 끝이 `-X`인 그룹(job_id 발급 전 그룹) 관행이 있다. 2026-11-27 기준 5개(11-24에 만든 `KR-TOSS BANK-X` 포함)였고(~2026-12-07까지, 아래 6건 참조) 이 관행을 승인할지 결정 대기 중이다 [source: session-project | as-of: 2026-11-27]
 
 ## job_id 채번·검증 코드 (Wiki 세션)
 - before_insert 훅 `assign_job_id_to_project_group`, validate에서 `_enforce_unique_job_id`와 `_enforce_job_id_country_prefix`를 부른다([[code-job-id]]). [source: session-wiki-old | as-of: 2026-11-26]
@@ -32,6 +47,24 @@ metadata:
 - 검증: 커스텀 `09981`(prefix 0, 빈 번호) 저장됨, Korea 회사에 `39981` 차단됨. [source: session-wiki-old | as-of: 2026-11-26]
 - job_id description(Property Setter, 2026-11-26 최종): "5-digit chronological project number. Auto-assigned when you create a Project Group; the leading country digit is fixed and only the last 4 digits are editable (leave as-is to use the next available number). Format: [Country digit][4-digit sequence]. Country (Division) codes: 0 — Korea 0XXXX, 1 — China 1XXXX, 2 — Hong Kong 2XXXX, 3 — Japan 3XXXX, 5 — India 5XXXX, 6 — Singapore 6XXXX". [source: session-wiki-old | as-of: 2026-11-26]
 - Project Group은 customer가 필수다(통합 테스트에서 MandatoryError로 확인). [source: session-wiki-old | as-of: 2026-11-26]
+
+## Job ID 편집 규칙과 FB-00362 (session-project, 2026-12-14)
+- 새 Project Group은 처음 저장 전까지 Job ID 뒤 4자리를 고칠 수 있고(국가 첫 자리는 고정), 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
+- FB-00362(K.K.)의 Job ID 현지 번호 맞추기 요청은 공장 PBM까지 바꿔야 하므로 공장 협의 뒤 재요청하도록 하고 Resolved로 닫았다(상세: [[code-job-id]]) [source: session-project | as-of: 2026-12-14]
+- `-X` 그룹(job ID 미정)은 2026-12-07 KR-HERMES-X가 새로 생겨 6건이 됐고, 그대로 둘지 담당자에게 물을지 결정 대기(보드 10) [source: session-project | as-of: 2026-12-14]
+
+## hooks.py 연결 (repo, 2026-12-14 기준)
+- `before_insert` → `clestra_app.utils.codification.assign_job_id_to_project_group`: Project Group을 만들 때 국가 코드 규칙대로 다음 Job ID를 자동 부여한다(비어 있을 때만, 주석 기준) — [[code-job-id]] [source: repo-hooks | as-of: 2026-12-14]
+- Job ID 수기 입력은 2026-07-20에 한 번 적용했다가 2026-07-21 자동 생성으로 원복했다 [source: repo-hooks | as-of: 2026-12-14]
+- hooks.py 주석의 수기 입력 전환 절차: 이 "Project Group" 훅을 주석 처리하고, project_group.json의 job_id에서 read_only를 없애고 `"reqd": 1`, `"set_only_once": 1`을 더하며(unique는 유지) description을 수기 입력 안내로 바꾼다 [source: repo-hooks | as-of: 2026-12-14]
+- 관련 패치: `make_project_group_id_required`, `backfill_dhs_project_group`, `fix_giordano_job_id_0669`, `backfill_stale_project_job_id` [source: repo-hooks | as-of: 2026-12-14]
+
+## 그룹 병합 결정 (2026-11-27, Photo 세션 경유)
+- 기준(사용자, One Clestra 세션): job_id가 같으면 하나의 Project Group으로 묶는다 [source: session-photo-part1 | as-of: 2026-11-27]
+- 같은 (job, 회사)인데 그룹이 둘로 나뉜 01693(KR-Apple 11F / KR-APPLE KOREA 아셈타워)과 02337(KR-CGB 차병원 R&D / KR-CGB 차병원 판교)은 그룹만 합치기로 했고(사용자 지시 "01693, 02337 그룹 합쳐주세요"), 2026-11-27 Project 세션이 합쳤다 [source: session-photo-part1 | as-of: 2026-11-27]
+- APPLE 01693 Project끼리의 병합은 8/24 질문("한 층에 계약이 여러 개 붙는 게 정상인지, SO 가 잘못 연결된 건지") 답이 올 때까지 보류다 [source: session-photo-part1 | as-of: 2026-11-27]
+- job_id가 같고 회사가 다른 73개는 회사별 별도 그룹으로 두자는 제안이 있었다(사용자 확인 대기) [source: session-photo-part1 | as-of: 2026-11-27]
+- 결정: 99999 그룹은 그대로 둔다 [source: session-photo-part1 | as-of: 2026-11-27]
 
 ## 병합과 정리 이력
 - 01693과 02337 Project Group을 병합했고, 사용자가 남길 그룹으로 "KR-APPLE KOREA 아셈타워-01693"과 "KR-CGB 차병원 판교-02337"을 골랐다 [source: session-project | as-of: 2026-11-27]
@@ -58,21 +91,5 @@ metadata:
 - 7a4426b5: 사용자 확인(00669가 의도한 번호)에 따라 Job ID 0669 → 00669 정정 — KR-지오다노-0669 → KR-지오다노-00669, PROJ-3K0-0669-018-001 → PROJ-3K0-00669-018-001, DR-3K0-0669-018-02 → DR-3K0-00669-018-02(제출본); `codification._rekey_group_to_job_id`(그룹+Project) + DR/CSO `rename_for_job_id`를 그대로 썼다(issue_job_id와 같은 경로) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - 2026-11-27: Project Group autoname·validate가 `project_group_name`의 특수 공백을 정리한다(autoname이 validate보다 먼저 돌아 ID에도 정리된 이름이 들어감) [source: repo-git-log-part2 | as-of: 2026-11-27]
 
-## hooks.py 연결 (repo, 2026-12-14 기준)
-- `before_insert` → `clestra_app.utils.codification.assign_job_id_to_project_group`: Project Group을 만들 때 국가 코드 규칙대로 다음 Job ID를 자동 부여한다(비어 있을 때만, 주석 기준) — [[code-job-id]] [source: repo-hooks | as-of: 2026-12-14]
-- Job ID 수기 입력은 2026-07-20에 한 번 적용했다가 2026-07-21 자동 생성으로 원복했다 [source: repo-hooks | as-of: 2026-12-14]
-- hooks.py 주석의 수기 입력 전환 절차: 이 "Project Group" 훅을 주석 처리하고, project_group.json의 job_id에서 read_only를 없애고 `"reqd": 1`, `"set_only_once": 1`을 더하며(unique는 유지) description을 수기 입력 안내로 바꾼다 [source: repo-hooks | as-of: 2026-12-14]
-- 관련 패치: `make_project_group_id_required`, `backfill_dhs_project_group`, `fix_giordano_job_id_0669`, `backfill_stale_project_job_id` [source: repo-hooks | as-of: 2026-12-14]
-
-## 그룹 병합 결정 (2026-11-27, Photo 세션 경유)
-- 기준(사용자, One Clestra 세션): job_id가 같으면 하나의 Project Group으로 묶는다 [source: session-photo-part1 | as-of: 2026-11-27]
-- 같은 (job, 회사)인데 그룹이 둘로 나뉜 01693(KR-Apple 11F / KR-APPLE KOREA 아셈타워)과 02337(KR-CGB 차병원 R&D / KR-CGB 차병원 판교)은 그룹만 합치기로 했고(사용자 지시 "01693, 02337 그룹 합쳐주세요"), 2026-11-27 Project 세션이 합쳤다 [source: session-photo-part1 | as-of: 2026-11-27]
-- APPLE 01693 Project끼리의 병합은 8/24 질문("한 층에 계약이 여러 개 붙는 게 정상인지, SO 가 잘못 연결된 건지") 답이 올 때까지 보류다 [source: session-photo-part1 | as-of: 2026-11-27]
-- job_id가 같고 회사가 다른 73개는 회사별 별도 그룹으로 두자는 제안이 있었다(사용자 확인 대기) [source: session-photo-part1 | as-of: 2026-11-27]
-- 결정: 99999 그룹은 그대로 둔다 [source: session-photo-part1 | as-of: 2026-11-27]
-## Job ID 편집 규칙과 FB-00362 (session-project, 2026-12-14)
-- 새 Project Group은 처음 저장 전까지 Job ID 뒤 4자리를 고칠 수 있고(국가 첫 자리는 고정), 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
-- FB-00362(K.K.)의 Job ID 현지 번호 맞추기 요청은 공장 PBM까지 바꿔야 하므로 공장 협의 뒤 재요청하도록 하고 Resolved로 닫았다(상세: [[code-job-id]]) [source: session-project | as-of: 2026-12-14]
-- `-X` 그룹(job ID 미정)은 2026-12-07 KR-HERMES-X가 새로 생겨 6건이 됐고, 그대로 둘지 담당자에게 물을지 결정 대기(보드 10) [source: session-project | as-of: 2026-12-14]
 ## 권한 배정 워크시트 (2026-07-31)
 - 2026-07-31 [[artifact-permission-worksheet]]의 권한 배정 대상 문서(Project Group, job_id 단위)이며, 비제출형이라 Submit / Cancel / Revise 권한은 해당 없음(—)이다 [source: artifact-permission-worksheet | as-of: 2026-07-31]

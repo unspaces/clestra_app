@@ -1,20 +1,20 @@
 ---
 name: oc-mirror
 description: eclestra.com/oneclestra/ 에서 One Clestra 화면을 읽기 전용으로 보여 주던 웹 미러(FastAPI). 2026-12-01 정지, 2026-12-14 정리(폴더 삭제·nginx 경로 제거)
-aliases: ["oc-mirror", "미러", "One Clestra 미러", "One Clestra 읽기 전용 웹 화면", "mirror"]
+aliases: ["oc-mirror", "oc_mirror", "미러", "One Clestra 미러", "One Clestra 읽기 전용 웹 화면", "읽기 전용 웹 미러", "mirror", "/oneclestra/"]
 metadata:
   type: system
 ---
 ## 정체와 구성
 - oc-mirror는 `eclestra.com/oneclestra/`에서 열리던 One Clestra 읽기 전용 웹 화면으로, 2026-07-31에 만들었다. [source: session-one-clestra | as-of: 2026-12-02]
 - 용도: 옛 [[one-clestra]] 프로그램을 설치하지 않고 브라우저에서 One Clestra 계정으로 로그인해 같은 메뉴·화면을 보게 한다; [[gumi-server]]의 Oracle에서 직접 읽고 저장·수정은 막았다. [source: session-one-clestra | as-of: 2026-12-02]
-- eClestra 서버의 `/home/frappe/oc_mirror`에 있는 FastAPI 앱이며 uvicorn `--workers 2`로 systemd 서비스 `oc-mirror`로 돌고 8099 포트를 썼다(서비스 실행은 ~2026-12-01 정지까지, 폴더는 ~2026-12-14까지 — 12-14 폴더 삭제, 커밋 5e52238b로 nginx `/oneclestra/` 경로 제거) [source: session-one-clestra | as-of: 2026-12-01]
+- [[eclestra]] 서버의 `/home/frappe/oc_mirror`에 있는 FastAPI 앱이며 uvicorn `--workers 2`로 systemd 서비스 `oc-mirror`로 돌고 8099 포트를 썼다(서비스 실행은 ~2026-12-01 정지까지, 폴더는 ~2026-12-14까지 — 12-14 폴더 삭제, 커밋 5e52238b로 nginx `/oneclestra/` 경로 제거) [source: session-one-clestra | as-of: 2026-12-01]
 - `GET /login`은 `PKGSM_COND.GET_DIVISION`을 호출하고, Oracle 연결 풀은 min=1이다. [source: session-one-clestra | as-of: 2026-12-01]
 - 원칙: 미러는 읽기 전용을 유지하고, P0 패치는 사용자 승인이 필요하다. [source: session-one-clestra | as-of: 2026-12-01]
 
 ## P0 (쓰기 차단 보완)
 - 이름은 조회(read)인데 실제로 데이터를 바꾸는 Oracle 프로시저가 10개 있다: 8개 DML+COMMIT, 1개 AQ dequeue+COMMIT, 1개 dynamic SQL. [source: session-one-clestra | as-of: 2026-12-01]
-- P0 패치(`oc_audit/work/fix_p0/p0.patch`)는 적용되지 않았다; 미러를 다시 켜려면 먼저 P0를 정해야 한다. [source: session-one-clestra | as-of: 2026-12-01]
+- P0 패치(`oc_audit/work/fix_p0/p0.patch`)는 적용되지 않았다; 미러를 다시 켜려면 먼저 P0를 정해야 했다(~2026-12-14 정리까지). [source: session-one-clestra | as-of: 2026-12-01]
 
 ## 정지 경과
 - 11-19 09:00 KST부터 정지 때까지 POST 요청(로그인 시도)이 한 번도 없었고, 12-01 09:35 KST에 로그인 페이지가 한 번 열렸다. [source: session-one-clestra | as-of: 2026-12-01]

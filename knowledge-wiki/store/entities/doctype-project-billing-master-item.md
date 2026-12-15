@@ -1,6 +1,6 @@
 ---
 name: doctype-project-billing-master-item
-description: Project Billing Master Item. PBM의 완제품(po_items) 행: 품목·BOM·SO 행·치수·색·유리·하드웨어·리프 정보
+description: Project Billing Master Item. PBM의 완제품(po_items) 행으로 품목·BOM·SO 행·치수·색·유리·하드웨어·Leaf A/B 정보를 담아 BOM 전개 조건이 된다
 aliases: ["Project Billing Master Item", "PBM Item"]
 metadata:
   type: doctype
@@ -27,6 +27,6 @@ metadata:
 - `item_type` 값: Door / Leaf / Panel / Option / Price Study / Sub Contract; `door_open_type`: Swing / Sliding; `door_set_type`: Single / Pair [source: repo-doctypes | as-of: 2026-12-14]
 - 리프 A/B 각각의 품목·이름·활성 상태·두께·색·재질·유리 A/B·도어 옵션·Sub Contract·Price Study를 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-billing-master-preview]](`po_items`), [[doctype-project-billing-master]](`po_items`) [source: repo-doctypes | as-of: 2026-12-14]
-## 변경 이력 (repo-git-log-part1)
+## 변경 이력
 - 2026-09-02 show_qty_bracket: po행 체크는 유닛 최상위 detail 행(old_idx=N)에만 전파되고 자식 행 집계 그룹키는 바꾸지 않는다(IMPORTED_VALUES_FROM_SO + NO_FILTER_FIELDS 등재, 미체크는 None) [source: repo-git-log-part1 | as-of: 2026-09-02]
 - 2026-09-14 `d7e2bbab` leaf_/leaf_b_ act_status·thk·material 6필드의 fetch_from(leaf_item_code.*)을 지웠다 — 저장마다 Item 마스터 값으로 덮어 마스터가 NULL인 placeholder(KR-MP-NO-LEAF-SW)는 다이얼로그 입력이 사라지고 값이 있으면 수동 수정이 조용히 원복됐다(PBM-KR-26-129 #15); leaf_color도 같은 이유로 먼저 fetch_from을 지운 선례가 있다; 자동 채움은 서버 `_fetch_leaf_fields`(fill-if-empty) [source: repo-git-log-part1 | as-of: 2026-09-14]

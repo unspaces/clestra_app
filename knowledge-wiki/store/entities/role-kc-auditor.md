@@ -1,11 +1,11 @@
 ---
 name: role-kc-auditor
 description: KC Auditor 역할. 모회사 KC그린홀딩스 감사인용 eClestra 계정 역할(사진 열람은 되고 원본 다운로드는 막힘)
-aliases: ["KC Auditor", "KC 감사 계정", "모회사 감사인", "감사 계정"]
+aliases: ["KC Auditor", "KC 감사 계정", "KC 감사인", "모회사 감사인", "감사 계정", "감사인 계정", "KC그린홀딩스 감사인"]
 metadata:
   type: team_role
 ---
-## 권한
+## 개요·사진(Project Photo) 권한
 - 모회사 [[kc-green-holdings]]의 감사인용 역할이다; 사진은 보지만 원본은 받지 못한다(2026-12-03 [[seyong]] 결정) [source: session-photo-part2 | as-of: 2026-12-03]
 - [[doctype-project-photo]]에서 역할에 KC Auditor가 있고 System Manager가 없으면 원본 다운로드가 거부된다 [source: session-photo-part2 | as-of: 2026-12-03]
 - 감사 계정은 두 개이며 역할은 KC Auditor뿐이다 [source: session-photo-part2 | as-of: 2026-12-07]

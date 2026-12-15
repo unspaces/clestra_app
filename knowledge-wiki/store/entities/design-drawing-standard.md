@@ -6,7 +6,7 @@ metadata:
   type: process
 ---
 ## 분석 범위
-- 2026-12-14 [[clestra-server]] 야간 작업으로 DWG 15,168개를 읽었다: 설계 2011–2026 11,173개, 견적 폴더 1,323개, SO Scan 136개, 블록 라이브러리 2,536개. 선제작요청서·유리발주서 엑셀도 읽었다. [source: session-drawings-management | as-of: 2026-12-14]
+- 2026-12-14 [[clestra-server]] 야간 작업으로 DWG 15,168개를 읽었다: 설계 2011–2026 11,173개, 견적 폴더 1,323개, SO Scan([[doctype-so-scan]]) 136개, 블록 라이브러리 2,536개. 선제작요청서([[preproduction-request]])·유리발주서 엑셀도 읽었다. [source: session-drawings-management | as-of: 2026-12-14]
 - 2015년 이전 도면은 레이어 체계가 없고 블록 이름도 다른 세대(P61, P85, P81)라 규칙 학습에서는 참고용으로만 본다. [source: session-drawings-management | as-of: 2026-12-14]
 
 ## 레이어 표준의 변화
@@ -25,7 +25,7 @@ metadata:
 - PC는 도어 옆에 붙고, PC와 가장 가까운 도어까지 거리는 "도어 UW + 블록 기준점 차이 상수"로 정해진다. [source: session-drawings-management | as-of: 2026-12-14]
 - M1 시대(2015–20) 최빈 거리는 1185 / 1210 / 1085 / 1010(`[M1] DOOR J6` 기준점 + UW)이다. [source: session-drawings-management | as-of: 2026-12-14]
 - M+(2021–25) 최빈 거리는 970 / 1270(1000·1300 − 30), 1030 / 1330으로 도어 폭 ± 30이다. [source: session-drawings-management | as-of: 2026-12-14]
-- M+(2026) 최빈 거리는 1370 / 1070(1300·1000 + 70)으로 Netflix의 1085/1385와 같은 계열이다. [source: session-drawings-management | as-of: 2026-12-14]
+- M+(2026) 최빈 거리는 1370 / 1070(1300·1000 + 70)으로 Netflix([[netflix-seoul]])의 1085/1385와 같은 계열이다. [source: session-drawings-management | as-of: 2026-12-14]
 - `[M+ D.A] C26(PC)`처럼 PC가 도어 블록 안에 있는 일체형은 거리 40 / 80이다. [source: session-drawings-management | as-of: 2026-12-14]
 - PC 전용 블록 변형이 따로 있다: `[M+] KT1DV-PC`, `[M+] PC Panel-J6`, `[Cover for PC-Door]`. [source: session-drawings-management | as-of: 2026-12-14]
 
@@ -45,14 +45,14 @@ metadata:
 - `CLESTRA FORM(2020)`은 `-CLESTRA-FORM` 레이어에 있고, 텍스트 순서는 제목, 현장명, 축척, TYPE:, CH:, 도면번호, rev, 날짜다. [source: session-drawings-management | as-of: 2026-12-14]
 - 파일 이름은 `PL-NN(YYMMDD)`가 3,002개로 대부분이고, 그 외 `EL-`(입면), `DE-`(상세), `S-`(문서 폴더의 단품·유리 도면)가 있다. 날짜는 대개 파일 이름에만 있다. [source: session-drawings-management | as-of: 2026-12-14]
 - 도곽에서 현장명이 나오는 파일은 58%이고, 그중 eClestra [[doctype-project]]와 이름이 맞는 것은 34%다. [[code-job-id]]는 도곽에 없다. [source: session-drawings-management | as-of: 2026-12-14]
-- 프로젝트를 확실히 연결하려면 `CLESTRA FORM`에 Job ID 속성을 하나 추가하는 게 가장 간단하다는 제안이 나왔고, 디자인팀 결정이 필요하다. [source: session-drawings-management | as-of: 2026-12-14]
+- 프로젝트를 확실히 연결하려면 `CLESTRA FORM`에 Job ID 속성을 하나 추가하는 게 가장 간단하다는 제안이 나왔고, 디자인팀([[role-kr-design-team]]) 결정이 필요하다. [source: session-drawings-management | as-of: 2026-12-14]
 
 ## 설계 산출 엑셀
 - 선제작요청서 xlsx 머리글은 TYPE / PART / NAME / CH / PH / UW / TOTAL / LM / Remark다. [source: session-drawings-management | as-of: 2026-12-14]
 - 유리발주서 xlsx 머리글은 Zone / Glass(t) / 가로(w) / 세로(h) / Q'ty다. [source: session-drawings-management | as-of: 2026-12-14]
 
 ## 설계 자동화에 반영할 것 (우선순위순, 2026-12-14 제안)
-- 1) 블록 이름 → Item 사전([[code-cad-block-name]]): 문법이 일정하고 라이브러리가 87%를 덮으니 M+·M1 계열부터 시작. [source: session-drawings-management | as-of: 2026-12-14]
+- 1) 블록 이름 → Item 사전([[code-cad-block-name]], [[drawing-automation]]): 문법이 일정하고 라이브러리가 87%를 덮으니 M+·M1 계열부터 시작. [source: session-drawings-management | as-of: 2026-12-14]
 - 2) 2026 도어 태그 파서 → [[doctype-door-hardware-spec]]: FRAME, LEAF, UW<hand>, UC(LH), K, H를 바로 매핑하고 값 표기만 정규화([[code-door-tag]]). [source: session-drawings-management | as-of: 2026-12-14]
 - 3) 레이어 정규화 사전: 2016년 이후 도면을 하나의 구조로 읽기 위함. [source: session-drawings-management | as-of: 2026-12-14]
 - 4) 설계 기본값: 유리 H = CH − 30(프로젝트별 변경 가능), 프로파일 재고 길이 3250, PC = 도어 UW 옆, 모듈 AS 1000/1200, 화이트보드 975. [source: session-drawings-management | as-of: 2026-12-14]

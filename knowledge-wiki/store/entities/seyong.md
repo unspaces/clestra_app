@@ -6,12 +6,12 @@ metadata:
   type: person
 ---
 ## Current picture
-- 세용은 Clestra의 유일한 IT 담당으로, 현장·해외 요청을 Claude 세션에 전달하고 eClestra 변경을 결정·승인한다 [source: session-qr | as-of: 2026-12-09]
-- 호칭: 세션은 "세용님", Taicang 현장(Freddy)은 "Mr EOM"으로 부르며, 메일 서명은 "Seyong EOM", hooks.py `app_publisher`는 "Se Yong EOM"이다 [source: session-qr | as-of: 2026-12-10]
+- 세용은 Clestra의 유일한 IT 담당으로, 현장 요청을 Claude 세션에 전달하고 Teams 답장을 직접 보낸다; 아래 결정 절들이 그의 승인·지시 기록이다 [source: session-qr | as-of: 2026-12-09]
+- 호칭: Taicang 현장(Freddy)은 "Mr EOM"으로 부른다; 다른 표기(Seyong EOM, Se Yong EOM, 엄세용)는 "역할과 호칭" 절에 있다 [source: session-qr | as-of: 2026-12-10]
 - 세용에게 쓰는 답은 한국어, 한자 없음; 티켓·Teams 메시지는 인사·서명 없이 주어 "I"로 짧게 쓴다 [source: session-qr | as-of: 2026-12-09]
 - 2026-12-03부터 세션의 데이터 쓰기는 Administrator가 아니라 [[clea]] 이름으로 기록한다(세용 결정) [source: session-qr | as-of: 2026-12-03]
 - 저장소 브랜치는 `main`, 각 세션은 자기 경로만 커밋하고 `git push origin main`, 거절되면 rebase하지 말고 세용에게 알린다 [source: session-qr | as-of: 2026-12-09]
-- sudo가 필요한 작업(nginx reload, journal 정리)과 gumi 서버·AWS 콘솔 작업은 세용이 직접 한다 [source: session-drawings-management | as-of: 2026-12-12]
+- sudo가 필요한 작업(nginx reload, journal 정리)은 세용이 tmux hub 창에서 직접 한다 [source: session-drawings-management | as-of: 2026-12-12]
 - 원칙: "Oracle DB를 수정할 생각은 없어요. 고유 데이터로 보존돼야 해요." [source: session-one-clestra | as-of: 2026-11-27]
 - 원칙: "문서 이름은 사용자가 알기 쉽게 정한 것이므로 그대로 유지하면 됩니다." [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 원칙: "IT builds the system; divisions own the content." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]

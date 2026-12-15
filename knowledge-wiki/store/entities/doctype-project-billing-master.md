@@ -1,10 +1,33 @@
 ---
 name: doctype-project-billing-master
-description: Project Billing Master(PBM). 생산·청구 기준 BOM 문서
-aliases: ["Project Billing Master", "PBM", "Billing Master"]
+description: Project Billing Master(PBM). CSO를 불러와 BOM을 전개하고 생산·청구 자재표·인쇄물·QR 라벨의 기준을 만드는 제출형 문서로, 공장 생산과 청구의 출발점이다
+aliases: ["Project Billing Master", "PBM", "Billing Master", "project_billing_master"]
 metadata:
   type: doctype
 ---
+## Current picture
+- PBM은 [[doctype-clestra-sales-order]](CSO)를 불러와 BOM을 전개하고 생산·청구 자재표와 인쇄물·QR 라벨의 기준을 만드는 제출형 문서다(모듈 Clestra Manufacturing, is_submittable·track_changes) [source: repo-doctypes | as-of: 2026-12-14] [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 이름 `PBM-.company_abbr.-.YY.-.###`(예 PBM-TC-26-177, PBM-KR-26-174, PBM-IN-26-033), 제목 `pbm_title`(KR/IN = {project} - {job_id} - {sub_no}, Taicang = {project} - {serial_no} - {revision}), 문서 ID rename 금지 [source: repo-doctypes | as-of: 2026-12-14] [source: session-pbm | as-of: 2026-12-03] [source: repo-git-log-part1 | as-of: 2026-09-10]
+- 자식 표: po_items = [[doctype-project-billing-master-item]](qty 컬럼 없음); panel_cover·door_cover·detail_bom_items·sub_items = [[doctype-project-billing-master-sub-item]](parentfield로 구분) [source: repo-doctypes | as-of: 2026-12-14] [source: session-pbm | as-of: 2026-12-14]
+- 흐름: SO 불러오기(Approved SO만, 단일 선택, Project 기준) → ❶ Get BOM Items(수식 평가·BOM 전개) → ❷ Generate Billing(sub_items 집계) → 사용자가 저장; 버튼은 doc method를 저장 없이 실행한다 [source: repo-git-log-part1 | as-of: 2026-08-13] [source: session-pbm | as-of: 2026-12-14]
+- 단계 버튼은 문서를 gzip으로 올리는 `run_doc_method_gz` 경로를 쓰고(2026-11-27 배포), 2026-11-30 d74c329e로 TC-26-112 Get BOM Items가 4.4s→2.7s가 됐다 [source: session-pbm | as-of: 2026-11-30]
+- 승인된 PBM은 잠기고 수정은 Amend(새 revision, QR 라벨 재생성)로 한다; 예외로 PBM Approver는 Packing QR 폼 "Add Billing Line"으로 Amend 없이 자재 한 줄을 더할 수 있다(2026-11-10 e711582d) [source: artifact-freddy-qr-label | as-of: 2026-10-13] [source: repo-git-log-part2 | as-of: 2026-11-10]
+- 취소된 PBM(docstatus 2)은 단계 버튼이 숨겨지고 Packing QR 빌링 집계에서 빠진다 [source: repo-git-log-part1 | as-of: 2026-09-07] [source: repo-git-log-part2 | as-of: 2026-11-09]
+- SO 옵션(OSP: Option·Sub Contract·Price Study)은 직속 부모(Door/Leaf) 행의 hw_options·sub_contract·price_study CSV로 들어가고(2026-08-14부터 직접 부모 기준), PBM은 SO 각 행 자신의 color를 쓴다 [source: session-sales-order | as-of: 2026-12-03] [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 수식: Get BOM Items 때 [[doctype-formula-library]] 수식을 `process_field`로 평가하며, 빈 치수는 0으로 보정되고 평가 예외는 삼켜져 값이 조용히 빈다; 기존 저장값은 버튼을 다시 돌리기 전엔 그대로다 [source: session-formula-library-part1 | as-of: 2026-11-24] [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 수식 스코프에는 door_frame 속성 7종과 Leaf 속성 4종(leaf_thk·leaf_act_status·leaf_material·leaf_glazing, 2026-11-10 f793b450부터)이 들어가고 2026-12-04부터 `has_any`도 쓸 수 있다; `sqrt`는 없다 [source: session-formula-library-part1 | as-of: 2026-11-10] [source: session-pbm | as-of: 2026-12-04] [source: session-formula-library-part2 | as-of: 2026-12-04]
+- PBM은 [[doctype-sales-order-formula]](SOF, SO 전용)를 읽지 않고, Formula Library에서는 `formula`·`formula_type`만 읽는다 [source: repo-git-log-part2 | as-of: 2026-09-22] [source: session-pbm | as-of: 2026-11-30]
+- Hinge: Taicang hinge_num은 자식 Leaf 높이 > 2500이면 4, 아니면 3; Hinge Type 자동 채움은 Taicang Mplus 도어에만 적용됐다(~2026-12-01까지), 2026-12-01 8ca7678d부터 Taicang은 DHS가 있는 모든 제품, Korea·India는 Mplus만; 빈 칸만 채운다 [source: session-pbm | as-of: 2026-12-01]
+- BOM Check 조건(equal_leaf_w·disassembled)은 Equal W를 켠 Pair Leaf의 BOM 부품을 모두 빠뜨렸다(~2026-12-14까지); 2026-12-14 29a75f81부터 BOM 쪽 값 0은 "조건 없음"이다(FB-00363) [source: session-pbm | as-of: 2026-12-14]
+- SIZE 문자열: Door W/CH, Leaf LW/LH, Panel W/CH/PW/PH; 2026-12-03부터 이 치수가 없는 행은 OW/OH(Open Width/Height)를 쓰고 인쇄 SIZE 칸도 open_width·open_height를 읽는다 [source: session-pbm | as-of: 2026-12-03]
+- 인쇄 양식은 "Clestra PBM", "Clestra PBM EN", "PBM Print"(앱 JSON + DB)와 "Billing Master Preview"(DB만); [[taicang-factory]] 사용자 기본은 "Clestra PBM EN"이고 Taicang 출력물에는 2026-10-15부터 품목 바코드가 찍힌다(문틀·리프 바코드는 2026-11-11부터 뺌) [source: session-pbm | as-of: 2026-12-03] [source: repo-hooks | as-of: 2026-12-14] [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15] [source: repo-git-log-part2 | as-of: 2026-11-11]
+- 첨부 인쇄 여부(is_print): print_attachments 새 행 기본 0(2026-09-10부터), SO에서 미러링한 sales_order_attachments도 0(2026-09-22부터) — 필요한 첨부만 사용자가 체크한다 [source: repo-git-log-part1 | as-of: 2026-09-10] [source: repo-git-log-part2 | as-of: 2026-09-22]
+- PBM은 CSO `billing_status`를 `frappe.db.set_value`로 직접 써서 CSO on_change 훅이 돌지 않는다; CSO가 Approved가 되면 예비 정산 [[doctype-billing-master-preview]](BMP)가 따로 자동 생성된다 [source: session-pbm | as-of: 2026-12-01] [source: repo-hooks | as-of: 2026-12-14]
+- 대체된 값: SO 로더의 auto_drop_seal 'Athmer M1B'→'Athmer' 축약(~2026-08-27까지), 도어유닛 union OSP CSV 저장(~2026-08-14까지), safe_globals 5종 목록(~2026-12-04까지) [source: repo-git-log-part1 | as-of: 2026-08-27] [source: repo-git-log-part1 | as-of: 2026-08-14] [source: session-pbm | as-of: 2026-12-04]
+- 미결·주의: 2026-12-01~12-04 잘못된 아스트라갈·Half Glazing 수식으로 계산된 PBM Leaf 폭은 재계산되지 않았고, Door Cover 힌지 개수 매핑(같은 코드·스펙이면 마지막 값)은 사용자 결정으로 고치지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04] [source: session-pbm | as-of: 2026-12-03]
+- `equal_leaf_w=1`인 Draft PBM 3건·BMP 12건은 다시 만들지 않고 두었다(담당자가 Get BOM Items를 다시 돌리면 고쳐짐); 작업 세션은 [[session-pbm]] [source: session-pbm | as-of: 2026-12-14]
+- 이 노드의 다른 절: DocType 정의 · 필드 · 자식 표와 코드 위치 · 화면 흐름과 단계 버튼 · 잠금·Amend와 QR 라벨 · SO 불러오기와 OSP 전개 규칙 · OSP CSV의 Item 코드 형식 · Formula Library 수식 평가 스코프 · Hinge Type·hinge_num 자동 채움 · SIZE 표기 · 인쇄 양식 · hooks.py 연결 · 변경 이력 · 작업 보고서 2026-03-12 · 단계 버튼 속도 개선 · 포장 수량 확인 · 피드백 처리 기록 · 데이터 점검과 개별 문서 상황 [source: session-pbm | as-of: 2026-12-14]
+
 ## DocType 정의 (repo 기준)
 - 모듈은 Clestra Manufacturing(폴더 `clestra_manufacturing`)이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 플래그는 is_submittable, track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
@@ -14,25 +37,40 @@ metadata:
 ## 필드 (repo 기준)
 - 필드 53개이며 필수 필드는 company(→[[doctype-company]]), created_by(→[[doctype-user]])이다 [source: repo-doctypes | as-of: 2026-12-14]
 - Link 필드: sub_assembly_warehouse→[[doctype-warehouse]], project→[[doctype-project]], so_prepared_by·pm(Project Manager)→[[doctype-user]], sales_order→[[doctype-clestra-sales-order]], city→[[doctype-city]], country("Site Location")→[[doctype-country]], project_group→[[doctype-project-group]], amended_from→[[doctype-project-billing-master]] [source: repo-doctypes | as-of: 2026-12-14]
-- 자식 표: po_items→[[doctype-project-billing-master-item]]; panel_cover·door_cover·detail_bom_items·sub_items 네 개가 모두 →[[doctype-project-billing-master-sub-item]]; prod_summary→[[doctype-product-cover]]; sales_order_attachments("Sales Order Attachments")·print_attachments("Attachments")→[[doctype-project-billing-master-attachment]]; annotation_overrides→[[doctype-pbm-annotation-override]] [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: po_items→[[doctype-project-billing-master-item]]; panel_cover·door_cover·detail_bom_items·sub_items 네 개가 모두 →[[doctype-project-billing-master-sub-item]]; prod_summary→[[doctype-product-cover]]; sales_order_attachments("Sales Order Attachments")·print_attachments("Attachments")→[[doctype-project-billing-master-attachment]]; annotation_overrides→[[doctype-pbm-annotation-override]] [source: repo-doctypes | as-of: 2026-12-14] [source: session-qr | as-of: 2026-12-09]
 - Select: get_items_from(빈 값/Sales Order), shipping_method(Sea/Air/Truck/Courier), incoterms(DDP(Delivered Duty Paid)/Domestic/FOB/CFR/CIF/EXW…) [source: repo-doctypes | as-of: 2026-12-14]
 - 버튼: get_items("Get Finished Goods for Manufacture"), get_sub_assembly_items("❶ Get BOM Items"), get_from_sales_order("Get Items from Sales Order"), generate_billing("❷ Generate Billing"), update_sorting("Update Sorting") [source: repo-doctypes | as-of: 2026-12-14]
 - 체크: combine_items("Consolidate Sales Order Items"), combine_sub_items("Consolidate Sub Assembly Items"), skip_available_sub_assembly_item [source: repo-doctypes | as-of: 2026-12-14]
 - 그 밖의 필드: contract_no, date, mpr, job_id, sub_no, serial_no, other_site_location, project_name, project_display_name, created_by_name, search(HTML), ex_work_date, on_site_date, revision("Rev."), project_group_name, company_abbr, custom_project_title, notes("Sales Order Notes"), street_address, total_qty(HTML), cancel_reason, pbm_title [source: repo-doctypes | as-of: 2026-12-14]
 - 이 DocType을 Link로 가리키는 곳: [[doctype-item-qr]](pbm), [[doctype-packing-list-pbm-item]], [[doctype-packing-package-item]](pbm_name), [[doctype-qr-label]](pbm) [source: repo-doctypes | as-of: 2026-12-14]
 
+## 자식 표와 코드 위치
+- 코드: `apps/clestra_app/clestra_app/clestra_manufacturing/doctype/project_billing_master/project_billing_master.py`·`.js` ([[clestra-app]]의 clestra_manufacturing 모듈) [source: session-pbm | as-of: 2026-11-30]
+- po_items(Manufacturing Items) 행은 `tabProject Billing Master Item`, detail·sub_items·door_cover 행은 `tabProject Billing Master Sub Item`(parentfield로 구분)에 있다; PBM Item에는 `qty` 컬럼이 없다 [source: session-pbm | as-of: 2026-12-14]
+- 문서 이름 예: PBM-TC-26-177, PBM-KR-26-174, PBM-IN-26-033 (회사 약어 TC/KR/IN + 연도 + 번호) [source: session-pbm | as-of: 2026-12-03]
+- PBM 자식 테이블 doctype 이름은 `Project Billing Master Sub Item`이다(`PBM Sub Item` 아님) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- sub_items는 같은 품목을 여러 부모에 걸쳐 합치고 대표 parent_item_code 하나만 남기며, detail_bom_items는 정확한 parent_item_code를 유지한다. [source: session-qr | as-of: 2026-12-09]
+
+## 화면 흐름과 단계 버튼
+- 화면 흐름: Get BOM Items(`call_get_sub_assembly_items`)와 Generate Billing 버튼은 `_pbm_doc_call`(doc: frm.doc)로 doc method를 저장 없이 실행하고, 사용자가 그 뒤 저장한다; 서버 등가는 `d.get_sub_assembly_items(); d.generate_billing(); d.save()` [source: session-pbm | as-of: 2026-12-14]
+- Get BOM Items는 `frm.dirty()`를 불러 폼을 저장 가능 상태로 만든다 [source: session-pbm | as-of: 2026-12-01]
+- 단계 버튼 호출(doc call)은 gzip 경로 `run_doc_method_gz`로 보낸다(2026-11-27 배포; 11-30 시험에서 일반 경로와 gz 경로 응답이 SO 불러오기·Get BOM Items·Generate Billing 모두 같았다); 거부 규칙: whitelist 아닌 메서드 403, 오래된(stale) 문서 417, 400MB 압축 폭탄 417, guest 403, 취소 문서 417, 제출 문서는 200 [source: session-pbm | as-of: 2026-11-30]
+- PBM은 CSO `billing_status`를 `frappe.db.set_value`로 직접 써서 CSO `on_change` 훅(BMP·Design Request·PCS)이 돌지 않는다 [source: session-pbm | as-of: 2026-12-01]
+
 ## 잠금·Amend와 QR 라벨
 - 승인된 PBM은 잠기고, "Amend"로 수정하면 새 revision이 만들어지며 QR 라벨이 다시 생성된다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 현장 변경·공장 문제로 청구 변경이 필요하면 PBM을 Amend해 갱신 라벨을 뽑는다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - PBM 제출·승인 후 라벨이 준비되어 인쇄·부착할 수 있다([[packing-and-qr-labels]]). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 
-## SO 옵션(OSP) 전개 규칙
+## SO 불러오기와 OSP 전개 규칙
 - PBM은 SO의 옵션(OSP: Option·Sub Contract·Price Study) 행을 직속 부모 행의 hw_options·sub_contract·price_study CSV로 보낸다 [source: session-sales-order | as-of: 2026-12-03]
 - OSP 전개는 Product Section 검사를 건너뛰며(project_billing_master.py 약 3158행 is_osp_field), po 행 Door/Leaf 판정은 item_type이 먼저다. 그래서 Item Product Section "Door/Leaf" 값은 옵션 전개에 영향이 없다(PBM 세션 확인) [source: session-sales-order | as-of: 2026-12-03]
 - 옵션이 아닌 하드웨어 칸(hinge·keeper 등)으로 전개되는 품목은 Product Section이 부모(Door 또는 Leaf)와 정확히 같아야 BOM Items에 들어간다 [source: session-sales-order | as-of: 2026-12-03]
 - PBM은 SO 각 행 자신의 color 값을 쓴다(Summary 집계 색이 아님) [source: session-sales-order | as-of: 2026-12-03]
 - FB-00363(2026-12-14): SO에서 Equal W를 켠 Pair Leaf의 BOM 부품이 PBM에서 전부 빠졌다. BOM Item의 Check 조건 equal_leaf_w·disassembled가 0이면 조건 없음으로 보도록 project_billing_master.py 5줄을 고쳤다(웹 HUP만, migrate 없음) [source: session-sales-order | as-of: 2026-12-14]
 - SO 입력이 잘못돼 Leaf 밑 옵션이 한쪽 Leaf에 몰리면 PBM에도 그대로 잡힌다(예: PBM-TC-26-200에 Leaf마다 D70 클로저·드롭씰 2개씩). SO를 고친 뒤에는 PBM의 Get BOM Items를 다시 돌려야 한다 [source: session-sales-order | as-of: 2026-12-14]
+- PBM은 SO 행 번호(idx)와 Zone을 그대로 가져와 같은 번호끼리 짝이 맞는다; PBM 표는 번호 순, SO 인쇄는 Zone별 묶음이라 같은 품목이 다른 번호로 보일 수 있다(예: PBM-KR-26-174의 KR-MP-KT1DV 390=L9, 391=L4, 392=L7, 394=L8) [source: session-pbm | as-of: 2026-12-03]
+
 ## OSP CSV의 Item 코드 형식 (Item 역전, 2026-08-13 계획)
 - `tabProject Billing Master Item`의 hw_options / sub_contract / price_study는 콤마 CSV Data 필드이며 역전 전에는 pure 토큰이었다; 역전 때 `{company_abbr}-{pure}`로 결정론적으로 바꾸기로 했다(회사는 Taicang Factory 아니면 Clestra Korea로 판별, 단일 후보가 아니면 토큰 그대로) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 - 잠긴·승인된 PBM은 재저장으로 스스로 고쳐지지 않으므로 legacy CSV를 마이그레이션 윈도우에서 모두 바꿔야 한다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
@@ -41,23 +79,63 @@ metadata:
 
 ## Formula Library 수식 평가 스코프 (process_field)
 - PBM은 Get Sub Assembly Items 실행 때 [[doctype-formula-library]] 수식을 `process_field(field, formula, parent_value, conditional_fields_for_eval)`로 평가한다; 기존 PBM 저장값은 이 버튼을 다시 돌리기 전에는 수식이 바뀌어도 그대로다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 평가 스코프 = `safe_globals`(`math`, `ceil`, `floor`, `round`, `int`) + `local_variables`(`SIZE_FIELDS` + `qty_custom`) + `conditional_field_values`(`CONDITIONAL_FORMULA_FIELDS` + door_frame 속성 + Leaf 속성) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 평가 스코프 = `safe_globals`(`math`, `ceil`, `floor`, `round`, `int` — 이 5종이었다(~2026-12-04까지), 이후 `has_any` 추가) + `local_variables`(`SIZE_FIELDS` + `qty_custom`) + `conditional_field_values`(`CONDITIONAL_FORMULA_FIELDS` + door_frame 속성 + Leaf 속성) [source: session-formula-library-part1 | as-of: 2026-11-24]
 - `SIZE_FIELDS`에는 `leaf_width`, `leaf_height`, `open_width`, `open_height` 등이 있고, 값은 문맥 행에서 `getattr(context_row, field)`로 읽는다 [source: session-formula-library-part1 | as-of: 2026-11-24]
 - `CONDITIONAL_FORMULA_FIELDS = ["door_frame", "astragal", "leaf_item_code", "sub_contract"]` [source: session-formula-library-part1 | as-of: 2026-11-10]
 - door_frame 속성 7종(`FRAME_ATTRIBUTE_FIELDS`/`get_frame_attributes`, 커밋 27484d5): `frame_code`, `transom`, `door_leaf_thk`(frozenset), `frame_hinge_type`, `product_type`, `door_set_type`, `door_open_type` — 상위 Door(door_frame) Item에서 읽는다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 2026-11-10 커밋 f793b450([[session-pbm]])부터 `leaf_attribute_vars(conditional_field_values["leaf_item_code"], global_cache)`를 `get_frame_attributes` 직후 2지점(메인·OSP)에서 주입해 `leaf_thk`, `leaf_act_status`, `leaf_material`, `leaf_glazing`이 수식 스코프에 들어온다; 스키마 변경·migrate 없음 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - f793b450 이전에는 행 필드인 `leaf_thk`/`leaf_material`도 수식 스코프에 없어 `UNIFIED-KR (leaf_width)` 6~10행이 평가 불가였다(~2026-11-10까지) [source: session-formula-library-part1 | as-of: 2026-11-10]
 - Pair 도어의 Leaf B(`leaf_b_item_code`) 속성은 공급하지 않는다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 평가 직전 `size_fields_keys`의 None을 모두 0으로 보정한다(그래서 `leaf_width`가 비면 `leaf_width-110`은 -110이 된다) [source: session-formula-library-part1 | as-of: 2026-11-24]
-- 평가 중 예외(예: 미공급 변수의 NameError)는 `except`에서 삼켜져 해당 치수가 조용히 빈다 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- PBM은 Door 행 아래 Leaf A·B를 별도 po_items 행으로 두고, 각 Leaf 행은 자기 Item의 `leaf_thk`, `leaf_act_status`, `leaf_material`, `leaf_glazing`을 받는다(`project_billing_master.py` 890~895행, `leaf_item_code` = 그 행의 item_code); Door 행 직속 BOM 품목은 Leaf A 속성만 본다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 평가 직전 `size_fields_keys`의 None을 모두 0으로 보정한다(그래서 `leaf_width`가 비면 `leaf_width-110`은 -110이 된다) [source: session-formula-library-part1 | as-of: 2026-11-24] [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 평가 중 예외(예: 미공급 변수의 NameError)는 `except`에서 삼켜져 해당 치수가 조용히 빈다 [source: session-formula-library-part1 | as-of: 2026-11-10] [source: session-formula-library-part2 | as-of: 2026-12-04]
 - `process_field`는 `if "if" in formula:`면 `return`을 `result =`로 바꿔 exec하는 분기로 보낸다; 그래서 General 수식에 삼항식(ternary)을 쓰면 조용히 None이 되므로 General 수식은 단순 산술이어야 한다(아니면 2행 Conditional) [source: session-formula-library-part1 | as-of: 2026-11-24]
 - `local_variables`는 계산된 치수로 갱신되지 않는다(`local_variables["qty"] = stock_qty`만 갱신); 계산값을 자식에 전달하는 코드가 3179~3180행에 주석 처리돼 남아 있다(시도 후 철회) [source: session-formula-library-part1 | as-of: 2026-11-24]
 - `HINGE_FORMULA_SCOPE`는 힌지 수식(`hinge_type`, `butt`, `pivot`, `ch`, `panel_trh`, `math`)과 힌지 타입 수식(`hinge_type`, `butt`, `pivot`, `leaf_thk`, `math`)의 스코프를 정한다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- PBM 자식 테이블 doctype 이름은 `Project Billing Master Sub Item`이다(`PBM Sub Item` 아님) [source: session-formula-library-part1 | as-of: 2026-11-24]
-## Leaf 행 데이터 (2026-11-24 측정)
-- PBM Leaf 행 11,806건 중 4,529건(38.36%)이 `leaf_width` 공란(0)이다 [source: session-formula-library-part1 | as-of: 2026-11-24]
-- 예: PBM-KR-26-157의 Half Glazing 도어 3개(idx 1·55·63, Door `KR-MP-P1B-C26-44-P`/`KR-MP-P1B-P-C26-44-P`, Leaf `KR-MP-DGHDA45T`)는 ch=2395, ceiling_visible=10, under_cut=12, panel_crh=0; 27행이 cv=10/uc=12, 4행이 cv=0/uc=12다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 수정된 `COND (leaf_open_height)`로 PBM-KR-26-157을 메모리 재계산(저장 없음)하면 KR-CL-37 open_height가 2057 ×10(All Glazed), 2204.5 ×5(Half Glazing), None ×19였다 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- PBM이 [[doctype-formula-library]]에서 읽는 필드는 `formula`와 `formula_type`뿐이다(`get_formula_from_library`) [source: session-pbm | as-of: 2026-11-30]
+- Formula Library의 `api/formula_helper.py`는 PBM 상수를 읽기만 하고 PBM은 그 파일을 import하지 않는다 [source: session-pbm | as-of: 2026-11-30] [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-12-04 Formula Library 세션이 수식 함수 `has_any`(예: `has_any(door_leaf_thk, ["40T", "43T"])`)를 `process_field`의 `safe_globals`와 21행 import에 추가했다(커밋 62c42880, 정의는 [[doctype-sales-order-formula]]의 sales_order_formula.py) [source: session-pbm | as-of: 2026-12-04]
+- PBM `safe_globals`에는 `sqrt`가 없다(빌더 함수 목록과의 기존 불일치, 2026-12-04 기준 고치지 않음) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-04 `has_any` 시험: PBM-TC-26-177, PBM-KR-26-166, PBM-TC-26-152(197·281·338행)는 변환 전후 결과가 같았고, 프레임 속성을 M1 C32 40T/54T로 바꾼 메모리 시험에서 `has_any` 24회 호출, Leaf 폭 927(M1 기대값)이 나왔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-14 FB-00363 변경(`project_billing_master.py` 5줄) 뒤에도 `has_any` import와 `safe_globals` 항목은 유지됐다 [source: session-formula-library-part2 | as-of: 2026-12-14]
+- 2026-12-01~12-04에 잘못된 아스트라갈·Half Glazing 수식 결과로 계산된 PBM의 Leaf 폭 등은 저절로 다시 계산되지 않으며, 2026-12-04 기준 찾아보거나 재계산하지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+
+## Hinge Type·hinge_num 자동 채움 (`_compute_door_hinge`)
+- Taicang `hinge_num`: 자식 Leaf의 `leaf_height`가 2500 초과면 4, 아니면 3이며 Door Hardware Spec(DHS)이 필요 없다 [source: session-pbm | as-of: 2026-12-01]
+- Taicang `hinge_type`: [[doctype-door-hardware-spec]]의 `hinge_type`/`butt`/`pivot`과 `leaf_thk`로 Formula Library "Hinge Type - Mplus" 수식을 써서 정한다 [source: session-pbm | as-of: 2026-12-01]
+- Taicang에서 Hinge Type 자동 채움은 Mplus 도어에만 적용됐다(~2026-12-01까지) [source: session-pbm | as-of: 2026-12-01]
+- 8ca7678d(2026-12-01 15:46 KST)부터 Taicang은 DHS가 있는 모든 제품 종류의 도어에 적용한다(`mplus_only=False`); Korea·India는 여전히 Mplus만 [source: session-pbm | as-of: 2026-12-01]
+- 자동으로 채우지 않는 옵션: Custom, Concealed Hinge, CL-300 (Frame Fix), CL-400, M195 Pivot — 도어·Leaf 행에서 직접 선택한다 [source: session-pbm | as-of: 2026-12-01]
+- 저장 때 `before_save` → `_recompute_hinge_num`이 Door·Leaf 행의 빈 칸만 채우고 이미 있는 값은 바꾸지 않는다; 스펙대로 다시 채우려면 도어와 Leaf 행 값을 모두 지우고 저장한다 [source: session-pbm | as-of: 2026-12-01]
+- SO 불러오기 때는 로더가 계산값을 넣고, 폼에서 `ch`·`door_hw_spec`·`panel_trh`가 바뀌면 `get_hinge_num`을 부른다 [source: session-pbm | as-of: 2026-12-01]
+- 기존 PBM에 반영하는 순서: Get BOM Items → 저장 → Hinge Type 확인 → Get BOM Items → Generate Billing [source: session-pbm | as-of: 2026-12-01]
+- `_sync_door_cover_hinge`는 `(item_code, door_hw_spec)`로만 매핑해, 같은 도어 코드·스펙이면 높이가 달라도 마지막 도어의 hinge_num이 모든 Door Cover에 들어간다(예: PBM-TC-26-177 P1B-C32-70-P, CH 2398 도어 3개인데 Door Cover 4); 이 값은 도면 힌지 그림 선택에도 쓰인다 [source: session-pbm | as-of: 2026-12-01]
+- 2026-12-01 FB-00352 배포로 Taicang P95·C45 도어도 Formula Library `Hinge Type - Mplus` 수식으로 Hinge Type이 자동 입력된다(수식과 `HINGE_FORMULA_SCOPE`는 그대로); 이 수식을 고치면 이제 Taicang 도어에도 영향이 간다 [source: session-formula-library-part2 | as-of: 2026-12-01]
+- Door Cover 힌지 개수는 고치지 않기로 했다: 사용자 결정 "실제 갯수는 담당자 판단에 따라 다르게 입력하므로 고치지 않습니다." (보드 84) [source: session-pbm | as-of: 2026-12-03]
+- 한국어 위키 `wiki-kr/hinge-auto-assignment`(Hinge 자동 지정) 페이지의 Taicang 절을 2026-12-01 새 규칙으로 고쳤다; 다른 언어 페이지는 찾지 못했다 [source: session-pbm | as-of: 2026-12-01]
+
+## SIZE 표기 (`_generate_size_string`)
+- 행 종류별 SIZE: Door → W/CH, Leaf → LW/LH, Panel → W/CH/PW/PH; 그 다음 폴백은 W/CH [source: session-pbm | as-of: 2026-12-03]
+- Leaf 부품 SIZE를 LW/LH만으로 보이게 한 것은 원래 사용자 요청이었다 [source: session-pbm | as-of: 2026-12-03]
+- 73329c41(2026-12-03)부터 위 치수가 하나도 없는 행은 `open_width`/`open_height`로 `OW:615`, `OH:2020`처럼 표시하고, sub_items 집계(같은 길이끼리 묶기) 키 접두어 목록 두 곳도 `["W:", "CH:", "LW:", "LH:", "PW:", "PH:", "OW:", "OH:"]`가 됐다 [source: session-pbm | as-of: 2026-12-03]
+- `process_field`는 수식이 없으면 None을 돌려 부모 값을 상속하지 않는다 [source: session-pbm | as-of: 2026-12-03]
+- 인쇄 양식의 SIZE 칸은 SIZE 문자열이 아니라 숫자 칸을 width+ph, ch, width, pw, ph, leaf_width, leaf_height 순으로 읽고, 6836b9d3(2026-12-03)부터 그다음 open_width, open_height, 마지막으로 `manually_added` 행만 size 문자열을 쓴다 [source: session-pbm | as-of: 2026-12-03]
+
+## 인쇄 양식
+- PBM 인쇄 양식: "Clestra PBM", "Clestra PBM EN", "PBM Print"(앱 JSON 파일 + DB), "Billing Master Preview"(DB에만 있음) [source: session-pbm | as-of: 2026-12-03]
+- 표준 인쇄 양식은 앱 JSON 파일과 DB `format_data` 두 곳에 있고, developer_mode에서 `doc.save()`하면 파일을 다시 내보내므로 DB는 `frappe.db.set_value` 후 `frappe.clear_document_cache`로 고친다; 인쇄 양식 변경은 DB에서 바로 적용돼 재시작이 필요 없다 [source: session-pbm | as-of: 2026-12-03]
+- 인쇄 시험은 `frappe.www.printview.get_rendered_template(doc, print_format=..., no_letterhead=1)`로 메모리 렌더한다; `frappe.get_print`는 내부에서 커밋하므로 라이브 문서에 임시 데이터를 넣지 않는다 [source: session-pbm | as-of: 2026-12-14]
+- 2026-10-15부터 Taicang billing master 출력물의 모든 품목 행(door, door leaf, panel, 각 sub-item line)에 품목 바코드가 인쇄되어, 포장 작업자가 이 종이를 스캔해 패키지를 만든다(Door와 Leaf는 따로 바코드를 가졌다(~2026-11-11까지; 이후 bb02aec6로 Taicang Door 블록의 문틀·리프 바코드는 인쇄하지 않음))([[packing-and-qr-labels]]) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 바코드는 billing master 출력물에서 각 품목명 아래에 있다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- PBM 인쇄 서식은 sub_items를 idx 순서로 훑다가 (product_type, print_group)이 바뀌면 표를 끊고 페이지를 넘긴다; 층 열 머리글과 칸 값은 `zone_qty` 키로 찾는다 [source: repo-git-log-part2 | as-of: 2026-11-19]
+
+## hooks.py 연결 (2026-12-14 기준)
+- `doctype_js`: `public/js/drawing_annotation_forms_v7.js` — 주석 도면 공용 다이얼로그, PBM에서는 override 편집용 [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_css`: `public/css/project_billing_master.css` [source: repo-hooks | as-of: 2026-12-14]
+- `app_include_js`의 `pbm_print_default_v3.js`: [[taicang-factory]] 사용자는 PBM 인쇄 기본 포맷이 "Clestra PBM EN"(새로고침에도 유지) [source: repo-hooks | as-of: 2026-12-14]
+- `app_include_js`의 `clestra_tree_lines_v1.js`: 그리드 계층 연결선(트리 도식) 공용 모듈, CSO finished_items와 PBM po_items가 공유 [source: repo-hooks | as-of: 2026-12-14]
+- 인쇄용 Jinja 메서드: `get_print_image`(PBM door_cover 단일 이미지 → data URI), `parse_zone_qty`(Panel 섹션 zone별 표의 zone_qty JSON), `render_annotated_drawing`(Door 섹션 주석 도면: 도면 이미지 + 하드웨어 텍스트 오버레이), `item_barcode_svg`/`item_barcode_value`('Code' 컬럼 Code128 바코드, 현장 스캔 포장용), `pick_image`(Item.image 대신 회사·조건별 아이템 이미지) [source: repo-hooks | as-of: 2026-12-14]
+- CSO `on_change` 첫 훅 `billing_master_preview.on_cso_workflow_change`가 CSO Approved 진입 때 예비 정산 [[doctype-billing-master-preview]]를 백그라운드로 만든다 [source: repo-hooks | as-of: 2026-12-14]
 
 ## 변경 이력
 - 2026-02-12 성능 개선: N+1 쿼리 최적화(parent_fields, bom_items, bom_children 배치 조회), Multiple Print Group·default_bom 배치 쿼리, Formula compile 캐싱(exec/eval → compile), 그룹 기반 pagination(부모+자식 그룹 단위로 페이지 분리) [source: repo-git-log-part1 | as-of: 2026-02-12]
@@ -120,14 +198,14 @@ metadata:
 - 2026-09-10 PBM 리스트뷰: Status(워크플로 상태) 컬럼 상시 표시(`f0bd8953`), 문서 ID rename 금지 allow_rename=0(`fbe555f4`), MPR/Contract 컬럼·ID 필터 숨김과 타이틀 2줄 표시(`1b5a2acd`) [source: repo-git-log-part1 | as-of: 2026-09-10]
 - 2026-09-10 `a412475d` pbm_title(Data, hidden/read_only)을 신설해 title_field로 지정했다: KR/IN = {project} - {job_id} - {sub_no}, Taicang = {project} - {serial_no} - {revision}, 빈 조합은 ID 폴백; 전 문서 242건 백필 [source: repo-git-log-part1 | as-of: 2026-09-10]
 - 2026-09-10 `1b5a2acd` rename됐던 Taicang PBM 37건을 rename 코멘트를 근거로 원래 PBM-TC-26-0XX ID로 모두 되돌렸다(실패 0) [source: repo-git-log-part1 | as-of: 2026-09-10]
-- 2026-09-10 sales_order_attachments 그리드에 Print(is_print) 컬럼을 노출하고(`1c78bff3`; 체크 해제 행은 인쇄 첨부에서 제외), 공유 자식 doctype [[doctype-project-billing-master-attachment]]의 is_print 기본값을 1→0으로 바꿔 print_attachments 신규 행은 직접 체크식이 됐다(`9afbd894`; sales_order_attachments는 SO 로더가 1을 명시) [source: repo-git-log-part1 | as-of: 2026-09-10]
+- 2026-09-10 sales_order_attachments 그리드에 Print(is_print) 컬럼을 노출하고(`1c78bff3`; 체크 해제 행은 인쇄 첨부에서 제외), 공유 자식 doctype [[doctype-project-billing-master-attachment]]의 is_print 기본값을 1→0으로 바꿔 print_attachments 신규 행은 직접 체크식이 됐다(`9afbd894`; sales_order_attachments는 SO 로더가 1을 명시했다(~2026-09-22까지, 35a52b5f부터 0)) [source: repo-git-log-part1 | as-of: 2026-09-10]
 - 2026-09-14 `252eedef`·`3ca1bda1` read_only인 sales_order_attachments 표에서 Print 체크박스만 실제 마우스 클릭으로 토글되게 했다(capture 단계 리스너; PBM-KR-26-129 제보) [source: repo-git-log-part1 | as-of: 2026-09-14]
 - 2026-09-14 `53a83336` door_cover Door 병합 시그니처에 자식 Leaf 치수(leaf_width/height)를 넣었다 — PBM-TC-26-079 유닛 13(Leaf LH 2721)과 47(LH 2736)이 한 Door(qty 14)로 합쳐지던 문제 [source: repo-git-log-part1 | as-of: 2026-09-14]
 - 2026-09-14 `284018d5` Taicang Factory PBM hinge_num: product_type·DHS와 무관하게 자식 Leaf의 leaf_height > 2500이면 4, 이하면 3(Formula Library 'Hinge Holes - Taicang', General); fill-if-empty라 값이 있는 행(수동 포함)은 그대로, hinge_type은 계산하지 않는다 [source: repo-git-log-part1 | as-of: 2026-09-14]
 - 2026-09-14 `d7e2bbab` [[doctype-project-billing-master-item]]의 leaf_/leaf_b_ act_status·thk·material 6필드 fetch_from을 없앴다 — 저장마다 Item 마스터 값으로 덮어 placeholder(KR-MP-NO-LEAF-SW)처럼 마스터 값이 NULL이면 다이얼로그 입력이 사라졌다(PBM-KR-26-129 #15); 자동 채움은 서버 `_fetch_leaf_fields`(fill-if-empty)가 맡는다 [source: repo-git-log-part1 | as-of: 2026-09-14]
 - 2026-09-14 `27484d53`·`e465b69f` door_frame Item 속성 7종을 수식 스코프에 공급(get_frame_attributes)하고, 그중 5종(FRAME_MATCH_FIELDS: frame_code/transom/door_leaf_thk/frame_hinge_type/product_type)을 BOM 행 매칭 조건으로 쓸 수 있게 했다([[doctype-formula-library]], [[doctype-bom-creator]]) [source: repo-git-log-part1 | as-of: 2026-09-14]
-- 35a52b5f: SO 불러오기(`get_from_sales_order`)로 미러링되는 SO 첨부(`sales_order_attachments`)의 `is_print`를 전부 0으로 — 인쇄에 포함할 파일만 사용자가 직접 체크(print_attachments와 동일 방식), 수동 추가 행의 기본 체크는 유지 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - ad0c4268: 첨부 변환 캐시로 PBM door_cover 인쇄 이미지(`get_print_image`)가 0.091초→0.001초로 빨라졌다 [source: repo-git-log-part2 | as-of: 2026-09-18]
+- 35a52b5f: SO 불러오기(`get_from_sales_order`)로 미러링되는 SO 첨부(`sales_order_attachments`)의 `is_print`를 전부 0으로 — 인쇄에 포함할 파일만 사용자가 직접 체크(print_attachments와 동일 방식), 수동 추가 행의 기본 체크는 유지 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 38f8a48b: PBM 하드웨어(hinge/keeper) 전개에 Item `door_open_type`/`door_set_type` 게이트를 넣었다([[bom-explosion]] 참조) [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 585ac172: po_items Leaf 행 subrow의 Glass A/B 셀을 Leaf 유리 정본 필드 `leaf_glass_a/b`에 바인딩했다 — Panel용 `glass_a/b`만 읽어 항상 빈 칸이었다(PBM-KR-26-131 #20); 데이터 이동 없음, BOM 매칭 불변, Panel 행은 그대로 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 081fdd82 시점 기록: PBM은 astragal 필드가 있어 Leaf 폭 수식의 Pair 분기가 정상 동작했고, SO만 astragal이 없어 SO와 PBM의 Leaf 폭이 갈렸다 [source: repo-git-log-part2 | as-of: 2026-09-23]
@@ -143,11 +221,10 @@ metadata:
 - e711582d: 승인된 PBM에 자재 한 줄을 Amend 없이 추가하는 예외 경로(Packing QR 폼 "Add Billing Line", PBM Approver 전용) — 제출된 PBM은 자식행 추가가 막혀 뒤늦게 확정된 '수기 청구' 자재 하나 때문에 Cancel→Amend→Submit→Approve를 다시 타야 했다; BOM의 Update Cost처럼 승인자에게만 열어 둔 예외 [source: repo-git-log-part2 | as-of: 2026-11-10]
 - e711582d: `add_billing_line`은 PBM Approver 역할 확인 → sub_items에 행 insert(`manually_added=1`) → `ensure_qr_labels`로 QR 즉시 생성 → PBM에 코멘트, 부모 modified를 올린다(frappe update_child_table이 '문서에 없는 자식행'을 지우므로 주입 전에 열어 둔 PBM 폼이 저장되면 행이 사라질 수 있음) [source: repo-git-log-part2 | as-of: 2026-11-10]
 - 9d756111: Generate Billing·Update Sorting이 수동 추가(manually_added) sub_items 행을 지우지 않는다 — 집계에서 빼고 원래 name·qr_token 그대로 다시 붙인다 [source: repo-git-log-part2 | as-of: 2026-11-10]
-- cf2b2a9a: 재생성 시 수동 추가 행을 같은 print_group 마지막 행 뒤에 넣고 빈 product_type은 그룹 값을 따른다 — 인쇄는 (product_type, print_group) 순차 그룹핑이라 표 끝에 붙이면 같은 그룹이 여러 표로 나뉘었다(PBM-TC-26-162: 6 → 9표, 중복 제목 3) [source: repo-git-log-part2 | as-of: 2026-11-19]
 - bb02aec6: 인쇄 'Clestra PBM EN' Door 블록의 문틀·리프 바코드를 Taicang은 인쇄하지 않는다(`doc.company != "Taicang Factory"` 가드) — Freddy: 문틀·리프는 구성 자재(sub_items)로 쪼개 포장하므로 스캔하지 않는다; panel_cover·sub_items 바코드와 타 회사(India 등)는 그대로, PBM-TC-26-150 바코드 56→54 [source: repo-git-log-part2 | as-of: 2026-11-11]
+- cf2b2a9a: 재생성 시 수동 추가 행을 같은 print_group 마지막 행 뒤에 넣고 빈 product_type은 그룹 값을 따른다 — 인쇄는 (product_type, print_group) 순차 그룹핑이라 표 끝에 붙이면 같은 그룹이 여러 표로 나뉘었다(PBM-TC-26-162: 6 → 9표, 중복 제목 3) [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 22ac651a: SO 불러오기 시 po_items `app_country`(Applicable Country)를 서버 `get_sales_order_items`가 현장 국가 → 회사 국가 코드(대문자)로 채운다(FB-00343) — 화면 country 트리거는 값이 바뀔 때만 돌아 같은 국가로 다시 불러오면 빈 채로 남았다; 수동 행 추가의 소문자 코드도 대문자로 [source: repo-git-log-part2 | as-of: 2026-11-19]
 - b71aef51: Add Billing Line으로 추가한(숫자 치수가 없는) 행은 size 문자열을 Size 칸에 인쇄 — Clestra PBM / Clestra PBM EN / PBM Print 3종 sub_items [source: repo-git-log-part2 | as-of: 2026-11-19]
-- PBM 인쇄 서식은 sub_items를 idx 순서로 훑다가 (product_type, print_group)이 바뀌면 표를 끊고 페이지를 넘긴다; 층 열 머리글과 칸 값은 `zone_qty` 키로 찾는다 [source: repo-git-log-part2 | as-of: 2026-11-19]
 - c257d5c8: 키퍼/힌지 반제품 안의 Glass A/B 조건을 keeper/hinge glass(`keeper_/hinge_glass_*`)로 비교한다(FB-00344) — 도어 행 glass_a는 보통 비어 TC-Keeper-SVC의 두께별 부품(TC4013/TC4016) 조건이 무제한 통과해 둘 다 전개됐다; A/B 15건(IN/KR/TC) 중 PBM-TC-26-170만 변경 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - eaca87fe: 하드웨어 칸 DHS 코드 조회를 getdoc이 보낸 `frappe._link_titles`(DHS title_field = hw_spec_code)로 먼저 해결 — 폼 열 때 같은 DHS를 행마다 get_value하던 52번(PBM-KR-26-169)이 1~2번으로 [source: repo-git-log-part2 | as-of: 2026-11-27]
 - a8218703: 단계 버튼(SO 불러오기·Get BOM Items·Generate Billing·Update Sorting) 업로드를 gzip으로 — 문서 전체를 압축 없이 올려(87%가 detail_bom_items) 느린 회선에서 수 초~수십 초, nginx client_max_body_size 50m을 넘는 문서는 실패했다; JS `_pbm_doc_call`(CompressionStream gzip → base64, 실패 시 기존 frappe.call) + PY `run_doc_method_gz`(상한 100MB, 압축 폭탄 거부); TC-26-112 11.5MB → 0.37MB [source: repo-git-log-part2 | as-of: 2026-11-27]
@@ -166,35 +243,6 @@ metadata:
 - sub_items 정렬 키는 `(product_type, print_group, print_order, color, sortable_numeric_size, item_code)`이다. [source: repo-docs | as-of: 2026-03-12]
 - 2026-03-09 같은 커밋에서 `project_billing_master.css`의 detail_bom_items 그리드 레이아웃을 줄이고 old_idx 열 너비를 맞췄으며, BOM Conditions 버튼 아이콘을 가운데 정렬했다. [source: repo-docs | as-of: 2026-03-09]
 
-## 자식 표 구조와 포장 수량 확인(QR 세션 관찰)
-- PBM 자식 표 Project Billing Master Sub Item은 parentfield로 door_cover, panel_cover, sub_items, detail_bom_items에 쓰인다. [source: session-qr | as-of: 2026-12-09]
-- sub_items는 같은 품목을 여러 부모에 걸쳐 합치고 대표 parent_item_code 하나만 남기며, detail_bom_items는 정확한 parent_item_code를 유지한다. [source: session-qr | as-of: 2026-12-09]
-- Packing QR Quantity check는 PBM의 door_cover + panel_cover + sub_items 행(sub_total/print_hide 제외)에서 자식이 있는 커버 행(헤더)을 뺀 수량을 청구 수량으로 본다([[doctype-packing-qr]]). [source: session-qr | as-of: 2026-12-09]
-- 사례: PBM-TC-26-162의 door_cover idx 6/8에 TC-MP-FGS70A-IG qty 3/1(TC-MP-P1B-C32-70-P 밑 indent 1)이 있고, sub_items의 부품은 부모 TC-MP-FGD70A-IG 밑으로 합쳐져 있었다. [source: session-qr | as-of: 2026-12-09]
-- 12-03 PBM 세션 변경(FB-00355): Open Width·Height 수식이 있는 45T Leaf 비드의 BOM Items size 문자열에 `OW:`/`OH:` 표기가 새로 붙는다. size가 비어 있던 행에만 붙고, PBM Sub Item 필드는 바뀌지 않는다. [source: session-qr | as-of: 2026-12-03]
-- 그 결과 이 비드들의 포장 라벨 Size 칸(전에는 빈칸)에 OW 값이 찍히고, /pack에서 길이가 다른 비드를 size로 구분해 고를 수 있게 됐다. [source: session-qr | as-of: 2026-12-03]
-
-## 코드 위치·자식 표 (PBM 세션)
-- 코드: `apps/clestra_app/clestra_app/clestra_manufacturing/doctype/project_billing_master/project_billing_master.py`·`.js` ([[clestra-app]]의 clestra_manufacturing 모듈) [source: session-pbm | as-of: 2026-11-30]
-- po_items(Manufacturing Items) 행은 `tabProject Billing Master Item`, detail·sub_items·door_cover 행은 `tabProject Billing Master Sub Item`(parentfield로 구분)에 있다; PBM Item에는 `qty` 컬럼이 없다 [source: session-pbm | as-of: 2026-12-14]
-- 문서 이름 예: PBM-TC-26-177, PBM-KR-26-174, PBM-IN-26-033 (회사 약어 TC/KR/IN + 연도 + 번호) [source: session-pbm | as-of: 2026-12-03]
-- 화면 흐름: Get BOM Items(`call_get_sub_assembly_items`)와 Generate Billing 버튼은 `_pbm_doc_call`(doc: frm.doc)로 doc method를 저장 없이 실행하고, 사용자가 그 뒤 저장한다; 서버 등가는 `d.get_sub_assembly_items(); d.generate_billing(); d.save()` [source: session-pbm | as-of: 2026-12-14]
-- Get BOM Items는 `frm.dirty()`를 불러 폼을 저장 가능 상태로 만든다 [source: session-pbm | as-of: 2026-12-01]
-- 단계 버튼 호출(doc call)은 gzip 경로 `run_doc_method_gz`로 보낸다(2026-11-27 배포; 11-30 시험에서 일반 경로와 gz 경로 응답이 SO 불러오기·Get BOM Items·Generate Billing 모두 같았다); 거부 규칙: whitelist 아닌 메서드 403, 오래된(stale) 문서 417, 400MB 압축 폭탄 417, guest 403, 취소 문서 417, 제출 문서는 200 [source: session-pbm | as-of: 2026-11-30]
-- PBM이 [[doctype-formula-library]]에서 읽는 필드는 `formula`와 `formula_type`뿐이다(`get_formula_from_library`) [source: session-pbm | as-of: 2026-11-30]
-- Formula Library의 `api/formula_helper.py`는 PBM 상수를 읽기만 하고 PBM은 그 파일을 import하지 않는다 [source: session-pbm | as-of: 2026-11-30]
-- 2026-12-04 Formula Library 세션이 수식 함수 `has_any`(예: `has_any(door_leaf_thk, ["40T", "43T"])`)를 `process_field`의 `safe_globals`와 21행 import에 추가했다(커밋 62c42880, 정의는 [[doctype-sales-order-formula]]의 sales_order_formula.py) [source: session-pbm | as-of: 2026-12-04]
-- PBM은 CSO `billing_status`를 `frappe.db.set_value`로 직접 써서 CSO `on_change` 훅(BMP·Design Request·PCS)이 돌지 않는다 [source: session-pbm | as-of: 2026-12-01]
-- PBM은 SO 행 번호(idx)와 Zone을 그대로 가져와 같은 번호끼리 짝이 맞는다; PBM 표는 번호 순, SO 인쇄는 Zone별 묶음이라 같은 품목이 다른 번호로 보일 수 있다(예: PBM-KR-26-174의 KR-MP-KT1DV 390=L9, 391=L4, 392=L7, 394=L8) [source: session-pbm | as-of: 2026-12-03]
-
-## hooks.py 연결 (2026-12-14 기준)
-- `doctype_js`: `public/js/drawing_annotation_forms_v7.js` — 주석 도면 공용 다이얼로그, PBM에서는 override 편집용 [source: repo-hooks | as-of: 2026-12-14]
-- `doctype_css`: `public/css/project_billing_master.css` [source: repo-hooks | as-of: 2026-12-14]
-- `app_include_js`의 `pbm_print_default_v3.js`: [[taicang-factory]] 사용자는 PBM 인쇄 기본 포맷이 "Clestra PBM EN"(새로고침에도 유지) [source: repo-hooks | as-of: 2026-12-14]
-- `app_include_js`의 `clestra_tree_lines_v1.js`: 그리드 계층 연결선(트리 도식) 공용 모듈, CSO finished_items와 PBM po_items가 공유 [source: repo-hooks | as-of: 2026-12-14]
-- 인쇄용 Jinja 메서드: `get_print_image`(PBM door_cover 단일 이미지 → data URI), `parse_zone_qty`(Panel 섹션 zone별 표의 zone_qty JSON), `render_annotated_drawing`(Door 섹션 주석 도면: 도면 이미지 + 하드웨어 텍스트 오버레이), `item_barcode_svg`/`item_barcode_value`('Code' 컬럼 Code128 바코드, 현장 스캔 포장용), `pick_image`(Item.image 대신 회사·조건별 아이템 이미지) [source: repo-hooks | as-of: 2026-12-14]
-- CSO `on_change` 첫 훅 `billing_master_preview.on_cso_workflow_change`가 CSO Approved 진입 때 예비 정산 [[doctype-billing-master-preview]]를 백그라운드로 만든다 [source: repo-hooks | as-of: 2026-12-14]
-
 ## 단계 버튼 속도 개선 (보드 52, 2026-11-30, d74c329e)
 - 라이브 headless 측정: TC-26-112 Get BOM Items 4.4s→2.7s(서버 대기 1.8s), Generate Billing 2.8s→1.9s(서버 0.86s); KR-26-169 2.1s→1.3s, 1.3s→0.9s; IN-26-033 약 8s(추정)→2.7s, Generate Billing 1.5s [source: session-pbm | as-of: 2026-11-30]
 - 느렸던 원인: Item 조회가 인덱스 없는 `item_code` 컬럼으로 15,000건을 스캔, 행마다 빈 쿼리, 버튼마다 변경 확인용으로 문서 전체 재로딩, 화면이 표 하나를 두 번 그림 [source: session-pbm | as-of: 2026-11-30]
@@ -206,36 +254,11 @@ metadata:
 - 배포 11-30 약 10:30 KST; 롤백은 `git revert d74c329e` + 재시작 + PBM doctype 캐시 비우기, 이전 버전 태그 `backup/pbm-before-speed-20261130`(a8218703), 데이터 쓰기가 없어 DB 백업 없음 [source: session-pbm | as-of: 2026-11-30]
 - 남은 느린 부분(보드 56): BOM Details 표가 약 280행을 그리고 10행만 보임(약 0.3s), 응답 JSON 인코딩 0.6~0.8s(TC-26-112) — 2026-11-30 사용자 결정으로 현재 속도 유지 [source: session-pbm | as-of: 2026-11-30]
 
-## 데이터 점검 결과 (보드 29, 조치 없이 종료)
-- 6월 이후 PBM 21건이 모든 행의 Applicable Country(`app_country`)가 비어 있다(Draft 19 + 제출 PBM-TC-26-150·PBM-TC-26-157); 비면 모든 나라의 BOM 행으로 전개되며, 모두 11-19 수정 이전에 만든 문서다; 국가 코드 일괄 채움 제안은 사용자가 닫았다 [source: session-pbm | as-of: 2026-11-30]
-- PBM-KR-26-164는 36행이 빠져 있었으나 11-19에 취소됐고 amend본이 없다 [source: session-pbm | as-of: 2026-11-30]
-
-## Hinge Type·hinge_num 자동 채움 (`_compute_door_hinge`)
-- Taicang `hinge_num`: 자식 Leaf의 `leaf_height`가 2500 초과면 4, 아니면 3이며 Door Hardware Spec(DHS)이 필요 없다 [source: session-pbm | as-of: 2026-12-01]
-- Taicang `hinge_type`: [[doctype-door-hardware-spec]]의 `hinge_type`/`butt`/`pivot`과 `leaf_thk`로 Formula Library "Hinge Type - Mplus" 수식을 써서 정한다 [source: session-pbm | as-of: 2026-12-01]
-- Taicang에서 Hinge Type 자동 채움은 Mplus 도어에만 적용됐다(~2026-12-01까지) [source: session-pbm | as-of: 2026-12-01]
-- 8ca7678d(2026-12-01 15:46 KST)부터 Taicang은 DHS가 있는 모든 제품 종류의 도어에 적용한다(`mplus_only=False`); Korea·India는 여전히 Mplus만 [source: session-pbm | as-of: 2026-12-01]
-- 자동으로 채우지 않는 옵션: Custom, Concealed Hinge, CL-300 (Frame Fix), CL-400, M195 Pivot — 도어·Leaf 행에서 직접 선택한다 [source: session-pbm | as-of: 2026-12-01]
-- 저장 때 `before_save` → `_recompute_hinge_num`이 Door·Leaf 행의 빈 칸만 채우고 이미 있는 값은 바꾸지 않는다; 스펙대로 다시 채우려면 도어와 Leaf 행 값을 모두 지우고 저장한다 [source: session-pbm | as-of: 2026-12-01]
-- SO 불러오기 때는 로더가 계산값을 넣고, 폼에서 `ch`·`door_hw_spec`·`panel_trh`가 바뀌면 `get_hinge_num`을 부른다 [source: session-pbm | as-of: 2026-12-01]
-- 기존 PBM에 반영하는 순서: Get BOM Items → 저장 → Hinge Type 확인 → Get BOM Items → Generate Billing [source: session-pbm | as-of: 2026-12-01]
-- `_sync_door_cover_hinge`는 `(item_code, door_hw_spec)`로만 매핑해, 같은 도어 코드·스펙이면 높이가 달라도 마지막 도어의 hinge_num이 모든 Door Cover에 들어간다(예: PBM-TC-26-177 P1B-C32-70-P, CH 2398 도어 3개인데 Door Cover 4); 이 값은 도면 힌지 그림 선택에도 쓰인다 [source: session-pbm | as-of: 2026-12-01]
-- Door Cover 힌지 개수는 고치지 않기로 했다: 사용자 결정 "실제 갯수는 담당자 판단에 따라 다르게 입력하므로 고치지 않습니다." (보드 84) [source: session-pbm | as-of: 2026-12-03]
-- 한국어 위키 `wiki-kr/hinge-auto-assignment`(Hinge 자동 지정) 페이지의 Taicang 절을 2026-12-01 새 규칙으로 고쳤다; 다른 언어 페이지는 찾지 못했다 [source: session-pbm | as-of: 2026-12-01]
-
-## SIZE 표기 (`_generate_size_string`)
-- 행 종류별 SIZE: Door → W/CH, Leaf → LW/LH, Panel → W/CH/PW/PH; 그 다음 폴백은 W/CH [source: session-pbm | as-of: 2026-12-03]
-- Leaf 부품 SIZE를 LW/LH만으로 보이게 한 것은 원래 사용자 요청이었다 [source: session-pbm | as-of: 2026-12-03]
-- 73329c41(2026-12-03)부터 위 치수가 하나도 없는 행은 `open_width`/`open_height`로 `OW:615`, `OH:2020`처럼 표시하고, sub_items 집계(같은 길이끼리 묶기) 키 접두어 목록 두 곳도 `["W:", "CH:", "LW:", "LH:", "PW:", "PH:", "OW:", "OH:"]`가 됐다 [source: session-pbm | as-of: 2026-12-03]
-- `process_field`는 수식이 없으면 None을 돌려 부모 값을 상속하지 않는다 [source: session-pbm | as-of: 2026-12-03]
-- 인쇄 양식의 SIZE 칸은 SIZE 문자열이 아니라 숫자 칸을 width+ph, ch, width, pw, ph, leaf_width, leaf_height 순으로 읽고, 6836b9d3(2026-12-03)부터 그다음 open_width, open_height, 마지막으로 `manually_added` 행만 size 문자열을 쓴다 [source: session-pbm | as-of: 2026-12-03]
-
-## 인쇄 양식
-- PBM 인쇄 양식: "Clestra PBM", "Clestra PBM EN", "PBM Print"(앱 JSON 파일 + DB), "Billing Master Preview"(DB에만 있음) [source: session-pbm | as-of: 2026-12-03]
-- 표준 인쇄 양식은 앱 JSON 파일과 DB `format_data` 두 곳에 있고, developer_mode에서 `doc.save()`하면 파일을 다시 내보내므로 DB는 `frappe.db.set_value` 후 `frappe.clear_document_cache`로 고친다; 인쇄 양식 변경은 DB에서 바로 적용돼 재시작이 필요 없다 [source: session-pbm | as-of: 2026-12-03]
-- 인쇄 시험은 `frappe.www.printview.get_rendered_template(doc, print_format=..., no_letterhead=1)`로 메모리 렌더한다; `frappe.get_print`는 내부에서 커밋하므로 라이브 문서에 임시 데이터를 넣지 않는다 [source: session-pbm | as-of: 2026-12-14]
-- 2026-10-15부터 Taicang billing master 출력물의 모든 품목 행(door, door leaf, panel, 각 sub-item line)에 품목 바코드가 인쇄되어, 포장 작업자가 이 종이를 스캔해 패키지를 만든다(Door와 Leaf는 따로 바코드를 가짐)([[packing-and-qr-labels]]) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
-- 바코드는 billing master 출력물에서 각 품목명 아래에 있다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+## 포장 수량 확인 (QR 세션 관찰)
+- Packing QR Quantity check는 PBM의 door_cover + panel_cover + sub_items 행(sub_total/print_hide 제외)에서 자식이 있는 커버 행(헤더)을 뺀 수량을 청구 수량으로 본다([[doctype-packing-qr]]). [source: session-qr | as-of: 2026-12-09]
+- 사례: PBM-TC-26-162의 door_cover idx 6/8에 TC-MP-FGS70A-IG qty 3/1(TC-MP-P1B-C32-70-P 밑 indent 1)이 있고, sub_items의 부품은 부모 TC-MP-FGD70A-IG 밑으로 합쳐져 있었다. [source: session-qr | as-of: 2026-12-09]
+- 12-03 PBM 세션 변경(FB-00355): Open Width·Height 수식이 있는 45T Leaf 비드의 BOM Items size 문자열에 `OW:`/`OH:` 표기가 새로 붙는다. size가 비어 있던 행에만 붙고, PBM Sub Item 필드는 바뀌지 않는다. [source: session-qr | as-of: 2026-12-03]
+- 그 결과 이 비드들의 포장 라벨 Size 칸(전에는 빈칸)에 OW 값이 찍히고, /pack에서 길이가 다른 비드를 size로 구분해 고를 수 있게 됐다. [source: session-qr | as-of: 2026-12-03]
 
 ## 피드백 처리 기록
 - FB-00344("Keeper 조건 설정 설명", [[alvin]]): 사용자 승인 "FB-00344 건 승인합니다. 사용자가 잘못 설정한 조건에 대해 반드시 설명해주시기 바랍니다." 후 처리, 11-23부터 Resolved, 2026-11-30 보드 28 종료 [source: session-pbm | as-of: 2026-11-30]
@@ -252,20 +275,15 @@ metadata:
 - FB-00363 회신: "I found that the Equal Leaf Width option ticked on the pair door leaves in the Sales Order was wrongly filtering out the leaf BOM items, and I fixed it so this option now only sets the leaf width. I regenerated PBM-TC-26-200, so please check the print again." [source: session-pbm | as-of: 2026-12-14]
 - `equal_leaf_w=1`인 다른 문서는 그대로 두었다: Draft PBM-IN-26-032·PBM-IN-26-035·PBM-TC-26-045(담당자가 Get BOM Items 재실행하면 고쳐짐), 취소 PBM-TC-26-197, BMP 12건(BMP-SG-26-440, BMP-KR-26-161, BMP-KR-26-295 포함; 다시 만들면 메일이 또 감) [source: session-pbm | as-of: 2026-12-14]
 
-## 개별 문서 상황
+## 데이터 점검과 개별 문서 상황
+- PBM Leaf 행 11,806건 중 4,529건(38.36%)이 `leaf_width` 공란(0)이다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 예: PBM-KR-26-157의 Half Glazing 도어 3개(idx 1·55·63, Door `KR-MP-P1B-C26-44-P`/`KR-MP-P1B-P-C26-44-P`, Leaf `KR-MP-DGHDA45T`)는 ch=2395, ceiling_visible=10, under_cut=12, panel_crh=0; 27행이 cv=10/uc=12, 4행이 cv=0/uc=12다 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 수정된 `COND (leaf_open_height)`로 PBM-KR-26-157을 메모리 재계산(저장 없음)하면 KR-CL-37 open_height가 2057 ×10(All Glazed), 2204.5 ×5(Half Glazing), None ×19였다 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 6월 이후 PBM 21건이 모든 행의 Applicable Country(`app_country`)가 비어 있다(Draft 19 + 제출 PBM-TC-26-150·PBM-TC-26-157); 비면 모든 나라의 BOM 행으로 전개되며, 모두 11-19 수정 이전에 만든 문서다; 국가 코드 일괄 채움 제안은 사용자가 닫았다 [source: session-pbm | as-of: 2026-11-30]
+- PBM-KR-26-164는 36행이 빠져 있었으나 11-19에 취소됐고 amend본이 없다 [source: session-pbm | as-of: 2026-11-30]
 - PBM-KR-26-174: 2026-12-03 12:16 KST에 다시 정렬된 SO에 맞춰 번호를 바꿨다(사용자 선택 "바꾸기 (추천)", 수정자 Administrator — Clea 규칙 이전); 13:49에 요청자가 SO에서 다시 불러와 leaf·옵션 행을 손으로 추가해 136행은 `sales_order_item`이 없다(정상 사용) [source: session-pbm | as-of: 2026-12-03]
 - PBM-KR-26-157(11-10 이후 손대지 않은 Draft): 직접 추가한 Leaf 2행 Width가 100이라 다시 만들면 비드에 `OW:-315` 같은 음수가 보인다; 따로 연락하지 않았다 [source: session-pbm | as-of: 2026-12-03]
 - PBM-TC-26-177: Generate Billing을 다시 누르면 목문 Leaf `TC-P95-NON-WD-GL-LEAF`가 Sub Items에서 Door Cover로 옮겨진다(door_cover 5→6) — 2026-12-01 15:10 Taicang 사용자가 그 Item의 `exclude_from_cover`를 1→0으로 바꾼 탓이며 수정과 무관 [source: session-pbm | as-of: 2026-12-01]
 - PBM-TC-26-177에서 Get BOM Items마다 `Error evaluating width: name 'a' is not defined` 수식 오류가 2건씩 기록된다(수정 전부터; 해당 수식 미확인) [source: session-pbm | as-of: 2026-12-01]
 - PBM-TC-26-177을 다시 만들면 저장된 문서보다 sub_items가 127→126행이 되지만, FB-00363 수정 전·후 엔진 결과는 같아 수정과 무관한 기존 차이(drift)로 판단했다 [source: session-pbm | as-of: 2026-12-14]
 - PBM-TC-26-200의 SO(SO-1G0-62027-001-001-32267-01) Pair 도어 2개는 Active Leaf 밑에 TC-OPT-012·TC-S-HW-145·TC-S-HW-221이 두 번씩(idx 56–61, 73–78) 있고 Inactive Leaf엔 없어, Leaf마다 D70 도어클로저와 드롭씰(TC-DROP-SEAL-ALAGD, W:846)이 2개씩 잡힌다 — 12-10 화면 수기 입력 탓(Sales Order 세션 확인) [source: session-pbm | as-of: 2026-12-14]
-
-## Formula Library 평가 관찰 (Formula Library 세션 part2)
-- PBM은 Door 행 아래 Leaf A·B를 별도 po_items 행으로 두고, 각 Leaf 행은 자기 Item의 `leaf_thk`, `leaf_act_status`, `leaf_material`, `leaf_glazing`을 받는다(`project_billing_master.py` 890~895행, `leaf_item_code` = 그 행의 item_code); Door 행 직속 BOM 품목은 Leaf A 속성만 본다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- PBM은 None인 치수 필드를 0으로 보정하고, `process_field`는 예외를 삼켜 값이 조용히 빈다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- PBM `safe_globals`에는 `sqrt`가 없다(빌더 함수 목록과의 기존 불일치, 2026-12-04 기준 고치지 않음) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- PBM 코드는 `formula_helper`를 import하지 않고, `formula_helper`가 PBM 상수를 읽기만 한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 2026-12-01 FB-00352 배포로 Taicang P95·C45 도어도 Formula Library `Hinge Type - Mplus` 수식으로 Hinge Type이 자동 입력된다(수식과 `HINGE_FORMULA_SCOPE`는 그대로); 이 수식을 고치면 이제 Taicang 도어에도 영향이 간다 [source: session-formula-library-part2 | as-of: 2026-12-01]
-- 2026-12-04 `has_any` 시험: PBM-TC-26-177, PBM-KR-26-166, PBM-TC-26-152(197·281·338행)는 변환 전후 결과가 같았고, 프레임 속성을 M1 C32 40T/54T로 바꾼 메모리 시험에서 `has_any` 24회 호출, Leaf 폭 927(M1 기대값)이 나왔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 2026-12-01~12-04에 잘못된 아스트라갈·Half Glazing 수식 결과로 계산된 PBM의 Leaf 폭 등은 저절로 다시 계산되지 않으며, 2026-12-04 기준 찾아보거나 재계산하지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 2026-12-14 FB-00363 변경(`project_billing_master.py` 5줄) 뒤에도 `has_any` import와 `safe_globals` 항목은 유지됐다 [source: session-formula-library-part2 | as-of: 2026-12-14]

@@ -1,43 +1,82 @@
 ---
 name: doctype-formula-library
-description: Formula Library. BOM 전개 수식 라이브러리
-aliases: ["Formula Library", "수식 라이브러리", "FL", "Condition Formula Detail"]
+description: Formula Library(FL). BOM 전개·Sales Order Leaf 치수(SOF)·견적 계산에 쓰는 수식 문서(General/Conditional/Value)로, BOM 행·Sales Order Formula·견적 항목이 이 문서 이름을 참조하므로 수식 하나가 여러 계산 결과를 바꾼다
+aliases: ["Formula Library", "수식 라이브러리", "FL", "formula_library"]
 metadata:
   type: doctype
 ---
+## Current picture
+- Formula Library는 BOM 전개·Sales Order Leaf 치수(SOF)·견적 계산에 쓰는 수식 문서이고, 이름 규칙 `field:formula_name`이라 수식 이름이 곧 문서 이름이다 [source: repo-doctypes | as-of: 2026-12-14]
+- formula_type은 General / Conditional / Value다; Conditional은 `conditions`([[doctype-condition-formula-detail]]) 행에서 `if/elif/else` 체인의 `formula`를 자동 생성하고, 위에서부터 처음 맞는 행이 이긴다 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 건수(2026-11-30): 문서 270건, 조건 행 628행; Status는 모두 Active이고 어떤 코드도 읽지 않는다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 필드 수는 기록마다 다르다: repo 정의 집계 13개(base_formula·derived_expression 포함), 세션의 DB·JSON 집계 15개(2026-11-30) [source: repo-doctypes | as-of: 2026-12-14] [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 참조처: BOM Item·BOM·BOM Creator·BOM Creator Item의 치수별 Link 열 17개, [[doctype-sales-order-formula]], [[doctype-vp-bom]], 견적 항목 2종; [[doctype-project-billing-master]]는 formula와 formula_type만 읽는다 [source: session-formula-library-part1 | as-of: 2026-11-27] [source: session-pbm | as-of: 2026-11-30]
+- `pbm_only` 수식은 Sales Order Formula 계산에서 빠지고 PBM만 계산한다(체크된 문서 1건) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2차(파생) 수식은 `base_formula` + `derived_expression`(`{BASE}` 템플릿)으로 만든다: 저장 때 1차 조건 행을 복사하고 결과식을 `({1차 결과})`로 감싸며, 파생의 파생은 금지다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 1차를 저장하면 어긋난 2차를 업데이트할지 확인창으로 묻고 동의할 때만 갱신한다(2026-11-30~); 2026-11-27~30에는 on_update cascade로 자동 재생성했다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 파생 수(2026-12-04): A-COND(leaf_width) 30, A-COND(leaf_height) 6, A-COND(leaf_open_width) 3, A-COND(leaf_open_height) 2, A-COND(ph) 1 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 조건식 작성: 값이 여럿이면 `in [...]`, 여러 값 속성 door_leaf_thk는 `"40T" in door_leaf_thk` 또는 `has_any(...)`; `&`는 저장 때 `and`로 바뀌어 항상 참이 되므로 쓰지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- `has_any`(62c42880)는 PBM·Sales Order Formula에서만 동작하고 견적 수식·힌지 전용 스코프에는 없다 [source: repo-git-log-part2 | as-of: 2026-12-04]
+- 조건에는 door_frame 속성 7종(2026-09-14~), Leaf 속성 4종(2026-11-10~), Item 코드 목록용 [[doctype-formula-code-set]] `{SET_NAME}`(2026-09-09~)을 쓸 수 있다 [source: repo-git-log-part1 | as-of: 2026-09-14] [source: repo-git-log-part2 | as-of: 2026-11-10] [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 엔진이 공급하지 않는 변수는 평가 때 NameError가 나고 PBM이 삼켜 값이 조용히 빈다; General `width-N` 수식은 폭이 없으면 음수(-N)를 낸다 [source: session-formula-library-part1 | as-of: 2026-11-10] [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 화면 문구는 User.company가 Clestra Korea면 한글, 그 밖은 영어다(언어 설정이 아니라 회사 기준) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-12-04부터 사람이 저장한 FL 문서는 [[session-formula-library]]으로 검토 요청이 간다(`formula_review.py`; Clea 저장·파생 업데이트·변경 없는 저장은 제외) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 사용 안내는 [[eclestra-wiki]] `wiki-{en,kr,cn,jp}/formula-library`다 [source: session-wiki | as-of: 2026-11-30]
+- 다른 절: DocType 정의, 필드와 건수, 구조와 평가 방식, 문서 이름, 어디서 쓰이나, 허용 변수·lint·변수 카탈로그, 수식·조건식 작성 규칙, has_any 함수, Base Formula 현재 동작, Base Formula 도입 이력, 파생 구조 현황, 화면 언어, 문서 검토 기능, 변경 이력, Item 코드 리터럴과 역전, Formula Code Set 도입, 도어 속성 조건 도입, 사용 안내 위키, 다른 세션 관찰과 미해결, 사례 COND(width-30) [source: repo-doctypes | as-of: 2026-12-14]
+
 ## DocType 정의 (repo 기준)
 - 모듈은 Clestra App(폴더 `clestra_app`)이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 플래그는 track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 이름 규칙(autoname)은 `field:formula_name`(수식 이름이 곧 문서 이름)이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할은 Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 조건 행 자식 표 Condition Formula Detail은 별도 노드 [[doctype-condition-formula-detail]]가 있다 [source: repo-doctypes | as-of: 2026-12-14]
+- 코드 위치: `apps/clestra_app/clestra_app/clestra_app/doctype/formula_library/formula_library.py`·`.json`, 변수 헬퍼 `clestra_app/api/formula_helper.py` [source: session-formula-library-part1 | as-of: 2026-11-10]
 
-## 필드 (repo 기준)
+## 필드와 건수
 - 필드 13개이며 필수 필드는 formula_name, formula_type이다 [source: repo-doctypes | as-of: 2026-12-14]
 - Select: formula_type(General/Conditional/Value), category(Size Calculation/Quantity Adjustment/Cost Estimation/Empty Value/Default/Quotation), status(Active/Inactive) [source: repo-doctypes | as-of: 2026-12-14]
 - Link 필드: base_formula("Base Formula")→[[doctype-formula-library]](자기 참조), company→[[doctype-company]] [source: repo-doctypes | as-of: 2026-12-14]
 - 자식 표: conditions("Conditions")→[[doctype-condition-formula-detail]] [source: repo-doctypes | as-of: 2026-12-14]
 - 그 밖의 필드: formula(Code), description, pbm_only("PBM Only", Check), derived_expression(Data), remarks, markdown_2(Markdown Editor) [source: repo-doctypes | as-of: 2026-12-14]
 - 이 DocType을 Link로 가리키는 곳: [[doctype-formula-library]](base_formula), [[doctype-vp-bom]], [[doctype-quotation-cost-code-item]], [[doctype-quotation-costing-template-item]], [[doctype-sales-order-formula]](height_formula_ref·width_formula_ref) [source: repo-doctypes | as-of: 2026-12-14]
+- 폼의 칸: Formula Type(General·Conditional·Value), Category, Company, PBM Only, Status, Base Formula, Derived Expression, Conditions(조건표) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-11-23 기준 Formula Library는 JSON 13필드 = DB 13필드로 일치했다(~2026-11-27까지, base_formula·derived_expression 추가로 15필드) [source: session-formula-library-part1 | as-of: 2026-11-23]
+- 2026-11-30 기준 Formula Library는 15필드이고 DB = JSON으로 일치한다(`base_formula`, `derived_expression` 추가 후; JSON `modified` `2026-11-30 11:10:00`) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- `Status`(Active/Inactive) 필드는 어떤 코드도 읽지 않는다: 선택 목록·계산 어디에도 영향이 없는 표시용이고 270건 모두 Active다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- `pbm_only`를 체크한 수식은 Sales Order Formula(SO의 Leaf 치수 자동 계산)에서 제외되고(`sales_order_formula._so_usable_ref`) PBM은 그대로 계산한다; 체크된 문서는 1건이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-11-29 기준 데이터: 문서 270건 / 조건행 628건 / 파생 25건(변환 직후와 동일) [source: session-formula-library-part1 | as-of: 2026-11-29]
+- 2026-11-30 기준 Formula Library 문서는 270건, 조건 행은 628행이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 
-## 구조
+## 구조와 평가 방식
 - `formula_type`은 General / Conditional / Value 세 가지다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - Conditional 문서의 조건행은 자식 테이블 `conditions`(`Condition Formula Detail`)에 Condition·Result Formula 쌍으로 들어간다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - `formula` 필드는 조건행으로부터 `if/elif/else` + `return` 체인으로 자동 생성된다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 조건행은 위에서부터 평가하며 먼저 매칭된 행이 이긴다(first matching row wins); 그래서 손입력 행을 맨 위에 두면 계산 행을 덮는다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- `pbm_only`(PBM Only) 체크박스 필드가 있다; Sales Order Formula에서는 안 쓰고 PBM에서만 쓰는 문서를 표시한다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 2026-11-23 기준 Formula Library는 JSON 13필드 = DB 13필드로 일치한다 [source: session-formula-library-part1 | as-of: 2026-11-23]
+- 조건표는 위에서부터 검사해 처음 맞는 행의 결과를 쓴다; 더 넓은 조건 행이 위에 있으면 아래의 좁은 조건 행은 한 번도 적용되지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- `pbm_only`(PBM Only) 체크박스 필드가 있다; Sales Order Formula([[doctype-sales-order-formula]])에서는 안 쓰고 PBM에서만 쓰는 문서를 표시한다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - `track_changes=1`이 켜져 있어 실제 필드 차이가 있는 저장마다 `Version` 문서가 생긴다(커밋 85ff73b7, JSON 마지막 키로 추가) [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 코드 위치: `apps/clestra_app/clestra_app/clestra_app/doctype/formula_library/formula_library.py`·`.json`, 변수 헬퍼 `clestra_app/api/formula_helper.py` [source: session-formula-library-part1 | as-of: 2026-11-10]
-## Item 코드 리터럴과 역전 (2026-08-13 계획)
-- 수식·조건에 박힌 Item 리터럴은 `door_frame`, `leaf_item_code`, `sub_contract` 비교(`== "literal"`, `!= "literal"`)로 쓰인다; Item 역전 계획에서 pure → `{abbr}-{pure}`로 바꾸기로 했다(D1, quote-anchored 정규식, raw SQL 기록) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
-- `astragal`은 Selection Library Y/N 플래그라 prefix를 붙이지 않는다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
-- 2026-08-13 라이브 범위: door_frame 리터럴 FL.formula 72행 + Condition Formula Detail, sub_contract 리터럴 FL.formula 1 + CFD 1(둘 다 Clestra Korea, `==` 형) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
-- sub_contract 리터럴은 SO 경로에서 pure 리터럴 대 prefixed CSV로 어긋나 깨져 있었다(~2026-08-13); D1으로만 맞춰진다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
-- Item rename 때 `after_rename_item`이 FL/CFD 리터럴을 전파하는데, 옛 name 대신 `old_item_code` 스냅샷을 써야 한다(예: old name FLM-ETC가 리터럴 FLM-ETCH의 부분 문자열이라 망가짐) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
-- Formula Library 저장 시 on_formula_library_update 훅이 참조 SOF를 갱신하는데, raw SQL 변경은 이 훅을 부르지 않는다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- 생성 체인은 각 행을 `f"{part['prefix']} {part['condition']}:\n    return {part['result']}"`로 이어 붙이고(선택적 `else:`), `def __dummy_validation_func__():`로 감싸 문법을 검사한 뒤 남은 `{SET}` 토큰이 있으면 throw한다(formula_library.py:255-360) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- `SET_TOKEN_REGEX = re.compile(r'\{([A-Za-z_][A-Za-z0-9_]*)\}')`, `_expand_code_sets`는 조건식에만 적용되고 결과식에는 적용되지 않는다([[doctype-formula-code-set]]) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 2026-11-24 기준 수식에서 다른 Formula Library 문서를 참조하는 메커니즘은 없었다(~2026-11-27 base_formula 도입 전까지) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- `Condition Formula Detail`은 4필드(`condition`, `result_formula`, `else_condition` 등)다 [source: session-formula-library-part1 | as-of: 2026-11-27]
 
-## 허용 변수와 저장 시 경고(lint)
+## 문서 이름 (정본)
+- leaf 치수 정본 문서 이름은 `COND(leaf_width)`(공백 없음), `COND(leaf_height)`, `UNIFIED-KR (leaf_width)`, `UNIFIED-KR (leaf_height)`다; `COND (leaf_width)`(공백 있음)는 개명되어 없다 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 상세 leaf 치수 문서 규칙은 [[leaf-dimension-formulas]] 참조 [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 사용자 원칙(2026-12-04, [[seyong]]): 문서 이름은 사용자가 알기 쉽게 정한 것이므로 이름과 결과식이 달라도 그대로 둔다(검토 때 문제로 올리지 않음); 예 `COND(width-30)`의 결과식은 `width-24` [source: session-formula-library-part2 | as-of: 2026-12-04]
+
+## 어디서 쓰이나 (BOM·SOF·견적·PBM)
+- 사용처: Sales Order·PBM은 BOM 행에 지정된 수식으로 계산하고, 견적은 BOM 행이 아니라 견적 항목에서 고른 수식으로 계산한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- BOM Item에는 `formula_library` 필드가 없다; 대신 BOM Item(DocField)과 BOM / BOM Creator([[doctype-bom-creator]]) / BOM Creator Item(Custom Field)이 치수 필드마다 Formula Library Link 열을 하나씩 가진다: `width, depth, ph, pw, ch, leaf_width, leaf_height, open_width, open_height, panel_trh, panel_crh, under_cut, ceiling_visible, base_visible_h, abl_a, abl_b, qty_custom`(17개) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 그 밖에 Formula Library를 가리키는 곳: `Sales Order Formula.width_formula_ref`/`height_formula_ref`, `VP BOM.formula`([[doctype-vp-bom]]), `Quotation Costing Template Item.formula`, `Quotation Cost Code Item.formula` [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 그래서 BOM 사용 건수는 17개 Link 열의 참조 수를 합해 센다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- `doc_events` Formula Library `on_update` → `sales_order_formula.on_formula_library_update`: 이 수식을 참조하는 [[doctype-sales-order-formula]] 레코드의 수식 복사본을 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
+- `breadcrumb_preferred_v2.js`(app_include_js)로 Formula Library(Clestra App 모듈)의 브레드크럼은 Manufacturing 워크스페이스로 간다 [source: repo-hooks | as-of: 2026-12-14]
+- 관련 패치: `fix_formula_condition_item_codes` [source: repo-hooks | as-of: 2026-12-14]
+- [[doctype-project-billing-master]]는 Formula Library에서 `formula`와 `formula_type`만 읽는다(`get_formula_from_library`) [source: session-pbm | as-of: 2026-11-30]
+- Hinge Type 자동 채움은 Formula Library 문서 "Hinge Type - Mplus"를 쓴다(Taicang([[taicang-factory]])은 2026-12-01부터 모든 제품 종류에 적용) [source: session-pbm | as-of: 2026-12-01]
+
+## 허용 변수·저장 시 경고(lint)·변수 카탈로그
 - 허용 변수 집합은 결과식용 `GENERAL_ALLOWED_VARS`(= `CONDITIONAL_RESULT_ALLOWED_VARS`)와 조건식용 `CONDITIONAL_CONDITION_ALLOWED_VARS` 두 가지다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 허용되지 않은 변수를 쓰면 저장 때 "Row #N (Result Formula|Condition): Uses potentially unallowed variables: <변수>" 경고가 뜬다(저장은 됨) [source: session-formula-library-part1 | as-of: 2026-11-09]
 - `_find_invalid_variables`의 허용 집합 = 하드코딩 집합 ∪ `SAFE_FUNCTIONS` ∪ `_registered_formula_vars()` ∪ `doc_scope_vars(name)` ∪ `frame_attribute_vars()` ∪ `leaf_attribute_vars()` [source: session-formula-library-part1 | as-of: 2026-11-10]
@@ -47,7 +86,14 @@ metadata:
 - `leaf_attribute_vars()`를 허용 집합에 합친 뒤(커밋 23ca2776) `leaf_glazing` 경고가 사라졌다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 수식 빌더의 변수 팔레트는 `formula_helper.py`의 `_pbm_vars()`(PBM용)와 `_sof_vars()`(SOF용) 두 카탈로그이며, 둘 다 끝에 door_frame 속성(`_FRAME_HINT`)과 Leaf 속성(`_LEAF_HINT` = "Leaf Item 속성 (leaf_item_code 기준, Pair 의 Leaf B 는 미공급)")을 붙인다(2026-11-10~) [source: session-formula-library-part1 | as-of: 2026-11-10]
 - `formula_helper.leaf_attribute_vars()`는 변수 목록을 다시 적지 않고 정본 `sales_order_formula.LEAF_ATTRIBUTE_FIELDS`를 읽으며, 실패하면 Error Log에 남기고 빈 목록을 돌려준다(그러면 leaf 변수가 모두 "공급되지 않는 변수"로 뜸) [source: session-formula-library-part1 | as-of: 2026-11-10]
-## 수식 작성 규칙
+- 변수 카탈로그는 `formula_helper.get_variable_catalog`가 만든다; Size Calculation 기준 PBM 32개·Sales Order 32개 변수가 공급된다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 견적 문서 기준 공급 변수 수는 세는 조건에 따라 74개(Quotation 세션 집계) 또는 75개(FL 세션 집계)로 1개 차이가 있다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 저장 시 미등록 변수 경고: General 수식은 Variable Check 창과 Register 버튼, Conditional 수식은 행별 경고 목록만 나오고 버튼이 없다(등록은 빌더의 + Variable) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- `/` 선택 창은 Condition 칸에서 `==`, `!=`, `in` 또는 따옴표 뒤에서만 열리고 Item 코드만 검색한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- Item 이름을 바꾸면 같은 회사 수식 안의 Item 코드가 함께 바뀐다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 작성 도구 상세는 [[formula-builder]] 참조 [source: session-formula-library-part2 | as-of: 2026-11-30]
+
+## 수식·조건식 작성 규칙
 - 값이 여럿이면 항상 `in [...]`을 쓰고 `== A or B`는 쓰지 않는다; `A and x == "P" or "Q"`는 Python에서 `(A and x == "P") or "Q"`로 해석되어 항상 참이 된다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - `(open_width > 0)` 같은 조건은 값이 NULL이어도 안전하다: PBM은 평가 직전 SIZE_FIELDS의 None을 0으로 보정하고, SOF도 숫자 변수를 `flt(get(var) or 0)`로 만든다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - `((open_width is None) or (open_width == 0))` 같은 공란 가드는 first-match 구조상 중복이지만, 행 순서가 바뀌어도 손입력값이 덮이지 않도록 유지를 권장하며 다른 COND 문서들도 같은 표기를 쓴다 [source: session-formula-library-part1 | as-of: 2026-11-10]
@@ -56,46 +102,29 @@ metadata:
 - 수식 안에 다른 Formula Library 문서 이름을 써도 엔진은 해석하지 못한다(FB-00339의 `COND (AL40T_leaf_height)-111`이 General 타입에 문서 이름만 들어간 사례, BOM 미사용이라 사고 없음) [source: session-formula-library-part1 | as-of: 2026-11-19]
 - 수식 스코프의 `leaf_width`/`leaf_height`는 행에 수기 입력하거나 SO에서 들여온 값뿐이고, 1차 문서가 계산한 값은 자식 스코프로 되돌아가지 않는다 → 오프셋(2차) 문서는 `width`에서 다시 유도하는 행을 복제해 들고 있어야 한다 [source: session-formula-library-part1 | as-of: 2026-11-19]
 - 단순 1줄 General 수식(`leaf_height-121` 등)은 부모 Leaf가 항상 leaf_height를 가질 때만 맞고, 값이 공란이면 `leaf_width-110`처럼 음수(-110)를 낸다 [source: session-formula-library-part1 | as-of: 2026-11-19]
-## 생성 코드·코드 세트 토큰 (part1 관찰)
-- 생성 체인은 각 행을 `f"{part['prefix']} {part['condition']}:\n    return {part['result']}"`로 이어 붙이고(선택적 `else:`), `def __dummy_validation_func__():`로 감싸 문법을 검사한 뒤 남은 `{SET}` 토큰이 있으면 throw한다(formula_library.py:255-360) [source: session-formula-library-part1 | as-of: 2026-11-24]
-- `SET_TOKEN_REGEX = re.compile(r'\{([A-Za-z_][A-Za-z0-9_]*)\}')`, `_expand_code_sets`는 조건식에만 적용되고 결과식에는 적용되지 않는다([[doctype-formula-code-set]]) [source: session-formula-library-part1 | as-of: 2026-11-24]
-- 2026-11-24 기준 수식에서 다른 Formula Library 문서를 참조하는 메커니즘은 없었다(~2026-11-27 base_formula 도입 전까지) [source: session-formula-library-part1 | as-of: 2026-11-24]
-- `Condition Formula Detail`은 4필드(`condition`, `result_formula`, `else_condition` 등)다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-## BOM·견적과의 연결 (어디서 Formula Library를 가리키나)
-- BOM Item에는 `formula_library` 필드가 없다; 대신 BOM Item(DocField)과 BOM / BOM Creator / BOM Creator Item(Custom Field)이 치수 필드마다 Formula Library Link 열을 하나씩 가진다: `width, depth, ph, pw, ch, leaf_width, leaf_height, open_width, open_height, panel_trh, panel_crh, under_cut, ceiling_visible, base_visible_h, abl_a, abl_b, qty_custom`(17개) [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 그 밖에 Formula Library를 가리키는 곳: `Sales Order Formula.width_formula_ref`/`height_formula_ref`, `VP BOM.formula`, `Quotation Costing Template Item.formula`, `Quotation Cost Code Item.formula` [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 그래서 BOM 사용 건수는 17개 Link 열의 참조 수를 합해 센다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-## Base Formula 도입 (FB-00339, 2026-11-27)
-- 결정: 2026-11-27 [[seyong]]이 "질문 1. 제안한대로 진행해주세요"로 `base_formula` + `{BASE}` 템플릿 방식을 승인했다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 추가 필드: `base_formula`(Link → Formula Library, `depends_on: formula_type == 'Conditional'`, 라벨 "Base Formula"), `derived_expression`(Data, 라벨 "Derived Expression", `base_formula`가 있으면 필수); `conditions` 표는 `read_only_depends_on: eval:doc.base_formula` [source: session-formula-library-part1 | as-of: 2026-11-27]
-- `base_formula` 설명(원문, 첫 버전): "Pick the 1st-step formula this one is derived from. Its condition rows are copied here on every save, so the two can no longer drift apart." [source: session-formula-library-part1 | as-of: 2026-11-27]
-- `derived_expression` 설명(원문): "How this formula differs from the base. Write {BASE} for the base result, for example {BASE}-110 or ({BASE}+300)/1000*1.1*qty." [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 첫 버전 동작: `validate()`에서 `_copy_rows_from_base()`가 베이스 조건행을 복사하고 각 결과식을 `derived_expression.replace("{BASE}", f"({row.result_formula})")`로 감싼다(괄호가 없으면 `((width-44*2-6-4)/2)-55`가 깨진다) [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 첫 버전 검증 throw: Conditional이 아니면, 자기 자신을 베이스로 지정하면, `{BASE}`가 없으면, 베이스가 다시 파생이면(체인 금지), 베이스에 조건행이 없으면 저장 거부 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 첫 버전은 베이스 저장 시 `on_update`가 파생 문서들을 동기 재저장(cascade, `frappe.flags.mute_messages`로 메시지 숨김)했다(~2026-11-30 동의 모델로 바뀔 때까지) [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 배포: 다른 세션 5곳 사전 통보·승인 → `bench --site eclestra reload-doc clestra_app doctype formula_library` + restart; DB DocField 13 → 15, 삭제 필드 0, 문서 270건·조건행 628건 그대로, 코드 46줄 추가, PBM·SOF·견적 엔진 변경 없음 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 배포 사고(경미): 첫 `reload-doc` 명령이 인자 오류("Got unexpected extra argument")로 실패했는데 이어 붙인 `bench restart`는 실행돼 잠시 새 `.py`가 필드 없이 떠 있었고, 곧바로 올바른 `reload-doc`을 돌려 DB DocField 15를 확인했다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 변환 결과: 조건부 베이스/오프셋 29쌍 중 25건을 파생 수식으로 변환하고 4건은 보류했다; 변환 전 270개 문서 전체 백업 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 검증: 문자열 비교는 괄호 표기 차이(`leaf_width-110` vs `(leaf_width)-110`)로 29건 모두 "차이"가 나서 무의미했고, 수치 평가 비교로 25 동치·4 실제 차이를 가렸다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 검증: PBM `process_field`의 exec/eval 분기를 복제한 하니스로 생성 분기 146개를 모두 compile하고 336회 값 비교 → 차이 0; rollback 모드 25/25 확인 후 commit [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 교차 검증: [[session-quotation]]이 변환 전 스냅샷과 대조해 차이 0(Quotation Master 181건 `calculate` 결과, Clestra Quotation 3건 total·grand_total·행별 rate/amount) [source: session-formula-library-part1 | as-of: 2026-11-27]
-- cascade 확인: `COND(AL40T_INA_leaf_width)` 저장 시 파생 3건이 바이트 단위로 같게 재생성됐다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 운용 규칙: 변환된 파생 25건의 조건행은 손으로 고치지 않는다(다음 저장 때 베이스에서 덮어씀) [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 보류 4건(작성자 확인 대기): `COND(AL44T_INA_leaf_width)-55` 5행, `COND(leaf_width)-7` 4행, `COND(AL40T_INA_leaf_width)-80` 7행, `COND (leaf_open_height)-40`(베이스와 방식이 다른 구 door_frame 코드셋 5행) [source: session-formula-library-part1 | as-of: 2026-11-27]
-- `formula_library.json`/`.py` 변경은 배포 후에도 미커밋으로 남아 다른 세션 restart에 함께 실렸다(~2026-11-30 사용자 "50 커밋 진행해주세요" 지시로 커밋될 때까지; 커밋 해시는 part2·repo 기록의 `b153764d`) [source: session-formula-library-part1 | as-of: 2026-11-30]
-- 2026-11-29 기준 데이터: 문서 270건 / 조건행 628건 / 파생 25건(변환 직후와 동일) [source: session-formula-library-part1 | as-of: 2026-11-29]
-## 문서 이름 (정본)
-- leaf 치수 정본 문서 이름은 `COND(leaf_width)`(공백 없음), `COND(leaf_height)`, `UNIFIED-KR (leaf_width)`, `UNIFIED-KR (leaf_height)`다; `COND (leaf_width)`(공백 있음)는 개명되어 없다 [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 상세 leaf 치수 문서 규칙은 [[leaf-dimension-formulas]] 참조 [source: session-formula-library-part1 | as-of: 2026-11-10]
-## 필드·건수 (part2)
-- 2026-11-30 기준 Formula Library는 15필드이고 DB = JSON으로 일치한다(`base_formula`, `derived_expression` 추가 후; JSON `modified` `2026-11-30 11:10:00`) [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 폼의 칸: Formula Type(General·Conditional·Value), Category, Company, PBM Only, Status, Base Formula, Derived Expression, Conditions(조건표) [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 2026-11-30 기준 Formula Library 문서는 270건, 조건 행은 628행이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- `Status`(Active/Inactive) 필드는 어떤 코드도 읽지 않는다: 선택 목록·계산 어디에도 영향이 없는 표시용이고 270건 모두 Active다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- `pbm_only`를 체크한 수식은 Sales Order Formula(SO의 Leaf 치수 자동 계산)에서 제외되고(`sales_order_formula._so_usable_ref`) PBM은 그대로 계산한다; 체크된 문서는 1건이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 사용처: Sales Order·PBM은 BOM 행에 지정된 수식으로 계산하고, 견적은 BOM 행이 아니라 견적 항목에서 고른 수식으로 계산한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 조건표는 위에서부터 검사해 처음 맞는 행의 결과를 쓴다; 더 넓은 조건 행이 위에 있으면 아래의 좁은 조건 행은 한 번도 적용되지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-## Base Formula (파생·2차 수식)
+- 도어 속성 조건: Item 코드 목록 대신 `product_type`, `frame_code`, `door_set_type` 같은 프레임·Leaf 속성으로 조건을 쓴다; Item 마스터에 속성이 비어 있으면 값이 안 나올 수 있다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- `door_leaf_thk`는 여러 값이 든 속성이라 `"40T" in door_leaf_thk`로 써야 한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- Item 코드 목록이 꼭 필요할 때는 [[doctype-formula-code-set]]을 `{SET_NAME}`으로 쓴다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 문자열 비교는 선택지와 대소문자·공백까지 같아야 한다(`"Half Glazing"`은 맞고 `"Half glazing"`, `"HalfGlazing"`은 안 맞음) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 저장 시 자동 보정이 `AND`/`OR`를 `and`/`or`로 바꾸고 빠진 `*`를 넣으며, `&`도 `and`로 바꾼다; 그래서 `door_leaf_thk & {"40T", ...}`는 `door_leaf_thk and {...}`가 되어 두께 값이 하나라도 있으면 무조건 참이 된다(오류 없이 저장되므로 쓰면 안 됨) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 등록되지 않은 변수(예: 오타 `penel_crh`)를 쓰면 저장 때 경고가 나오고 값이 비어 나온다; 오타 변수에 Register 버튼을 누르면 경고만 사라지고 값은 계속 비므로 누르지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 공급되는 변수 예: `leaf_glazing`, `leaf_height`, `open_height`, `under_cut`, `panel_crh`(변수 검사 기준) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- `leaf_glazing`은 등록된 변수이고 Sales Order Formula와 PBM 양쪽이 Leaf Item 값을 넣어 준다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+
+## has_any 함수 (2026-12-04~)
+- `has_any(door_leaf_thk, ["40T", "43T", "44T", "45T", "70T"])`처럼 쓰고, 목록 중 하나라도 들어 있으면 참이다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- `has_any`는 PBM과 Sales Order Formula 계산에서 동작하고, 견적(Quotation) 수식에서는 쓸 수 없으며 빌더에도 나오지 않는다(2026-12-04 배포 시점) [source: session-formula-library-part2 | as-of: 2026-12-04] [source: session-quotation | as-of: 2026-12-04]
+- 2026-12-04 11:24 KST restart로 배포, 커밋 `62c42880`(4개 파일: `sales_order_formula.py`, `project_billing_master.py`, `formula_helper.py`, `formula_library.py`; 12-04 시점 push 안 함, 2026-12-07 기준 `origin/main`에 있음) [source: session-formula-library-part2 | as-of: 2026-12-07]
+- 그 전까지 집합 표기로 두께를 묶는 축약은 불가능했다(`&` 자동 변환 문제) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- `door_leaf_thk`는 `get_frame_attributes`가 주는 `frozenset`이다(그래서 `in`이나 `has_any`로 검사) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 정의(원문, `sales_order_formula.py`): `def has_any(values, *candidates):` 후보가 list/tuple/set/frozenset 하나면 펼치고, `values is None`이면 False, 문자열이면 한 값으로 보고 `return any(c in values for c in candidates)` [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 등록 위치: SOF `_SAFE_GLOBALS`의 `"has_any"`, PBM `safe_globals = {'math': math, 'ceil': math.ceil, 'floor': math.floor, 'round': round, 'int': int, 'has_any': has_any }`, `formula_helper.SAFE_FUNCTIONS`·`formula_library.SAFE_FUNCTIONS`의 `"has_any"` [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 빌더 함수 목록에서 견적은 `has_any`를 빼고(`[f for f in SAFE_FUNCTIONS if not (is_quotation and f == "has_any")]`), Hinge 수식 범위는 `ceil`, `floor`, `sqrt`, `has_any`를 뺀다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- PBM `safe_globals`에는 `sqrt`가 없다(빌더 목록과 어긋나는 기존 불일치, 고치지 않음) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 한계: KR의 M1·Align 도어 Item에는 BOM이 없어 2026-12-04 기준 실제 PBM 문서로는 `has_any` 행에 도달하는 경우가 없다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- PBM 시험: PBM-TC-26-177, PBM-KR-26-166, PBM-TC-26-152 세 문서(197·281·338행)는 변환 전후 결과가 같았다; 프레임 속성을 M1 C32 40T/54T로 바꿔 돌린 시험에서 `has_any`가 24번 호출되고 Leaf 폭이 M1 기대값 927(Mplus는 926)로 나왔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+
+## Base Formula (파생·2차 수식): 현재 동작
 - 2차 수식은 `base_formula`(Link, 1차 수식)와 `derived_expression`(`{BASE}` 템플릿, 예 `{BASE}-110`)으로 만든다; 저장할 때 1차의 조건 행이 복사되고 각 결과식이 `({1차 결과})`로 감싸여 `{BASE}` 자리에 들어간다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 행 생성 코드(원문): `_rows_from_base(base, expression)` → `{"condition": row.condition, "result_formula": (expression or "").replace("{BASE}", f"({row.result_formula})"), "else_condition": row.else_condition}` [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 저장 시 행 재복사 조건(원문): `if self.base_formula and (self.flags.update_from_base or not self.conditions or any(self.has_value_changed(f) for f in ("base_formula", "derived_expression", "formula_type")))` → `_copy_rows_from_base()` [source: session-formula-library-part2 | as-of: 2026-11-30]
@@ -117,61 +146,53 @@ metadata:
 - 확인창 문구(원문): 한글 "아래 2차 수식이 Base Formula 와 다릅니다. 지금의 Base Formula 로 업데이트할까요?" / 영어 "These formulas differ from their Base Formula. Update them to match it now?" [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 시험 결과(2026-11-30): 실제 파생 25개·base 14개는 어긋남 0; `test COND(leaf_width)-999`(base `COND(leaf_width)`, `{BASE}-999`)는 10행 `((width-44*2-6-4)/2)-999`를 만든다; No로 거절한 상태는 무관한 저장에도 유지; Yes는 바뀐 행과 추가된 행을 갱신 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - JS(`formula_library.js`) 구성: `FL_METHOD`, `ask_update_derived(frm, names)`, `check_outdated(frm, ask)`; `refresh`에서 `check_outdated(frm, false)`, `after_save`에서 base가 없는 문서일 때만 `check_outdated(frm, true)` [source: session-formula-library-part2 | as-of: 2026-11-30]
+
+## Base Formula 도입 이력 (FB-00339, 2026-11-27~30)
+- 결정: 2026-11-27 [[seyong]]이 "질문 1. 제안한대로 진행해주세요"로 `base_formula` + `{BASE}` 템플릿 방식을 승인했다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 추가 필드: `base_formula`(Link → Formula Library, `depends_on: formula_type == 'Conditional'`, 라벨 "Base Formula"), `derived_expression`(Data, 라벨 "Derived Expression", `base_formula`가 있으면 필수); `conditions` 표는 `read_only_depends_on: eval:doc.base_formula` [source: session-formula-library-part1 | as-of: 2026-11-27]
+- `base_formula` 설명(원문, 첫 버전): "Pick the 1st-step formula this one is derived from. Its condition rows are copied here on every save, so the two can no longer drift apart." [source: session-formula-library-part1 | as-of: 2026-11-27]
+- `derived_expression` 설명(원문): "How this formula differs from the base. Write {BASE} for the base result, for example {BASE}-110 or ({BASE}+300)/1000*1.1*qty." [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 첫 버전 동작: `validate()`에서 `_copy_rows_from_base()`가 베이스 조건행을 복사하고 각 결과식을 `derived_expression.replace("{BASE}", f"({row.result_formula})")`로 감싼다(괄호가 없으면 `((width-44*2-6-4)/2)-55`가 깨진다) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 첫 버전 검증 throw: Conditional이 아니면, 자기 자신을 베이스로 지정하면, `{BASE}`가 없으면, 베이스가 다시 파생이면(체인 금지), 베이스에 조건행이 없으면 저장 거부 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 첫 버전은 베이스 저장 시 `on_update`가 파생 문서들을 동기 재저장(cascade, `frappe.flags.mute_messages`로 메시지 숨김)했다(~2026-11-30 동의 모델로 바뀔 때까지) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 배포: 다른 세션 5곳 사전 통보·승인 → `bench --site eclestra reload-doc clestra_app doctype formula_library` + restart; DB DocField 13 → 15, 삭제 필드 0, 문서 270건·조건행 628건 그대로, 코드 46줄 추가, PBM·SOF·견적 엔진 변경 없음 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 배포 사고(경미): 첫 `reload-doc` 명령이 인자 오류("Got unexpected extra argument")로 실패했는데 이어 붙인 `bench restart`는 실행돼 잠시 새 `.py`가 필드 없이 떠 있었고, 곧바로 올바른 `reload-doc`을 돌려 DB DocField 15를 확인했다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 변환 결과: 조건부 베이스/오프셋 29쌍 중 25건을 파생 수식으로 변환하고 4건은 보류했다; 변환 전 270개 문서 전체 백업 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 검증: 문자열 비교는 괄호 표기 차이(`leaf_width-110` vs `(leaf_width)-110`)로 29건 모두 "차이"가 나서 무의미했고, 수치 평가 비교로 25 동치·4 실제 차이를 가렸다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 검증: PBM `process_field`의 exec/eval 분기를 복제한 하니스로 생성 분기 146개를 모두 compile하고 336회 값 비교 → 차이 0; rollback 모드 25/25 확인 후 commit [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 교차 검증: [[session-quotation]]이 변환 전 스냅샷과 대조해 차이 0(Quotation Master 181건 `calculate` 결과, Clestra Quotation 3건 total·grand_total·행별 rate/amount) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- cascade 확인: `COND(AL40T_INA_leaf_width)` 저장 시 파생 3건이 바이트 단위로 같게 재생성됐다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 운용 규칙: 변환된 파생 25건의 조건행은 손으로 고치지 않는다(다음 저장 때 베이스에서 덮어씀) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- 보류 4건(작성자 확인 대기): `COND(AL44T_INA_leaf_width)-55` 5행, `COND(leaf_width)-7` 4행, `COND(AL40T_INA_leaf_width)-80` 7행, `COND (leaf_open_height)-40`(베이스와 방식이 다른 구 door_frame 코드셋 5행) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- `formula_library.json`/`.py` 변경은 배포 후에도 미커밋으로 남아 다른 세션 restart에 함께 실렸다(~2026-11-30 사용자 "50 커밋 진행해주세요" 지시로 커밋될 때까지; 커밋 해시는 part2·repo 기록의 `b153764d`) [source: session-formula-library-part1 | as-of: 2026-11-30]
+- 2026-11-30 Formula Library 세션 배포: [[seyong]](세용님) 요청으로 1차 수식을 저장할 때 2차(파생) 수식도 업데이트할지 묻고 동의할 때만 업데이트하며, 그때까지의 자동 재생성은 없어졌다; 새 파생 문서 저장 때의 "Conditions is required" 오류도 고쳤다(이전 base_formula 구현 커밋 b153764d) [source: session-pbm | as-of: 2026-11-30]
+- 같은 배포에서 JSON·DB 필드는 15개 그대로였고 `conditions`의 `mandatory_depends_on`과 설명만 바뀌었으며 formula 생성 형식·계산 엔진은 그대로였다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 운영 데이터의 2차(파생) 수식 25건은 모두 1차 수식과 일치했다. 2차 수식을 실제로 업데이트하면 견적 금액이 바뀔 수 있어 Quotation 세션이 전후 비교를 다시 돌린다. [source: session-quotation | as-of: 2026-11-30]
+
+## 파생 구조 현황 (2026-12-04)
+- 베이스별 파생 수: `A-COND(leaf_width)` 30개, `A-COND(leaf_height)` 6개, `A-COND(leaf_open_height)` 2개, `A-COND(leaf_open_width)` 3개, `A-COND(ph)` 1개(`COND(ph-70)`) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 예전 베이스였던 `COND(AL40T/AL44T(_INA)_leaf_width)` 문서들은 이제 `{BASE}` 파생 문서다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 파생 수 기록 변화: 2026-11-30 실제 파생 25개·베이스 14개 → 2026-12-01 `A-COND(leaf_width)` 파생 34개([[hye-jin-kim]] 통합 직후) → 2026-12-04 위 분포 [source: session-formula-library-part2 | as-of: 2026-12-04]
+
 ## 화면 언어
 - Formula Library 화면 문구는 `T(ko, en)`으로 한·영 두 벌을 코드에 넣고 `User.company === "Clestra Korea"`이면 한글, 그 외 회사는 영어로 보인다(자동 번역 아님) [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 언어 설정이 아니라 회사로 구분하는 이유: 한국 사용자도 대부분 User 언어가 en-US이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 회사와 무관하게 영어인 것: 확인창의 Yes/No 버튼과 "Confirm" 제목, Base Formula·Derived Expression 필드 이름과 설명 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 중국어·일본어 문구는 없어 Taicang·일본 사용자에게는 영어로 나온다(추가는 제안만 됨) [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 수식 빌더의 연산자 그룹 이름·변수 툴팁은 한글뿐이었다(~2026-11-30까지); 2026-11-30부터 Clestra Korea 외 사용자에게 Compare / Logic / Math / Value와 영어 툴팁이 나온다(커밋 `200cceda`) [source: session-formula-library-part2 | as-of: 2026-11-30]
-## 조건식 작성 규칙 (part2)
-- 도어 속성 조건: Item 코드 목록 대신 `product_type`, `frame_code`, `door_set_type` 같은 프레임·Leaf 속성으로 조건을 쓴다; Item 마스터에 속성이 비어 있으면 값이 안 나올 수 있다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- `door_leaf_thk`는 여러 값이 든 속성이라 `"40T" in door_leaf_thk`로 써야 한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- Item 코드 목록이 꼭 필요할 때는 [[doctype-formula-code-set]]을 `{SET_NAME}`으로 쓴다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 문자열 비교는 선택지와 대소문자·공백까지 같아야 한다(`"Half Glazing"`은 맞고 `"Half glazing"`, `"HalfGlazing"`은 안 맞음) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 저장 시 자동 보정이 `AND`/`OR`를 `and`/`or`로 바꾸고 빠진 `*`를 넣으며, `&`도 `and`로 바꾼다; 그래서 `door_leaf_thk & {"40T", ...}`는 `door_leaf_thk and {...}`가 되어 두께 값이 하나라도 있으면 무조건 참이 된다(오류 없이 저장되므로 쓰면 안 됨) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 등록되지 않은 변수(예: 오타 `penel_crh`)를 쓰면 저장 때 경고가 나오고 값이 비어 나온다; 오타 변수에 Register 버튼을 누르면 경고만 사라지고 값은 계속 비므로 누르지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 공급되는 변수 예: `leaf_glazing`, `leaf_height`, `open_height`, `under_cut`, `panel_crh`(변수 검사 기준) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- `leaf_glazing`은 등록된 변수이고 Sales Order Formula와 PBM 양쪽이 Leaf Item 값을 넣어 준다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 사용자 원칙(2026-12-04, 세용): 문서 이름은 사용자가 알기 쉽게 정한 것이므로 이름과 결과식이 달라도 그대로 둔다(검토 때 문제로 올리지 않음); 예 `COND(width-30)`의 결과식은 `width-24` [source: session-formula-library-part2 | as-of: 2026-12-04]
-## has_any 함수 (2026-12-04~)
-- `has_any(door_leaf_thk, ["40T", "43T", "44T", "45T", "70T"])`처럼 쓰고, 목록 중 하나라도 들어 있으면 참이다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- `has_any`는 PBM과 Sales Order Formula 계산에서 동작하고, 견적(Quotation) 수식에서는 쓸 수 없으며 빌더에도 나오지 않는다(2026-12-04 배포 시점) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 2026-12-04 11:24 KST restart로 배포, 커밋 `62c42880`(4개 파일: `sales_order_formula.py`, `project_billing_master.py`, `formula_helper.py`, `formula_library.py`; 12-04 시점 push 안 함, 2026-12-07 기준 `origin/main`에 있음) [source: session-formula-library-part2 | as-of: 2026-12-07]
-- 그 전까지 집합 표기로 두께를 묶는 축약은 불가능했다(`&` 자동 변환 문제) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- `door_leaf_thk`는 `get_frame_attributes`가 주는 `frozenset`이다(그래서 `in`이나 `has_any`로 검사) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 정의(원문, `sales_order_formula.py`): `def has_any(values, *candidates):` 후보가 list/tuple/set/frozenset 하나면 펼치고, `values is None`이면 False, 문자열이면 한 값으로 보고 `return any(c in values for c in candidates)` [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 등록 위치: SOF `_SAFE_GLOBALS`의 `"has_any"`, PBM `safe_globals = {'math': math, 'ceil': math.ceil, 'floor': math.floor, 'round': round, 'int': int, 'has_any': has_any }`, `formula_helper.SAFE_FUNCTIONS`·`formula_library.SAFE_FUNCTIONS`의 `"has_any"` [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 빌더 함수 목록에서 견적은 `has_any`를 빼고(`[f for f in SAFE_FUNCTIONS if not (is_quotation and f == "has_any")]`), Hinge 수식 범위는 `ceil`, `floor`, `sqrt`, `has_any`를 뺀다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- PBM `safe_globals`에는 `sqrt`가 없다(빌더 목록과 어긋나는 기존 불일치, 고치지 않음) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 한계: KR의 M1·Align 도어 Item에는 BOM이 없어 2026-12-04 기준 실제 PBM 문서로는 `has_any` 행에 도달하는 경우가 없다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- PBM 시험: PBM-TC-26-177, PBM-KR-26-166, PBM-TC-26-152 세 문서(197·281·338행)는 변환 전후 결과가 같았다; 프레임 속성을 M1 C32 40T/54T로 바꿔 돌린 시험에서 `has_any`가 24번 호출되고 Leaf 폭이 M1 기대값 927(Mplus는 926)로 나왔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+
 ## 문서 검토 기능 (2026-12-04~)
-- 사람이 Formula Library 문서를 등록·수정해 저장하면 변경 요약과 함께 Formula Library 세션으로 검토 요청이 간다(`formula_review.py`); Clea로 저장한 것, 파생 수식 업데이트, 변경 없는 저장은 요청을 만들지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 사람이 Formula Library 문서를 등록·수정해 저장하면 변경 요약과 함께 Formula Library 세션([[session-formula-library]])으로 검토 요청이 간다(`formula_review.py`); Clea로 저장한 것, 파생 수식 업데이트, 변경 없는 저장은 요청을 만들지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 처리 기준: 변수 오타나 의도가 분명한 행 순서 오류는 바로 고치고 보고; 계산값이 달라지는데 의도가 불분명하면 문서에 댓글을 남기고 [[seyong]]에게 알린 뒤 기다린다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 2026-12-04 12:05 KST 무렵 restart로 배포, 커밋 `ed3d5dc3`(`formula_library.py` 4줄 + 새 파일 `formula_review.py`) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- FL 세션의 수식 수정은 수정자 Clea로 기록하고, 수정 전 조건표를 JSON으로 백업한다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-04 12:05 KST 무렵 restart로 배포, 커밋 `ed3d5dc3`(`formula_library.py` 4줄 + 새 파일 `formula_review.py`) [source: session-formula-library-part2 | as-of: 2026-12-04] [source: session-pbm | as-of: 2026-12-04]
+- FL 세션의 수식 수정은 수정자 [[clea]]로 기록하고, 수정 전 조건표를 JSON으로 백업한다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 다른 사람이 수식을 고친 뒤 화면을 새로고침하지 않고 저장하면 "문서가 변경됐다" 오류가 난다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 흐름: `FormulaLibrary.on_update` → `formula_review.queue_review(doc)` → 커밋 뒤 `feedback-inbox/formula_library/`에 `fl-<md5[:10]>-<hash>.json` 파일 → `feedback_channel/server.py` → 세션에 "Review Formula Library: <문서>" 이벤트(Feedback 모양이지만 Feedback 문서가 아니므로 `feedback.apply`를 쓰지 않음) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 흐름: `FormulaLibrary.on_update` → `formula_review.queue_review(doc)` → 커밋 뒤 `feedback-inbox/formula_library/`에 `fl-<md5[:10]>-<hash>.json` 파일 → `feedback_channel/server.py` → 세션에 "Review Formula Library: <문서>" 이벤트(Feedback 모양이지만 [[doctype-feedback]] 문서가 아니므로 `feedback.apply`를 쓰지 않음) [source: session-formula-library-part2 | as-of: 2026-12-04]
 - `queue_review`는 Clea 사용자 저장, `flags.update_from_base`, migrate/install/patch, 변경 없음이면 건너뛰고, 같은 문서의 읽지 않은 이전 요청 파일은 지운다; 실패는 로그만 남기고 저장을 막지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - `_changes(doc, before)`는 필드 차이와 바뀐 행을 최대 40줄로 요약한다; 요청에는 문서 유형·Category·회사, Base Formula, 이 문서를 쓰는 파생 수 등이 들어간다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - `review_comment(name, text)`는 `feedback_thread.post_comment(doc, text, notify=False)`로 Clea 댓글을 남기고 커밋한다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 첫 실제 검토 요청(2026-12-04 12:05 KST)이 문서 저장에서 세션까지 정상 도착했다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-## 파생 구조 현황 (2026-12-04)
-- 베이스별 파생 수: `A-COND(leaf_width)` 30개, `A-COND(leaf_height)` 6개, `A-COND(leaf_open_height)` 2개, `A-COND(leaf_open_width)` 3개, `A-COND(ph)` 1개(`COND(ph-70)`) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 예전 베이스였던 `COND(AL40T/AL44T(_INA)_leaf_width)` 문서들은 이제 `{BASE}` 파생 문서다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 파생 수 기록 변화: 2026-11-30 실제 파생 25개·베이스 14개 → 2026-12-01 `A-COND(leaf_width)` 파생 34개(Hye Jin Kim 통합 직후) → 2026-12-04 위 분포 [source: session-formula-library-part2 | as-of: 2026-12-04]
-## COND(width-30) → width-30 이력 (2026-12-02~12-04)
-- 2026-12-02 [[hye-jin-kim]]이 만든 `COND(width-30)`은 1행 `(width is None) or (width == 0)` → `width - 30`, 2행 `width > 0` → `width-24`였다(`BOM-KR-AT-AS-J6-001`의 `KR-CL-182` 한 곳 사용) [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 2026-12-04 사용자 결정으로 폭이 없을 때 계산하지 않도록 1행을 지웠다가, 되돌렸다가, 최종적으로 `width > 0` → `width-24` 한 행으로 확정했다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 같은 날 12:05 KST [[hye-jin-kim]]이 결과식을 `width-30`으로 바꿨고, 12:26 문서 이름을 `width-30`으로 바꾸며 Conditional→General(`width-30` 한 줄)로 바꿨다; BOM 참조는 새 이름을 따라갔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- General 유형은 `width > 0` 가드가 없어 폭이 없으면 빈 값이 아니라 `-30`이 계산된다; 기존 `width-64`, `width-112` 등 General `width-N` 수식(비슷한 것 10개)도 같은 방식이다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-## 변수 카탈로그·작성 도구 (part2)
-- 변수 카탈로그는 `formula_helper.get_variable_catalog`가 만든다; Size Calculation 기준 PBM 32개·Sales Order 32개 변수가 공급된다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 견적 문서 기준 공급 변수 수는 세는 조건에 따라 74개(Quotation 세션 집계) 또는 75개(FL 세션 집계)로 1개 차이가 있다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 저장 시 미등록 변수 경고: General 수식은 Variable Check 창과 Register 버튼, Conditional 수식은 행별 경고 목록만 나오고 버튼이 없다(등록은 빌더의 + Variable) [source: session-formula-library-part2 | as-of: 2026-11-30]
-- `/` 선택 창은 Condition 칸에서 `==`, `!=`, `in` 또는 따옴표 뒤에서만 열리고 Item 코드만 검색한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- Item 이름을 바꾸면 같은 회사 수식 안의 Item 코드가 함께 바뀐다 [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 작성 도구 상세는 [[formula-builder]] 참조 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 2026-12-04부터 사람이 수식을 저장하면(Quotation 카테고리 포함) `formula_review.py`가 저장 뒤 따로 Formula Library 세션에 검토 요청을 보내며, 실패해도 오류 기록만 남기고 저장은 막지 않는다. 스크립트로 `as_clea()` 저장하면 요청이 생기지 않는다. [source: session-quotation | as-of: 2026-12-04]
 
 ## 변경 이력
 - 2026-02-12 PBM의 Formula 평가를 compile 캐싱(exec/eval → compile)으로 바꿔 성능을 개선했다 [source: repo-git-log-part1 | as-of: 2026-02-12]
@@ -186,8 +207,8 @@ metadata:
 - 2026-09-07 `e100d07f` Mplus 힌지 수식의 "공급되지 않는 변수" 오탐 제거: butt/pivot/hinge_type/leaf_thk는 PBM `_compute_door_hinge`가 문서 이름으로 조회해 전용 스코프로 평가하는 4번째 경로(PBM/SOF/견적 외)다; PBM에 `HINGE_FORMULA_SCOPE`를 두고 eval 스코프를 여기서 파생 — 2026-09-04에 이 상수만 롤백돼 오탐이 재발했으므로 정본으로 지우지 말 것; formula_helper `doc_scope_vars()` + `get_variable_catalog(docname=)`로 두 힌지 문서는 전용 스코프만 답한다 [source: repo-git-log-part1 | as-of: 2026-09-07]
 - 2026-09-09 `621b61ab` 조건식의 item_code 목록을 [[doctype-formula-code-set]](+ Formula Code Set Item)으로 빼고 조건식에서 `{SET_NAME}`으로 참조한다(예 `door_frame in {LEAF_H_42} and ((leaf_height is None) or (leaf_height == 0))`) — Conditional 수식이 door_frame 코드마다 한 행씩 늘어(COND (leaf_height) = 43코드 × 2분기 = 86행) 자식표 안 Table MultiSelect가 필요했지만 Frappe가 렌더링하지 않는다 [source: repo-git-log-part1 | as-of: 2026-09-09]
 - 2026-09-14 `27484d53` 수식 스코프에 door_frame Item 속성 7종(frame_code/door_set_type/door_open_type/transom/door_leaf_thk/frame_hinge_type/product_type)을 공급한다(`get_frame_attributes`, 항상 7키, door_leaf_thk는 frozenset, 없거나 빈 값은 None, 코드별 캐시; PBM conditional_field_values 두 지점과 SOF `_build_formula_vars`) — 수식은 바꾸지 않아 계산 결과 불변 [source: repo-git-log-part1 | as-of: 2026-09-14]
-- 2026-09-15 `ed4f137f` 폼 린트·저장 검증이 door_frame 속성 변수를 인식한다(`formula_helper.frame_attribute_vars()`가 PBM `FRAME_ATTRIBUTE_FIELDS`를 정본으로 읽음, _pbm_vars/_sof_vars 양쪽과 `_find_invalid_variables` 허용 집합에 추가) [source: repo-git-log-part1 | as-of: 2026-09-15]
 - 2026-09-14 Taicang Factory PBM hinge_num 수식은 Formula Library 'Hinge Holes - Taicang'(General)에 있다(자식 Leaf leaf_height > 2500 → 4, 이하 → 3) [source: repo-git-log-part1 | as-of: 2026-09-14]
+- 2026-09-15 `ed4f137f` 폼 린트·저장 검증이 door_frame 속성 변수를 인식한다(`formula_helper.frame_attribute_vars()`가 PBM `FRAME_ATTRIBUTE_FIELDS`를 정본으로 읽음, _pbm_vars/_sof_vars 양쪽과 `_find_invalid_variables` 허용 집합에 추가) [source: repo-git-log-part1 | as-of: 2026-09-15]
 - ebb8e0d4: `PBM Only`(pbm_only) 체크박스를 Status 필드 바로 아래에 추가했다(라벨·설명 영문, 다국어 사용자); 다른 세션의 미커밋 doctype JSON 때문에 전체 migrate 대신 reload-doc으로 반영 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - fc749046: pbm_only 수식은 [[doctype-sales-order-formula]]에 들어가지 않는다; Formula Library를 pbm_only로 바꾸면 기존 on_update 훅이 참조 SOF를 다시 저장해 자동으로 빠진다 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 398cd3d9: 수식 빌더에서 변수를 직접 추가(`add_formula_variable()`: isidentifier 검증·쓰기 권한·중복 시 무동작)하고 [[doctype-formula-variable]] 레지스트리 등록 변수를 팔레트에 표시한다 — 등록 변수는 grade="registered"로 경고 처리(이전엔 린트가 "공급되지 않는 변수"로 빨갛게: leaf_thk, leaf_material, leaf_act_status) [source: repo-git-log-part2 | as-of: 2026-09-30]
@@ -200,8 +221,17 @@ metadata:
 - b153764d: `base_formula`(Link) + `derived_expression`({BASE}-110 등) 필드 — 2단계 오프셋 문서는 베이스 조건행에서 생성: 저장 시 베이스 조건행을 복사하고 결과식만 derived_expression으로 감싼다, 연쇄 파생 차단; 29쌍 중 25건 변환, PBM process_field 동일 경로 336회 비교 차이 0(FB-00339) [source: repo-git-log-part2 | as-of: 2026-11-30]
 - f434f5d5: 베이스 저장 후 어긋난 파생 수식이 있으면 확인창을 띄워 동의할 때만 반영('아니오'면 기존 행 유지 + 업데이트 버튼) — on_update 자동 재생성은 제거; 이미 베이스로 쓰이는 문서는 파생이 될 수 없음, base_formula가 있으면 Conditions 필수 해제, 파생 문서에서는 조건/결과 빌더 차단 [source: repo-git-log-part2 | as-of: 2026-11-30]
 - 200cceda: 수식 빌더 연산자 그룹 이름·변수 툴팁을 Clestra Korea 외 사용자에게 영어로(get_variable_catalog 응답을 User.company 기준으로) [source: repo-git-log-part2 | as-of: 2026-11-30]
+- 2026-11-30 `api/formula_helper.py` 변경: 수식 빌더의 연산자 그룹 이름과 변수 툴팁을 Clestra Korea가 아닌 사용자에게 영어로 보낸다(변수 이름·공급 목록·계산 불변) [source: session-pbm | as-of: 2026-11-30]
 - 62c42880: 수식 함수 `has_any(values, [...])` — `"40T" in door_leaf_thk or "43T" in door_leaf_thk ...` 대신 `has_any(door_leaf_thk, ["40T", "43T"])`; 조건에 &를 쓰면 저장 검증이 and로 바꿔 항상 참이 되므로 집합 연산 대신 함수로 제공; 정의는 `sales_order_formula.has_any`, SOF·PBM 스코프에만(견적 엔진·힌지 전용 스코프에는 없음) [source: repo-git-log-part2 | as-of: 2026-12-04]
 - ed3d5dc3: 사람이 저장한 수식 문서는 변경 요약을 inbox(formula_library)에 남겨 Feedback 채널로 Formula Library 세션에 검토 요청 — Clea 저장·파생 업데이트(update_from_base)·변경 없는 저장은 제외, 같은 문서의 안 읽힌 요청은 최신 1건만, `review_comment()`는 검토 의견을 Clea 댓글로 [source: repo-git-log-part2 | as-of: 2026-12-04]
+
+## Item 코드 리터럴과 역전 (2026-08-13 계획)
+- 수식·조건에 박힌 Item 리터럴은 `door_frame`, `leaf_item_code`, `sub_contract` 비교(`== "literal"`, `!= "literal"`)로 쓰인다; Item 역전 계획에서 pure → `{abbr}-{pure}`로 바꾸기로 했다(D1, quote-anchored 정규식, raw SQL 기록) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- `astragal`은 Selection Library Y/N 플래그라 prefix를 붙이지 않는다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- 2026-08-13 라이브 범위: door_frame 리터럴 FL.formula 72행 + Condition Formula Detail, sub_contract 리터럴 FL.formula 1 + CFD 1(둘 다 Clestra Korea, `==` 형) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- sub_contract 리터럴은 SO 경로에서 pure 리터럴 대 prefixed CSV로 어긋나 깨져 있었다(~2026-08-13); D1으로만 맞춰진다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- Item rename 때 `after_rename_item`이 FL/CFD 리터럴을 전파하는데, 옛 name 대신 `old_item_code` 스냅샷을 써야 한다(예: old name FLM-ETC가 리터럴 FLM-ETCH의 부분 문자열이라 망가짐) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- Formula Library 저장 시 on_formula_library_update 훅이 참조 SOF([[doctype-sales-order-formula]])를 갱신하는데, raw SQL 변경은 이 훅을 부르지 않는다 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 
 ## Formula Code Set 도입 (2026-09-10, 안내 문서)
 - 2026-09-10 조건부 수식이 도어 프레임 item code를 한 행씩 나열하던 방식이 [[doctype-formula-code-set]] 이름(`door_frame in {LEAF_H_42}`)을 쓰는 방식으로 바뀌었다: 조건 행 2,242 → 561, 수식 74개(KR 50, TC 24) 재작성, 코드 세트 82개 [source: artifact-formula-code-sets | as-of: 2026-09-10]
@@ -212,33 +242,23 @@ metadata:
 ## 도어 속성 조건 도입 (2026-09-15, 안내 문서)
 - 2026-09-15 조건식이 도어 프레임 Item 속성(`product_type`, `door_set_type`, `frame_code`, `door_leaf_thk`, `frame_hinge_type`, `door_open_type`, `transom`)을 직접 검사할 수 있게 됐고, `astragal`은 주문 행 값이다([[artifact-door-attribute-conditions]]) [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 - 예: COND (AL40T_AC_leaf_width)는 66행에서 11행이 되었다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
-- 속성 조건으로 바뀐 수식: COND (leaf_width), COND (AL40T_AC_leaf_width), COND (AL40T_INA_leaf_width), COND (AL44T_AC_leaf_width), COND (AL44T_INA_leaf_width) — Clestra Korea만, Taicang 수식은 그대로 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
+- 속성 조건으로 바뀐 수식: COND (leaf_width), COND (AL40T_AC_leaf_width), COND (AL40T_INA_leaf_width), COND (AL44T_AC_leaf_width), COND (AL44T_INA_leaf_width) — [[clestra-korea]]만, Taicang 수식은 그대로 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 - 빈 속성은 어떤 행에도 맞지 않아 치수가 비므로, 새 도어 프레임 Item을 만들 때 Frame Code·Applicable Leaf Thickness 등 도어 속성을 채워야 한다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 - 리프 재질(AL)은 도어 속성이 아니므로 AL 리프는 자체 수식(COND (AL40T_…), COND (AL44T_…))을 유지하고 BOM이 어느 수식을 쓸지 고른다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
-
-## 견적 수식 검토 요청 (Quotation 세션 관찰)
-- 2026-12-04부터 사람이 수식을 저장하면(Quotation 카테고리 포함) `formula_review.py`가 저장 뒤 따로 Formula Library 세션에 검토 요청을 보내며, 실패해도 오류 기록만 남기고 저장은 막지 않는다. 스크립트로 `as_clea()` 저장하면 요청이 생기지 않는다. [source: session-quotation | as-of: 2026-12-04]
-- 2026-12-04 `has_any` 함수는 PBM·Sales Order Formula 스코프에만 추가됐고 견적 엔진과 Quotation 카테고리 빌더에는 나오지 않는다. [source: session-quotation | as-of: 2026-12-04]
-- 2026-11-30 운영 데이터의 2차(파생) 수식 25건은 모두 1차 수식과 일치했다. 2차 수식을 실제로 업데이트하면 견적 금액이 바뀔 수 있어 Quotation 세션이 전후 비교를 다시 돌린다. [source: session-quotation | as-of: 2026-11-30]
-- 2026-11-30 Formula Library 270건 전부에서 변경 전후 변수 카탈로그를 읽기 전용으로 비교해 차이·오류가 없었다(영어 안내 문구 변경 때). [source: session-quotation | as-of: 2026-11-30]
-
-## hooks.py 연결 (repo, 2026-12-14)
-- `doc_events` Formula Library `on_update` → `sales_order_formula.on_formula_library_update`: 이 수식을 참조하는 [[doctype-sales-order-formula]] 레코드의 수식 복사본을 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
-- `breadcrumb_preferred_v2.js`(app_include_js)로 Formula Library(Clestra App 모듈)의 브레드크럼은 Manufacturing 워크스페이스로 간다 [source: repo-hooks | as-of: 2026-12-14]
-- 관련 패치: `fix_formula_condition_item_codes` [source: repo-hooks | as-of: 2026-12-14]
-
-## PBM이 쓰는 방식 (PBM 세션 관찰)
-- [[doctype-project-billing-master]]는 Formula Library에서 `formula`와 `formula_type`만 읽는다(`get_formula_from_library`) [source: session-pbm | as-of: 2026-11-30]
-- 2026-11-30 Formula Library 세션 배포: 세용님 요청으로 1차 수식을 저장할 때 2차(파생) 수식도 업데이트할지 묻고 동의할 때만 업데이트하며, 그때까지의 자동 재생성은 없어졌다; 새 파생 문서 저장 때의 "Conditions is required" 오류도 고쳤다(이전 base_formula 구현 커밋 b153764d) [source: session-pbm | as-of: 2026-11-30]
-- 같은 배포에서 JSON·DB 필드는 15개 그대로였고 `conditions`의 `mandatory_depends_on`과 설명만 바뀌었으며 formula 생성 형식·계산 엔진은 그대로였다 [source: session-pbm | as-of: 2026-11-30]
-- 2026-11-30 `api/formula_helper.py` 변경: 수식 빌더의 연산자 그룹 이름과 변수 툴팁을 Clestra Korea가 아닌 사용자에게 영어로 보낸다(변수 이름·공급 목록·계산 불변) [source: session-pbm | as-of: 2026-11-30]
-- Hinge Type 자동 채움은 Formula Library 문서 "Hinge Type - Mplus"를 쓴다(Taicang은 2026-12-01부터 모든 제품 종류에 적용) [source: session-pbm | as-of: 2026-12-01]
-- 2026-12-04 `formula_library.py`의 on_update 4줄과 새 파일 `formula_review.py`가 배포됐다 [source: session-pbm | as-of: 2026-12-04]
-- `COND (leaf_open_height)` 4행(Half Glazing)이 3행과 달리 `under_cut` 대신 `panel_crh`를 빼는 것이 의도인지는 사용자만 답할 수 있다고 PBM 세션이 제안했으나, 그 제안(보드 29)은 2026-11-30 사용자가 닫았다 [source: session-pbm | as-of: 2026-11-30]
-- PBM-TC-26-177 width 수식 중 하나에서 `name 'a' is not defined` 오류가 난다(Get BOM Items마다 2건, 어느 수식인지 미확인) [source: session-pbm | as-of: 2026-12-01]
 
 ## 사용 안내 위키 (Wiki 세션)
 - 2026-11-30부터 [[eclestra-wiki]] `wiki-{en,kr,cn,jp}/formula-library`(제목 "Formula Library", 사이드바 Others 그룹)가 이 DocType의 사용 안내다; 세용님이 이 주소를 Teams로 공유해 주소는 바꾸지 않는다. [source: session-wiki | as-of: 2026-11-30]
 - 위키의 "/" 품목 선택 팝업 설명: Condition 칸에서 `==`, `!=`, `in` 또는 따옴표 뒤에서만 뜨며 품목만 고른다; 입력 자동 교정은 AND/OR와 빠진 `*`도 고친다. [source: session-wiki | as-of: 2026-11-30]
 - 위키 예시로는 Base Formula에 연결된 `COND(AL40T_INA_leaf_width)` 계열만 쓰고, 연결 전인 `COND(leaf_width)-7`은 연결 예시로 쓰지 않는다; 스크린샷 때 실제 수식을 저장하거나 업데이트 확인창에서 Yes를 누르지 않는다(운영 데이터). [source: session-wiki | as-of: 2026-11-30]
 - `has_any` 함수 안내(door_leaf_thk 안내 아래 문단과 Functions 목록)가 2026-12-10 이전에 4개 언어 페이지에 추가됐다. [source: session-wiki | as-of: 2026-12-10]
+
+## 다른 세션 관찰과 미해결
+- 2026-11-30 Formula Library 270건 전부에서 변경 전후 변수 카탈로그를 읽기 전용으로 비교해 차이·오류가 없었다(영어 안내 문구 변경 때). [source: session-quotation | as-of: 2026-11-30]
+- `COND (leaf_open_height)` 4행(Half Glazing)이 3행과 달리 `under_cut` 대신 `panel_crh`를 빼는 것이 의도인지는 사용자만 답할 수 있다고 [[session-pbm]]이 제안했으나, 그 제안(보드 29)은 2026-11-30 사용자가 닫았다 [source: session-pbm | as-of: 2026-11-30]
+- PBM-TC-26-177 width 수식 중 하나에서 `name 'a' is not defined` 오류가 난다(Get BOM Items마다 2건, 어느 수식인지 미확인) [source: session-pbm | as-of: 2026-12-01]
+
+## 사례: COND(width-30) → width-30 (2026-12-02~12-04)
+- 2026-12-02 [[hye-jin-kim]]이 만든 `COND(width-30)`은 1행 `(width is None) or (width == 0)` → `width - 30`, 2행 `width > 0` → `width-24`였다(`BOM-KR-AT-AS-J6-001`의 `KR-CL-182` 한 곳 사용) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-04 사용자 결정으로 폭이 없을 때 계산하지 않도록 1행을 지웠다가, 되돌렸다가, 최종적으로 `width > 0` → `width-24` 한 행으로 확정했다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 같은 날 12:05 KST [[hye-jin-kim]]이 결과식을 `width-30`으로 바꿨고, 12:26 문서 이름을 `width-30`으로 바꾸며 Conditional→General(`width-30` 한 줄)로 바꿨다; BOM 참조는 새 이름을 따라갔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- General 유형은 `width > 0` 가드가 없어 폭이 없으면 빈 값이 아니라 `-30`이 계산된다; 기존 `width-64`, `width-112` 등 General `width-N` 수식(비슷한 것 10개)도 같은 방식이다 [source: session-formula-library-part2 | as-of: 2026-12-04]

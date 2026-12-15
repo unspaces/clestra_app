@@ -1,6 +1,6 @@
 ---
 name: douzone-erp-iu
-description: 더존 ERP-iU 회계관리. 모회사 KC그린홀딩스의 현행 회계 시스템이자 accounting_kr의 모방·이관 원본
+description: 더존 ERP-iU 회계관리. 모회사 KC그린홀딩스의 현행 회계 시스템이자 accounting_kr의 모방·이관 원본(정보 유출 피해로 eClestra 이관 예정)
 aliases: ["더존", "더존 ERP-iU", "ERP-iU", "Douzone", "더존 회계관리"]
 metadata:
   type: system

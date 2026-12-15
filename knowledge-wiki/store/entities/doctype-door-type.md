@@ -1,6 +1,6 @@
 ---
 name: doctype-door-type
-description: Door Type. 현장 점검(Site Check)용 도어 종류 체크(싱글·페어·슬라이딩·기타) 자식 표
+description: Door Type. 현장 점검(Site Check)에서 도어 종류(싱글·페어·슬라이딩·기타)를 체크하는 자식 표
 aliases: ["Door Type"]
 metadata:
   type: doctype

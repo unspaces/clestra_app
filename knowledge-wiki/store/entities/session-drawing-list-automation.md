@@ -1,6 +1,6 @@
 ---
 name: session-drawing-list-automation
-description: Claude Code 작업 세션 "Drawing list automation". 이 영역의 작업 기록
+description: Claude Code 작업 세션 "Drawing list automation"(2026-11-11). 상세도(Detail Drawing) 검색 목록과 PDF 일괄 첨부를 SharePoint 대신 eClestra DocType으로 구현한 작업 기록
 aliases: ["Drawing list automation 세션", "Drawing list automation"]
 metadata:
   type: workstream

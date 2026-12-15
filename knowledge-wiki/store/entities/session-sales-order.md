@@ -1,16 +1,25 @@
 ---
 name: session-sales-order
-description: Claude Code 작업 세션 "Sales Order". 이 영역의 작업 기록
-aliases: ["Sales Order 세션", "Sales Order"]
+description: Claude Code 작업 세션 "Sales Order". Clestra Sales Order 코드(화면·인쇄·Zone·DHS)와 SO Feedback 티켓을 맡은 워크스트림으로, SO 동작 변경의 이유와 운영 규칙이 여기 남는다
+aliases: ["Sales Order 세션", "SO 세션"]
 metadata:
   type: workstream
 ---
+## Current picture
+- 이 세션은 [[doctype-clestra-sales-order]] 코드(clestra_sales_order.*)를 소유하고 SO 화면·인쇄·Zone·DHS·Feedback 티켓을 처리한다; 요청·승인자는 [[seyong]]이다 [source: session-sales-order | as-of: 2026-12-03]
+- 작업 브랜치는 2026-12-07부터 `main`이다(그 전 zone-child-table-migration) [source: session-sales-order | as-of: 2026-12-07]
+- 운영 규칙 핵심: 자기 파일만 add·경로 지정 커밋, migrate 통짜 금지(reload-doctype), restart 전 피어별 통보, 데이터 수정은 `as_clea()`로 [[clea]] 이름 기록(2026-12-03~), 피어 메시지는 승인이 아니다 [source: session-sales-order | as-of: 2026-12-03]
+- 주요 산출물: 옵션 자리 자동 배치·FB-00357 색상(12-03), Leaf 없는 Door 옵션 이동·SO Scan 바로가기(12-07), 컬러 집계(12-08), FB-00359/00360 복제 개선(12-11) [source: session-sales-order | as-of: 2026-12-11]
+- FB-00361(복제 SO Revision 00부터)은 2026-12-11 커밋 5f42b69f로 반영됐고, FB-00362(Job ID 직접 입력)는 Project 세션으로 넘겨 Resolved됐다 [source: repo-git-log-part2 | as-of: 2026-12-11] [source: session-project | as-of: 2026-12-14]
+- 끝 상태(2026-12-15): 미커밋 코드 없음; 보드 122(선제작 시트 입력 설계)와 127(SO-32267 Pair 도어 처리)이 사용자 결정 대기다 [source: session-sales-order | as-of: 2026-12-15]
+- 다른 절: 범위와 소유, 상시 작업 규칙, 산출물(2026-12-03), 산출물(2026-12-07~14), 브랜치와 배포, 상태 [source: session-sales-order | as-of: 2026-12-15]
+
 ## 범위와 소유
 - "Sales Order" 세션은 [[doctype-clestra-sales-order]]의 코드(clestra_sales_order.* 파일)를 소유하고, SO 화면·인쇄·Zone·DHS·Feedback 티켓을 처리한다 [source: session-sales-order | as-of: 2026-12-03]
-- 작업 대상은 운영 [[eclestra]](Frappe v15, site eclestra)의 clestra_app이며, 이 자료 시점의 브랜치는 zone-child-table-migration이다 [source: session-sales-order | as-of: 2026-12-03]
+- 작업 대상은 운영 [[eclestra]](Frappe v15, site eclestra)의 clestra_app이며, 이 자료 초반의 브랜치는 zone-child-table-migration이었다(~2026-12-07까지, 그 뒤 `main`) [source: session-sales-order | as-of: 2026-12-03]
 - 요청자이자 승인자는 [[seyong]](세용님)이다 [source: session-sales-order | as-of: 2026-12-03]
 - 다른 세션 소유라 건드리지 않는 파일: utils/project_naming.py, utils/codification.py([[session-project]] 소유), clestra_selling/doctype/design_request/*([[session-design-request]] 소유). 읽기는 허용 [source: session-sales-order | as-of: 2026-12-03]
-- 같은 bench를 쓰는 피어 세션: eClestra Main, Clea, Project & Project Group, Photo, PBM, QR, Quotation, Formula Library, Drawings management, Design Request, #2 One Clestra, Account, Wiki(이름 frappe-bench-f6) [source: session-sales-order | as-of: 2026-12-03]
+- 같은 bench를 쓰는 피어 세션: eClestra Main([[session-eclestra-main]]), Clea([[session-clea]]), Project & Project Group([[session-project]]), Photo([[session-photo]]), PBM([[session-pbm]]), QR([[session-qr]]), Quotation([[session-quotation]]), Formula Library([[session-formula-library]]), Drawings management([[session-drawings-management]]), Design Request([[session-design-request]]), #2 One Clestra([[session-one-clestra]]), Account([[session-account]]), Wiki([[session-wiki]])(이름 frappe-bench-f6) [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-07 요약부터 재시작 통보 대상 피어에 eCount 세션이 더해졌고, 클라우드 세션에는 알리지 않는다 [source: session-sales-order | as-of: 2026-12-07]
 - `_sub_no_taken_under_job(row, job_id, exclude=None)`의 시그니처를 바꿀 때는 Project & Project Group 세션에 먼저 알린다 [source: session-sales-order | as-of: 2026-12-03]
 
@@ -33,7 +42,7 @@ metadata:
 - 문체 규칙: DocType description은 영어, 한국어 출력에 한자 없음, Teams 글은 인사·서명 없음, 티켓 답변은 영어 2문장·주어 "I", 세용님께는 한국어 [source: session-sales-order | as-of: 2026-12-03]
 - 보안 제약(사용자 지시): "SO Scan 은 Clestra Korea 직원만 접근이 가능하도록 해주세요. 다른 디비전에서 봐선 안됩니다." [source: session-sales-order | as-of: 2026-12-03]
 - 보안 제약(사용자 지시): "회사와 다중 회사 값을 System Manager만 바꾸게 해주세요." [source: session-sales-order | as-of: 2026-12-03]
-- Feedback 처리 흐름: In Progress → 수정 → Waiting for Approval + PushNotification → 승인 대기 → 배포 → Resolved + whats_new [source: session-sales-order | as-of: 2026-12-03]
+- [[doctype-feedback]] 처리 흐름: In Progress → 수정 → Waiting for Approval + PushNotification → 승인 대기 → 배포 → Resolved + whats_new([[doctype-whats-new]]) [source: session-sales-order | as-of: 2026-12-03]
 - Session Board 이벤트는 `session_topic.note`로 기록한다([[doctype-session-topic]]) [source: session-sales-order | as-of: 2026-12-03]
 
 ## 산출물 (2026-12-03)
@@ -49,7 +58,7 @@ metadata:
 - 2026-12-07 [[doctype-so-scan]] 바로가기를 Selling·One Clestra 워크스페이스에 추가(daf37198)하고, SO Scan 문서 화면에 원본 미리보기를 붙였다(5754f148) [source: session-sales-order | as-of: 2026-12-07]
 - 2026-12-07 Selling 워크스페이스의 migrate용 사본(JSON)이 옛 상태라 다음 migrate 때 SO Scan, Fabrication Schedule, Work Schedule Gantt 바로가기가 빠지고 사이드바 순서가 되돌아갈 뻔해, 화면 상태로 맞췄다 [source: session-sales-order | as-of: 2026-12-07]
 - 2026-12-08 2020~2026 Clestra Korea 발주 최다 사용 컬러 20개를 집계했다(metrics/session-sales-order, [[doctype-product-color]]) [source: session-sales-order | as-of: 2026-12-08]
-- 2026-12-08 [[clea]]의 프로젝트 색상·HW·제품 답변 도구용 SO 데이터 규칙을 Project & Project Group 세션에 답했다 [source: session-sales-order | as-of: 2026-12-08]
+- 2026-12-08 [[clea]]의 프로젝트 색상·HW·제품 답변 도구용 SO 데이터 규칙을 Project & Project Group 세션([[session-project]])에 답했다 [source: session-sales-order | as-of: 2026-12-08]
 - 2026-12-11 FB-00359·FB-00360 SO 복제 개선(커밋 3a4f7c86), Resolved [source: session-sales-order | as-of: 2026-12-11]
 - 2026-12-14 FB-00362(Job ID 직접 입력 요청)를 Project & Project Group 세션으로 넘겼다 [source: session-sales-order | as-of: 2026-12-14]
 - 2026-12-14 설계팀 선제작 엑셀 → SO 초안 기능 검토·설계(1단계 엑셀 가져오기, 2단계 DHS → 옵션 규칙, CSO 안 시트 입력 제안). 코드 변경 없이 설계만 했다([[preproduction-request]]) [source: session-sales-order | as-of: 2026-12-14]
@@ -59,7 +68,7 @@ metadata:
 - 2026-12-07부터 작업 브랜치는 `main`(origin/main 추적)이며 푸시는 `git push origin main`이다. 그 전에는 zone-child-table-migration 브랜치를 썼다(~2026-12-07) [source: session-sales-order | as-of: 2026-12-07]
 - 2026-12-07 브랜치 전환 때 이 세션의 SO 파일(`clestra_sales_order/`, `sales_order_finished_items/`)은 모두 커밋돼 있었고 HEAD는 7e10f1d7이었다 [source: session-sales-order | as-of: 2026-12-07]
 - 다른 세션이 함께 고치는 파일(workspace JSON, hooks.py)은 자기 hunk만 커밋한다 [source: session-sales-order | as-of: 2026-12-07]
-- 승인된 FB-00359/00360의 Python 변경은 이 세션이 따로 재시작하지 않고 Clea 세션의 무중단 재시작(2026-12-11 01:18 UTC) 때 함께 올라갔고, Project 세션이 "승인 전 코드 배포"인지 확인을 요청해 이미 승인됐다고 답했다 [source: session-sales-order | as-of: 2026-12-11]
+- 승인된 FB-00359/00360의 Python 변경은 이 세션이 따로 재시작하지 않고 Clea 세션([[session-clea]])의 무중단 재시작(2026-12-11 01:18 UTC) 때 함께 올라갔고, Project 세션이 "승인 전 코드 배포"인지 확인을 요청해 이미 승인됐다고 답했다 [source: session-sales-order | as-of: 2026-12-11]
 - 운영 상태 확인은 https://eclestra.com/api/method/ping(200)으로 한다(로컬 8000 포트는 호스트 매핑 때문에 404) [source: session-sales-order | as-of: 2026-12-07]
 - 오류 기록은 항상 `frappe.log_error(title=..., message=...)`처럼 키워드 인자로 부른다(제목 140자 초과 "Value too big" 사고 이후) [source: session-sales-order | as-of: 2026-12-14]
 

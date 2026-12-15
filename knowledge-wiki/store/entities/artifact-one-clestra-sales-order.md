@@ -5,9 +5,21 @@ aliases: ["ONE CLESTRA — Sales Order", "One Clestra Sales Order 화면", "One 
 metadata:
   type: document
 ---
+## Current picture
+- 레거시 [[one-clestra]] CRM(WinForms) Sales Order 화면(Cover Page·Information·Items·Computation·Report·List와 팝업)을 텍스트로 옮긴 아티팩트이며, 마지막 수정 2026-07-31이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- eClestra의 대응 문서는 [[doctype-clestra-sales-order]], 이관 사본은 [[doctype-one-clestra-so]]이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 문서 종류는 Sales Order / 설계요청 / Pre Sales Order 중에서 고른다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 주문 번호 `3K0.01985.003.001.01184-00 (CHKORGUMI)` = MPR Code · Job ID · Contract No · Sub No · Serial No · Revision, 괄호는 공장 코드다([[code-project-number]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- MPR Code 안내: K - Gumi, J - Japan, V - Taicang, W - Hongkong, G - Singapore, F - USA([[code-mpr]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- COMPUTATION 원가 그룹: A(AA10 Fab, AA11 Plus Values, AA60 Total points), B(AB10 Transport), C(AC20 Installation 등 시공·출장), D(AD01~AD10 부자재, 각각 `_D` by DIV.·`_G` by Factory) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- REPORT 원가 요약은 1.Fabrication Cost(AA10), 할인(%), 3.Plus Values(AA11), 4.Transport(AB10), 5.Sub Cost(Group D)이고 G-Total Cost는 (2+3+4+5)이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 서명란은 FAC와 Order 각각 Done By, Reviewed By, Approved By이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 화면 예시는 DOW CHEMICAL(PRJ202607-0053, 구미 공장, KRW)이며 원가 합계 1,006,907.20 KRW(AA10 403,157.2 + AD01_D 603,750)이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 다른 절: 문서 정보, 메뉴·탭, 팝업 화면 코드, 주문 번호, INFORMATION 탭 필드, ITEMS 탭 (Zone·Panel), COMPUTATION 탭 (원가 그룹), REPORT 탭, 화면 예시 (DOW CHEMICAL) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+
 ## 문서 정보
 - 레거시 [[one-clestra]] CRM(WinForms)의 "Sales Order > Cover Page" 화면을 텍스트로 옮긴 아티팩트이며, 마지막 수정일 2026-07-31, 화면 시각 2026-07-30 10:43이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
-- 바닥글: 버전 V.1.0.0.0, "Clestra Hauserman Limited., Co", 운영(PROD) 접속, 사용자 표시 엄세용([[seyong]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 바닥글: 버전 V.1.0.0.0, "Clestra Hauserman Limited., Co"([[clestra]]), 운영(PROD) 접속, 사용자 표시 엄세용([[seyong]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - 같은 시기 Project 화면 캡처는 [[artifact-one-clestra-project]]이고, eClestra의 대응 문서는 [[doctype-clestra-sales-order]], 이관 사본은 [[doctype-one-clestra-so]]이다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 ## 메뉴·탭
 - 왼쪽 메뉴: Master Data, Project, NCR, Quotation, PCS, Design Request, Sales Order, Libary(원문 철자) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
@@ -23,12 +35,12 @@ metadata:
 - Order 표기 `3K0.01985.003.001.01184-00 (CHKORGUMI)` = MPR Code 3K0 · Job ID 01985 · Contract No 003 · Sub No 001 · Serial No 01184 · Revision 00, 괄호는 공장 코드([[code-project-number]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - 화면 안내 "Reference of MPR Code: K - Gumi, J - Japan, V - Taicang, W - Hongkong, G - Singapore, F - USA"([[code-mpr]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 ## INFORMATION 탭 필드
-- 묶음: WORK SCOPE, SALES ORDER NO(S/O Search), SITE, Client, Attachments, Note, QTY AND COST, SCHEDULE, Project, DESIGN REQUEST, ORDER STATUS [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 묶음: WORK SCOPE, SALES ORDER NO(S/O Search), SITE, Client, Attachments, Note, QTY AND COST, SCHEDULE, Project([[doctype-project]]), DESIGN REQUEST, ORDER STATUS [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Work scope: Project Manager, Sales, Factory, Work Scope, Shipping Type, Incoterms [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Sales Order No: MPR Code, Job ID, Contract No, Sub No, Revision, Serial No, Division, Factory, Cancel, SO Flag [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Site: Site Address, Country, Building, City, Zip Code; Client: Company, Remarks, Mobile, E-mail, Name [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Qty and cost: Currency Factory, Division Currency, Ex. Rate, Con. Amount, Expected Q'ty, Currency Hedging, Point Val.; Schedule: On-site Date, Ex-Work Date [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
-- Project: NCR No, Contract No, Sub No, Job ID, Serial No, MPR Code, Project No(Local proj. no); Design Request: Name, Drawing Type, Type, Due date, Status [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- Project: NCR No, Contract No, Sub No, Job ID, Serial No, MPR Code, Project No(Local proj. no); Design Request([[doctype-design-request]]): Name, Drawing Type, Type, Due date, Status [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - OTHER_INFO(Site Info): Blind, Profile length, Lifting Type, Floor finish, Lifting, Trucking Type, Wall Joint, Installation, Total QTY; Paint Color 항목 1. CL/CH, 2. Base, 3. F/strip, Postcap, 4. Rail Fixing Plate for P81, 5. Main glass type, 6. Touch Up Paint(0.5L/1L) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 ## ITEMS 탭 (Zone·Panel)
 - Zone 그리드 열: System, L/M, M2, Floor, ZONE_ID, Zone No, CH/UH, PH, Finish Type, Color, Ceiling Channel Type, Visible CL.CH. Height, Base Type, Visible Base Height, Glass Thk 1st/2nd, CRH, TRH, Note, ALL_*_FLAG, *_KEY_IN 플래그([[doctype-one-clestra-so-zone]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
@@ -52,7 +64,7 @@ metadata:
 - Zone 표 머리: FL, No., L/M, ㎡, CH/UH, PH, CL/CH(TYPE, V.H), BASE(TYPE, V.H), Fab.Info, COLOR(CL/CH, BASE, PANEL, JUNCTION(F/STRIP), DOOR TRANSOM, FRAME, LEAF, LIP SEAL); 'RETURN', 'CANCEL' 표시 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - 서명란: FAC와 Order 각각 Done By, Reviewed By, Approved By(Name, Date) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 ## 화면 예시 (DOW CHEMICAL)
-- Project DOW CHEMICAL, Local proj. no PRJ202607-0053, 상태 On-going, 2026-07-29, 공장 구미([[gumi-factory]]), Sales 이수진(Jenny Sujin LEE), 대한민국 서울 현장, 통화 KRW, 환율 1 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- Project DOW CHEMICAL, Local proj. no PRJ202607-0053, 상태 On-going, 2026-07-29, 공장 구미([[gumi-factory]]), Sales 이수진(Jenny Sujin LEE, [[jenny-lee]]), 대한민국 서울 현장, 통화 KRW, 환율 1 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - 내용: "1. Dow chemical - Acc'y 발주 건", "2. Domus lever handle 15개 - 노후로 인한교체 건"; Ex-Work 2026-08-28, On-site 2026-08-29 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Client 회사 (주)디에프디자인, 현장 건물 아이파크타워(서울 강남구 삼성동); REPORT 머리의 Salesman 표기는 "Jenny Sujin LEE", FACTORY Gumi, SITE INFO Korea, SEOUL [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Zone 행: System M1, Floor 4, Zone 1, CH/UH 2,715, PH 2,715, PAINT, CL/CH KLP35(보이는 높이 20), Base KLS35(26), 색 TR-K, STD [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]

@@ -5,7 +5,6 @@ aliases: ["repo docs", "저장소 문서", "eClestra repo 문서"]
 metadata:
   type: document
 ---
-
 ## 구성 (하위 문서 13개, 각 문서의 최종 커밋일)
 - `2026-03-09_work_report.md`(2026-03-09): Product Color 이름 규칙 변경과 Link 검증 monkey-patch 작업 보고 → [[doctype-product-color]]. [source: repo-docs | as-of: 2026-03-09]
 - `work_report_2026-03-12.md`(2026-03-12): PBM 작업 보고 → [[doctype-project-billing-master]]. [source: repo-docs | as-of: 2026-03-12]

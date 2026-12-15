@@ -13,6 +13,5 @@ metadata:
 - 기타 필드: bundle_no:Data, qty:Float, zone:Data [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 쓰임
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-qr-label]](`bundles`) [source: repo-doctypes | as-of: 2026-12-14]
-
-## 변경 이력 (repo-git-log-part2)
+## 변경 이력
 - 033e8bf5: QR Label Bundle 신규 doctype(QR Label 통합 커밋, `save_label_bundles`) [source: repo-git-log-part2 | as-of: 2026-10-19]

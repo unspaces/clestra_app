@@ -1,13 +1,23 @@
 ---
 name: artifact-ecount-accounting-guide
-description: "이카운트 ERP 상황별 회계관리 설명서" 아티팩트. ECOUNT 공식 YouTube 「상황별 회계관리」 영상 11편을 메뉴 경로·입력 순서로 정리한 한국어 사용 안내서
+description: 아티팩트 「이카운트 ERP 상황별 회계관리 설명서」(2026-12-02). ECOUNT 공식 YouTube 「상황별 회계관리」 영상 11편을 메뉴 경로·입력 순서로 정리한 한국어 안내서로, accounting_kr 이카운트 방식 화면의 참고 자료
 aliases: ["이카운트 ERP 상황별 회계관리 설명서", "이카운트 회계관리 설명서", "ECOUNT 상황별 가이드"]
 metadata:
   type: document
 ---
+## Current picture
+- 2026-12-02 작성된 [[ecount]] 사용 안내서이며, ECOUNT 공식 영상 11편을 1편 = 1개 장으로 정리했다(메뉴 이름은 영상 촬영 시점 기준) [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- [[accounting-kr]]의 이카운트 방식 화면(입금보고서·지출결의서·매출/매입전표 I)을 만들 때 참고 자료로 쓰였다 [source: session-account | as-of: 2026-12-02]
+- 기본 흐름: 매출전표 → 입금보고서(외상매출금) → 채권채무잔액분석표, 매입전표 I → 지출결의서(외상매입금) → 채무 검색 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 핵심 규칙: 기초잔액 기준일자 이전 날짜로 전표를 입력하지 않는다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 핵심 규칙: 카드매출은 부가세 유형 카드매출 + 입금계좌 카드사로 넣어야 미수금이 카드사로 잡히고, 수수료는 월 마감 일반전표(지급수수료/미수금)로 정리한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 재고관리 구매·판매·외주비는 회계반영(건별 또는 일괄)을 해야 매입매출장·손익계산서에 나타난다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 건별 채권·채무 관리는 기능설정에서 채권번호·채무번호 관리를 켜야 한다(기본은 거래처별 전체 금액) [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 다른 절: 개요, 01 자금관리 흐름, 02 기초잔액, 03 은행/카드사, 04 거래처 관계, 05~07 회계반영, 08 카드매출, 09 건별 채권채무, 10 고정자산, 11 수입비용 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+
 ## 개요
 - 2026-12-02 작성; 원본은 ECOUNT ERP 공식 YouTube 채널 「상황별 회계관리」 영상 11편이고, 영상 1편 = 1개 장(메뉴 경로, 입력 순서, 화면 캡처, 주의사항, 요약)으로 구성된다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
-- 대상 시스템은 [[ecount]]이다; 설명서 자체에는 작성 목적·대상 독자가 적혀 있지 않다(Account 세션에서 이카운트 참고 자료로 쓰인 기록은 [[ecount]] 참고) [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 대상 시스템은 [[ecount]]이다; 설명서 자체에는 작성 목적·대상 독자가 적혀 있지 않다(Account 세션([[session-account]])에서 이카운트 참고 자료로 쓰인 기록은 [[ecount]]·[[accounting-kr]] 참고) [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 구성: 1부 개요(01 자금관리의 일반적 흐름), 2부 기초등록(02 기초잔액·잔액 변경, 03 은행/카드사 통합관리, 04 거래처 간 관계 설정), 3부 전표입력(05 구매, 06 판매, 07 외주비용, 08 카드매출), 4부 실무활용(09 건별 채권채무, 10 고정자산, 11 수입비용) [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 각 장은 영상 자동 생성 자막을 바탕으로 정리했고, 메뉴 이름은 영상 촬영 시점 기준이며 메뉴 경로는 "회계 I > Fast Entry > 입금보고서" 형태로 표기한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 

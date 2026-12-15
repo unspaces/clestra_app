@@ -14,5 +14,5 @@ metadata:
 - Select 값 — `type`: VP/MFG/Overhead [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: start_date:Date, end_date:Date, note:Small Text, rate:Float [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 쓰임
-- `factory` 선택지 표기는 "Taichang"이다(다른 DocType의 공장 표기는 Taicang) [source: repo-doctypes | as-of: 2026-12-14]
+- `factory` 선택지 표기는 "Taichang"이다(다른 DocType의 공장 표기는 Taicang — [[taicang-factory]]; Gumi는 [[gumi-factory]]) [source: repo-doctypes | as-of: 2026-12-14]
 - `status` 값: Active / Inactive / Expired / Scheduled [source: repo-doctypes | as-of: 2026-12-14]

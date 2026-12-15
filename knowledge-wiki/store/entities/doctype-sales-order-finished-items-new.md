@@ -1,6 +1,6 @@
 ---
 name: doctype-sales-order-finished-items-new
-description: Sales Order Finished Items New. 주문 상세 행의 간소화 신형(34개 필드: 구분·품목·치수·수량·가격·VP·색)
+description: Sales Order Finished Items New. 주문 상세 행의 간소화 신형(34개 필드 — 구분·품목·치수·수량·가격·VP·색)으로, 2026-12-14 repo에서는 부모 표가 없다
 aliases: ["Sales Order Finished Items New"]
 metadata:
   type: doctype

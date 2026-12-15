@@ -17,4 +17,5 @@ metadata:
 ## 구조와 쓰임
 - 항목마다 입력 플래그(`*_input_flag`)와 값을 쌍으로 두고, 철물·오토드롭씰 공급 주체(Gumi/TC/Local) 칸이 있다 [source: repo-doctypes | as-of: 2026-12-14]
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-one-clestra-so]](`hardware`) [source: repo-doctypes | as-of: 2026-12-14]
-- 2026-12-07 이 표의 행 11,045개로 [[doctype-oc-hardware-spec]] 5,377건(Project + 도어 코드 + 같은 사양 값 단위)을 만들었고, 원래 행은 바뀌지 않았다. [source: session-one-clestra | as-of: 2026-12-07]
+- CONFLICT: 2026-12-07 이 표의 행 11,045개로 [[doctype-oc-hardware-spec]] 5,377건(Project + 도어 코드 + 같은 사양 값 단위)을 만들었고, 원래 행은 바뀌지 않았다. [source: session-one-clestra | as-of: 2026-12-07]
+- CONFLICT: 같은 날 Project 세션 기록은 원천 One Clestra SO HW를 11,046행(SO 6,293건)으로 센다 [source: session-project | as-of: 2026-12-07]

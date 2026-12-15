@@ -17,4 +17,4 @@ metadata:
 ## 게시 대상 변경 (Clea 세션)
 - 게시 대상 계정은 unspace였다가(~2026-12-11까지) 2026-12-11 세용님이 clestra_asia로 바꿨다([[doctype-instagram-settings]]). [source: session-clea | as-of: 2026-12-11]
 - 2026-12-11 토큰에 연결된 Facebook 페이지 "Clestra Asia"는 보였지만 그 페이지의 Instagram 계정(clestra_asia)은 보이지 않아 Meta가 400(없거나 권한 없음)으로 답했고, unspace는 접근됐다. [source: session-clea | as-of: 2026-12-11]
-- Facebook 자동 게시와 LinkedIn 게시도 가능하다고 Chris에게 회신했으나, eClestra는 아직 Facebook 게시 코드가 없고 Facebook Page 접근 토큰이 필요하다; Instagram 게시를 먼저 검토하기로 했다. [source: session-clea | as-of: 2026-12-11]
+- Facebook 자동 게시와 LinkedIn 게시도 가능하다고 Chris([[chris-lai]])에게 회신했으나, eClestra는 아직 Facebook 게시 코드가 없고 Facebook Page 접근 토큰이 필요하다; Instagram 게시를 먼저 검토하기로 했다. [source: session-clea | as-of: 2026-12-11]

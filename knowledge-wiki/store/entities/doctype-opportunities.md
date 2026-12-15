@@ -1,7 +1,7 @@
 ---
 name: doctype-opportunities
-description: Opportunities. 영업 기회
-aliases: ["Opportunities", "Opportunity"]
+description: Opportunities. Clestra CRM 모듈의 영업 기회 문서 — 영업 단계·금액·마진·성공 확률·경쟁사·실주 사유·일정을 기록한다
+aliases: ["Opportunities", "Opportunity", "영업 기회"]
 metadata:
   type: doctype
 ---

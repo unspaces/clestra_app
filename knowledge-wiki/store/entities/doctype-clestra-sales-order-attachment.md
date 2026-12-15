@@ -14,3 +14,5 @@ metadata:
 ## 구조와 쓰임
 - `file_category` 값: Floor Plan / Elevation / Detail / Contract / Other [source: repo-doctypes | as-of: 2026-12-14]
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-clestra-sales-order]](`print_attachments`), [[doctype-design-request]](`print_attachments`) [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-11-26 [[session-eclestra-main]]이 이 자식 표에 `file_category` 필드를 추가했다(JSON 4 = DB 4) [source: session-formula-library-part1 | as-of: 2026-11-26] [source: session-design-request | as-of: 2026-12-02]
+- 첨부 PDF의 인쇄 변환·캐시는 [[print-attachments]]에서 다룬다 [source: repo-git-log-part2 | as-of: 2026-09-21]

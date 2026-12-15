@@ -1,6 +1,6 @@
 ---
 name: doctype-project-billing-master-sub-item
-description: Project Billing Master Sub Item. PBM의 하위 품목 행(패널·도어 커버, 상세 BOM, sub items 공용): 치수·하드웨어·Zone 수량·QR 토큰
+description: Project Billing Master Sub Item. PBM의 panel_cover·door_cover·detail_bom_items·sub_items 공용 하위 품목 행으로 치수·하드웨어·Zone 수량·QR 토큰을 담아 인쇄·포장 라벨의 기준이 된다
 aliases: ["Project Billing Master Sub Item", "PBM Sub Item"]
 metadata:
   type: doctype

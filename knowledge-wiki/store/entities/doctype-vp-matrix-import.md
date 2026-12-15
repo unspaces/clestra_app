@@ -9,6 +9,13 @@ metadata:
 ## 역할
 - 2026-07-05 신설: Excel → [[doctype-vp-management]] 일괄 생성, 매핑 CSV(mapping/)로 값 정규화 [source: repo-git-log-part1 | as-of: 2026-07-05]
 
+## DocType 정의 (repo 기준)
+- `VP Matrix Import`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `naming_series:` [source: repo-doctypes | as-of: 2026-12-14]
+- naming series 선택지: `VP-IMP-TC-.YYYY.-.###` / `VP-IMP-GUMI-.YYYY.-.###` / `VP-IMP-PUNE-.YYYY.-.###` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Manufacturing Manager, System Manager, VP Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 15개; 필수(*): naming_series, factory(Gumi / Taicang / Pune), start_date, company → [[doctype-company]], import_mode(Update Existing (Replace) / Insert New Only / Replace All), excel_file(Attach .xlsx) [source: repo-doctypes | as-of: 2026-12-14]
+- 상태·기록 필드: outdated, imported_on, product_types, status(Pending / Processing / Completed / Failed), log, error_log, import_log_html, log_json, amended_from [source: repo-doctypes | as-of: 2026-12-14]
+
 ## README 기준 구조 (vp_matrix_import/README.md, 작성 2026-06-16, 최종 커밋 2026-07-05)
 - 사용자가 VP 매트릭스 엑셀을 올리면 item_code를 정규화하고 Product No별로 묶어 그룹마다 [[doctype-vp-management]] 1개를 만든다. 한 번의 import 기록이자 감사 로그 역할이며 모듈은 Clestra Manufacturing, README 시점 naming은 `VP-IMP-.YYYY.-.###`였다(2026-07-13 공장별 series로 바뀜, 아래 변경 이력). [source: repo-docs | as-of: 2026-07-05]
 - 입력 필드: factory(Select Gumi/Taicang/Pune, Company로 자동: Clestra Korea→Gumi, Clestra India→Pune, Taicang Factory→Taicang), start_date(오늘), company(사용자 기본 회사), excel_file(.xlsx), status(Pending/Processing/Completed/Failed), log(생성 문서 목록·skip 사유), error_log(실패 traceback). 기본값은 JS `set_defaults()`와 서버 `get_default_factory(company)`가 채운다. [source: repo-docs | as-of: 2026-07-05]

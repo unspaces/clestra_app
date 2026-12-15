@@ -25,6 +25,7 @@ metadata:
 - 61cbf488: [[raven]] 채팅 앱(v2.8.11)을 설치했다 — apps.txt 등록, apps/raven은 별도 clone이라 gitignore [source: repo-git-log-part2 | as-of: 2026-11-23]
 - 21e9ded9: 화상회의 진입점 /meet — [[jitsi-meet]] 시범 서버용 JWT 발급 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - 507b0474: [[doctype-m365-account-request]] doctype과 IT Admin 워크스페이스·IT Admin 역할 추가(System Manager도 접근) [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 8f277706: /apps 앱 선택 타일을 eClestra 로고·이름으로 바꿨다 — ERPNext 코어 수정이라 erpnext 업데이트 시 재적용해야 한다 [source: repo-git-log-part2 | as-of: 2026-11-26]
 
 ## 권한 설계·API 접근
 - 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
@@ -77,3 +78,15 @@ metadata:
 - `/app` 화면은 Website Settings 설정을 읽지 않아 Frappe 코어 템플릿 `www/app.html`에 아이콘 태그 한 줄을 넣었다(코어 수정 목록에 기록, 미커밋); 로그인 페이지와 `/app/home` 모두 새 태그를 내보내는 것을 확인했다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 아이폰 사용자 조치 안내: 즐겨찾기를 지우고 다시 추가, 그래도 안 되면 Safari 설정의 웹 사이트 데이터에서 eclestra.com 삭제(다시 로그인 필요); 즐겨찾기 이름이 "Home"으로 나오는 것은 페이지 제목 때문이라 추가할 때 "eClestra"로 바꾼다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 보드 112(FreshMint 로고 교체)는 2026-12-14 일일 점검에서 Done이 됐다(남은 옛 아이콘은 아이폰 Safari 캐시 문제라 서버 쪽 할 일 없음) [source: session-eclestra-main | as-of: 2026-12-14]
+
+## hooks.py 기준 전역 화면 설정 (2026-12-14 main 5e52238b)
+- 앱 메타: app_name `clestra_app`, app_title "Clestra App", app_publisher "Se Yong EOM", license MIT [source: repo-hooks | as-of: 2026-12-14]
+- desk 전역 CSS 5개(`clestra_app_v3`, `clestra_sales_order_v47`, `frappe_overrides_v4`, `grid_overrides_v15`, 맨 뒤 `clestra_theme_v2`)와 전역 JS 17개가 [[clestra-app]] hooks.py에 등록돼 있다; 블루그레이 테마 CSS는 다른 CSS를 덮으므로 맨 뒤에 둔다 [source: repo-hooks | as-of: 2026-12-14]
+- `override_doctype_class`의 Website Theme 오버라이드(`CustomWebsiteTheme`)는 컴파일된 테마 CSS 파일 이름을 고정해 theme_url이 S3 마운트에서 지워진 무작위 해시 파일을 가리키지 않게 한다(404 → 사이트 CSS 소실 방지) [source: repo-hooks | as-of: 2026-12-14]
+- `page_js`: Frappe HR Organizational Chart(Employee 기반, 0건)를 Department 조직도 `/app/org-chart`로 돌린다(`organizational_chart_redirect.js`) [source: repo-hooks | as-of: 2026-12-14]
+- `boot_session`(`utils.boot.boot_session`)은 Address용 API 키를 site_config에서 frappe.boot으로 클라이언트에 노출한다(값은 기록하지 않음); `extend_bootinfo`는 What's New `boot_feed`다 [source: repo-hooks | as-of: 2026-12-14]
+
+## PBM 세션이 기록한 사이트 상태
+- 운영 사이트 eclestra는 developer_mode=1이고 gunicorn 워커 5개(max-requests 50000)로 돈다([[server-operations]]) [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 18:00 KST 블루그레이 테마 v2가 전체 사용자에게 적용된 뒤 PBM-TC-26-157을 열어 po_items 29행이 나오는 것을 확인했다(커밋 b2c0c2cf) [source: session-pbm | as-of: 2026-11-30]
+- 2026-12-09 /apps 화면 eClestra 타일 로고 변경은 `erpnext/hooks.py` add_to_apps_screen 경로 변경 + "app_hooks" 캐시 삭제 + 웹 HUP로 반영됐다 [source: session-pbm | as-of: 2026-12-09]

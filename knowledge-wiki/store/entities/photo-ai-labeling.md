@@ -60,3 +60,14 @@ metadata:
 - 2026-12-03 사용자 결정(보드 5번 댓글 "Auto Blind 는 Blind로 명칭을 변경할게요."): AI 태그 Auto Blind를 Blind로 바꾸고 뜻을 유리 칸막이 안쪽·뒤에 달린 블라인드(수동·전동 모두)로 넓혔다; 건물 창문 블라인드는 넣지 않았다. v3 100장 중 6장에 이 태그가 있었고 이미 보낸 CSV에는 옛 이름이 남았다 [source: session-photo-part1 | as-of: 2026-12-03]
 - 같은 날 선택 목록 Additional Features의 Auto Blind 값도 Blind로 바꿔 앨범 필터와 AI 태그 이름을 맞췄다([[doctype-additional-features]]) [source: session-photo-part1 | as-of: 2026-12-03]
 - 위 라벨 변경은 시험용 라벨 규칙(16개 라벨)에만 들어갔고 운영 태그 데이터는 바꾸지 않았다; 보드 9번에는 태그 권한만 남아 보류, 보드 5번에는 v3 CSV 검토(틀린 행 N 표시)와 전체 약 3만 장 실행 여부(약 $6, Batch 약 $3)가 남았다 [source: session-photo-part1 | as-of: 2026-12-03]
+
+## v4 준비와 실행 (part1, 2026-12-07)
+- 2026-12-07 사용자 지시: [[chris-lai]]·[[takako-suzuki]] 두 이메일을 참고해 v4 100장 재시험을 준비하되 반영이 어려운 것은 빼고 무엇을 뺐는지 알리며, 두 이메일 답장을 쓰고, Takako에게는 도면·Construction details는 Project Photo가 아닌 Project의 확장 기능이며 CL300 같은 정보는 사진으로 분석하기 어려워 Sales Order 정보를 바탕으로 Project에서 확인하도록 개선될 것이라 알리라고 했다 [source: session-photo-part1 | as-of: 2026-12-07]
+- v4에서 라벨은 16개 → 38개가 됐다: Chris 제안 9개(Steel Partition, Transom, Swing/Glass/Wood/Steel Door, Roller Blind, Security Lock, Cleanroom), Takako 제안 8개(Mosaic Glass, Equipment Opening, 바닥 4종, Suspended/Open Ceiling), 공통 3개(Translucent·Color·Corrugated Glass), 나눔 2개(Handle → Lever/Pull, Hinge → Pivot/Butt) [source: session-photo-part1 | as-of: 2026-12-07]
+- Chris의 "feature glass"는 한 태그로 두지 않고 Translucent/Color/Corrugated Glass 셋으로 나눴고, Color Glass·Corrugated Glass는 Additional Features 마스터에 이미 있는 이름을 그대로 썼다; Tile / Stone Floor는 메일에 없었지만 Takako의 "etc."를 채우려 넣었다 [source: session-photo-part1 | as-of: 2026-12-07]
+- 제외 이유: 단판/이중유리는 정면 사진에서 겹 수를 알 수 없고 Sales Order 제품 정보가 정확함; Acoustic·Fire-rated는 사진에서 일반 칸막이와 같아 보임; 나라별 시공 방식은 새 태그 대신 기존 Division 필터와 함께 쓰면 됨 [source: session-photo-part1 | as-of: 2026-12-07]
+- 확인 요청 사항: Blind·Roller Blind는 칸막이에 달린 것만(건물 외벽 창 블라인드 제외); 480px 썸네일 분석이라 힌지·카드 리더 같은 작은 철물은 크게 보일 때만 붙음; 참고 사진 7장의 정답은 새 라벨로 다시 붙였다 [source: session-photo-part1 | as-of: 2026-12-07]
+- 점검 모드(API 미호출)로 라벨 38개와 표본 100장을 확인한 뒤 예상 비용은 약 $0.03이었고, 사용자는 "v4 실행하고 나서 답장 보낼게요"라고 해 바로 실행했다 [source: session-photo-part1 | as-of: 2026-12-07]
+- v4 결과 라벨별 장수(약 20장 직접 대조, 전체 정확도 아님): Lever/Pull Handle 20/12, Blind 9(v3의 Auto Blind 4장 모두 유지), Cleanroom 13(클린룸 앨범 12장 중 10장), 바닥 4종 70·천장 2종 82, Translucent Glass 9(v3 Switchable Glass 5장이 모두 옮겨 옴), Steel Door 17, Steel Partition 9, Corrugated/Mosaic Glass 1/1, Butt Hinge 0 [source: session-photo-part1 | as-of: 2026-12-07]
+- v3보다 나빠진 점(같은 70장 기준): Glass Film 20장 중 17장, Room Booking System 4장 중 3장, Detail Close-up 7장 중 5장만 유지됐다; Equipment Opening은 1회만 붙었다 [source: session-photo-part1 | as-of: 2026-12-07]
+- 결과 HTML에는 공개 사진만 들어 있어 외부 두 사람에게 첨부해도 된다고 안내됐다; 사용자는 단체 발송이라 답장을 한 번에 두 사람에게 보내야 한다고 지적했다 [source: session-photo-part1 | as-of: 2026-12-07]

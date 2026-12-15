@@ -44,6 +44,10 @@ metadata:
 - 11-26 동기화로 새로 생긴 앨범 42개는 2026-11-28 기준 아직 하나도 연결되지 않았고, 사용자가 `/app/project-match`에서 연결할 차례였다 [source: session-photo-part1 | as-of: 2026-11-28]
 - 2026-11-30 블루그레이 테마 적용 뒤에도 후보 버튼에 계약번호·연도가 정상 표시됐고, KR 기준 아직 연결하지 않은 앨범은 221개였다 [source: session-photo-part1 | as-of: 2026-11-30]
 - 2026-12-03 Project 세션이 고친 중복 저장 수정(`save()`의 `r.saving` 가드, 3줄)을 페이지 주인인 Photo 세션이 검토해 맞다고 확인했으며, 12-03 기준 미커밋이었다; 그날 사용자가 연결한 앨범 2개(ILJIN Constuction, Korea 2023 (Mplus) / 20200515 남산스테이트타워스타벅스)는 정상 저장돼 있었고 새 앨범 42개는 여전히 0개 연결이었다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 그 수정은 사용자 지시로 `ea6f416f`로 커밋·푸시됐다(2026-12-03) [source: session-photo-part1 | as-of: 2026-12-03]
+- 앨범 연결 진척: 12-03 전체 967개 중 16개 → 12-05·12-06 새 앨범 42개 중 2개, 전체 967개 중 20개 [source: session-photo-part1 | as-of: 2026-12-06]
+- 2026-12-07 기준 HK의 미연결 사진 폴더는 150개였고, 답장 초안에서 `/app/project-match?division=HK`로 Chris LAI에게 연결(후보 클릭, Project 칸 선택, 없으면 "No project")을 부탁했다 [source: session-photo-part1 | as-of: 2026-12-07]
 
 ## 변경 이력 (repo-git-log-part2)
 - eb274c01: /app/project-match 페이지 — 사용자 회사의 division 기본, 사진 많은 순 20건씩, 대표 썸네일; 후보 = 앞부분 일치 + 현지어 이름·고객명 + difflib 유사 이름, 연도 ±1 가산, 5개; 후보가 없으면 Project 직접 선택 또는 No project(no_project 체크 → 목록에서 빠짐); Find Project 대화상자도 같은 순위 함수(15개) [source: repo-git-log-part2 | as-of: 2026-11-23]
+- e813390d: 후보에 계약번호·연도 표시, 같은 job의 계약이 여럿이면 앨범 연도에 가까운 쪽 우선 [source: repo-git-log-part2 | as-of: 2026-11-27]

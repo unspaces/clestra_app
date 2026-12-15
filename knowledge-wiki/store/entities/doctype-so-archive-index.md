@@ -17,5 +17,15 @@ metadata:
 - 2d7aa0cd 판단: so_no 꼬리로 serial을 만들 수 없다 — serial 있는 9,283건 중 "prefix+꼬리" 규칙이 맞는 건 17건(0.2%)뿐이고 만들면 10건이 다른 SO serial과 겹친다 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - fd754250: 리스트 고정(sticky) 열 사이 8px 간격을 margin에서 padding으로 바꿔 가로 스크롤 때 뒤 헤더 글자가 비치던 문제를 고쳤다 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 0a77901a: Project Job ID 변경 시 CSO `rename_for_job_id`가 SO Archive Index도 따라가게 한다 [source: repo-git-log-part2 | as-of: 2026-09-23]
+## DocType 정의 (repo 기준)
+- `SO Archive Index`는 Clestra Selling 모듈(폴더 `clestra_selling`)의 커스텀 DocType이다; 플래그 track_changes, title_field `serial_no`, 이 자료에는 autoname이 없음 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Sales Manager, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 43개; 필수 `year`(2018~2030); `status` 값: Available / Assigned / Missing [source: repo-doctypes | as-of: 2026-12-14]
+- `source` 값: Clestra SO / Clestra SO (Test) / Legacy (One Clestra) / Legacy (Serial List); `factory` 값: Gumi / Taicang / Pune / France [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-clestra-sales-order]]: `sales_order`; [[doctype-one-clestra-so]]: `one_clestra`; [[doctype-project]]: `project`; [[doctype-company]]: `company`; [[doctype-currency]]: `local_currency` [source: repo-doctypes | as-of: 2026-12-14]
+- Table MultiSelect `product_type` → [[doctype-product-type-multiselect]](Link 대상 Product Name), 필터 사본 `product_type_filter` [source: repo-doctypes | as-of: 2026-12-14]
+- 번호 필드: serial_prefix, chronological_no, serial_no, rev_no, job_id, mpr, contract_no, sub_no; 옛 SO 값: item("Products"), qty, principle_color, ch, dc_percent, unit, origin_amount, dc_amount, ttl_lm, actual_lm, door_type, door_pcs [source: repo-doctypes | as-of: 2026-12-14]
+- 날짜 필드: so_issue_date, ship_request_date, ship_date, factory_receipt_date, factory_ship_date, on_site_date, approved_on; 기타 exworks_by, person_in_charge, created_by(Data), remarks [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-clestra-sales-order]]의 `serial_slot`("Serial Slot")이 SO Archive Index를 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
 ## Project ID 변경 연동 (session-project)
 - Project의 MPR·계약번호를 바꿔 Draft CSO 이름이 바뀔 때 `refresh_serial_snapshot`이 SO Archive Index(SO 번호 대장) 행의 mpr/contract_no를 고치지 않아, `_rename_children`이 sales_order가 대상인 행에 직접 set_value한다(2026-12-03 수정; 그 전에는 개정본이 새 일련번호를 받을 위험이 있었음) [source: session-project | as-of: 2026-12-03]

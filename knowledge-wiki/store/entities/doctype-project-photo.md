@@ -87,6 +87,8 @@ metadata:
 - d0720e8a: Project Photo 신규 — 사진 1장 = 1건, 원본은 NAS에만 두고 Synology가 만든 480px 썸네일만 ~/photo-cache에 캐시(S3 마운트·git·백업 밖), 1920px 미리보기와 원본은 요청 시 DSM API로 바로 전달 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - d0720e8a: nas.py는 Tailscale 경유로 DSM FileStation API(읽기 전용 계정)를 쓰고, 매일 03:00 photo·pictures 폴더를 동기화하며 폴더 이름에서 연도·division·제품을 빈 칸에만 채운다; 목록이 끊긴 날엔 삭제하지 않고, 로그인 실패는 5분간 재시도하지 않는다 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - e9a282c5: Project Photo.`project`는 앨범(Project References)의 Project를 복사해 사진을 Project로 필터한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- ca651138: 앨범 안 'Hidden' 하위 폴더 사진도 비공개(restricted) — NAS /pictures/2024/EY KOREA/Hidden/ 187장이 전체 공개로 들어온 것을 막는다 [source: repo-git-log-part2 | as-of: 2026-11-26]
+- 8798e4c3: Synology가 아직 색인하지 않은 새 사진은 Thumb API가 BMP(목록 2MB, 미리보기 8MB)를 줘 get_thumb에서 JPEG(480/1920px)로 변환; 기존 캐시 3,144장도 변환(4.98GB → 87MB) [source: repo-git-log-part2 | as-of: 2026-11-26]
 
 ## Project Disclosure 불일치 발견과 권한 변화 (session-photo-part1, 2026-11-30 ~ 12-03)
 - 2026-11-30 11:54 KST에 Project & Project Group 세션이 Project에 Disclosure·Industry·Reference Link·Reference Remark 칸을 추가했고 Project 4건이 Hidden이었다; Disclosure 설명은 "Hidden이면 사진은 Project Photo Confidential 역할에게만 보인다"였지만 실제 사진 숨김은 앨범 Disclosure와 NAS 경로만 보므로 Project에서 Hidden으로 바꿔도 사진은 계속 보였다(Industry 필터도 앨범 값 사용) [source: session-photo-part1 | as-of: 2026-11-30]
@@ -95,3 +97,10 @@ metadata:
 - 감사 계정 두 개(역할 KC Auditor만)는 비공개 사진 1,557장을 볼 수 없고(Confidential 역할·System Manager만), 공개 사진과 앨범 목록은 본다; 숨김 앨범도 앨범 기록(이름·NAS 경로)은 보이는데 숨김 규칙이 앨범이 아니라 사진에만 걸려 있기 때문이며 영업 역할에도 원래 그렇게 보였다 [source: session-photo-part1 | as-of: 2026-12-03]
 - 2026-11-30 블루그레이 테마 v2 전체 적용(18:00 KST) 뒤 Photo 세션이 이미지 보기·Project Match·Project References 리포트 보기를 확인했고 깨진 곳이 없었다(상단바 대비 9.5:1, 리포트 머리글 7.4:1); 어두운 모드와 휴대폰 폭은 확인하지 않았다 [source: session-photo-part1 | as-of: 2026-11-30]
 - Project 이름이 `rename_doc`으로 바뀌어도 사진과 앨범의 Project 칸이 Link라 연결이 유지된다; 단 `rename_doc`은 `additional_features_filter` 같은 파생 텍스트 칸은 고치지 않는다 [source: session-photo-part1 | as-of: 2026-12-03]
+- KC Auditor 원본 다운로드 차단은 2026-12-03 eClestra Main이 세용님 요청으로 만들어 12:10 KST 재시작 때 운영에 반영했고, 같은 날 세용님 지시로 Project Photo 관련 일은 Photo 세션([[session-photo]])이 맡게 되어 이 변경도 넘겨받았다 [source: session-photo-part1 | as-of: 2026-12-03]
+- Photo 세션은 다른 세션의 전달만으로는 승인으로 보지 않아 Main 대화 기록에서 세용님이 직접 쓴 "커밋 해주세요"를 확인한 뒤 `70c5533f`로 커밋했다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 감사 계정에도 1920px 미리보기는 보이고 오른쪽 클릭으로 저장할 수 있어, 원본만 막아서는 사진 유출을 거의 막지 못한다는 것이 Photo 세션의 판단이며(크기를 줄여도 화면 캡처는 못 막음) 480px 축소를 권했다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-12-03 사용자 "project match 건 커밋해주세요. 푸시해주세요." → Project Match 수정 `ea6f416f` 커밋 후 브랜치 `zone-child-table-migration`을 푸시했고, 함께 올라간 커밋은 ea6f416f·70c5533f(Photo), 5f2ff91f(운영회의 보고, eClestra Main), d49747a8(MPR·계약번호 변경 시 Project·DR·Draft CSO 이름 변경, Project & Project Group) 4개였다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-12-03 14:40:02~14:40:35 KST(33초) `hooks.py` 빈 파일 사고 동안 Project Photo·SO Scan 요청과 저장 요청은 0건이어서 숨김 사진 노출은 없었다; 복구 뒤 웹 워커 5개가 훅을 다시 실은 것과 03:00 동기화 예약이 그대로인 것을 Photo 세션이 확인했다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-12-03 새 규칙(스크립트·bench execute로 만든 문서는 Administrator 대신 [[clea]] 이름으로 기록)을 Photo 세션도 따르기로 했다; Clea는 System Manager라 숨김 사진·원본도 볼 수 있고, Photo 코드에는 Administrator만 예외로 두는 곳이 없다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 전체 캐시 삭제는 NAS 로그인 세션 값(SID)도 지우지만 다음 요청에서 자동으로 다시 로그인하므로 사진 보기·동기화에 영향이 없다 [source: session-photo-part1 | as-of: 2026-12-03]

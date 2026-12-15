@@ -6,6 +6,14 @@ metadata:
   type: doctype
 ---
 
+## DocType 정의 (repo 기준)
+- `VP Management`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 이름 규칙 `format:VP-{item_code}-{YY}-{MM}-{DD}` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Administrator, Design Manager, Design User, Manufacturing Manager, Manufacturing User [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 22개: factory(Gumi / Taicang), loc_type(DOM / DOM_LOC / DOM_NAT / OVS / OVS_INT / OVS_REG / GLB / REG / LOC), start_date, end_date, item_code → [[doctype-item]], product_section(Door / Leaf / Panel), product_type → [[doctype-product-type]], item_type(Door / Leaf / Panel / Option / Price Study / Sub Contract), company → [[doctype-company]], dimension_rule(HEIGHT / WIDTH / ALL / NONE) [source: repo-doctypes | as-of: 2026-12-14]
+- 요율 필드: mfg_rate("Manufacturing Rate"), oh_rate("Overhead Rate"), vp_rate(Int "VP Rate"); calculate 버튼; amended_from(Link 자기 자신) [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: `vp_bom` → [[doctype-vp-bom]](cost_type Material/Labor, item_code, formula → [[doctype-formula-library]]); `width_definition`·`height_definition`·`vp_matrix` → [[doctype-vp-dimension-definition]](Width/Height, code, value, width_1~20); `calculated_data` → [[doctype-vp-caculated-data]]; `summary` → [[doctype-vp-summary]](MFG·OH·VP·MT·Labor); `vp_table` → [[doctype-vp-table]](높이·폭 범위, panel_type, vp, unit, include_in_lm_sum, dimension_rule) [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-qbom-creator]]의 `vp_id`가 VP Management를 Link로 참조하고, [[doctype-vp-matrix-import]]가 Excel로 VP Management를 일괄 생성한다 [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 변경 이력 (repo-git-log-part1)
 - 2026-03-11 [[doctype-clestra-sales-order]] 항목에 VP 금액과 총계 계산이 들어갔다 [source: repo-git-log-part1 | as-of: 2026-03-11]
 - 2026-07-05 Zone/VP Rate/Hardware Options/VP Management(구 모듈) doctype 폴더를 정리했다 [source: repo-git-log-part1 | as-of: 2026-07-05]

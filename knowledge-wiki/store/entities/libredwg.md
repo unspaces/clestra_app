@@ -31,3 +31,7 @@ metadata:
 - eClestra Main 검증(2026-12-14): 0.15에서 가장 큰 DXF는 123MB였고 ezdxf로 23초 안에 읽혔으며, PL-07 Clestra 블록은 146개로 앞선 집계와 같았다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 큰 도면을 다른 렌더링 경로로 돌리는 시험은 파일 하나에 SVG 636MB, 249초, 메모리 4.8GB를 써서 쓸 수 없었다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 결정 원문(Netflix 세션 전달): "0.13.4는 미리보기용으로 남겨 두고 0.15는 물량 산출 코드에서만 쓰도록 하는 권장안으로 확정할게요"; `/usr/local` 교체·PATH 변경·재시작 없음 [source: session-eclestra-main | as-of: 2026-12-14]
+- 0.13.4 문제 기록(eClestra Main): `dwg2dxf` 기본 모드는 큰 DWG에서 SIGABRT(munmap_chunk)로 죽고, `--as r2000`은 엔티티를 잃으며 `-b` 출력은 ezdxf가 읽지 못한다; SORTENTSTABLE이 든 출력은 ezdxf에서 "Invalid sort handle code 331" 오류가 나서 DXF 글자에서 그 표를 걸러 냈다(0.15는 필요 없음) [source: session-eclestra-main | as-of: 2026-12-14]
+- 0.13.4로 검증할 때는 `dwgread -O JSON`을 스트리밍으로 읽어 조사했고, 그 뒤 0.15를 빌드해 64/64 통과했다 [source: session-eclestra-main | as-of: 2026-12-14]
+- `drawing_converter` 상수: pipeline.py `_EZDXF_MAX_DWG_BYTES` = 8MB(넘으면 SVG 경로), svg_to_png.py `_MAX_SVG_BYTES` = 25MB; pipeline의 `run`은 Clestra Sales Order on_update 훅이다 [source: session-eclestra-main | as-of: 2026-12-14]
+- PL-07 검증 값: [M+] 블록 삽입 146개, GLASS 치수 합 48.26m [source: session-eclestra-main | as-of: 2026-12-14]

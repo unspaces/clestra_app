@@ -12,6 +12,7 @@ metadata:
 ## 활동
 - [[clestra-hong-kong]] HK 영업팀 의견을 모아 파티션·유리 종류, 문, 블라인드·트랜섬, 철물(ironmongery), 클린룸·Acoustic·Fire-rated 라벨을 제안하는 이메일을 보냈다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 연결 안 된 HK Dropbox 폴더 검토를 돕겠다고 제안했고, 답장에서 [[project-match]] HK 화면의 150개 폴더 연결을 부탁받았다 [source: session-photo-part2 | as-of: 2026-12-07]
+- Chris는 HK 영업팀과 파일럿 라벨을 검토했고 기존 태그(Switchable Glass, French Window, Curved Glass, Handle, Lock / Cylinder, Auto Blind)를 좋게 평가했다; Chris 계정은 Project Match 페이지를 열 수 있는 Projects Manager 역할을 갖고 있었다 [source: session-photo-part1 | as-of: 2026-12-07]
 
 ## Marketing 도구 시험·피드백 (Clea 세션)
 - Chris는 Marketing Manager이면서 Clea 권한도 있어 [[clea]] 채팅으로 캠페인 설정부터 게시까지 요청할 수 있다; Clea 마케팅 카드 시험(모델 미호출, 생성·승인은 가짜)도 Chris 계정으로 했다. [source: session-clea | as-of: 2026-12-11]

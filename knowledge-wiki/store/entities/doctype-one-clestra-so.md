@@ -43,3 +43,7 @@ metadata:
 - 이 DocType은 [[role-kc-auditor]]의 읽기·인쇄·보고서 대상이다. [source: session-one-clestra | as-of: 2026-12-03]
 - 사이드바 'One Clestra' 워크스페이스에 One Clestra SO 바로가기가 있다(12-02 저장, 12-07 SO Scan 바로가기 추가). [source: session-one-clestra | as-of: 2026-12-07]
 - One Clestra SO 화면에서 연결된 SO Scan을 누를 때 "Unknown column" 오류가 난 적이 있었고, 원인은 멈춘 reload-doc이라 안전 순서로 고쳤다. [source: session-one-clestra | as-of: 2026-12-01]
+
+## 변경 이력 (repo-git-log-part2)
+- 3bf009de: One Clestra SO는 원본 보관본이라 복사·새로 만들기를 막는다 — Hide Copy(allow_copy)·User Cannot Create(in_create)로 메뉴 제거, before_insert에서 API·Data Import 경로도 차단; 멈춰 있는 Oracle 동기화(daily_oracle_sync)만 `flags.from_oracle`로 통과 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- a124185b: One Clestra SO Connections에 [[doctype-so-scan]]이 보인다 [source: repo-git-log-part2 | as-of: 2026-11-27]

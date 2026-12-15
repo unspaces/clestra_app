@@ -11,6 +11,11 @@ metadata:
 - CSO Computation 탭의 report_structure 30개를 시드 데이터로 넣었다(patches/setup_cost_code_master.py) [source: repo-git-log-part1 | as-of: 2026-07-15]
 - [[doctype-item]]의 `cost_code` Custom Field가 Data에서 Link(Cost Code)로 바뀌었다(값 501건 보존, orphan 0); 필드 description에 A~D 분류 영문 안내가 있다 [source: repo-git-log-part1 | as-of: 2026-07-15]
 - 권한 규칙은 custom_permissions에 Cost Code 항목으로 추가됐다 [source: repo-git-log-part1 | as-of: 2026-07-15]
+- 2026-12-14 repo 정의: Clestra Selling 모듈(폴더 `clestra_selling`), 플래그 track_changes, 이름 규칙 `field:code`, 필드 4개 code(필수 "Cost Code")·cost_group(A / B / C / D)·description·sort_order [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-12-14 repo 정의의 권한 역할: Design Manager, Design User, Item Manager, Manufacturing Manager, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명(원문 한국어): Clestra Sales Order Computation 탭(A~D 그룹)에서 사용하는 원가 분류 코드이고 Item.cost_code가 이 마스터를 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
+- 견적 쪽 원가 코드 선택지(Quotation Cost Code Item·Quotation Costing Template Item·Estimate Direct Cost)는 Cost Code Link가 아니라 Select 고정 목록 AA10 / AC40 / AB20 / AB44 / AC33 / AC35 / AC36 / AB30 / AC34 / AD37 / AD43 / AD41 / AD71 / AB52 / SP1이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 견적 품목의 원가 코드별 결과 칸 라벨: AA10 (Factory), AC40 (Glass), AB20 (Install), AB44 (Cleaning), AC33 (Caulking), AB30 (Transp.), AC34 (HW), AD43 (Waste), AD41 (Contingency), AB52 (PM), SP1 (Royalty) — [[doctype-clestra-quotation-item]] [source: repo-doctypes | as-of: 2026-12-14]
 
 ## One Clestra의 원가 코드 (레거시 화면)
 - One Clestra SO COMPUTATION 탭의 H/W Code는 Group A(AA10 Fab, AA11 Plus Values, AA60 Total points), B(AB10 Transport (Local trucking)), C(AC20 Installation, AC32 Handling, AC44 Cleaning, AC45 Travelling Fees, AC46 Travelling time, AC47 Living allowances), D(AD01 Locks ~ AD10 ETC, 각 `_D` -by DIV. / `_G` -by Factory)였다([[artifact-one-clestra-sales-order]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]

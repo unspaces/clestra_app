@@ -273,3 +273,24 @@ metadata:
 - 교체 뒤 재발급할 DB 저장 비밀의 종류와 위치: Anthropic 키(Clestra Bot Settings), Gemini 키(AI Image Settings), SES SMTP 자격 증명(Clea), mailcow 메일함 비밀번호(Clea Inbox), Gmail 앱 비밀번호(eClestra), Google client secret, Instagram 토큰, API secret 3개(Administrator, 읽기 전용 API 계정 — 서버와 Mac의 접속 파일도 갱신, Taicang 프린터 계정 — 프린터 설정도 갱신) [source: session-eclestra-main | as-of: 2026-12-15]
 - encryption_key는 메일 속 서명 링크(수신 거부, 예약 확인)에도 쓰여 교체 뒤 이미 보낸 메일의 그런 링크는 열리지 않는다; git 이력 삭제(filter-repo 후 force push)는 키를 교체하면 꼭 필요하지 않고 하면 모든 세션과 사본에 영향이 있다 [source: session-eclestra-main | as-of: 2026-12-15]
 - 준비물은 세션 scratchpad에만 두었고 운영 파일·DB·git은 건드리지 않았다(2026-12-15 01:05 Wiki 세션 HUP에도 함께 적용된 것 없음) [source: session-eclestra-main | as-of: 2026-12-15]
+
+## PBM 세션이 기록한 운영 사실 (2026-11-30 ~ 12-14)
+- 운영 사이트는 developer_mode=1이라 `frappe.desk.form.meta.get_meta`가 서버 캐시를 건너뛰고 폼 JS를 getdoctype마다 디스크에서 읽는다; JS 파일을 저장하면 새로 여는 브라우저에 바로 반영되고, `clear_cache(doctype)`은 메타데이터가 캐시된 브라우저만 다시 받게 한다(metadata_version 증가) [source: session-pbm | as-of: 2026-11-30]
+- gunicorn은 워커 5개, max-requests 50000(jitter 5000)으로 떠 있고 Python 변경은 재시작이 필요하다; 라이브 폴더의 수정은 다른 세션의 재시작 때도 함께 올라간다 [source: session-pbm | as-of: 2026-11-30]
+- MyISAM 테이블: `tabError Log`, `tabData Import Log`, `__global_search` — `frappe.db.rollback()`이 `frappe.log_error`를 되돌리지 못해 rollback식 프로세스 내 시험은 `frappe.log_error`, `MariaDBDatabase.commit`, `frappe.enqueue`, `publish_realtime`을 패치한다 [source: session-pbm | as-of: 2026-11-30]
+- `bench mariadb`는 safe-update 모드라 첫 SQL DELETE가 error 1175로 막혔고, 삭제는 콘솔에서 `frappe.db.delete("Error Log", {"name": ["in", names]})` 후 commit으로 했다 [source: session-pbm | as-of: 2026-11-30]
+- 정기 DB 백업: cron `0 */6 * * *`, `clestra_backup.sh`; 도는 동안 테이블 구조 변경을 피한다 [source: session-pbm | as-of: 2026-12-01]
+- DB `NOW()`는 UTC를 돌려주지만 저장된 datetime 값은 KST다 [source: session-pbm | as-of: 2026-12-03]
+- PBM 세션의 재시작 순서(2026-12-03 정리): 로컬 세션 14곳에 통보 → 실행 중 RQ 작업이 없는지 확인 → `bench restart` → Host 헤더를 붙여 `/api/method/ping` 확인 [source: session-pbm | as-of: 2026-12-03]
+- 2026-12-09부터 PBM 세션은 웹 반영을 gunicorn master(워커 5개의 부모)에 graceful HUP을 보내 했다; ping은 `Host: eclestra` 헤더로 8000번 포트에 보내면 pong이고 `eclestra.com` 헤더로는 404였다(2026-12-09 기록) [source: session-pbm | as-of: 2026-12-09]
+- 2026-11-30 d74c329e 배포 때 다른 13개 세션에 알려 12곳이 OK했고 frappe-bench-f6(Wiki)는 답이 없어 그대로 진행했다 [source: session-pbm | as-of: 2026-11-30]
+- PBM 롤백 태그: `backup/pbm-before-gz-20261127`(같은 때 DB 백업 pbm_gz_20261127도 있음), `backup/pbm-before-speed-20261130`(a8218703), `backup/pbm-before-fb352-20261201`(5bcb09e9); 속도 작업과 FB-00352 때는 데이터를 새로 쓰지 않아 DB 백업을 하지 않았다 [source: session-pbm | as-of: 2026-12-01]
+- PBM 세션 git 규칙: `git add -A` 금지, 자기 경로만 `git commit -- <paths>`로 커밋; 12-09 기준 브랜치는 `main`이고 zone-child-table-migration에 커밋하지 않는다; 5280f33c·d6e16935(hooks.py 195행 문법 오류)로 되돌리거나 checkout하지 않는다 [source: session-pbm | as-of: 2026-12-09]
+- 다른 세션의 재시작 중계나 재시작은 PBM 세션의 사용자 승인이 아니다 [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-03 eClestra Main이 hooks.py를 약 30초간 비운 사이 BMP 메일 11통이 PDF 렌더에 실패했다([[print-attachments]]) [source: session-pbm | as-of: 2026-12-03]
+- 2026-12-09 eClestra Main은 `erpnext/hooks.py` add_to_apps_screen 로고 변경을 위해 캐시 키 "app_hooks"를 지우고 웹만 graceful HUP했다(migrate·reload-doc 없음) [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-15 Wiki 세션이 hooks.py 한 줄과 새 파일 하나로 비공개 지식 베이스를 System Manager에게만 보이게 하는 웹 무중단 재적재를 통보했다 [source: session-pbm | as-of: 2026-12-15]
+
+## hooks.py 기준 반영 경로 (2026-12-14 main 5e52238b)
+- `after_migrate`에 `custom_permissions.ensure_custom_permissions`, `workspace_overrides.apply_workspace_overrides`, `custom_property_setters.ensure_property_setters` 3개가 있다; DocType 재적재가 DocPerm 행을 지우고 JSON에 선언된 것만 다시 넣기 때문에 migrate 뒤마다 커스텀 DocPerm 규칙을 다시 적용한다 [source: repo-hooks | as-of: 2026-12-14]
+- scheduler_events 항목은 원래 erpnext/hooks.py에 직접 넣었던 것을 upstream 병합을 쉽게 하려고 clestra_app/hooks.py로 옮긴 것이다 [source: repo-hooks | as-of: 2026-12-14]

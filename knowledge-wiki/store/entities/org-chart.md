@@ -22,3 +22,9 @@ metadata:
 - Sales Division - KR 책임자 줄: 2026-12-31까지는 LEE S.J Active(정식 자리), 2027-01-01부터 같은 자리를 Concurrent(겸직)로 표시해 이름은 보이되 인원은 대표이사 칸에서 한 번만 센다; Sales Team - KR·Clestra Korea - KR 줄도 같은 계정에 연결했다 [source: session-eclestra-main | as-of: 2026-12-10]
 - 조직도(Department) 편집 권한은 HR Manager 역할에 이미 있다(보드 15번, 2026-12-10 확인); 그때는 HR Manager·HR User 역할 보유자가 없어 실제로 고칠 사람이 없었다 [source: session-eclestra-main | as-of: 2026-12-13]
 - 2026-12-14 Role Profile "Accounts + HR Manager"를 쓰는 HR·회계 담당자 1명이 HR Manager를 가지게 되어 조직도 편집이 사실상 가능해졌다 [source: session-eclestra-main | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 394bbf00: Department를 조직도 상자로 — 자식표 Department Member(이름·직책·Head·근무지·상태 Active/TBH/TBR·eClestra 사용자), 패치 add_department_org_chart_fields가 Department에 Label on Chart·Order·Box Color·Position(Below/Left/Right)·Line to Parent(Solid/Dotted)·Members를 넣고 company 필수를 해제(법인을 넘는 Clestra ASIA 같은 상위 그룹용); /app/org-chart 페이지는 회사 없는 최상위 그룹부터 트리를 그리고 인원 집계표(In Post/TBH) 표시 [source: repo-git-log-part2 | as-of: 2026-11-26]
+- 12b6a1bc: Department Member From/To 날짜(사람이 바뀌면 To를 넣고 새 줄 — 이전 기록 유지)와 상태 Concurrent(겸직), Department Unnamed Staff(+라벨, 예: Workers 21)·track_changes=1, 화면 As of 날짜(기본 오늘, 과거=이력/미래=예정 변경) [source: repo-git-log-part2 | as-of: 2026-11-26]
+- 12b6a1bc 데이터: 조직도 PDF 7장을 Clestra ASIA 아래 68개 상자로 입력; CH-KR 대표는 KIM Jong Oh ~2026-12-31, [[jenny-lee]] 2027-01-01~ [source: repo-git-log-part2 | as-of: 2026-11-26]
+- d7772b83: Top Department 목록을 7개로 고정(`chart_menu_order` > 0인 부서만 순서대로), Frappe HR /app/organizational-chart(Employee 기반, 비어 있음)는 새 조직도로 이동 [source: repo-git-log-part2 | as-of: 2026-11-27]

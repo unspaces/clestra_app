@@ -329,3 +329,4 @@ metadata:
 - da7aa4f2: 복제 시 Date는 오늘(`date` no_copy=1; Amend는 Frappe가 no_copy를 무시해 원본 날짜 유지), Local Currency는 원본 유지 — `set_local_currency_from_company`가 신규 저장을 'company 변경'으로 보지 않고 비었을 때만 회사 통화(Gumi inventory 복제본의 HKD가 첫 저장에서 KRW로 덮이던 문제, FB-00347) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 5507719a: 제품 행이 없으면 제출을 막는다(FB-00351) — Design Request 대신 빈 SO를 만들어 제출하면 수정도 불러오기도 안 되는 문서가 남았다 [source: repo-git-log-part2 | as-of: 2026-11-25]
 - 35e0eeb9: 승인 시 Project 납품 제품에 Product Name을 추가한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
+- 1de9404d: CSO Connections 탭에 SO Scan 표시 [source: repo-git-log-part2 | as-of: 2026-11-27]

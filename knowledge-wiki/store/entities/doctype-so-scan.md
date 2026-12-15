@@ -10,6 +10,13 @@ metadata:
 - 보안 제약(사용자 지시): "SO Scan 은 Clestra Korea 직원만 접근이 가능하도록 해주세요. 다른 디비전에서 봐선 안됩니다." [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-07 SO Scan 바로가기를 Selling 워크스페이스(첫 줄 Item 옆)와 One Clestra 워크스페이스(One Clestra SO 옆)에 넣었다(커밋 daf37198) [source: session-sales-order | as-of: 2026-12-07]
 - 바로가기는 SO Scan 읽기 역할이 있는 다른 디비전 사용자에게도 보이지만 눌러도 빈 목록만 나와 파일은 노출되지 않는다 [source: session-sales-order | as-of: 2026-12-07]
+
+## DocType 정의 (repo 기준)
+- `SO Scan`은 One Clestra 모듈(폴더 `one_clestra`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `hash`, title_field `file_name` [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: 서울 사무소 NAS의 SO 폴더에 있는 파일(스캔 SO PDF, BQ, 유리 발주, 요청서, 도면 등)을 sales order·project에 연결하며, 파일은 NAS에 두고 여기서 열거나 내려받는다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design Master, Design User, Manufacturing Manager, Manufacturing User, Sales Manager, Sales Order Approver, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 16개: file_name, project → [[doctype-project]], category(SO / BQ / Glass Order / Request Form), folder_project_name, folder_job_id, issued_date, job_id("Job ID (File Name)"), so_number, revision, match_rule, clestra_sales_order → [[doctype-clestra-sales-order]], one_clestra_so → [[doctype-one-clestra-so]], company → [[doctype-company]], nas_path, size(bytes), issued_checked("Issued Date Read") [source: repo-doctypes | as-of: 2026-12-14]
+- `match_rule` 값: SO Name / Sub No / Contract No / Same Folder / Project Only / Project Name / Manual / Unmatched [source: repo-doctypes | as-of: 2026-12-14]
 - SO Scan은 NAS를 DSM FileStation API와 읽기 전용 계정으로 읽으며 "01. SO Scan" 폴더만 본다(설계 폴더 03. dwg(backup CD)는 대상 아님). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## 미리보기 (2026-12-07, 커밋 5754f148)
@@ -136,3 +143,10 @@ metadata:
 - cron `0 4 * * *`(매일 4시 KST) → `so_scan.enqueue_sync`: NAS SO 폴더 → SO Scan 동기화 + 새 PDF의 발행 시각 읽기; 03:00 사진 동기화와 겹치지 않게 4시로 둔다 [source: repo-hooks | as-of: 2026-12-14]
 - 모듈은 `clestra_app.one_clestra`(One Clestra 모듈)이다 [source: repo-hooks | as-of: 2026-12-14]
 - 2026-12-01 Sales Order 세션 재시작(웹+워커)으로 열람 제한이 Clestra Korea 직원으로 적용됐고, 그때 `hooks.py`, `so_scan.py`, `test_so_scan.py`가 바뀌었다 [source: session-pbm | as-of: 2026-12-01]
+
+## 변경 이력 (repo-git-log-part2)
+- a124185b: SO Scan 신규 — 서울 NAS의 디자인팀 SO Scan 폴더(★01 국내·★02 해외) PDF를 목록으로 만들어 CSO·One Clestra SO·Project에 잇는다; 파일은 NAS에 그대로 두고 `open_pdf`가 권한 확인 후 브라우저에서 연다(Project Photo의 nas.py 재사용) [source: repo-git-log-part2 | as-of: 2026-11-27]
+- a124185b 연결 순서: 새 형식 이름 = CSO 이름 → 옛 형식은 job별 sub/contract 번호(+R 리비전) → 번호 없는 도면·요청서는 가까운 폴더의 유일한 SO → 그 밖은 폴더 job의 Project만; Project Connections(Sales)·One Clestra SO Connections·CSO Connections(1de9404d)에 표시 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- 0c2c56bb: 연결 규칙 보강 — 폴더 괄호 job을 하이픈·쉼표로 이어 쓴 경우("(10564-00403)", "(99999, 0004)") 읽기, 괄호 속 날짜와 6자리 이상 숫자는 job이 아님; 파일 job이 eClestra에 없으면 폴더 job의 Project에 붙인다(예: 파일 HK-10642-…, 폴더 HANG SENG BANK(20502) — 옛 번호와 새 번호); 주문 번호 전체 이름은 마침표 표기(3G0.90500.000.016.31038-00)와 SO- 없는 표기도 읽어 CSO 이름 또는 One Clestra SO의 (job, 계약, sub, 시리얼, 리비전)과 정확히 맞춘다 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- 8b290823: 목록 PDF 열기를 기본 행 버튼으로 — Frappe v15는 제목 열 formatter 결과를 HTML이 아니라 글자로 넣는다 [source: repo-git-log-part2 | as-of: 2026-11-27]
+- 0d6cdc5d: Project Name (Folder)·Job ID (Folder)를 폴더 이름 규칙 "프로젝트명(job)"에서 읽고("(10523 & 21008)"도), Issued Date는 One Clestra가 만든 SO PDF 첫 쪽 오른쪽 위 "2024-05-10 11:32" 형식을 pdftotext로 읽는다(`read_issued_dates`가 안 읽은 PDF만 NAS에서 받아 채우고 파일이 바뀌면 다시 읽음) [source: repo-git-log-part2 | as-of: 2026-11-27]

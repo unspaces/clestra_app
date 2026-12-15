@@ -1,0 +1,13 @@
+- 결정 대기: One Clestra 이관 도구(Python ETL / Step Functions / Web UI / Data Import) 선택과 TASKS.md A1~A6 다음 행동 착수 — 2026-07-05 시점 사용자가 선택을 보류했고 이후 결정은 이 자료에는 없음.
+- 결정 대기: CR_PROJECT에서 사라진 PROJ_NO의 삭제 동기화 정책(Cancelled 처리냐 보존이냐) — PROJECT_SYNC_NOTES TODO, 결정은 이 자료에는 없음.
+- Project 동기화 cron 자동화(1→2→3 순서, 신선도 가드)와 customer/contractor 재매칭 update가 구현됐는지는 이 자료에는 없음.
+- HRMS 889파일 drift 정리(upstream 수용 예상)와 clestra_app 원격 저장소 생성이 끝났는지는 이 자료에는 없음(UPSTREAM_DRIFT 2026-07-05 기준 남은 일).
+- FetchFromControl.vue null 가드 수정을 upstream PR로 보냈는지는 이 자료에는 없음.
+- bom.py에서 `qty`/`idx` 기준 중 무엇을 유지할지 최종 결정은 이 자료에는 없음.
+- Oracle 분석 계정 비밀번호 회전 권고가 실행됐는지, Oracle Instant Client를 유지할지는 이 자료에는 없음.
+- 결정 대기: Pune(India) Item 마스터를 만들고 Pune VP(884 item)를 재적재할지 — VP_MANAGEMENT_IMPORT_NOTES TODO, 결정은 이 자료에는 없음.
+- skip된 Gumi/Taicang 신규 품목 3,420 그룹의 Item을 만들지, MES CH_MES 증분 정기 동기화를 도입할지는 이 자료에는 없음.
+- VP Table Select 옵션(unit의 M2, panel_type의 CEILING 등)을 넓혀 원본 값을 보존하는 재적재를 할지는 이 자료에는 없음.
+- VP Matrix Import의 대용량 enqueue 처리, .xls 지원, mapping CSV 경로 필드화가 구현됐는지는 이 자료에는 없음.
+- Taicang 라벨 프린터 현장 설치가 체크리스트대로 끝났는지, BLE 직접 인쇄가 실물에서 됐는지, 에이전트를 어느 기기에서 상시 실행하는지는 이 자료에는 없음.
+- Clea 2단계(Pending Action·propose_change·apply_pending_action)가 README 이후 어디까지 구현됐는지는 이 README에는 없음(clea 노드의 다른 출처 참고).

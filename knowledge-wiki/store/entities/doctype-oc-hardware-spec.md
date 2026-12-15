@@ -9,6 +9,14 @@ metadata:
 - 2026-12-07 Project & Project Group 세션이 만든 읽기 전용 새 doctype으로, [[one-clestra]] SO의 하드웨어 행을 문서로 만든 것이다 [source: session-sales-order | as-of: 2026-12-07]
 - [[doctype-project]]의 Connections에서 [[doctype-door-hardware-spec]] 옆에 보이며(utils/project_dashboard.py), DHS 자체는 바뀌지 않았다. migrate 없이 웹 워커 HUP로 반영됐다 [source: session-sales-order | as-of: 2026-12-07]
 
+## DocType 정의 (repo 기준)
+- `OC Hardware Spec`은 One Clestra 모듈(폴더 `one_clestra`)의 커스텀 DocType이다; 이름 규칙 `OCHW-.#####`, title_field `door_code`, 권한 역할 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: One Clestra SO Hardware 탭에서 넘어온 도어 하드웨어 사양(읽기 전용)이며 Project + 도어 코드 + 같은 사양 값마다 1건이고, SOs 표가 그 사양을 쓴 모든 SO 리비전을 나열한다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 64개; 필수 `project` → [[doctype-project]]; Link → [[doctype-company]]: `company`; [[doctype-one-clestra-so]]: `latest_so`; so_count("SOs") [source: repo-doctypes | as-of: 2026-12-14]
+- Table `sos` → [[doctype-oc-hardware-spec-so]] (one_clestra_so → [[doctype-one-clestra-so]], revision_no, plant, seq) [source: repo-doctypes | as-of: 2026-12-14]
+- 사양 값은 One Clestra 원본(One Clestra SO HW)의 항목을 Data/Check로 옮긴 것이다: door_type, door_single_pair, door_leaf_thk, sliding_operation, lockset_height(+etc), handle(+black), dummy_for_pair(+black), mortise, AL case(lockset·handle·door closer), key_cylinder(+black), master_key, wiring_device, security_access_control_device, sacd_model [source: repo-doctypes | as-of: 2026-12-14]
+- 이어서 hinge_butt(+black)·hinge_pivot·hinge_etc, flush_bolt, door_closer(+inactive leaf), auto_drop_seal(+cover painted, +inactive leaf), al_strip_for_40t_44t, door_blind, soft_closing, guide_roller, rail_cover, hanging_hw, FGD 3M foam seal(std/white/black)·3M tape·tape+screw·screw, fixing screw cap(std/white/black), edge back paint/digital print(yes/no/white/black), 철물·오토드롭씰 공급 주체(Gumi/Taicang/Local), note [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 만든 경위와 구조 (One Clestra 세션이 받은 통보)
 - 2026-12-07 [[session-project]]가 세용님 요청으로 먼저 읽기 전용 Script Report "One Clestra Hardware"(module Clestra App, ref_doctype One Clestra SO; Project의 One Clestra SO HW 행을 SO 개정 간 같은 행끼리 묶어 표시)를 만들었다. [source: session-one-clestra | as-of: 2026-12-07]
 - 같은 날 세용님 지시로 그 보고서를 One Clestra 모듈의 DocType "OC Hardware Spec"(naming `OCHW-#####`, 읽기 전용, Project + 도어 코드 + 같은 사양 값마다 문서 1개)과 자식 표 "OC Hardware Spec SO"로 바꿨다(폴더 `one_clestra/doctype/oc_hardware_spec(_so)`). [source: session-one-clestra | as-of: 2026-12-07]

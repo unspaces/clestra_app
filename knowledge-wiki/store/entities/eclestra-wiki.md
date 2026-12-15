@@ -93,3 +93,14 @@ metadata:
 ## Project 관련 위키 (session-project)
 - 2026-12-02 wiki-{en,kr,cn,jp}/project에 "Contract No" 절과 스크린샷 2장, project-codification §3·project-registration 표에 안내가 추가됐고, 2026-12-03 "Changing the MPR" 소절이 추가됐다 [source: session-project | as-of: 2026-12-03]
 - 2026-12-15 비공개 지식 베이스 `wiki-kb/` 페이지는 System Manager에게만 보이게 됐다(`utils/kb_wiki.py`) [source: session-project | as-of: 2026-12-15]
+
+## hooks.py의 위키 자산 (2026-12-14 main 5e52238b 기준)
+- 위키·포털 페이지에는 `web_include_css` `clestra_wiki_v1.css`(넓은 이미지를 칼럼 안으로)와 `web_include_js` 4개(`image_annotator_v1.js`, `wiki_annotator_v1.js`, `wiki_mobile_sidebar_v2.js` 모바일 "Contents" 서랍, `wiki_image_zoom_v1.js` 이미지 탭 시 원본)가 붙는다 [source: repo-hooks | as-of: 2026-12-14]
+- main 5e52238b(2026-12-14) hooks.py 원문에 page_renderer 항목은 이 자료에는 없음 — wiki-kb 비공개 훅은 그 뒤인 2026-12-15에 더해졌다 [source: repo-hooks | as-of: 2026-12-14]
+
+## PBM 세션의 위키 수정
+- 2026-12-01 한국어 위키 `wiki-kr/hinge-auto-assignment`(Wiki Page u410r4m6pp)의 Taicang 절을 FB-00352 새 규칙(`hinge_num`·`hinge_type` 규칙, 빈 값의 영향, 자동으로 안 채워지는 옵션, 기존 PBM 절차)으로 다시 썼고 product_type·leaf_thk·빈 DHS 설명과 FL 표도 고쳤다; 다른 언어 페이지는 찾지 못했다 [source: session-pbm | as-of: 2026-12-01]
+- 2026-12-09 FB-00358로 "modifying a completed BOM Creator document" 페이지 6곳(wiki-en/kr/cn/jp 4개와 wiki-manufacturing ko·cn 사본 2개)을 Clea 이름으로 고쳐 "세용님께 Draft 요청" 안내를 **Back to Draft** / **Draft로 되돌리기** 버튼 안내로 바꿨다(BOM이 남아 있으면 막히므로 2~4단계 먼저, Amend 권한 필요) [source: session-pbm | as-of: 2026-12-09]
+- wiki-manufacturing 사본 2개는 수정 전부터 Wiki Space에 연결돼 있지 않아 "Wiki Page doesn't have a Wiki Space associated" 오류 화면을 낸다 [source: session-pbm | as-of: 2026-12-09]
+- 위키 페이지는 로그인이 필요해, 렌더 시험은 `frappe.local.request`를 werkzeug Request(Host 'eclestra')로 세운 뒤 `get_response_content(route)`로 한다 [source: session-pbm | as-of: 2026-12-09]
+- 2026-12-15 Wiki 세션이 hooks.py 한 줄과 새 파일 하나로 비공개 지식 베이스를 System Manager에게만 보이게 한다는 웹 무중단 재적재 통보를 PBM 세션도 받았다 [source: session-pbm | as-of: 2026-12-15]

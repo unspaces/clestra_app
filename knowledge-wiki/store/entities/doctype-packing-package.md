@@ -30,6 +30,7 @@ metadata:
 - b2f7a0b4/37c7ab99: System Manager조차 delete=0이던 권한을 고쳐 System Manager와 Manufacturing Manager(현장 책임자 Freddy)에게 삭제 권한 — 라벨 인쇄된 Package는 on_trash가 여전히 막는다 [source: repo-git-log-part2 | as-of: 2026-11-11]
 - e83e360c: 바코드 값은 item_code라 길이(size)·색(color)을 구분하지 못한다 — 같은 바코드가 규격이 다른 여러 라인에 걸리면(size/color 조합 둘 이상일 때만) `resolve_scan`이 candidates를 돌려주고 작업자가 /pack 수량창 드롭다운에서 고른다, `add_item`은 source_row_name으로 그 라인 확정 [source: repo-git-log-part2 | as-of: 2026-11-11]
 - 317f2e3b: 팔레트 적재 화면에서 Package 하차(Remove) — `load_onto_pallet(pallet_no=0)`이 status/loaded_on/loaded_by 원복(출하 취소 통보 시) [source: repo-git-log-part2 | as-of: 2026-11-10]
+- bea90867: 라벨 예시 "MP32-TOP FRAME（70T)  LH x2" — `lr_prefix()`로 "RH:"의 콜론 제거; 규격·색이 같고 좌/우만 다른 줄은 그동안 후보로 아예 안 떠서 작업자가 고를 수 없었다 [source: repo-git-log-part2 | as-of: 2026-11-25]
 ## DocType 정의 (repo 기준)
 - `Packing Package`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `field:package_token`, title_field `package_label` [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할: Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]

@@ -15,3 +15,6 @@ metadata:
 ## 마케팅 도구 권한 (Clea 세션)
 - Jenny는 Marketing Manager 4명(Gilles, Chris, Jenny, Jung-min) 중 한 명이며, [[clea]] 채팅 마케팅 카드도 쓸 수 있다(2026-12-11 기준; 소개 메일 초안에는 빠져 있었으나 실제 권한이 있어 넣음). [source: session-clea | as-of: 2026-12-11]
 - Jenny의 Clea 권한을 유지할지는 세용님 결정 대기였다. [source: session-clea | as-of: 2026-12-11]
+
+## 변경 이력 (repo-git-log-part2)
+- 조직도 커밋(12b6a1bc) 데이터: CH-KR 대표가 KIM Jong Oh(~2026-12-31)에서 Jenny LEE(2027-01-01~)로 바뀌는 것으로 입력됐다 [source: repo-git-log-part2 | as-of: 2026-11-26]

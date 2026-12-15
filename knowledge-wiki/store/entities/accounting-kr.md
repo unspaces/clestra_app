@@ -150,3 +150,9 @@ metadata:
 ## 상태 (2026-12-15 기준)
 - 2026-12-03 이후 accounting_kr에는 미커밋 변경이 없고 명시적으로 남은 요청도 없다; 12-15까지 다른 세션의 재시작·HUP 통보만 받았다. [source: session-account | as-of: 2026-12-15]
 - [[artifact-accounting-plan]] 문서의 변경 감시가 2026-12-11 연결 끊김으로 종료되었고 다시 걸지 않았다. [source: session-account | as-of: 2026-12-11]
+
+## 바로가기 점검 (eClestra Main, 2026-12-04)
+- 2026-12-04 기준 KR doctype 26개 중 14개는 Accounting KR 카드에 링크가 있고, 12개(KR Asset, Asset Type, Budget, Card, Closing Data, Deposit Account, Fund Plan, Loan, Note, Payment, Payment Term, Prepaid Expense)는 어디에도 링크가 없었다 [source: session-eclestra-main | as-of: 2026-12-04]
+- Business Review KR 워크스페이스는 왼쪽 메뉴에서 회계관리(Accounting KR) 바로 아래에 둔다([[business-review-kr]]) [source: session-eclestra-main | as-of: 2026-12-03]
+- 번역 주의: accounting_kr의 ko.csv가 "Add Line"을 "분개라인 추가"로 번역해 다른 앱 버튼에도 적용되므로, Production Schedule 화면 버튼은 "Add Order Line"으로 이름을 바꿨다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 회계 계획 문서와 이카운트 안내 문서는 [[artifact-accounting-plan]], [[artifact-ecount-accounting-guide]]에 정리했다 [source: artifact-accounting-plan | as-of: 2026-12-03]

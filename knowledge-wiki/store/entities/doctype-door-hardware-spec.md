@@ -21,6 +21,7 @@ metadata:
 - 83c95a9a 동반 데이터 정리: 완전 동일 DHS 54건 merge(525→471), 같은 스코프 잔존 중복 28건에 생성일 순 -02.. 순번 부여, project NULL→'' 정규화 [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 081fdd82: DHS의 `astragal` 값이 N이면 CSO finished_items 행 astragal도 N으로 동기화되어 Leaf 폭 수식의 Pair 분기에 쓰인다(기본 Y) [source: repo-git-log-part2 | as-of: 2026-09-23]
 - b12e54be: DHS는 하드웨어를 [[doctype-selection-library]]로 고르는데(예: "BKS (B/S=35)" 같은 스펙 표기) 거기엔 가격 필드가 없어, 구매 Item 매핑 테이블이 추가됐다 [source: repo-git-log-part2 | as-of: 2026-09-28]
+- b682db0a: Project Group 필드 추가 — `project.project_group_id`를 fetch하는 읽기 전용 Link, 표준 필터로 목록에서 Project Group으로 스펙 검색(FB-00166); 기존 스펙은 패치 backfill_dhs_project_group으로 640건 채움 [source: repo-git-log-part2 | as-of: 2026-11-27]
 
 ## 하드웨어 값 사용 빈도 (Korea Item 매핑 검토)
 - 2026-09-28 기준 DHS에서 쓰인 하드웨어 스펙 값은 187종, 사용 건수 합계 2,103이다; 가장 많은 값은 Auto Drop Seal "Athmer M1B" 428회, Tape & Seal Color "Gray" 122회, Mortise "BKS B-1314(B/S=30)" 121회, Handle "lever Handle" 108회, Fixing Screw Cap "Standard" 98회 [source: artifact-korea-hardware-item-mapping | as-of: 2026-09-28]

@@ -5,6 +5,9 @@ aliases: ["Sales Order Formula", "SOF", "sales_order_formula"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- `Sales Order Formula`는 Clestra Selling 모듈(폴더 `clestra_selling`)의 커스텀 DocType이다; 이름 규칙 `field:item_code`(품목당 1건), 권한 역할 Sales Manager, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 11개: item_code(필수) → [[doctype-item]], item_name, status(Active / Inactive), auto_synced, height_formula_ref → [[doctype-formula-library]]("Height Formula (Source)"), height_formula(Code), width_formula_ref → [[doctype-formula-library]], width_formula(Code), applicable_door_frames("Applicable Parent (door_frame) Item Codes"), remark, source_info [source: repo-doctypes | as-of: 2026-12-14]
 ## 엔진
 - 코드 위치: `apps/clestra_app/clestra_app/clestra_selling/doctype/sales_order_formula/sales_order_formula.py` [source: session-formula-library-part1 | as-of: 2026-11-10]
 - SOF는 `compute_leaf_dimensions`로 `leaf_height`/`leaf_width` 두 키만 계산하고 open 치수는 계산하지 않는다 [source: session-formula-library-part1 | as-of: 2026-11-10]

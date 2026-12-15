@@ -27,3 +27,17 @@ metadata:
 - `validate` → `clestra_app.utils.selection_library_map.validate_item_map`: item_map(구매 Item 매핑) 행을 점검해 비활성 Item은 막고, 회사 불일치나 한 회사 중복 행은 경고만 한다 — 238종 입력 중 저장이 끊기지 않게 하려는 것 [source: repo-hooks | as-of: 2026-12-14]
 - `doctype_list_js`: `public/js/selection_library_list.js` [source: repo-hooks | as-of: 2026-12-14]
 - 관련 패치: `add_selection_library_item_map`, `seed_korea_hw_item_map` [source: repo-hooks | as-of: 2026-12-14]
+
+## DocType 정의 (repo 기준)
+- `Selection Library`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 이름 규칙 `field:opt_value`(값 자체가 문서 이름) [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Manufacturing Manager, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- repo-doctypes 요약의 필드 목록은 8개다: project_only, related_product, opt_name("Selection Name"), opt_value(필수 "Value"), is_active, numeric_value, opt_value_kr("Selection Name (KR)"), related_product_type [source: repo-doctypes | as-of: 2026-12-14]
+- `opt_name`(값 분류) 선택지(요약 자료에서 잘림): Astragal / Auto Drop Seal / Base Type / CL CH Type / Door Closer / door_hw_values / FGD / Fixing Screw Cap / Flush Bolt / Glass Type / Glas… [source: repo-doctypes | as-of: 2026-12-14]
+- Table MultiSelect `related_product` → [[doctype-product-type-multiselect]](Link 대상 Product Name); `related_product_type` → [[doctype-selection-library-product-type]](product_type → [[doctype-product-type]], 필수) [source: repo-doctypes | as-of: 2026-12-14]
+- 구매 Item 매핑 자식 표 [[doctype-selection-library-item-map]](company·item_code 필수, item_name, qty "Qty per Door", note)은 Items 모듈 폴더에 정의돼 있다 [source: repo-doctypes | as-of: 2026-12-14]
+## 참조 (repo 기준)
+- 커스텀 DocType의 Link 필드 61개가 Selection Library를 가리켜 가장 많이 참조되는 DocType이다(12개 DocType) [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-project-billing-master-item]] 16개(handle_direct, keeper, hinge, hinge_type, hinge_num, astragal, flush_bolt, auto_drop_seal, tape_seal_color, fix_screw_cap, fgd_info, door_closer, leaf_b_auto_drop_seal, key_cylinder, clch_type, base_type) [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-door-hardware-spec]] 12개(soft_closing, guide_roller, rail_cover, mortise, handle, key_cylinder, door_closer, auto_drop_seal, fgd_info, tape_seal_color, fix_screw_cap, astragal) [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-sales-order-finished-items]]·[[doctype-design-request-finished-items]] 각 7개(keeper, hinge, handle_direct, leaf_b_act_status, clch_type, base_type, glass_type); [[doctype-design-request-product]] 5개; [[doctype-project-billing-master-sub-item]] 5개; [[doctype-sales-order-zone]] 2개(clch_type, base_type) [source: repo-doctypes | as-of: 2026-12-14]
+- 유리 종류 Link: [[doctype-quotation-master]]·[[doctype-clestra-quotation-item]](glass_type_a/b), [[doctype-estimate-glass-costing]](glass_type), [[doctype-glass-blind-purchase-order]](glass_type); [[doctype-door-hardware-spec-child]](auto_drop_seal) [source: repo-doctypes | as-of: 2026-12-14]

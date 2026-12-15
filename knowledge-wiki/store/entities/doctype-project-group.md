@@ -5,6 +5,11 @@ aliases: ["Project Group"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- `Project Group`은 Clestra Project 모듈(폴더 `clestra_project`)의 커스텀 DocType이다; 이름 규칙 `expression:f"{doc.job_id}-{doc.project_group_name}"`, title_field `project_group_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Projects Manager, Projects User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 7개: company(필수) → [[doctype-company]], project_group_name(필수), job_id(Data), job_id_pending(Check "Job ID Pending"), abbr("Company Abbr."), building_address → [[doctype-address]]("Building"), customer(필수) → [[doctype-customer]] [source: repo-doctypes | as-of: 2026-12-14]
+- Project Group을 Link로 참조: [[doctype-project-billing-master]]·[[doctype-billing-master-preview]](`project_group`), [[doctype-door-hardware-spec]](`project_group`) [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 규칙
 - Project Group 이름 형식 예: "KR-APPLE KOREA 아셈타워-01693", "KR-CGB 차병원 판교-02337" = {국가 prefix}-{그룹 이름}-{job_id} [source: session-project | as-of: 2026-11-27]
 - [[doctype-project]]의 `customer`, `project_group_name`, `job_id`, `company`는 Project Group에서 `fetch_from project_group_id.*`로 가져오는 read-only 값이다 [source: session-project | as-of: 2026-11-27]
@@ -46,6 +51,7 @@ metadata:
 - a4702300: job_id를 5자리 숫자로 강제한다(모양 검사 `^[0-9]{5}$`를 앞자리 국가 코드 검사 전에) — 앞자리만 보고 통과시켜 "0669"(4자리, Korea 코드 "0"으로 시작)와 "1V1"(MPR 코드, China 코드 "1"로 시작)이 실제로 저장됐다: KR-지오다노-0669(2026-09-28), CN-VTB Bank Ph3-1V1(2026-08-21) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - a4702300: 필드 설명은 "마지막 4자리만 편집 가능"인데 입력칸은 마스크 없는 Data라 시퀀스 4자리만 치면 그대로 저장됐다; 검사는 `is_new()` 스코프만 — 매 저장마다 돌리면 기존 잘못된 건이 편집 불가가 된다(2026-07에 같은 이유로 619건이 잠겼던 전례) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - 7a4426b5: 사용자 확인(00669가 의도한 번호)에 따라 Job ID 0669 → 00669 정정 — KR-지오다노-0669 → KR-지오다노-00669, PROJ-3K0-0669-018-001 → PROJ-3K0-00669-018-001, DR-3K0-0669-018-02 → DR-3K0-00669-018-02(제출본); `codification._rekey_group_to_job_id`(그룹+Project) + DR/CSO `rename_for_job_id`를 그대로 썼다(issue_job_id와 같은 경로) [source: repo-git-log-part2 | as-of: 2026-09-28]
+- 2026-11-27: Project Group autoname·validate가 `project_group_name`의 특수 공백을 정리한다(autoname이 validate보다 먼저 돌아 ID에도 정리된 이름이 들어감) [source: repo-git-log-part2 | as-of: 2026-11-27]
 
 ## hooks.py 연결 (repo, 2026-12-14 기준)
 - `before_insert` → `clestra_app.utils.codification.assign_job_id_to_project_group`: Project Group을 만들 때 국가 코드 규칙대로 다음 Job ID를 자동 부여한다(비어 있을 때만, 주석 기준) — [[code-job-id]] [source: repo-hooks | as-of: 2026-12-14]

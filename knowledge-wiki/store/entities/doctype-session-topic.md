@@ -120,3 +120,7 @@ metadata:
 - 필드 5개(모두 필수 3개): session(필수), status(필수), topic(필수), next_step(Small Text), feedback → Link [[doctype-feedback]] [source: repo-doctypes | as-of: 2026-12-14]
 - `session` 선택지(요약 자료 기준, 끝이 잘렸을 수 있음): Wiki / QR / Photo / Project & Project Group / eClestra Main / Formula Library / Sales Order / Quotation / #2 One Clestra / Project Billing… [source: repo-doctypes | as-of: 2026-12-14]
 - `status` 값: In Progress / Waiting on Seyong / Waiting on Others / On Hold / Done [source: repo-doctypes | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 442709f2: Session Topic 신규 — 세션·상태(In Progress/Waiting on Seyong/Waiting on Others/On Hold/Done)·주제·다음 할 일·Feedback; `note()`로 세션이 bench execute로 자기 주제를 추가/갱신(session+topic 기준) [source: repo-git-log-part2 | as-of: 2026-11-27]
+- 442709f2: `get_board()`가 세션 12개 카드(~/.claude/sessions에서 실시간 상태, 열린 Feedback 수, 열린 주제)를 만들고, [[seyong]] 워크스페이스의 Custom HTML Block "Session Board"(DB)가 1분마다 그 HTML을 넣는다 [source: repo-git-log-part2 | as-of: 2026-11-27]

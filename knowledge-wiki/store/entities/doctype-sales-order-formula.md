@@ -26,6 +26,7 @@ metadata:
 - PBM은 SOF를 읽지 않는다(SOF는 SO 전용) [source: repo-git-log-part2 | as-of: 2026-09-22]
 - da1b80f3: `compute_leaf_dimensions`가 Leaf 품목 자신의 속성을 변수로 공급한다 — 이전에는 공급하지 않아 품목마다 SOF를 두어야 했다(PBM은 po_items의 같은 필드를 쓴다); 처음엔 leaf_thk / leaf_act_status / leaf_material / leaf_glazing / leaf_glazing_layer + leaf_item_code + region(Leaf 접두어 KR/TC) + frame_region, Formula Variable 레지스트리에 7개 등록 [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 8eabbdc0: 사용자 지시("region 은 어디서 튀어나온거야? Clestra Korea 에서 작성한 수식 문서만 통합하고 싶어")로 region/frame_region을 엔진에서 빼고 leaf_glazing/leaf_glazing_layer도 제거 — 남는 Leaf 변수는 `leaf_thk` / `leaf_act_status` / `leaf_material` / `leaf_item_code` [source: repo-git-log-part2 | as-of: 2026-09-23]
+- f793b450: `LEAF_ATTRIBUTE_FIELDS`에 `leaf_glazing` 추가(SOF Leaf 수식에도 공급); 헬퍼 `leaf_attribute_vars`를 PBM도 재사용한다 — 이 상수가 Leaf 속성 변수의 정본이다 [source: repo-git-log-part2 | as-of: 2026-11-10]
 ## part2 (2026-11-30~12-04)
 - SOF는 SO의 Leaf 치수 자동 계산에 Formula Library 수식을 쓰며, `pbm_only`를 체크한 수식은 `_so_usable_ref`에서 제외된다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - SOF는 Leaf 행마다 그 Leaf Item의 속성(`leaf_glazing` 등)으로 따로 계산하므로 Pair의 Leaf B도 자기 속성을 받는다 [source: session-formula-library-part2 | as-of: 2026-12-04]

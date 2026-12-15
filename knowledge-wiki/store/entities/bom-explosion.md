@@ -12,6 +12,9 @@ metadata:
 - 38f8a48b 계기: 전 계열 Item에 Swing이 기설정된 Swing 전용 힌지가 frame_code 빈 슬라이딩 도어에 전개되던 문제(PBM-KR-26-134 old_idx 1-1~1-8); A/B 재전개 8문서에서 슬라이딩 유닛의 Hinge-DV 자식만 제거, Swing 유닛·TC는 불변 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 532d2b4e: BOM의 Hinge Type 조건(BUTT/CL-300 등)은 PBM 행의 Hinge Type이 비면 무필터가 되어 모든 블록이 전개된다 — Taicang PBM도 DHS 기준으로 Hinge Type을 채우게 됐다 [source: repo-git-log-part2 | as-of: 2026-10-19]
 - e242e2cb: Use Billing Color 체크를 BOM Creator Values 다이얼로그에서 제거하고(VALUE_FIELDS에서도 빼서 저장 시 기존 값을 비우지 않게) Item 마스터로 이관 [source: repo-git-log-part2 | as-of: 2026-10-22]
+- f592e708: PBM `matches_bom_details`가 SO 도어클로저 모델명("GEZE C4")을 "Y"로만 바꿔 비교해서 BOM 조건이 모델명("Clestra D70")이면 포함은 영원히 불일치, Exclude는 무효였다 — "Y" + 모델명 둘 다로 비교하도록 변경(활성 BOM Item의 door_closer는 Y/N뿐이라 기존 결과 불변) [source: repo-git-log-part2 | as-of: 2026-11-11]
+- f793b450: Formula Library 조건식의 leaf_thk/leaf_act_status/leaf_material/leaf_glazing이 PBM 스코프에 없어 NameError로 size가 조용히 비던 문제 — SOF 헬퍼 `leaf_attribute_vars`를 재사용해 메인·OSP 두 지점에서 leaf_item_code 기준으로 주입 [source: repo-git-log-part2 | as-of: 2026-11-10]
+- 22ac651a: po_items.`app_country`가 비면 국가 조건 없이 BOM이 전개된다 — SO 불러오기 때 서버가 현장 국가 → 회사 국가 코드(대문자)로 채우게 됐다(FB-00343) [source: repo-git-log-part2 | as-of: 2026-11-19]
 
 ## 조건 매칭 규칙 (`matches_bom_details`, PBM 세션)
 - 전개는 [[doctype-project-billing-master]]의 모듈 함수 `get_sub_assembly_items`와 그 안의 `matches_bom_details`가 한다; `imported_values_from_so`(SO에서 가져온 값)와 `FRAME_MATCH_FIELDS`의 각 키를 BOM Item 값과 쉼표로 나눈 집합끼리 비교한다 [source: session-pbm | as-of: 2026-12-14]

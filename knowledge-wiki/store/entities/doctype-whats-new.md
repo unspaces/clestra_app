@@ -12,3 +12,13 @@ metadata:
 - 제목은 사용자 언어(한국어·중국어·일본어)로, 없으면 영어로 나오고, 항목을 누르면 그 언어의 위키가 새 탭에서 열리며 위키가 없으면 What's New 문서(/app/whats-new/{name})가 열린다 [source: session-eclestra-main | as-of: 2026-12-03]
 - 구현: hooks.py `extend_bootinfo = ["clestra_app.clestra_app.doctype.whats_new.whats_new.boot_feed"]`; `boot_feed(bootinfo)`가 `bootinfo.changelog_feed`를 게시된 Whats New 최신 20건으로 바꾼다(언어 접미사 ko→kr, zh→cn, ja→jp, 제목 escape, app_title=category) [source: session-eclestra-main | as-of: 2026-12-03]
 - `boot_session` 훅은 `bootinfo.changelog_feed`가 정해지기 전에 돌아 덮어써지므로 `extend_bootinfo`를 썼다; 탭은 제목을 raw HTML로 넣는다 [source: session-eclestra-main | as-of: 2026-12-03]
+## DocType 정의 (repo 기준)
+- `Whats New`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `hash`, title_field `title`, 권한 역할 All, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: Home 워크스페이스에 표시되고 여기 목록으로 남는 릴리스 노트이며 변경 1건이 1행이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 11개; 필수 `title`("Title (English)"), `category`(Sales Order / Quotation / Design Request / Door Hardware Spec / Project & Project Group / Project Billing Master / BOM Creator / BOM / …) [source: repo-doctypes | as-of: 2026-12-14]
+- `feedback` → Link [[doctype-feedback]]; `published` 체크; 제목 title_kr/title_cn/title_jp와 위키 링크 wiki_en/wiki_kr/wiki_cn/wiki_jp 4개 언어 칸 [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-12-14 hooks.py에도 `extend_bootinfo = ["clestra_app.clestra_app.doctype.whats_new.whats_new.boot_feed"]`가 있고 주석은 "Notifications 의 What's New 탭 = eClestra What's New(frappe.io 소식 대신, 12-03 세용님)"이다 [source: repo-hooks | as-of: 2026-12-14]
+
+## PBM 세션이 등록한 항목
+- 피드백을 고치면 표준 절차로 What's New를 4개 언어(EN/KR/CN/JP) 제목으로 등록하고, 관련 위키 페이지가 있으면 링크를 붙인다 [source: session-pbm | as-of: 2026-12-03]
+- itlmeaoudk(FB-00352 Taicang Hinge Type 자동 채움, 한국어 위키 링크), 2peafjnitr(FB-00356 PBM 인쇄 SIZE), ci1hai0ob3(FB-00358, category BOM Creator, 위키 `/wiki-{en,kr,cn,jp}/modifying-a-completed-bom-creator-document`), h3k9a5i4h7(FB-00363, 위키 링크 없음); FB-00355도 4개 언어로 등록 [source: session-pbm | as-of: 2026-12-14]

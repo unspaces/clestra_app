@@ -14,3 +14,8 @@ metadata:
 
 ## 작성자 지정 상태
 - 2026-12-03 팀별 작성자 후보 목록이 제안됐고 SALES와 SUPPORT는 계정을 확정하지 못했다; 작성자 확정은 세용님 결정 대기였다 [source: session-eclestra-main | as-of: 2026-12-03]
+## DocType 정의 (repo 기준)
+- `Operation Report Team`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙 `field:team_code`, title_field `team_name`, 권한 역할 KR Team Leader, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: 월간 운영회의에서 보고하는 팀(Seoul과 Gumi) [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 7개: team_code(필수), team_name(필수), sequence("Order"), department → [[doctype-department]], company → [[doctype-company]], disabled, writers(Table MultiSelect) → [[doctype-operation-report-team-writer]] (user → [[doctype-user]]) [source: repo-doctypes | as-of: 2026-12-14]
+- 이 DocType을 Link로 참조: [[doctype-operation-meeting-action]](`report_team`), [[doctype-team-monthly-report]](`report_team`) [source: repo-doctypes | as-of: 2026-12-14]

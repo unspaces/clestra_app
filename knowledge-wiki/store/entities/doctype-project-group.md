@@ -34,6 +34,14 @@ metadata:
 - 590건 생성 뒤 job 재키잉 부작용은 없었다(Administrator가 수정한 외부 그룹 2개는 01693/02337 병합 대상이었다) [source: session-project | as-of: 2026-11-27]
 
 ## 변경 이력
+- 2026-08-21 `83ead185` (Part A): KR-PSG Taicang-02381 그룹을 Clestra China / job 11993으로 고쳤다 — Oracle 원본(PRJ202608-0006)은 DIVISION_ID=CHSH, COUNTRY_CD=CN, MPR=1V3(Taicang)인데 company가 Clestra Korea였고, 원본이 2026-08-10 05:10 UTC에 JOB_ID 02381→11993으로 고쳐지기 전(02:00)에 eClestra 그룹이 만들어져 옛 값으로 굳었다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- Project.company는 project_group_id.company에서 내려오는 read-only fetch라 Project 행을 직접 고치면 저장 한 번에 되돌아가므로 그룹을 고쳐야 한다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 `b12324d5` 야간 배치(analysis_scripts/07_apply_w4_projects.py)의 폴백 그룹 결함 3건을 고쳤다: (1) (job_id, company) 튜플 키 dict를 문자열 "99999"로 조회해 매 실행마다 폴백 그룹을 새로 만들었고, (2) 그 생성에 from_oracle_migration=True를 달아 기존 그룹 job_id를 밀어내는 경로를 탔다 — 약 두 달간 매일 밤 다른 그룹을 잠식했다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 `9c28e3e8` (Part B): KR 폴백 그룹에 섞인 오적재 Project 277건(전부 Oracle에 JOB_ID 없음)을 회사별 폴백 그룹으로 옮겨 company 불일치 277→0: PARIS-CLESTRA OFFICE-79999 141, CN-CLESTRA OFFICE-19999 101, SG-CLESTRA OFFICE-69999 26, KK-CLESTRA OFFICE-39999 5, HK-CLESTRA OFFICE-29999 4, KR-CLESTRA OFFICE-99999는 721→444; 이름도 PROJ-X-99999-X-NNN → PROJ-X-{code}9999-X-NNN [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 `922100f8` Part B 회귀: 회사별 폴백 번호(19999 등)가 max+1 채번(next_job_id)을 20000으로 밀어 China/Hong Kong/Japan/Singapore/France에서 "Job ID range exhausted"가 났고, project_group.js가 폼 로드 때 generate_next_job_id를 불러 해당 회사로는 화면에서 새 Project Group을 만들 수 없었다; 한국 99999는 `^0\d{4}$` 밖이라 무사했다 — 같은 날 수정 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-24 `_enforce_job_id_country_prefix`가 매 저장마다 돌아 Project Group 2,436개 중 619개(25%; Hong Kong 234/244, K.K. 181/184)가 비고 한 줄만 고쳐도 "Job ID must start with 2" 등으로 저장 불가였다(570건 이관분, 49건은 규칙 이전 2025-12~2026-07 eClestra 생성분) [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-24 `ab25ed6e`부터 국가 접두 규칙은 eClestra 신규 생성분(is_new())에만 적용한다; One Clestra에서 발급된 Job ID(예: 홍콩 1xxxx)는 그대로 둔다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-24 `59a4d6f9` 같은 계약이 Oracle 이관분과 손입력분으로 두 벌 있던 트윈 4쌍(ROLEX, GARENA, SANOFI 등)을 손입력본을 정본으로 접고 빈 그룹 4개를 정리했다 — 업무 문서(SO Archive Index/DHS/PBM)는 손입력본에, 이관분에는 One Clestra SO만 붙어 있었다 [source: repo-git-log-part1 | as-of: 2026-08-24]
 - 6934b256: Project Group merge/retarget/move_projects(project_group_merge.py)의 프로젝트 rename을 savepoint로 감싸 부분 커밋을 막았다(2026-09-21 ExxonMobil job 01800 이동 사고) [source: repo-git-log-part2 | as-of: 2026-09-21]
 - a4702300: job_id를 5자리 숫자로 강제한다(모양 검사 `^[0-9]{5}$`를 앞자리 국가 코드 검사 전에) — 앞자리만 보고 통과시켜 "0669"(4자리, Korea 코드 "0"으로 시작)와 "1V1"(MPR 코드, China 코드 "1"로 시작)이 실제로 저장됐다: KR-지오다노-0669(2026-09-28), CN-VTB Bank Ph3-1V1(2026-08-21) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - a4702300: 필드 설명은 "마지막 4자리만 편집 가능"인데 입력칸은 마스크 없는 Data라 시퀀스 4자리만 치면 그대로 저장됐다; 검사는 `is_new()` 스코프만 — 매 저장마다 돌리면 기존 잘못된 건이 편집 불가가 된다(2026-07에 같은 이유로 619건이 잠겼던 전례) [source: repo-git-log-part2 | as-of: 2026-09-28]
@@ -54,3 +62,4 @@ metadata:
 ## Job ID 편집 규칙과 FB-00362 (session-project, 2026-12-14)
 - 새 Project Group은 처음 저장 전까지 Job ID 뒤 4자리를 고칠 수 있고(국가 첫 자리는 고정), 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
 - FB-00362(K.K.)의 Job ID 현지 번호 맞추기 요청은 공장 PBM까지 바꿔야 하므로 공장 협의 뒤 재요청하도록 하고 Resolved로 닫았다(상세: [[code-job-id]]) [source: session-project | as-of: 2026-12-14]
+- `-X` 그룹(job ID 미정)은 2026-12-07 KR-HERMES-X가 새로 생겨 6건이 됐고, 그대로 둘지 담당자에게 물을지 결정 대기(보드 10) [source: session-project | as-of: 2026-12-14]

@@ -36,3 +36,6 @@ metadata:
 - 이름·연도가 다 맞아도 오연결 위험이 있다(예: "Amazon, HK 2022"가 "Amazon 4 E-COM 14 Floor(2023)"에 붙음). 고객이 같은 다른 공사일 수 있어 사람이 확인해야 한다 [source: session-project | as-of: 2026-11-30]
 - 후보 없음 550개 중 229개는 2019년 이전, 256개는 연도 없음(유럽 프로젝트, 제품군 폴더 등)이고 131개는 사진이 없다 [source: session-project | as-of: 2026-11-30]
 - 2019년 이후 앨범 중 아직 연결되지 않은 건 159개였다 [source: session-project | as-of: 2026-11-30]
+
+## Find Project 후보 표시 (session-photo-part1)
+- 커밋 e813390d부터 `project_candidates`가 `contract_no`·`project_year`를 돌려주고, Find Project 후보 이름은 `project_name · job_id · contract_no · project_year · company`로 보인다 [source: session-photo-part1 | as-of: 2026-11-28]

@@ -94,3 +94,9 @@ metadata:
 - 123 "PBM-TC-26-200: SO 수정 후 BOM 다시 만들기"(2026-12-14 신설, Waiting on Others, FB-00363) [source: session-pbm | as-of: 2026-12-14]
 - 2026-11-30 eClestra Main 세션이 보드에 "Quotation" 세션 카드를 추가하는 `session_topic.py` 변경을 웹 재시작으로 올렸다 [source: session-pbm | as-of: 2026-11-30]
 - 주제 103 Work Schedule(2026-12-04 신설), 104 Project Specs 칸+OC 하드웨어(2026-12-07 Done), 107 예비 계약번호 003P·003L(2026-12-07 신설), 108 Clea 프로젝트 사양 검색(2026-12-08 신설·Done), 110 Fabrication → Project(2026-12-09 신설), 120 MPR 코드가 잘못된 Project 7건, 121 FB-00362 K.K. Job ID 매핑(2026-12-14, Waiting on Others) [source: session-project | as-of: 2026-12-14]
+
+## Clea 카드 주제 (session-clea)
+- 보드 주소는 /app/private/seyong이며, 매일 15:00 UTC "Session Board daily update" 채널 이벤트로 각 세션이 자기 주제를 점검한다. [source: session-clea | as-of: 2026-12-11]
+- Clea 카드 열린 주제(2026-12-11~15): 113 "Marketing Post(SNS 게시물) - 사진 자동 선택, 배너, 승인 시 Instagram 게시"(Waiting on Seyong), 105 "AI 이미지 생성(Gemini) 1단계 설치"(Waiting on Seyong), 32 "encryption_key 가 GitHub 이력에 남아 있음(미교체)"(On Hold). [source: session-clea | as-of: 2026-12-15]
+- 2026-12-15 Marketing 담당이 [[session-marketing]]으로 넘어갔지만 보드의 세션 목록에 "Marketing"이 없어 113은 Clea 아래에 남아 있다; 옮기려면 Session Topic의 세션 목록(DocType)에 항목을 추가해야 해서 세용님 승인 대기다. [source: session-clea | as-of: 2026-12-15]
+- 주제 10 제목이 2026-12-14 "6건 정리"로 바뀌었다(KR-HERMES-X 추가) [source: session-project | as-of: 2026-12-14]

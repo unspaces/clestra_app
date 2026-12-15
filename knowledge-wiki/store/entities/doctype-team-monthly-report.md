@@ -41,3 +41,10 @@ metadata:
 - 12월 보고서 모의 채우기: DESIGN 49주 국내 20, 해외 262; PRODUCTION 49주 국내 28, 해외 273.6, 인원 25/950/0/1/38 [source: session-eclestra-main | as-of: 2026-12-04]
 - 연 누계 시험(롤백): 국내 4177 + 48.31 = 4225.31, 해외 3875 + 238.82 = 4113.82 [source: session-eclestra-main | as-of: 2026-12-04]
 - 위키 /wiki-kr/team-monthly-report에 "디자인팀·생산팀: 스케줄에서 채우기" 절이 2026-12-04 추가됐다 [source: session-eclestra-main | as-of: 2026-12-04]
+## DocType 정의 (repo 기준)
+- `Team Monthly Report`는 Clestra App 모듈(폴더 `clestra_app`)의 제출형(is_submittable) 커스텀 DocType이다; 이름 규칙 `format:{operation_meeting}-{report_team}`, title_field `team_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: KR Team Leader, System Manager; DocType 설명은 "월간 운영회의를 위한 한 팀의 보고로 수치와 주요 이슈를 담는다" [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 11개; 필수 `operation_meeting` → Link [[doctype-monthly-business-review]], `report_team` → Link [[doctype-operation-report-team]] [source: repo-doctypes | as-of: 2026-12-14]
+- Table `numbers` ("Figures") → [[doctype-team-report-number]] (자식 표 12개 필드: section, row_no, row_label, col_label, col_no, value, text, is_percent, period, unit, is_calc, has_value) [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: meeting_month, result_month, team_name, sequence, figures_html(HTML), key_issues·key_issues_plan(Text Editor "Key Issues"/"Plans"), amended_from [source: repo-doctypes | as-of: 2026-12-14]
+- 보고 수치를 채우는 원천 DocType: [[doctype-fabrication-schedule]](설계팀), [[doctype-production-schedule]](생산팀) — 두 DocType 설명에 명시 [source: repo-doctypes | as-of: 2026-12-14]

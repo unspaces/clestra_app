@@ -56,6 +56,9 @@ metadata:
 - FB-00362(2026-12-14): 해외 사용자가 Project Group Job ID를 자동 대신 직접 입력하고 싶다고 요청했다(현지 ID 1J0-00556-00 → eClestra ID 1J0-30556-00 예, Shirleyley Tokyo Factory Set-up Project). Job ID는 Project & Project Group 세션 영역이라 그쪽으로 넘어갔다 [source: session-sales-order | as-of: 2026-12-14]
 
 ## 변경 이력
+- 2026-07-20 커밋 `e9c07e15`에서 Job ID를 수기 입력할 수 있게 했다(다음 날 자동 생성으로 원복된 것은 repo-hooks 기록) [source: repo-git-log-part1 | as-of: 2026-07-20]
+- 2026-08-21 회사별 폴백 Job ID를 정했다: KR 99999, CN 19999, HK 29999, KK 39999, SG 69999, PARIS 79999(각 "{국가}-CLESTRA OFFICE-{번호}" 그룹); 같은 날 이 예약번호가 max+1 채번을 막아 "Job ID range exhausted" 회귀가 났고 고쳤다([[doctype-project-group]]) [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-24 국가 접두 규칙(앞 국가 자리 고정, 뒤 4자리만 편집)은 eClestra 신규 생성분에만 적용한다; One Clestra 시절 홍콩은 1xxxx로 채번했는데 새 규칙은 홍콩을 2로 고정한다 [source: repo-git-log-part1 | as-of: 2026-08-24]
 - 2026-09-23 job_id 캐스케이드 도입: Project·Design Request·CSO 이름에 job_id 세그먼트가 박혀 있어, Project가 다른 Project Group으로 옮겨지면 `propagate_job_id_change`가 세 문서 이름을 재키잉한다(제출 CSO가 있으면 이동 금지) [source: repo-git-log-part2 | as-of: 2026-09-23]
 - Job ID는 5자리 숫자이고 첫 자리가 국가 코드다(Korea "0", China "1"); 2026-09-28부터 `^[0-9]{5}$` 모양 검사를 먼저 한다(a4702300) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - `next_job_id`는 Korea 번호를 정규식 `^0[0-9]{4}$`로 스캔해 다음 번호를 정하므로 4자리로 저장된 0669는 채번 순열 바깥에 떠 있었다 [source: repo-git-log-part2 | as-of: 2026-09-28]
@@ -71,3 +74,14 @@ metadata:
 - 이미 되는 것: 새 Project Group은 처음 저장하기 전에 Job ID를 고칠 수 있다(Japan은 맨 앞 3 고정, 뒤 4자리만 변경); 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
 - 충돌 예: Shirleyley 그룹(현재 30564)에 30556을 주려면 이미 30556을 쓰는 "Mckinsey Azabudai" 그룹(09-29 생성, 제출된 SO 2건)을 먼저 비워야 한다; 제출된 SO가 있는 그룹의 번호를 바꾸면 이미 발행된 SO 시리얼에 옛 Job ID가 남는다 [source: session-project | as-of: 2026-12-14]
 - 결론(2026-12-14, 사용자 지시에 따른 회신): 12개 그룹의 Job ID를 현지 ID에 맞춰 바꿀 수는 있지만 공장의 [[doctype-project-billing-master]]도 같이 바꿔야 하므로 공장과 먼저 협의한 뒤 다시 요청하라고 답하고 Resolved로 닫았다; 요청된 12건 매핑과 순서가 필요한 4쌍(서로 번호를 비워 줘야 하는 쌍)을 기록해 두었다(보드 121, Waiting on Others) [source: session-project | as-of: 2026-12-14]
+- 사용자 결정 문구(2026-12-14): "변경은 가능하지만 공장의 Project Billing Master 의 job id도 변경해야 하므로 미리 협조를 요청한 후 다시 변경을 요청하라고 전해주세요." [source: session-project | as-of: 2026-12-14]
+- 요청된 12건 매핑: 30564→30556, 30563→30553, 30562→30008, 30561→30555, 30560→30554, 30559→30506, 30558→30360, 30557→30011, 30556→30531, 30555→30155, 30554→30324, 30553→30551; 30556→30531, 30553→30551, 30555→30155, 30554→30324를 먼저 옮겨야 옛 번호를 다시 쓸 수 있다 [source: session-project | as-of: 2026-12-14]
+- 12개 그룹 영향 범위: 8개 그룹에 승인 CSO 15건, Cathay(30560)는 Packing QR 2·Packing Package 90·QR Label 163, Barclays(30562)는 SO가 구미 Production Schedule에 있음, SOMPO(30553)는 Draft CSO 1건, Shirleyley(30564)·Osaka Dental(30555)은 Project만 있고 CSO 없음, Accenture(30558)·French Embassy(30557)는 Project 없음; Uber Japan 그룹 docname은 "KK-1J0-30563" [source: session-project | as-of: 2026-12-14]
+- 재요청이 오면 승인된 SO 15건 이름까지 바꿀지 사용자에게 다시 묻고 Sales Order 세션과 조율하기로 했다 [source: session-project | as-of: 2026-12-14]
+
+## 채번·변경 코드 규칙 (session-project, 2026-12-14 기준)
+- 국가 첫 자리: 0 KR, 1 CN, 2 HK, 3 JP, 5 IN, 6 SG, 7 FR, 8 US; `next_job_id` = 국가 자리별 최댓값+1 [source: session-project | as-of: 2026-12-14]
+- Project Group.job_id는 Property Setter(read_only 0, read_only_depends_on `eval:!doc.__islocal`)로 첫 저장 전에만 편집되고, validate가 native 그룹의 국가 자리·유일성(`_enforce_unique_job_id`)을 검사한다; `assign_job_id_to_project_group`은 입력한 job_id가 비어 있으면 그대로 둔다 [source: session-project | as-of: 2026-12-14]
+- `_rekey_group_to_job_id`는 그룹과 자식 Project 이름만 바꾸고 SO 이름·serial은 다시 쓰지 않는다 [source: session-project | as-of: 2026-12-14]
+- job_id 복사본: CSO, PBM, DR, Billing Master Preview, Work Schedule, Service Request, Glass Blind PO는 `project.job_id`를 fetch하고, SO Archive Index와 Packing List PBM Item은 job_id를 Data로 가진다 [source: session-project | as-of: 2026-12-14]
+- job ID 없는 `-X` 그룹은 2026-12-07 KR-HERMES-X가 생겨 6건이 됐다(2026-12-14 점검) [source: session-project | as-of: 2026-12-14]

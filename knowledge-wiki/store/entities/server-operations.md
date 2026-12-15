@@ -219,6 +219,13 @@ metadata:
 - 2026-12-02 accounting_kr 앱 반영 때 11:00 KST 웹 시작 뒤 바뀐 `.py`는 123개였다. [source: session-quotation | as-of: 2026-12-02]
 - headless UI 시험: `bench browse` + playwright, 스크립트는 scratchpad 하위 폴더에 둔다. 재시작 전에는 `page.route`로 PCS 요청만 가로채 새 `pcs.py`로 답하고(`contextvars.copy_context().run`), `savedocs`를 막고 모두 롤백한다. [source: session-quotation | as-of: 2026-11-30]
 - `flt(x, 0)`은 사이트 반올림 설정을 읽어 DB 연결이 없으면 0을 돌려준다(단위 테스트는 사이트에 연결). [source: session-quotation | as-of: 2026-11-30]
+- gunicorn HUP 뒤에는 master의 lstart가 바뀌지 않으므로, Quotation 세션은 "마지막 웹 시작" 대신 마지막 재시작 통보 시각을 기준으로 바뀐 `.py`를 본다. [source: session-quotation | as-of: 2026-12-02]
+- 새 앱 설치 순서: editable pip `.pth`가 프로세스 시작 전에 있어야 하고, install-app 전에 clear-cache를 한다(오래된 `app_modules` 캐시). [source: session-quotation | as-of: 2026-12-02]
+- 개발자 모드에서 공개 워크스페이스를 저장하거나 순서를 바꾸면 코어 앱을 포함한 앱 폴더로 JSON이 내보내진다. [source: session-quotation | as-of: 2026-12-02]
+- 다른 세션의 재시작·HUP 통보마다 Quotation 세션이 보는 것: 마지막 웹 시작(또는 마지막 통보) 뒤 바뀐 `.py`와 문법, hooks.py diff·문법·중복 키, 반드시 있어야 할 훅(PCS on_source_change, SO Scan 권한 훅, 테마 v2 CSS, User block_company_change, extend_bootinfo, additional_timeline_content; grep 9개), 견적 폴더 git status, `X-Frappe-Site-Name: eclestra` 헤더 ping, boot·timeline 훅은 읽기 전용 dry-run. [source: session-quotation | as-of: 2026-12-09]
+- 매 페이지 로딩마다 도는 훅(extend_bootinfo: desk 로딩마다, additional_timeline_content: Project 폼마다)은 예외가 나면 화면이 깨지므로 HUP 전에 읽기 전용으로 dry-run한다(12-09 `whats_new.boot_feed` 4개 언어, `project_dashboard.get_timeline` 최근 프로젝트 5건 OK). [source: session-quotation | as-of: 2026-12-09]
+- 2026-12-15 Wiki 세션이 웹 페이지 요청마다 도는 `page_renderer` 훅 한 줄(비공개 지식 베이스 `wiki-kb/sources`, 관리자 전용)을 더하기 전, Quotation 세션이 홈·로그인·포장 화면·공개 위키·`app/pcs` 등 6곳을 손님과 관리자로 dry-run해 오류 없음을 확인했다(ping 200, 필수 훅 9개 유지). [source: session-quotation | as-of: 2026-12-15]
+- 재시작 통보는 사용자 규칙이라 동료 세션끼리 합의로 완화하지 않는다. [source: session-quotation | as-of: 2026-12-09]
 
 ## 변경 이력 (repo-git-log-part2)
 - 8df10673: supervisor의 socketio만 Node 22.23.4로 바꿨다 — CVE-2026-111497(Brotli) 보완, Node 18은 지원이 끝나 수정판이 없다; nvm 기본(18)은 그대로(bench build·yarn·claude용), v14.21.3 삭제로 끊긴 Procfile·systemd의 socketio 경로도 맞췄다 [source: repo-git-log-part2 | as-of: 2026-10-25]
@@ -240,3 +247,9 @@ metadata:
 - 2026-12-11 Clea 세션의 HUP에 Sales Order 세션의 승인 전 미커밋 수정(FB-00359, 같은 프로젝트 안 SO 복제 시 DHS를 새로 복사하지 않고 원래 것을 씀)이 함께 올라갈 뻔해 Project 세션이 보류를 요청했으나 이미 HUP가 끝나 있었다; 직후 사용자가 FB-00359·FB-00360을 승인했고 commit 3a4f7c86과 운영 파일이 같음을 확인했다 [source: session-project | as-of: 2026-12-11]
 - 이 일 뒤 Clea 세션은 HUP 전에 다른 세션의 미커밋 .py가 있는지 보고 그 세션의 OK를 받겠다는 규칙을 공유 메모리에 적었다 [source: session-project | as-of: 2026-12-11]
 - Integrations는 Frappe 기본 워크스페이스라 DB에서 링크를 더하면 Frappe 업데이트 때 덮어써질 수 있다(2026-12-10 Clea 세션에 알림) [source: session-project | as-of: 2026-12-10]
+## HUP gatekeeping 절차 (session-project, 2026-12-14 정리)
+- 가장 최근 gunicorn 워커 시작 시각을 구해 그 뒤 바뀐 .py를 찾고, 그 파일들과 모든 앱의 hooks.py를 `ast.parse`로 검사하며, `git status --short -- '*.py'`로 다른 세션의 미커밋 코드를 본다; 그것이 Waiting for Approval 상태 Feedback 수정이면 HOLD를 보낸다 [source: session-project | as-of: 2026-12-14]
+- reload-doc 없이 JSON doctype이 바뀐 경우 DB DocField(fieldtype·options)와 JSON을 비교하고 빠진 테이블 컬럼을 확인한다; 번역 CSV는 csv.reader로 형식을 검사한다 [source: session-project | as-of: 2026-12-14]
+- 앱 .py 변경은 RQ 워커에 워커 재시작 없이 닿고(작업마다 fork), DB에 있는 Scheduled Job Type은 HUP와 상관없이 돈다 [source: session-project | as-of: 2026-12-14]
+- 2026-12-14 PBM 세션 HUP(FB-00363: BOM Item의 Equal Leaf W·Disassembled 체크값이 0이면 조건 없음으로 봄, 5줄)는 Feedback이 아직 Waiting for Approval이었지만 PBM 세션이 승인을 받았다고 보고 OK했다 [source: session-project | as-of: 2026-12-14]
+- 2026-12-15 Wiki 세션 HUP: 비공개 지식 베이스(wiki-kb) 페이지를 System Manager에게만 보이게 하는 hooks.py 2줄과 `utils/kb_wiki.py`; 모든 웹 요청에서 먼저 돌지만 경로가 `wiki-kb/`로 시작하지 않으면 바로 넘어가고, 개발자 모드를 끄면 캐시되더라도 System Manager가 아닌 사람은 캐시 전에 걸러진다 [source: session-project | as-of: 2026-12-15]

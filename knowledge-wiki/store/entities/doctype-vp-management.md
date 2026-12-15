@@ -20,6 +20,25 @@ metadata:
 - 2026-08-25 `0843a4ec` controller autoname `make_autoname('VP-.product_name.-.YY.-.MM.-.DD.-.##.')`로 같은 제품을 같은 날 다시 임포트해도 -01/-02… 순번이 붙는다; meta format autoname의 `{##}`는 전역 카운터로 동작해(-99부터 발번) 쓰지 않고 JSON/DB autoname은 일자 형식 폴백으로 남겼다 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 이름 예: VP-KR-OPW-KR-AL-STD-TELE-26-08 [source: repo-git-log-part1 | as-of: 2026-08-23]
 
+## MES BM_ITEMS_VP 일괄 적재 (VP_MANAGEMENT_IMPORT_NOTES.md, 작성 2026-06-16, 최종 커밋 2026-09-15)
+- One Clestra MES의 `BM_ITEMS_VP`((item × 높이 구간 × 폭 구간)별 VP 생산점수 매트릭스)를 VP Management로 옮겼다. `(PLANT_ID, ITEM_ID)` 그룹 1개가 문서 1개, 각 행이 `vp_table` 자식 행이다. 적재 스크립트는 `analysis_scripts/22_import_vp_management.py`. [source: repo-docs | as-of: 2026-09-15]
+- 소스 스키마: MES Oracle에 `BM_ITEMS_VP`가 두 스키마에 있는데 `CH_MES`(165,827행, 계속 갱신되는 현행 테이블)를 써야 하고 `CH_MES_V2`(104,971행, 2022-11-07에 멈춘 구버전 스냅샷)는 쓰면 안 된다. 분석용 설정의 기본 사용자가 V2라 최신처럼 보이는 함정이 있다. 적재 전 두 스키마의 `MAX(타임스탬프)`를 비교해 현행 쪽을 확인한다. [source: repo-docs | as-of: 2026-09-15]
+- 사고(2026-06-16 1차 적재): `CH_MES_V2`(2022 동결본)로 적재해 VP 값이 3.5년 전 기준이고 Pune 공장이 빠졌으며 2023년 이후 추가된 높이·폭 구간(예: `MP_DGSDU_C26_P`의 3251~3500)이 전부 누락됐다. 사용자가 누락을 발견해 `CH_MES`로 전체 재적재했다. [source: repo-docs | as-of: 2026-09-15]
+- 컬럼 매핑: PART_NO→item_code(정규화 후 Item 매칭), HT_FR/HT_TO·WD_FR/WD_TO→height/width from·to(정수), PANEL_TYPE·UNIT→정규화, VP→소수값을 `round()`한 정수(CH_MES는 1438.769처럼 저장, 화면은 1439), SUM_LM_FLAG→include_in_lm_sum(Y/N), SEARCH_COND_FLAG→dimension_rule(0 NONE, 1 HEIGHT, 2 WIDTH, 3 ALL; flag별 높이·폭 범위 변동 수로 검증). PART_NM·REMARKS·생성/수정 칸은 무시. [source: repo-docs | as-of: 2026-09-15]
+- 문서 수준 `dimension_rule`(2026-06-17 추가): 한 문서 안 vp_table 행은 모두 같은 dimension_rule이라(검증 0건 예외) 첫 행 값을 문서에 복사한다. Select 옵션 `HEIGHT,WIDTH,ALL,NONE`에 앞 빈 줄이 없어 비워 두면 HEIGHT가 암묵 기본값이 되어, 1차 적재 때 5,345건 전부가 HEIGHT로 잘못 들어갔다가 첫 행 값으로 일괄 교정됐다. [source: repo-docs | as-of: 2026-09-15]
+- Item 매칭: PART_NO의 `_`→`-`, `mp-`/`at-` 시작이면 mapping CSV(구코드→신코드)로 치환, 그다음 `{Company.abbr}-{code}` 회사 우선 → Item.name 직매칭 → Item.item_code(최후). 소스 PART_NO는 구코드(예: `MP_DGSDU_C26_P`)라 신코드로 소스를 찾으면 안 나온다. [source: repo-docs | as-of: 2026-09-15]
+- `item_code`는 회사 간에 중복된다(예: 같은 item_code가 KR-·TC- 두 Item에 존재). 그래서 일반 item_code 매칭을 먼저 하면 다른 회사 Item에 붙으므로 회사 abbr 접두 매칭을 먼저 한다(2026-06-16 2차 수정). [source: repo-docs | as-of: 2026-09-15]
+- 2026-06-17 3차 수정: plant 회사 버전 Item이 없으면 다른 회사 버전에 폴백 매칭되어 item_code(TC-)와 factory/company(Gumi/Korea)가 어긋났다(사용자 발견). factory·company를 매칭된 Item 접두 회사에서 도출하도록 바꿔 591건을 고쳤고(KR-item 585건 Taicang→Gumi, TC-item 6건 Gumi→Taicang) 잔여 불일치 0이 됐다. 이전 노트의 "591건 불일치 불가피"는 폐기됐다. [source: repo-docs | as-of: 2026-09-15]
+- 그 결과 PLANT는 "어느 소스 행이냐"만 뜻하며, 같은 Item이 Gumi·Taicang 두 plant 소스에 있으면 같은 회사로 라벨되고 이름 접미사(-2)로만 구분된다. VP 값은 소스 그룹별로 보존된다. [source: repo-docs | as-of: 2026-09-15]
+- plant→factory/company 초기 후보: CHKORGUMI→Gumi/Clestra Korea(매칭 양호), CHTCTAICANG→Taicang/Taicang Factory(일부), CHKORPUNE→Pune/Clestra India(0% — eClestra에 India `ALTO_IN_*` Item 자체가 없음). 회사→factory: Clestra Korea·Gumi Factory→Gumi, Taicang Factory→Taicang, Clestra India·Pune Factory→Pune. [source: repo-docs | as-of: 2026-09-15]
+- Pune VP는 India Item 마스터가 없어 884개 item(17,066행)이 전부 skip됐다. factory 옵션의 Pune는 패치 `add_pune_to_vp_management_factory.py`로 이미 추가됐다. [source: repo-docs | as-of: 2026-09-15]
+- Select 정규화(손실 있음): PANEL_TYPE의 E_SOLID PANEL·WOOD PANEL·CEILING→SOLID PANEL, GLASS·GLASS PALEN(오타)·E_GLASS PANEL→GLASS PANEL, E_DOOR→DOOR; UNIT의 M2·SQM·SET·ea→EA, meter·METER→LM. 원본을 보존하려면 VP Table Select 옵션을 넓힌 뒤 재적재해야 한다. [source: repo-docs | as-of: 2026-09-15]
+- 노트 작성 시점 autoname은 `format:{item_code}-{YY}{MM}{DD}`였고, 같은 Item이 Gumi·Taicang 양쪽에 있는 약 683건은 스크립트가 `-2`, `-3`을 붙여(autoname 우회) 충돌을 피했다(이후 2026-08-21 이름 규칙 변경은 아래 절 참조). [source: repo-docs | as-of: 2026-09-15]
+- 재실행 규칙: 스크립트는 기존 문서를 자동 dedup하지 않으므로 재적재 전 같은 날짜 접미사 문서를 먼저 삭제해야 한다. 절차는 CH_MES 추출 → DRY-RUN으로 그룹·생성·skip 통계 확인 → 기존 문서 삭제 후 APPLY. [source: repo-docs | as-of: 2026-09-15]
+- 산출물: CH_MES 추출본 `BM_ITEMS_VP_CHMES.csv`(현행), CH_MES_V2 추출본 `BM_ITEMS_VP.csv`(사용 금지), skip 목록 `VP_IMPORT_SKIPPED_ITEMS.csv`. [source: repo-docs | as-of: 2026-09-15]
+- 2026-06-16 CH_MES 기준 적재: 8,765 그룹 → 5,345 생성 + 3,420 skip, vp_table 108,042행. 분포는 Gumi/Clestra Korea 5,205 + Taicang/Taicang Factory 140이며 혼합 조합 없음, 접두↔factory↔company 일관성 100%(2026-06-17). [source: repo-docs | as-of: 2026-09-15]
+- 남은 일(노트 기준): India Item 마스터 생성 후 Pune VP 재적재, skip된 Gumi/Taicang 신규 품목 3,420 그룹의 Item 생성 검토, 정기 동기화가 필요하면 CH_MES 증분(UPD_TMK 기준) 추출 패턴 도입. [source: repo-docs | as-of: 2026-09-15]
+
 ## 단위
 - VP Table.unit이 EA가 아니면(M2/LM) VP는 단위당 요율이며 2026-08-25부터 CSO 금액에 면적·길이를 곱한다; 당시 VP Table 행 단위 분포 M2 138 / LM 327 / EA 156,973 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - PUNE 창고용 VP 가격표 매핑이 2026-08-25 추가됐다(Item Price currency='VP' 폴백) [source: repo-git-log-part1 | as-of: 2026-08-25]

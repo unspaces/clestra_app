@@ -14,3 +14,6 @@ metadata:
 ## 변경 이력
 - 2026-09-23 SOF Leaf 속성 변수 7개가 레지스트리에 등록됐다(da1b80f3) [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 475a0a3d: `used_in` 필드(Select: Project Billing Master / Quotation / Sales Order) 추가, 기존 5건 백필(leaf_* → Sales Order, transom_* → Quotation), reload-doc로 반영 [source: repo-git-log-part2 | as-of: 2026-09-30]
+## DocType 정의 (repo 기준)
+- `Formula Variable`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `field:variable_name`, DocType JSON 권한 역할은 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 5개: variable_name:Data(필수), category:Select(General / Condition / Both), used_in:Select(Project Billing Master / Quotation / Sales Order), description:Small Text, source_hint:Data("Supplied By (source hint)") [source: repo-doctypes | as-of: 2026-12-14]

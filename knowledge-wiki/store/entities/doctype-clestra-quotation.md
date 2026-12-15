@@ -86,3 +86,7 @@ metadata:
 - 칸 너비는 `apply_dom_customizations`/`force_col_width`가 인라인 스타일(!important)로 넣고, monkeypatch한 `grid.refresh` 뒤 setTimeout 50으로 실행된다. 머리글이 가끔 이 너비를 잃고 기본 col-xs 너비가 되는 경쟁 조건이 칸선 어긋남의 원인이며 테마와 무관하다. [source: session-quotation | as-of: 2026-12-02]
 - `sync_items`(서버 `clestra_quotation.py`, 화면 `sync_items(frm)`)는 whitelist된 읽기 전용 함수로, 메모리의 문서를 정규화해 patches·meta·schedule을 돌려준다. Print 보기는 `render_print`의 `<table class="cqs-table">`와 `SCHEDULE_CSS`(`cqs-*`)를 쓴다. [source: session-quotation | as-of: 2026-12-02]
 - 운영 Clestra Quotation은 3건, Quotation Master는 181건(마지막 수정 2026-10-19)이고 견적 인쇄 서식은 2026-10-13 이후 바뀌지 않았다. [source: session-quotation | as-of: 2026-12-02]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- `on_change` → `clestra_app.clestra_quotation.doctype.pcs.pcs.on_source_change`: 이 견적을 쓰는 예산서([[doctype-pcs]])에서 승인 전 단계를 백그라운드로 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
+- 견적 관련 패치: pre_model_sync `rename_vp_rate_to_point_value`, `consolidate_quotation_cost_codes`; post_model_sync `quotation_row_inputs`, `setup_cost_code_master`, `quotation_master_factory_point_value`, `migrate_estimate_installation_cost_items`, `quotation_vp_blank_vs_zero`, `quotation_item_id_code`, `quotation_zone_ch_backfill`, `quotation_mgmt_fee_backfill` [source: repo-hooks | as-of: 2026-12-14]

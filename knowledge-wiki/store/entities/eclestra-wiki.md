@@ -73,3 +73,6 @@ metadata:
 - 스크린샷은 표본 데이터로 찍고 각 쪽에 표본(가상 데이터)이라고 적었으며(세용님 지시 "가상 데이터라고 표시를 넣어주세요"), 개요 쪽에 "감사인(KC Auditor) 계정으로 할 수 있는 것" 절을 "읽기 + 수정" 기준으로 넣었다. [source: session-account | as-of: 2026-12-03]
 - [[session-account]]는 메뉴·전표 상태·마감 규칙·보고서 조건이 바뀌면 Wiki 세션에 알려 위키를 맞추게 한다. [source: session-account | as-of: 2026-12-03]
 - 2026-12-15 Wiki 세션이 hooks.py에 page_renderer 한 줄과 새 파일 `utils/kb_wiki.py`를 더해 비공개 지식 베이스(wiki-kb)를 System Manager에게만 보이게 했다(세용님 요청). [source: session-account | as-of: 2026-12-15]
+## Project 관련 위키 (session-project)
+- 2026-12-02 wiki-{en,kr,cn,jp}/project에 "Contract No" 절과 스크린샷 2장, project-codification §3·project-registration 표에 안내가 추가됐고, 2026-12-03 "Changing the MPR" 소절이 추가됐다 [source: session-project | as-of: 2026-12-03]
+- 2026-12-15 비공개 지식 베이스 `wiki-kb/` 페이지는 System Manager에게만 보이게 됐다(`utils/kb_wiki.py`) [source: session-project | as-of: 2026-12-15]

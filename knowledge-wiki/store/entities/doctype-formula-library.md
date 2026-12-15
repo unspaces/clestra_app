@@ -162,6 +162,9 @@ metadata:
 - Value 타입 규칙(2026-08-13~): get_formula_from_library는 Value 타입이면 문서 이름 자체를 값/수식으로 쓴다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 자식 size 계산에 'Enabled'/'true' 상속 마커 폴백을 넣었다(FL 미등록 마커도 process_field 마커 분기로 통과; 직접 수식은 기존 문서 qty가 바뀌지 않게 의도적으로 제외) [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 item_code 역전과 함께 Formula 안 Item 코드 전파를 따옴표 앵커 REPLACE로 바꾸고 migrate 중에는 돌지 않게 했다(in_migrate 가드) [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-17 formula_helper.py·formula_library.js/json/py가 대규모 커밋(70c1da41)에 함께 들어갔다(파일 목록 기준) [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 2026-08-24 `34887bcf` Formula Library 화면의 사용자 노출 문구 26곳('변수 검사' 버튼, 다이얼로그 제목, 린트 메시지, 플레이스홀더, 표 헤더)을 회사별 언어로 바꿨다: User.company가 Clestra Korea면 한글, 그 외는 영문, 회사를 모르는 동안은 영문 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 언어 설정이 아니라 회사로 가른 이유: Frappe `__()`는 User.language를 보는데 당시 활성 사용자 83명 전원(한국 사용자 28명 포함)이 en-US/en이었고, ko로 바꾸면 전체 UI가 번역돼 운영 결정이 필요했다 [source: repo-git-log-part1 | as-of: 2026-08-24]
 - ebb8e0d4: `PBM Only`(pbm_only) 체크박스를 Status 필드 바로 아래에 추가했다(라벨·설명 영문, 다국어 사용자); 다른 세션의 미커밋 doctype JSON 때문에 전체 migrate 대신 reload-doc으로 반영 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - fc749046: pbm_only 수식은 [[doctype-sales-order-formula]]에 들어가지 않는다; Formula Library를 pbm_only로 바꾸면 기존 on_update 훅이 참조 SOF를 다시 저장해 자동으로 빠진다 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 398cd3d9: 수식 빌더에서 변수를 직접 추가(`add_formula_variable()`: isidentifier 검증·쓰기 권한·중복 시 무동작)하고 [[doctype-formula-variable]] 레지스트리 등록 변수를 팔레트에 표시한다 — 등록 변수는 grade="registered"로 경고 처리(이전엔 린트가 "공급되지 않는 변수"로 빨갛게: leaf_thk, leaf_material, leaf_act_status) [source: repo-git-log-part2 | as-of: 2026-09-30]
@@ -170,6 +173,7 @@ metadata:
 - 85ff73b7: track_changes 활성화 — 저장 시 Version 문서가 생겨 폼 Activity에서 formula·conditions 변경 내역을 본다 [source: repo-git-log-part2 | as-of: 2026-10-01]
 - d687cd2f: Formula Library 브레드크럼을 'Clestra Manufacturing' 워크스페이스로(`breadcrumbs.preferred`), 모듈은 Clestra App 유지 [source: repo-git-log-part2 | as-of: 2026-10-01]
 - 4167d082: 결과식 허용 변수(`GENERAL_ALLOWED_VARS`)에 `open_width`/`open_height` 추가 — 조건절에는 있는데 결과식에 없어 `open_width > 0 → open_width` 패스스루 행이 저장할 때마다 "Uses potentially unallowed variables" 오탐을 띄웠다; 두 변수 모두 PBM SIZE_FIELDS / SOF가 공급한다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 23ca2776: PBM/SOF가 공급하는 Leaf 속성 4종(leaf_thk/leaf_act_status/leaf_material/leaf_glazing)을 수식 빌더 변수 목록과 허용 집합에 합류 — 정본 `sales_order_formula.LEAF_ATTRIBUTE_FIELDS`를 복제하지 않고 읽는다(없으면 leaf_glazing 조건이 저장마다 오탐) [source: repo-git-log-part2 | as-of: 2026-11-10]
 
 ## Formula Code Set 도입 (2026-09-10, 안내 문서)
 - 2026-09-10 조건부 수식이 도어 프레임 item code를 한 행씩 나열하던 방식이 [[doctype-formula-code-set]] 이름(`door_frame in {LEAF_H_42}`)을 쓰는 방식으로 바뀌었다: 조건 행 2,242 → 561, 수식 74개(KR 50, TC 24) 재작성, 코드 세트 82개 [source: artifact-formula-code-sets | as-of: 2026-09-10]

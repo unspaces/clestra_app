@@ -154,6 +154,7 @@ metadata:
 - c70c8cf6: TRH를 Door 하단 바에서 빼고 Height 칸 아래 `TRH=`로 표시(Door·Panel) [source: repo-git-log-part2 | as-of: 2026-10-22]
 - e00f7a61: 최상위(indent 0) Price Study·Sub Contract도 Item Code 아래 Color (Glass A+Glass B) 표시; 하위(indent>0) 행은 Add Sub Item이 부모 color·glass를 복사해 둔 값이라 제외(Sub Contract 하위 712행에 부모 유리 값이 남아 있음) [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 8ec41a8a: 하위 Price Study·Sub Contract도 크기가 있으면 Items 섹션에 Height·Width 표시 — 값이 있는 칸만(LM 품목은 폭만, MH는 높이만), 부모에서 복사돼 남은 PH·TRH·CRH는 하위 행에 찍지 않음 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 7e3abd8c: 언더컷 0을 '-' 대신 0으로 인쇄 — `under_cut`은 Int(NOT NULL)라 0과 미입력이 구분되지 않는데 인쇄만 0을 '-'로 바꿔 화면과 달랐다(SO-3K0-02201-002-005-01268-00) [source: repo-git-log-part2 | as-of: 2026-11-10]
 
 ## 변경 이력: 초기 구축 (2026-03~07, repo-git-log-part1)
 - 2026-03-09 Sales Order·Quotation Pricing·PBM 동시 업데이트 커밋이 있었다(clestra_sales_order.json/py/js) [source: repo-git-log-part1 | as-of: 2026-03-09]
@@ -307,3 +308,8 @@ metadata:
 - 2026-12-08 CSO 상태: Draft 60, Submitted 13, Reviewed 1, Approved 564 (docstatus<2); Rejected 205, Cancelled 141 (docstatus 2) [source: session-project | as-of: 2026-12-08]
 - 리비전을 만들면 이전 것이 docstatus 2가 되므로 보통 SO 하나에 살아 있는 문서는 1건이다; 예외로 `SO-3K0-02210-002-013-01169`의 -00과 -01이 둘 다 Approved다(07-21 따로 생성, amended_from 없음) — 이름 끝 "-NN"을 뗀 기준으로 가장 높은 리비전만 쓴다 [source: session-project | as-of: 2026-12-08]
 - CSO의 색상·제품·HW가 든 행 목록은 `finished_items`이다 [source: session-project | as-of: 2026-12-08]
+
+## PCS 연동 관점 (Quotation 세션 관찰)
+- PCS가 SO에서 가져다 쓰는 금액은 SO Computation 함수 `get_computation_data`이다; 2026-12-03 FB-00357(Door 색 변경 시 Leaf 색 연동, 인쇄 Summary 색상은 Panel·Door·Leaf만)과 2026-12-11 FB-00359(같은 프로젝트 안 SO 복제 시 기존 도어 하드웨어 사양 재사용, 오류 기록 3곳 인자 순서 수정)는 이 함수를 바꾸지 않아 PCS 원가에 영향이 없었다. [source: session-quotation | as-of: 2026-12-11]
+- 제출(submit) 때 `reorder_items_hierarchically(by_zone=True)`가 `zone_print_rank(zone_summary)` 순서로 행을 다시 정렬한다; PCS에는 영향이 없다. [source: session-quotation | as-of: 2026-12-09]
+- Draft SO는 편집 중 약 1.5초마다 자동 저장되고 저장마다 on_change가 돌아, 프로젝트에 PCS가 있으면 자동 저장마다 PCS 갱신 작업이 하나씩 쌓일 수 있다는 지적이 있었고, PCS 쪽은 Redis SET NX로 작업을 합쳐 처리한다. [source: session-quotation | as-of: 2026-11-30]

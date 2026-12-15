@@ -75,3 +75,11 @@ metadata:
 - 2026-12-02 "개발 예정인 것들 모두 진행"과 더존/이카운트 화면 방식 선택 기능을 요청했다. [source: session-account | as-of: 2026-12-02]
 - 2026-12-03 KC Auditor에게 회계관리 "읽기 + 수정" 권한(생성·삭제 없음, 설정·마감·기수 읽기 전용)을 주기로 결정했다. [source: session-account | as-of: 2026-12-03]
 - 2026-12-03 세션이 데이터를 쓸 때 Administrator 대신 Clea 이름으로 남기라고 지시했다(eClestra Main 경유). [source: session-account | as-of: 2026-12-03]
+
+## Marketing·Clea 관련 결정 (session-clea)
+- 2026-12-11 Marketing Post 이미지의 지시선은 모두 빼고 Product Focus에서 체크박스를 켰을 때만 넣으라고 지시했다. [source: session-clea | as-of: 2026-12-11]
+- 2026-12-11 "Clea 이미지만 다시 저장되지 않게 고쳐주세요", 사진은 "좀 더 화려하거나 모던한 느낌으로" 고르라고 요청했다. [source: session-clea | as-of: 2026-12-11]
+- 2026-12-11 Gilles에게 Chris와 같은 Clea 권한을 주라고 했고, Instagram 게시 계정을 clestra_asia로 바꿨다. [source: session-clea | as-of: 2026-12-11]
+- 2026-12-11 "추천: Clea 채팅에 마케팅 기능 세 가지(캠페인 만들기, 게시물 만들기, 승인·게시)를 넣어주세요."로 Clea 쓰기 기능을 승인했다. [source: session-clea | as-of: 2026-12-11]
+- 2026-12-11 Chris 회신 방향을 정했다: AI-edited 표시는 규정 준수용이나 빼거나 작게 할 수 있음, HK 고객 기밀 존중·적용, Facebook·LinkedIn 가능하나 Instagram 먼저 검토. [source: session-clea | as-of: 2026-12-11]
+- 2026-12-15 Marketing 관련 담당을 Marketing 세션으로 넘기라고 지시했다. [source: session-clea | as-of: 2026-12-15]

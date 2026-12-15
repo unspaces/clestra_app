@@ -19,3 +19,8 @@ metadata:
 - 기존 사용자 일괄 등록은 패치 `bulk_register_user_company_permissions`로 했고, 다중 회사 필드는 패치 `add_user_multi_company_field`로 추가됐다 [source: repo-hooks | as-of: 2026-12-14]
 - `boot_session`(`utils/boot.py`)이 `User.company` → Company.country로 `frappe.boot.clestra_is_korea`를 정하고, `clestra.t(en, ko)`(`clestra_kr_text_v1.js`)가 이 값으로 한글/영어 문구를 고른다 [source: session-pbm | as-of: 2026-12-09]
 - 2026-12-09 기준 활성 사용자 중 회사 국가가 한국인 곳은 Clestra Korea(30명)뿐이다 [source: session-pbm | as-of: 2026-12-09]
+
+## 변경 이력 (repo-git-log-part1)
+- 2026-05-13 Frappe user DocType을 upstream으로 복원하고 User Custom Field(full_name 계열 등)는 `add_frappe_core_custom_fields` 패치로 옮겼다 [source: repo-git-log-part1 | as-of: 2026-05-13]
+- 2026-07-20 User에 `custom_multi_company` 체크 필드를 추가했다(patches/add_user_multi_company_field.py): 다중 회사 사용자를 회사 User Permission 자동 sync에서 제외해 충돌을 막는다 [source: repo-git-log-part1 | as-of: 2026-07-20]
+- 2026-08-24 기준 활성 사용자 83명 전원 언어가 en-US/en이었다(한국 사용자 28명 포함); 회사 분포(한국 외): Taicang 4, China 17, HK 12, KK 9, SG 7, India 4 [source: repo-git-log-part1 | as-of: 2026-08-24]

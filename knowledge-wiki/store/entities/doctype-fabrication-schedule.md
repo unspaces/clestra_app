@@ -85,3 +85,12 @@ metadata:
 - Main 세션 자료: (region, project name)별 164개 그룹 [source: session-project | as-of: 2026-12-09]
 - 2026-12-09 사용자가 181줄 중 13줄을 기존 Project 11개에 직접 연결했고, 새 Project를 요청한 줄은 아직 없었다 [source: session-project | as-of: 2026-12-09]
 - Project 히트맵이 취소된 디자인 일정을 빼는 조건이 실제 상태 값 "Cancelled"가 아니라 "Cancel"로 되어 있던 버그를 2026-12-09 `utils/project_dashboard.py` 2곳에서 고쳤다 [source: session-project | as-of: 2026-12-09]
+## DocType 정의 (repo 기준)
+- `Fabrication Schedule`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `FS-.#####`, title_field `project_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, KR Team Leader, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: 설계팀의 예상 제작 일정으로 프로젝트·제품 타입마다 한 줄이며 설계팀 월간 보고를 채운다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 17개; 필수(*): `project_name`, `region`, `category`; Link → [[doctype-project]]: `project`("Project Link"); Link → [[doctype-product-type]]: `product_type`("Type") [source: repo-doctypes | as-of: 2026-12-14]
+- `region` 값: KOREA / KOREA-DEALER / CH-PUNE / CH-FRANCE CIC / CH-HK / CH-SGP / CH-KK / CH-TAICANG; `category` 값: PTN (L/M) / OPW (M2) / Ceiling (M2) / W/C (M2) [source: repo-doctypes | as-of: 2026-12-14]
+- `status` 값: Contracted / Almost Contracted / Waiting / Delay / Completed / Cancelled [source: repo-doctypes | as-of: 2026-12-14]
+- Table `weeks` → [[doctype-fabrication-schedule-week]] (자식 표 3개 필드: week(필수), week_start, qty(필수)) [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: sales_person, create_project("Create New Project"), project_candidates(JSON), so_received, color("Expected Color"), total_qty, produced_qty, scheduled_qty, balance_qty, remarks [source: repo-doctypes | as-of: 2026-12-14]

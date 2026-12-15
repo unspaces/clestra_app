@@ -60,3 +60,6 @@ metadata:
 - ba057edc: /pack 중국어 지원 + 첫 로드에 한 번도 동작한 적 없던 boot 경쟁·CSRF 수정 — Freddy(Taicang) 2026-11 "Weblink is not easy to use for the workers in English"; /pack에는 중국어 문자열이 0개였다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ba057edc 언어 결정 `pack.py _resolve_lang`: `?lang=` > 회사 country > User.language > en — Taicang/China 사용자 23명 중 21명이 en/en-US라 계정 설정이 아니라 회사로 가른다; 번역 원본은 translations/zh.csv 하나 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ff437e33: 작업자 화면에서 Package 라벨 인쇄(Print label 버튼) + 수량 프롬프트의 zone 표기를 "Zone 1"로(숫자만 붙어 "剩余 2 · 1"처럼 수량으로 읽혔다) [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 407a8d12: 팔레트 QR을 찍고 Package QR들을 연속 스캔해 적재하는 화면(s-pallet) 추가(Freddy 요청 흐름) — Package QR의 `.../pkg?t=토큰`에서 토큰만 뽑아 load_onto_pallet 호출; 기존엔 박스를 하나씩 열어 팔레트 번호를 손으로 입력했다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 2026-11-10 현장 편의 개선: 스캔 화면 수동 입력칸 자동 포커스(소프트 키보드), 새 包件 이름 기본값 = 마지막 박스 이름(대량 자재를 같은 이름으로 여러 박스), 수량창을 닫으면 포커스를 수동 입력칸으로 되돌림(블루투스 HID 스캐너 연속 스캔), 인쇄 전 Package 삭제 [source: repo-git-log-part2 | as-of: 2026-11-10]
+- e83e360c: 같은 바코드가 길이·색이 다른 여러 라인에 걸리면 수량창에 선택 드롭다운(길이 · 색 · 구역 — 잔량) [source: repo-git-log-part2 | as-of: 2026-11-11]

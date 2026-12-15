@@ -11,3 +11,6 @@ metadata:
 - 그 요청으로 [[pack-page]]에 "Scan pallet" 버튼(중국어 "扫描托盘")이 생겼다(커밋 `37426b83`). [source: session-qr | as-of: 2026-12-10]
 - 12-10: 태블릿에서 손 스캐너로 찍은 값이 깨지는 영상을 보냈고, 원인은 태블릿 중국어 입력기(스캐너 글자를 병음으로 조합)로 밝혀졌다. 현장에서 입력기를 영문으로 바꿔야 한다(세션 보드 116번). [source: session-qr | as-of: 2026-12-10]
 - 2026-11-27 [[doctype-packing-qr]]에서 "Check Qty vs Billing" 버튼이 "Method Not Allowed"로 막힌 화면을 보냈고("he said I can't use the "check Qty VS Billing""), [[session-project]]가 whitelist 위치 오류를 고쳤다(commit 47b564d6) [source: session-project | as-of: 2026-11-27]
+
+## 변경 이력 (repo-git-log-part2)
+- 2026-11-19 Alvin 요청으로 Packing QR Add Billing Line에 수량 앞머리 Prefix(예 "RH")와 Remove Billing Line이 추가됐고, 같은 인쇄 그룹이 표 세 개로 흩어지던 문제가 고쳐졌다 [source: repo-git-log-part2 | as-of: 2026-11-19]

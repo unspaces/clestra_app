@@ -26,3 +26,7 @@ metadata:
 - 033e8bf5: Packing Package / Packing Package Item 신규 doctype(Taicang 상향식 포장) [source: repo-git-log-part2 | as-of: 2026-10-19]
 - 529880e8: 문서명(`package_token`)은 라벨 QR이 가리키는 값이라 바꾸지 않고 `package_label`만 수정한다; 이름은 content_hash에 들어가므로 인쇄 이력이 있으면 자동으로 stale 표시 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ff437e33: 라벨 인쇄 프린터는 서버가 `Packing Package.company`로 해석한다(Taicang Factory = Agent transport), ZPL 생성·전송은 `zebra_print.print_package_label` [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 2774cdc3: 인쇄 전 Package 삭제를 /pack에서 허용 — 규칙은 on_trash와 같다: 라벨이 인쇄돼 박스에 붙은 뒤에는 지우지 않고 Cancelled로 폐기(404가 된 라벨은 현장이 내용을 확인할 방법을 잃는다); 데스크는 전 역할 delete 권한이 0이었다 [source: repo-git-log-part2 | as-of: 2026-11-10]
+- b2f7a0b4/37c7ab99: System Manager조차 delete=0이던 권한을 고쳐 System Manager와 Manufacturing Manager(현장 책임자 Freddy)에게 삭제 권한 — 라벨 인쇄된 Package는 on_trash가 여전히 막는다 [source: repo-git-log-part2 | as-of: 2026-11-11]
+- e83e360c: 바코드 값은 item_code라 길이(size)·색(color)을 구분하지 못한다 — 같은 바코드가 규격이 다른 여러 라인에 걸리면(size/color 조합 둘 이상일 때만) `resolve_scan`이 candidates를 돌려주고 작업자가 /pack 수량창 드롭다운에서 고른다, `add_item`은 source_row_name으로 그 라인 확정 [source: repo-git-log-part2 | as-of: 2026-11-11]
+- 317f2e3b: 팔레트 적재 화면에서 Package 하차(Remove) — `load_onto_pallet(pallet_no=0)`이 status/loaded_on/loaded_by 원복(출하 취소 통보 시) [source: repo-git-log-part2 | as-of: 2026-11-10]

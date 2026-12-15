@@ -60,3 +60,12 @@ metadata:
 - 결정(회신에 명시): 고객 기밀을 존중해 홍콩 프로젝트 게시물은 앨범 공개가 확인돼도 업종과 도시만 쓰고 고객명은 쓰지 않는다(코드 변경 필요, 2026-12-11 미구현). [source: session-clea | as-of: 2026-12-11]
 - Facebook 자동 게시도 가능하고 LinkedIn도 가능하지만 먼저 Instagram 게시를 검토한다; eClestra는 아직 Facebook에 게시할 수 없고 새 코드와 Facebook Page 접근 토큰이 필요하다. [source: session-clea | as-of: 2026-12-11]
 - Chris 제안(미반영): 맞는 사진이 없으면 다른 나라 프로젝트를 쓰지 말고 그렇다고 알릴 것. [source: session-clea | as-of: 2026-12-11]
+## DocType 정의 (repo 기준)
+- `Marketing Post`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `MKT-.YYYY.-.####`, title_field `topic` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Marketing Manager, System Manager; DocType 설명은 "Project Photo 또는 AI 이미지로 만든 소셜 미디어 게시물(이미지+캡션)이며 승인 후 Instagram에 게시된다" [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 27개; 필수(*): `post_type`(Project Showcase / Insight — 2026-12-14 repo head 선택지는 이 둘뿐) [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-project-references]]: `album` ("Project Album"); [[doctype-project-photo]]: `project_photo`; [[doctype-social-media-campaign]]: `campaign`; [[doctype-user]]: `approved_by` [source: repo-doctypes | as-of: 2026-12-14]
+- `status` 값: Draft / Generating / Ready for Review / Approved / Scheduled / Publishing / Posted / Failed [source: repo-doctypes | as-of: 2026-12-14]
+- 내용 필드: topic, headline·subline(배너), caption, link(웹사이트), instagram_hashtags, linkedin_hashtags, image·source_image(Attach Image), crop_x, image_prompt, selection_note("Why This Photo"), ai_label, preview(HTML) [source: repo-doctypes | as-of: 2026-12-14]
+- 기록 필드: approved_on, generated_on("Made On"), scheduled_for("Posting Time"), posted_on, instagram_url, instagram_media_id, error_message [source: repo-doctypes | as-of: 2026-12-14]

@@ -183,3 +183,7 @@ metadata:
 - project_name 복사본 위치와 건수(2026-11-26): CSO 875, DHS 632, DR 181, One Clestra SO 9,336, Inspection 181, Site Check 10, Packing QR 3; SO Archive Index는 스냅샷이라 Sales Order 세션에 묻는다 [source: session-photo-part1 | as-of: 2026-11-26]
 - 이미 어긋난 복사본 47건(2026-11-27 기준값): DHS 19/639, Inspection 15/181, Design Request 4/188, One Clestra SO 4/9,336, Clestra SO 3/902, Site Check 2/11, Packing QR 0/4 — 이번 이름 작업과 무관해 건드리지 않기로 했다 [source: session-photo-part1 | as-of: 2026-11-27]
 - 이름을 바꾸지 않기로 하면서 승인된 SO와 잠긴 DHS는 바뀐 것이 없고, 새로 이름이 바뀌는 것은 One Clestra SO 171행뿐이라 그 처리는 Project 세션이 따로 사용자에게 묻기로 했다 [source: session-photo-part1 | as-of: 2026-11-27]
+## 이후 상태 (2026-12-09~12-14)
+- `utils/project_dashboard.py`의 'Cancelled' 필터 수정(88·173행 `ifnull(f.status, '') != 'Cancelled'`)은 2026-12-09부터 운영에 반영됐지만 2026-12-14까지 미커밋이다 [source: session-project | as-of: 2026-12-14]
+- MPR 둘째 자리가 숫자인 Project 7건(보드 120): 테스트 3건 삭제 제안, SG UBS·Prudential·Protelindo(000)와 Paris BOSCH(110)의 맞는 MPR은 사용자 결정 대기 [source: session-project | as-of: 2026-12-14]
+- 지켜야 할 규칙: 데이터 쓰기는 Clea로(`as_clea()`), sub item planned_qty는 내보내지 않는다, DHS는 hw_spec_code로 보인다 [source: session-project | as-of: 2026-12-14]

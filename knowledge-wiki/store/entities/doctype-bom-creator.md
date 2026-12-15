@@ -69,3 +69,9 @@ metadata:
 - Amend를 쓰면 `KR-M1-KDV1835-1`처럼 새 번호가 생기므로 같은 문서 번호를 그대로 Draft로 바꾸고 품목 행도 Draft로 바꿨다; 이 문서들로 만든 BOM이 없어 영향받는 문서는 없었다 [source: session-project | as-of: 2026-12-08]
 - Clea 이름으로 고치고 문서마다 "Cancelled에서 Draft로 되돌림" 댓글을 남겼으며, 되돌리기 전 내용을 백업했다; 이미 Completed인 `KR-M1-KLS35-B`는 손대지 않았다 [source: session-project | as-of: 2026-12-08]
 - 2026-12-09 PBM 세션이 `back_to_draft` 기능을 넣었다(commit 55b9f765): 취소된 BOM Creator 상단 "Back to Draft / Draft로 되돌리기" 버튼으로 부모 docstatus 0 + status Draft, BOM Creator Item 행 docstatus 0, 기록 댓글; 이 문서로 만든 BOM이 있으면 막고 Amend 권한이 필요하다 [source: session-project | as-of: 2026-12-09]
+
+## 변경 이력 (repo-git-log-part2)
+- 146b5a9a: BOM Creator Values 다이얼로그에서 값을 지우고 Save해도 클리어가 서버에 도달하지 않던 문제 수정 — 값 필드 17종을 명시해 빈 값("")도 전송(KR-MP-AL-70FGDA-02 #26 제보) [source: repo-git-log-part2 | as-of: 2026-09-18]
+- e242e2cb: Use Billing Color 체크를 BOM Creator Values 다이얼로그(VALUE_FIELDS)에서 빼고 Item 마스터(`use_billing_color`)로 이관 [source: repo-git-log-part2 | as-of: 2026-10-22]
+- f592e708: Condition Settings 다이얼로그 Door Closer 아래 "Exclude Door Closer"(`exclude_door_closer`) 체크 추가 — 기존 exclude_fields 체계(`{door_closer: 1}`)를 그대로 타서 저장·트리 pill(빨간 X)·BOM 복사·PBM 배제 판정이 기존 경로 [source: repo-git-log-part2 | as-of: 2026-11-11]
+- b7e42d33: 같은 아이템 그룹 안의 같은 아이템 행에 자식을 달면 저장 시 행 번호와 함께 막는다 — 제출 후 백그라운드에서 BOMRecursionError로 Failed 되던 것(MP-ALDGAGDA40T-TC-02) [source: repo-git-log-part2 | as-of: 2026-11-12]

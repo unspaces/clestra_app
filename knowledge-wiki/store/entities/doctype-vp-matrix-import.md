@@ -9,6 +9,15 @@ metadata:
 ## 역할
 - 2026-07-05 신설: Excel → [[doctype-vp-management]] 일괄 생성, 매핑 CSV(mapping/)로 값 정규화 [source: repo-git-log-part1 | as-of: 2026-07-05]
 
+## README 기준 구조 (vp_matrix_import/README.md, 작성 2026-06-16, 최종 커밋 2026-07-05)
+- 사용자가 VP 매트릭스 엑셀을 올리면 item_code를 정규화하고 Product No별로 묶어 그룹마다 [[doctype-vp-management]] 1개를 만든다. 한 번의 import 기록이자 감사 로그 역할이며 모듈은 Clestra Manufacturing, README 시점 naming은 `VP-IMP-.YYYY.-.###`였다(2026-07-13 공장별 series로 바뀜, 아래 변경 이력). [source: repo-docs | as-of: 2026-07-05]
+- 입력 필드: factory(Select Gumi/Taicang/Pune, Company로 자동: Clestra Korea→Gumi, Clestra India→Pune, Taicang Factory→Taicang), start_date(오늘), company(사용자 기본 회사), excel_file(.xlsx), status(Pending/Processing/Completed/Failed), log(생성 문서 목록·skip 사유), error_log(실패 traceback). 기본값은 JS `set_defaults()`와 서버 `get_default_factory(company)`가 채운다. [source: repo-docs | as-of: 2026-07-05]
+- 전처리 4단계: ① `_`→`-` ② `mp-` 시작이면 mp mapping CSV 1열→2열 치환(대문자 키) ③ `at-` 시작이면 at mapping CSV로 같은 방식 ④ 결과가 Item.name에 없으면 `{Company.abbr}-{code}`(예: KR-MP-...)를 시도. mapping CSV는 BOM 포함 utf-8-sig이고, 새 버전 파일이 오면 컨트롤러 상수 `MAPPING_FILES`의 경로만 바꾼다. [source: repo-docs | as-of: 2026-07-05]
+- 엑셀 컬럼 매핑(헤더는 밑줄·공백 양쪽 허용): Product No→VP Management.product_name(Item 매칭 후), Height/Width From·To→VP Table 범위, Panel_Type·Unit·Include_LM_Flag→Select, VP→Int, Activation_Column→dimension_rule(HEIGHT/WIDTH/ALL/NONE); Product_Description·Remarks는 무시. factory·start_date·company는 Import 문서 값을 VP Management에 넣는다. [source: repo-docs | as-of: 2026-07-05]
+- 처리 흐름: [Process & Import] 버튼 → whitelisted `process_import(name)`이 status Processing → mapping CSV 로드 → openpyxl로 첫 시트 읽기 → Product No별 그룹 → Item 매칭 실패는 skip(로그에 사유) → VP Management 생성·vp_table 행 추가·insert(권한 무시) → 요약 로그 → Completed 또는 Failed+error_log(`frappe.log_error`). [source: repo-docs | as-of: 2026-07-05]
+- 권한: System Manager 전부, Manufacturing User 읽기·쓰기·생성(삭제 없음). [source: repo-docs | as-of: 2026-07-05]
+- 알려진 한계(README 시점): Item 마스터가 없으면 skip되고 자동 생성 옵션이 없음; pandas 없이 openpyxl만 써 .xls는 미지원; 9,000행 이상도 enqueue 없이 동기 처리라 큰 파일은 timeout 위험(enqueue 도입 권장); mapping CSV 경로가 코드에 하드코딩(필드 분리 권장). [source: repo-docs | as-of: 2026-07-05]
+
 ## 변경 이력
 - 2026-07-13 `e4963386` Download Template 버튼: 지정 헤더로 된 빈 xlsx를 내려받는다(controller download_template) [source: repo-git-log-part1 | as-of: 2026-07-13]
 - 2026-07-13 Import Mode 3종(필수): "Update Existing (Replace)" / "Insert New Only" / "Replace All" — 이전의 무조건 삭제+재생성 대신 사용자가 삭제 범위를 미리 정한다 [source: repo-git-log-part1 | as-of: 2026-07-13]

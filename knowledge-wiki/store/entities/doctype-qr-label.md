@@ -20,3 +20,5 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - 033e8bf5: QR Label 신규 doctype — 공유 원시객체, 토큰=문서명, 입도=인쇄단위(cover 행); 이미 토큰이 있는 cover 행은 재사용해 배포된 인쇄물 바코드를 유지한다 [source: repo-git-log-part2 | as-of: 2026-10-19]
+- 73588e99: `QR Label.name = qr_token`이라 같은 토큰을 든 행이 둘 이상이면 두 번째 라벨 insert가 DuplicateEntryError로 터져 Load Items / QR 생성 전체가 멈췄다 — 생성 길목 `_ensure_one_label`에서 토큰이 다른 행에 이미 쓰였으면 새로 발급; 토큰 복제 경로는 문서 Duplicate/Amend(자식 행이 qr_token째 복사)와 update_sorting 집계 분할 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 73588e99 검증: PBM-TC-26-162 라벨 145건 생성, 행↔라벨 1:1, 중복 토큰 0; 남은 58건(141/150/157, KR-155)은 해당 PBM에서 Load Items 할 때 해소 [source: repo-git-log-part2 | as-of: 2026-11-19]

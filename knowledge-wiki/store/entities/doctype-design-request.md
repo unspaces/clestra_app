@@ -38,6 +38,9 @@ metadata:
 - DR 대시보드는 DR.so_status를 읽도록 SO 세션이 바꿨다(보드 35 Done) [source: session-design-request | as-of: 2026-12-02]
 - [[doctype-additional-features]]와 [[doctype-drawing-type]]은 2026-12-03부터 Custom DocPerm이 있어 권한은 Role Permission Manager에서만 바꾼다 [source: session-design-request | as-of: 2026-12-03]
 - 2026-12-03 Photo 세션이 Additional Features 값 "Auto Blind"를 "Blind"로 바꿨다(rename_doc). 이 값을 쓰는 DR과 DR.extra_features는 0건이었다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-14 hooks.py 확인: CSO `on_change`의 `clestra_app.clestra_selling.doctype.design_request.design_request.on_cso_change`는 연결된 DR의 SO Status를 링크·docstatus가 바뀐 경우만 갱신하고, `after_delete`의 `on_cso_after_delete`는 on_change가 행 삭제 전에 불려 지워질 주문이 보이는 문제 때문에 삭제 뒤 최종 SO Status를 다시 정한다 [source: repo-hooks | as-of: 2026-12-14]
+- Project의 job_id·MPR·contract_no 변경 때 `propagate_job_id_change`·`propagate_id_change`가 DR 이름도 따라 바꾼다 [source: repo-hooks | as-of: 2026-12-14]
+- DR 관련 패치: `share_approved_design_requests`, `adopt_design_request_orphan_files` [source: repo-hooks | as-of: 2026-12-14]
 
 ## 제안만 된 개선 (보드 36, On Hold)
 - 7건: Create > Sales Order를 Approved일 때만, Submitted 단계 공유, DR track_changes, CSO 통화 규칙 맞추기, 옛 extra_features 문구 4개, end_client read_only 해제, CSO에서 같은 Project Group의 DHS 고르기(SO 세션 몫). 사용자가 요청할 때만 진행 [source: session-design-request | as-of: 2026-12-02]

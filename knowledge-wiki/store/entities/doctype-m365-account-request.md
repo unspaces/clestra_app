@@ -35,3 +35,4 @@ metadata:
 - HR 워크스페이스 저장은 developer mode에서 hrms 코어 파일 `apps/hrms/hrms/hr/workspace/hr/hr.json`으로 내보내져 2026-12-14 기준 미커밋이었다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 2026-12-14 Role Profile "Accounts + HR Manager"(HR Manager, HR User, Accounts Manager, Accounts User, Employee)에 IT Admin 역할을 더해, 그 프로필의 유일한 사용자(HR·회계 담당자 1명)가 M365 신청 보기·수정·작성·제출을 할 수 있게 했다(그 결과 IT Admin 워크스페이스도 보임) [source: session-eclestra-main | as-of: 2026-12-14]
 - 규칙: Role Profile이 지정된 사용자는 User 저장 때마다 역할이 프로필 내용으로 다시 맞춰지므로, 계정에 역할을 직접 넣으면 사라진다; 프로필에 역할을 넣고 `rp.update_all_users()`를 부른다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 eClestra Main이 M365 계정 신청 메일 발신자를 사용자 주소로 바꿨다가(`m365_account_request.py` 2줄), 같은 날 사용자 요청으로 발신자를 Clea로 되돌리고 서명만 "Seyong EOM"으로 두었으며 Email Account "Seyong EOM"을 지웠다(다른 설정·알림·코드에서 쓰이지 않음, 그 주소로 보낸 메일 0건 확인) [source: session-project | as-of: 2026-12-14]

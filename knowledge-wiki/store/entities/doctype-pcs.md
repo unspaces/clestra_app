@@ -1,7 +1,7 @@
 ---
 name: doctype-pcs
 description: PCS(Project Cost Sheet 계열) 견적 원가 문서
-aliases: ["PCS", "PCS Cost Code", "예산서", "Project Computation Sheet", "PCS Budget", "PCS Cost", "PCS Product"]
+aliases: ["PCS", "PCS Cost Code", "예산서", "Project Computation Sheet"]
 metadata:
   type: doctype
 ---
@@ -31,7 +31,7 @@ metadata:
 ## 구조 (pcs.json)
 - naming은 `PCS-.YY.-.####`(예: `PCS-26-0001`)이고, `project`는 unique·set_only_once라 PCS는 프로젝트당 하나다. [source: session-quotation | as-of: 2026-11-30]
 - Budget 탭: project, quotation, 할증(surcharges), `matrix_html`(시트), notes. Details 탭: 제품·물량, 고객, 일정, 환율, 회사. [source: session-quotation | as-of: 2026-11-30]
-- 숨김 자식 표 `budgets`(PCS Budget)와 `costs`(PCS Cost)가 있고, `products`는 PCS Product를 쓴다. [source: session-quotation | as-of: 2026-11-30]
+- 숨김 자식 표 `budgets`([[doctype-pcs-budget]])와 `costs`([[doctype-pcs-cost]])가 있고, `products`는 [[doctype-pcs-product]]를 쓴다. [source: session-quotation | as-of: 2026-11-30]
 - 원가 코드 목록은 별도 마스터 [[doctype-pcs-cost-code]]에서 관리한다. [source: session-quotation | as-of: 2026-11-30]
 - PCS의 Project No., 회사, 디비전은 저장할 때마다 Project에서 다시 가져오고, 고객은 처음 만들 때만 채운 뒤 직접 고친 값을 유지한다. Project가 다른 그룹으로 옮겨지면 고객 확인이 필요하다. [source: session-quotation | as-of: 2026-11-30]
 - 견적서([[doctype-clestra-quotation]])에 Project 필드가 없어, PCS를 만들 때 견적은 사람이 직접 고른다. [source: session-quotation | as-of: 2026-11-30]
@@ -119,3 +119,10 @@ metadata:
 ## Formula Library와의 관계 (Quotation 세션 통보)
 - PCS 원가는 견적 엔진이 계산한 [[doctype-formula-library]] 결과(Cost Code별)를 쓴다; 견적 수식이 바뀌면 승인 전 예산 금액도 다음 업데이트 때 바뀌고, 승인된 예산은 그대로다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 2026-11-30 배포에는 새 DocType PCS(커밋 `7e23f50a`)와 hooks.py의 견적·SO `on_change` 훅이 함께 들어갔고, Formula Library 파일은 바뀌지 않았다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- Clestra Sales Order `on_change`의 세 번째 훅과 Clestra Quotation `on_change` → `clestra_app.clestra_quotation.doctype.pcs.pcs.on_source_change`: 그 프로젝트(견적)를 쓰는 예산서(PCS)에서 승인 전 단계를 백그라운드로 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
+- 관련 패치: `seed_pcs_cost_codes`(patches.txt 마지막 줄), `setup_cost_code_master`, `consolidate_quotation_cost_codes`(pre_model_sync) [source: repo-hooks | as-of: 2026-12-14]
+- PBM이 SO `billing_status`를 바꿀 때는 `frappe.db.set_value`로 직접 써서 PCS 갱신이 일어나지 않는다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 Quotation 세션이 PCS·PCS Cost Code·PCS 인쇄 서식을 reload-doc한 뒤 `pcs.py`만 올리는 웹 재시작을 했고, 이어 PCS에서 견적을 추가·변경하는 사람은 그 견적의 읽기 권한이 있어야 한다는 권한 검사(자동 업데이트 때는 예외)를 넣었다; PCS 권한은 Role Permission Manager로 추가했다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 Quotation 세션의 hooks.py 미커밋 변경에는 PCS 훅과 eClestra Main의 SO Scan 권한 훅이 섞여 있어 커밋을 나누라는 요청이 있었다 [source: session-pbm | as-of: 2026-11-30]

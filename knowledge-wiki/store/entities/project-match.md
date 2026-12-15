@@ -36,3 +36,9 @@ metadata:
 - 원인: 입력 칸(Link control)에서 Project를 고르면 `change`가 두 번 와 같은 앨범에 `set_project` 저장 요청이 두 번 나갔다; nginx 기록에 같은 초에 200과 417이 짝으로 남았다. 첫 요청은 성공했으므로 오류가 떠도 연결은 저장돼 있었다 [source: session-project | as-of: 2026-12-03]
 - 예: 11:09에 지정한 "ILJIN Constuction, Korea 2023 (Mplus)" 앨범은 `PROJ-3K0-02135-001-001`로 저장돼 있었고, 화면에서 그 줄만 사라지지 않았다 [source: session-project | as-of: 2026-12-03]
 - 수정: `save()`에 행별 `r.saving` 가드를 넣어 저장 중인 줄은 다시 요청하지 않고 버튼·입력을 비활성화한다(오류 시 해제); 브라우저 시험에서 요청이 2번→1번으로 줄었다. JS만 바뀌어 재시작 없이 반영됐고, 파일 주인 Photo 세션이 이후 커밋했다 [source: session-project | as-of: 2026-12-03]
+
+## 후보에 contract_no·연도 표시 (session-photo-part1)
+- 커밋 e813390d부터 Project Match 후보에 `contract_no`와 `project_year`가 함께 나온다(이전의 `year` 대신); 화면 표시는 `job_id · contract_no · project_year`이며 반영돼 운영 중이다 [source: session-photo-part1 | as-of: 2026-11-28]
+- `rank_candidates`는 점수가 같을 때(같은 job의 여러 계약) 계약 연도(`project_year`)가 앨범 연도에 가까운 Project를 앞에 둔다 [source: session-photo-part1 | as-of: 2026-11-28]
+- `test_project_photo.py`에 같은 job·두 계약 시험(앨범 연도 2023이면 project_year 2023 쪽을 골라야 함)을 더해 6개 시험이 모두 통과했다 [source: session-photo-part1 | as-of: 2026-11-28]
+- 11-26 동기화로 새로 생긴 앨범 42개는 2026-11-28 기준 아직 하나도 연결되지 않았고, 사용자가 `/app/project-match`에서 연결할 차례였다 [source: session-photo-part1 | as-of: 2026-11-28]

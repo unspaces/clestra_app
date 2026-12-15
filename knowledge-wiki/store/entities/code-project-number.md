@@ -54,3 +54,6 @@ metadata:
 - SO 이름 예(PBM 자료): SO-1W0-11165-001-002-21085-01, SO-3K0-02133-025-044-01304-00, SO-7K0-01944-005-011-01305-00, SO-1G0-62027-001-001-32267-01; BMP 이름 예: BMP-KR-26-284, BMP-HK-26-359, BMP-SG-26-440 [source: session-pbm | as-of: 2026-12-14]
 ## 예비 계약번호 제안 (2026-12-07)
 - 설계만 먼저 진행하는 미계약 건을 위해 예비 계약번호 `NNNP`(예: 003P)를 쓰고, 계약이 무산되면 `NNNL`(예: 003L)로 반납 표시해 실계약은 다음 번호(004)로 가는 안을 [[session-project]]가 제안했다(보드 107, 사용자 결정 대기) [source: session-project | as-of: 2026-12-07]
+## 이름 형식 정리 (session-project, 2026-12-14)
+- CSO 이름: `SO-{mpr}-{job}-{contract}-{sub}-{serial}-{rev}`; Project ID: `PROJ-{mpr}-{job}-{contract}-###` [source: session-project | as-of: 2026-12-14]
+- MPR 둘째 글자 = 국가·공장(K 구미/KR, V Taicang/CN, W HK, G SG, J JP, P Pune, F France) [source: session-project | as-of: 2026-12-14]

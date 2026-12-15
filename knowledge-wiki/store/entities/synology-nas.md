@@ -73,3 +73,6 @@ metadata:
 - 즉시 업데이트가 어려우면 HTTP/2 끄기(제어판 > 네트워크 > 연결)와 OAuth 서비스 끄기가 임시 조치이며, 9월 공지 SA-26:13 적용 여부도 확인이 필요하다 [source: session-photo-part1 | as-of: 2026-11-27]
 - NAS가 오프라인이라 DSM 버전을 확인하지 못해 보드에 "Waiting on Seyong"으로 올렸다 [source: session-photo-part1 | as-of: 2026-11-27]
 - eClestra 서버의 nginx 1.18.0(Ubuntu)은 HTTP/2가 켜져 있지 않아 이 취약점의 영향을 받지 않는다 [source: session-photo-part1 | as-of: 2026-11-27]
+- SA-26:20(CVE-2026-123007)은 Critical·Ongoing 상태였고, 공개 PoC는 있으나 실제 악용 보고는 없었다; SA-26:21(OAuth CVE-2026-120382, 9.8)도 Ongoing이었다 [source: session-photo-part1 | as-of: 2026-11-28]
+- SA-26:19(Auth API SQL 주입 9.8, rsync 인증 우회)의 수정 버전은 7.4.1-90080-1 / 7.3.2-86009-5 / 7.2.2-72806-10 / 7.2.1-69057-13이며, SA-26:18은 낮은 등급 25건, SA-26:13(9월)은 로그인 없이 가능한 9.8 취약점(CVE-2026-13684/13639)이다 [source: session-photo-part1 | as-of: 2026-11-28]
+- NAS의 DSM 버전은 어디에도 기록돼 있지 않아 이 자료 기준 미상이며, 보드 54번 주제의 다음 단계는 NAS를 다시 연결하거나 DSM 제어판 > 정보 센터의 버전을 알려 달라는 것이었다 [source: session-photo-part1 | as-of: 2026-11-28]

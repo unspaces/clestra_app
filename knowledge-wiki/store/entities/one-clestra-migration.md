@@ -61,3 +61,14 @@ metadata:
 - 보드 37번은 Sales Order 세션 주제 49와 연동되며 2026-12-15까지 결정이 없었다(12-08 이후 변화 없음). [source: session-one-clestra | as-of: 2026-12-15]
 - Project에서 One Clestra SO 하드웨어를 보는 목표는 2026-12-07 Project & Project Group 세션이 만든 [[doctype-oc-hardware-spec]](One Clestra SO HW 11,045행 → 5,377건, 회사별 구분)으로 일부 구현됐다. [source: session-one-clestra | as-of: 2026-12-07]
 - 원본 보존: Oracle 콜드 백업·첨부·JSON 사본은 [[gumi-server]]에 있고 [[aws-s3]] 보관 버킷 생성을 기다린다(2026-12-15 기준 미생성). [source: session-one-clestra | as-of: 2026-12-15]
+
+## 변경 이력 (repo-git-log-part1)
+- 2026-08-09 One Clestra 역분석 산출물 oc_forms/(269MB)는 저장소에서 .gitignore로 제외했다 [source: repo-git-log-part1 | as-of: 2026-08-09]
+- 2026-08-17 담당자 이관 도구(`oc_contact_migration.py`, 예행 기본): Customer 이관 때 담당자·전화·이메일이 빠진 원인은 담당자가 회사 마스터 BM_CUSTOMER(3,720행)가 아니라 별도 테이블 CR_LIB_CLIENT(8,086행)에 있었기 때문이다 [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 회사 연결은 CR_LIB_CLIENT.CONTRACTOR(자유 텍스트) ↔ Customer.customer_name 이름 대조뿐이다(담당자 행에 회사 코드 없음); 정규화는 `\w + re.UNICODE`로 CJK를 글자로 두고 ㈱↔株式会社 같은 축약만 따로 편다([a-z0-9가-힣]로 자르면 일본·중국 회사명이 빈 문자열로 뭉쳤다) [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 2026-08-17 반영 완료: Contact 7,956건 생성(USE_FLAG=Y 8,027명 대상; Customer 연결 7,962 / 이메일 7,722 / 전화 6,442) [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 전화번호 처리 규칙: Frappe PHONE_NUMBER_PATTERN([0-9 +_-,.*#()] 20자 이내)에 안 맞는 950건은 허용 밖 글자를 걷고, 길면 끝 괄호(내선)를 떼고, 그래도 안 되면 원문을 `oc_raw_phone`에 남긴다; '~'와 '/'에서는 끊는다(예: '317398371~2'를 붙이면 없는 번호가 됨, 324건 원문 보존) [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 2026-08-17 미이관 담당자 65명 명세 CSV(`oc_contact_unmigrated.py`): CR_LIB_CLIENT의 DIVISION_ID/CRT_USER/CRT_TMK에 사유와 eClestra 후보 Customer를 붙이고, CRT_USER(이름·사번·로그인 ID 혼재)는 SM_USER로 이름을 풀며 UTF-8 BOM으로 쓴다; 65명 중 54명은 CRT_USER가 비어 소속(DIVISION)이 유일한 단서다 [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 2026-08-21 야간 Project 동기화 배치 `07_apply_w4_projects.py`가 약 두 달간 매일 밤 다른 Project Group을 잠식한 결함을 고쳤다([[doctype-project-group]]); 원본이 .gitignore(L60) 대상 analysis_scripts/에 있어 변경 기록이 없었으므로 수정 전후 사본을 oc_migration/analysis_scripts_snapshot/에 남겼다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 원칙 "운영 배치가 추적 밖에 있으면 안 된다"에 따라 analysis_scripts/를 git 추적으로 전환했다(27개 .py + PROJECT_SYNC_NOTES.md, 312K; 접속 정보는 모두 site_config/env 참조로 비밀값 없음 확인) [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-24 Oracle 이관 트윈과 손입력 Project가 겹친 4쌍은 손입력본을 정본으로 병합했다(merge_native_canonical_20260824.py) [source: repo-git-log-part1 | as-of: 2026-08-24]

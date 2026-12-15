@@ -23,3 +23,7 @@ metadata:
 - Formula Code Set 저장이 수식 문서를 다시 저장하므로, 파생 수식을 매 저장마다 베이스에서 다시 복사하면 사용자가 거절한 업데이트가 이 경로로 조용히 덮인다(그래서 Base Formula는 동의 모델을 쓴다) [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 2026-12-03부터 Formula Code Set에는 Custom DocPerm이 있어 권한은 Role Permission Manager(`/app/permission-manager`)에서만 바꾼다 [source: session-formula-library-part2 | as-of: 2026-12-03]
 - 2026-12-11 FL 세션의 아티팩트 [[artifact-formula-code-sets]] 변경 감시 연결이 끊겼고 다시 걸지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-11]
+## DocType 정의 (repo 기준)
+- `Formula Code Set`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙 `field:set_name`, title_field `set_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 3개: set_name:Data(필수), description:Small Text, items:Table(필수, "Item Codes") → [[doctype-formula-code-set-item]] (자식 표 필드 1개: item_code → [[doctype-item]], 필수) [source: repo-doctypes | as-of: 2026-12-14]

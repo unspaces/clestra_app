@@ -101,6 +101,15 @@ metadata:
 - 8196d393: 힌지 타입을 Leaf 실물 두께로 판정 — FL 'Hinge Type - Mplus'는 leaf_thk 70T/83T로 BUTT(4.5"x4")-7083T/GOALF를 고르는데 leaf_thk를 도어 Item에서 읽었다(Mplus 도어 199개 전부 비어 있음) → 70T 도어가 항상 BUTT(4"x3")가 되어 Butt Hinge 미출력(PBM-TC-26-144); 이제 leaf_thk = Leaf Item 실물 → 도어 Item → DHS.`door_leaf_thk` 순 [source: repo-git-log-part2 | as-of: 2026-10-26]
 - 308a20f5: 인쇄 door_cover 병합 시그니처(`parent_unique_fields`)에 `ceiling_visible` 추가 — CH-VH가 다른 도어를 한 행으로 합치지 않음(PBM-TC-26-152: 19F-A VH 0 도어 7개와 19F-1 VH 15 도어 1개가 합쳐졌다), 전체 308건 A/B 변화는 이 1건 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ed88ec32: 취소된 PBM(docstatus 2)은 Packing QR 빌링 집계에서 빠진다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- f793b450: Leaf Item 속성(leaf_thk/leaf_act_status/leaf_material/leaf_glazing)을 PBM 수식 스코프에 공급한다; A/B(get_sub_assembly_items, 최근 PBM 40건) 39건 동일, PBM-KR-26-157의 KR-CL-37 open_height 15행만 None → 2057("COND (leaf_open_height)" 3·4행) [source: repo-git-log-part2 | as-of: 2026-11-10]
+- e711582d: 승인된 PBM에 자재 한 줄을 Amend 없이 추가하는 예외 경로(Packing QR 폼 "Add Billing Line", PBM Approver 전용) — 제출된 PBM은 자식행 추가가 막혀 뒤늦게 확정된 '수기 청구' 자재 하나 때문에 Cancel→Amend→Submit→Approve를 다시 타야 했다; BOM의 Update Cost처럼 승인자에게만 열어 둔 예외 [source: repo-git-log-part2 | as-of: 2026-11-10]
+- e711582d: `add_billing_line`은 PBM Approver 역할 확인 → sub_items에 행 insert(`manually_added=1`) → `ensure_qr_labels`로 QR 즉시 생성 → PBM에 코멘트, 부모 modified를 올린다(frappe update_child_table이 '문서에 없는 자식행'을 지우므로 주입 전에 열어 둔 PBM 폼이 저장되면 행이 사라질 수 있음) [source: repo-git-log-part2 | as-of: 2026-11-10]
+- 9d756111: Generate Billing·Update Sorting이 수동 추가(manually_added) sub_items 행을 지우지 않는다 — 집계에서 빼고 원래 name·qr_token 그대로 다시 붙인다 [source: repo-git-log-part2 | as-of: 2026-11-10]
+- cf2b2a9a: 재생성 시 수동 추가 행을 같은 print_group 마지막 행 뒤에 넣고 빈 product_type은 그룹 값을 따른다 — 인쇄는 (product_type, print_group) 순차 그룹핑이라 표 끝에 붙이면 같은 그룹이 여러 표로 나뉘었다(PBM-TC-26-162: 6 → 9표, 중복 제목 3) [source: repo-git-log-part2 | as-of: 2026-11-19]
+- bb02aec6: 인쇄 'Clestra PBM EN' Door 블록의 문틀·리프 바코드를 Taicang은 인쇄하지 않는다(`doc.company != "Taicang Factory"` 가드) — Freddy: 문틀·리프는 구성 자재(sub_items)로 쪼개 포장하므로 스캔하지 않는다; panel_cover·sub_items 바코드와 타 회사(India 등)는 그대로, PBM-TC-26-150 바코드 56→54 [source: repo-git-log-part2 | as-of: 2026-11-11]
+- 22ac651a: SO 불러오기 시 po_items `app_country`(Applicable Country)를 서버 `get_sales_order_items`가 현장 국가 → 회사 국가 코드(대문자)로 채운다(FB-00343) — 화면 country 트리거는 값이 바뀔 때만 돌아 같은 국가로 다시 불러오면 빈 채로 남았다; 수동 행 추가의 소문자 코드도 대문자로 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- b71aef51: Add Billing Line으로 추가한(숫자 치수가 없는) 행은 size 문자열을 Size 칸에 인쇄 — Clestra PBM / Clestra PBM EN / PBM Print 3종 sub_items [source: repo-git-log-part2 | as-of: 2026-11-19]
+- PBM 인쇄 서식은 sub_items를 idx 순서로 훑다가 (product_type, print_group)이 바뀌면 표를 끊고 페이지를 넘긴다; 층 열 머리글과 칸 값은 `zone_qty` 키로 찾는다 [source: repo-git-log-part2 | as-of: 2026-11-19]
 
 ## 작업 보고서 2026-03-12 (PBM 기능 개선)
 - detail_bom_items 그룹 선택: `indent_level == 0` 부모 체크박스를 누르면 하위 자녀가 함께 선택/해제되고, 자녀(`indent_level > 0`)는 개별 선택만 되며, 선택 행은 색으로 강조되고 헤더 체크박스 상태가 자동 갱신된다. [source: repo-docs | as-of: 2026-03-12]

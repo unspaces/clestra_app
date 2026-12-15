@@ -34,3 +34,11 @@ metadata:
 ## hooks.py 현재 등록 (repo, 2026-12-14)
 - 2026-12-14 hooks.py `scheduler_events.cron`에 `"0 3 * * *": ["clestra_app.clestra_app.doctype.project_photo.nas.enqueue_sync"]`가 있고 주석은 "매일 03:00 — 서울 NAS 사진 폴더 → Project Photo 동기화(long 큐에 넣기만 한다)"다 [source: repo-hooks | as-of: 2026-12-14]
 - 같은 NAS를 쓰는 SO Scan 동기화(`so_scan.enqueue_sync`)는 겹치지 않게 매일 4시(KST)에 돈다([[doctype-so-scan]]) [source: repo-hooks | as-of: 2026-12-14]
+
+## nas.py 동작 (session-photo-part1, 커밋 8798e4c3)
+- Synology가 아직 색인하지 않은 새 사진은 썸네일 API가 큰 BMP(목록용 약 2MB, 미리보기 약 8MB)를 준다; 커밋 8798e4c3의 `as_jpeg(data, box)`가 JPEG가 아니면 JPEG(quality 85)로 줄이고, `get_thumb`는 medium이면 480, 그 외 1920 크기로 돌려준다 [source: session-photo-part1 | as-of: 2026-11-28]
+- 이 BMP 때문에 AI 라벨 시험에서 400 "Image format image/jpeg not supported" 오류가 났고, `as_jpeg` 수정과 함께 이미 저장된 썸네일도 그 자리에서 변환했다 [source: session-photo-part1 | as-of: 2026-11-28]
+- `_login` 실패는 5분간 기억해 재시도를 막고, 세션 오류 코드 `SESSION_ERRORS={105,106,107,119}`면 다시 로그인한다; `_post` 시간 제한은 30초, SID는 캐시 키 `nas_photo:sid`에 둔다; 접속 주소는 site config `nas_photo_url`에서 읽는다 [source: session-photo-part1 | as-of: 2026-11-28]
+- SO Scan이 `nas.py`의 `open_original`·`_login`·`call`을 재사용하므로, 이 함수들의 시그니처를 바꾸려면 먼저 #2 One Clestra 세션에 알려야 한다 [source: session-photo-part1 | as-of: 2026-11-28]
+- 매일 동기화는 2026-11-27 03:00(KST)에 정상 실행됐다(Job OK, 29분, 새 사진 0장) [source: session-photo-part1 | as-of: 2026-11-28]
+- NAS가 2026-11-27 16시(KST)께부터 Tailscale에서 꺼져 DSM API가 시간 초과됐고, NAS가 돌아오기 전까지는 그날 밤 03:00 동기화와 사진 미리보기·다운로드도 실패할 것으로 안내됐다 [source: session-photo-part1 | as-of: 2026-11-28]

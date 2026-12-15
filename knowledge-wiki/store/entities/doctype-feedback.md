@@ -88,3 +88,12 @@ metadata:
 - `status` 값: New / In Progress / Waiting for Approval / Additional Details Required / KR Design Review Needed / Under Revision / On Hold / Resolved [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: raised_by_name, eclestra_link, description(Text Editor), screenshot(Attach Image), title_original·description_original(원문), resolution_notes, design_team_review, assigned_session [source: repo-doctypes | as-of: 2026-12-14]
 - Feedback을 Link로 참조: [[doctype-session-topic]](`feedback`), [[doctype-whats-new]](`feedback`) [source: repo-doctypes | as-of: 2026-12-14]
+- 상태 흐름(Project 세션 기준, 2026-12-14): In Progress → Additional Details Required 또는 Waiting for Approval → Resolved; resolution_notes는 영어, 주어 "I", 티켓 형식 [source: session-project | as-of: 2026-12-14]
+- FB-00362(Project & Project Group / Question / Medium, 요청자 [[nam-nguyen-trinh]], 2026-12-14 Sales Order에서 재배정): Additional Details Required로 추가 정보를 받은 뒤 같은 날 Resolved(공장 협의 후 재요청 안내) [source: session-project | as-of: 2026-12-14]
+- Waiting for Approval 상태의 Feedback 수정이 다른 세션의 HUP로 승인 전에 배포될 수 있어, 그런 미커밋 코드가 있으면 HOLD를 보낸다(Project 세션 절차) [source: session-project | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part2)
+- 4de37573: SharePoint "eClestra Feedback" 리스트를 eClestra의 Feedback doctype(모듈 Clestra App)으로 옮기고 담당 Claude 세션에 자동 전달하게 했다 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 4de37573: 필드는 SharePoint 리스트 열 그대로(eClestra Page·Issue Type·Status·Priority·Link·Resolution Notes·Design Team Review) + 한글 원문 보존용 `title_original`/`description_original`, 목록은 영문 title [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 4de37573: 이름 규칙 `'FB-.#####'` — `format:FB-{#####}`는 접두 없는 공용 카운터(tabSeries '')를 써서 106부터 시작했었다 [source: repo-git-log-part2 | as-of: 2026-11-19]
+- 4de37573 권한: All 읽기·생성, 본인 것만 수정; status/resolution/requester는 permlevel 1(System Manager) [source: repo-git-log-part2 | as-of: 2026-11-19]

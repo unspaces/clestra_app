@@ -51,3 +51,9 @@ metadata:
 ## Project 히트맵 연동 (session-project)
 - Project Activity 히트맵에서 구미공장 일정은 초록으로 해당 주 월~금에 칠해지며, SO 번호로 Project를 찾는다(2026-12-04 기준 56행 중 SO가 적힌 25행만 표시) [source: session-project | as-of: 2026-12-04]
 - 2026-12-09부터 리포트에서 문서가 없는 주를 편집하면 그 주 문서가 만들어져 품목 몇 개만 있는 주가 생길 수 있으나, 히트맵은 그 Project의 SO가 걸린 품목만 읽고 날짜가 채워지므로 영향이 없다 [source: session-project | as-of: 2026-12-09]
+## DocType 정의 (repo 기준)
+- `Production Schedule`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, title_field `week`, 이 자료에는 autoname이 없음 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design User, KR Team Leader, Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: 구미 공장([[gumi-factory]])의 주간 생산 일정(주문별 계획·실적 수량과 인력)이며 생산팀 월간 보고를 채운다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 16개: week(필수), week_start, week_end, plan_lm, actual_lm, items(Table "Orders"), direct_workers, direct_normal_hours, direct_ot_hours, temp_workers, temp_normal_hours, temp_ot_hours, total_hours, required_hours, hours_per_sqe, remarks [source: repo-doctypes | as-of: 2026-12-14]
+- Table `items` → [[doctype-production-schedule-item]] (자식 표 18개 필드: sales_order → [[doctype-clestra-sales-order]], serial_no, division(CHROK/CHKK/CHHK/CHINDIA/CIC FRANCE/CHTC), project_name(필수), paint_color, 계획·실적 L/M·SQM·SQE, 납기·리드타임·Ex Work) [source: repo-doctypes | as-of: 2026-12-14]

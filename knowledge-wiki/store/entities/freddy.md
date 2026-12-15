@@ -25,3 +25,4 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - 2026-11 Freddy(Taicang)의 피드백("barcode seems no any use during the packing", /pack 영어가 작업자에게 어렵다, 박스 QR을 현장에서 뽑을 길이 없다)으로 Taicang Bottom-up 시딩(c9cd4dae), /pack 중국어(ba057edc), Package 라벨 인쇄(ff437e33)가 커밋됐다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 2026-11-09~13 Freddy 요청·피드백으로 팔레트 연속 적재 스캔(407a8d12), 상향식 실적 인쇄·검증(f3009fd2), Taicang PBM 문틀·리프 바코드 비인쇄(bb02aec6), Packing Package 삭제 권한(37c7ab99), Add Billing Line 인쇄 그룹 복사(973ce31a)가 반영됐다 [source: repo-git-log-part2 | as-of: 2026-11-13]

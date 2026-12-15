@@ -29,3 +29,9 @@ metadata:
 
 ## 미결 사항 (2026-12-03 기준)
 - 팀별 보고서 작성자 지정, 작성자에게 [[role-kr-team-leader]] 부여 여부, OM-2026-12 회의 날짜, 위키 사이드바 그룹 이름 "운영회의" 변경 여부, 커밋이 세용님 결정 대기였다(보드 86번) [source: session-eclestra-main | as-of: 2026-12-03]
+## DocType 정의 (repo 기준)
+- `Monthly Business Review`는 Clestra App 모듈(폴더 `clestra_app`)의 제출형(is_submittable) 커스텀 DocType이다; 이름 규칙 `format:OM-{meeting_month}`, title_field `meeting_month` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: KR Team Leader, System Manager; DocType 설명은 "월간 운영회의이며 각 팀이 Team Monthly Report를 쓴다" [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 6개: meeting_month(필수), result_month("Results For"), meeting_date, reports_html(HTML "Team Reports"), actions(Table "Decisions"), amended_from [source: repo-doctypes | as-of: 2026-12-14]
+- Table `actions` → [[doctype-operation-meeting-action]] (자식 표 4개 필드: action(필수), report_team → [[doctype-operation-report-team]], due_date, status Open/Done) [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-team-monthly-report]]의 `operation_meeting`(필수)이 이 DocType을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]

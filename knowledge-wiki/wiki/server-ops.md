@@ -76,12 +76,14 @@
 ## migrate는 쓰지 않고 대상만 반영한다
 
 **통짜 `bench migrate`를 피하는 이유**
+
 - 다른 세션의 미커밋 DocType JSON까지 DB에 동기화된다.
 - `after_migrate`가 `ensure_custom_permissions`(코드 목록 기준 DocPerm 재적용)와 `apply_workspace_overrides`(`fixtures/workspaces/*.json` 20개로 ERPNext·Frappe Workspace 덮어쓰기)를 실행한다. DB에서만 바꾼 Workspace는 `export_workspace`를 하지 않았으면 사라진다.
 - `reload-doc`·migrate는 JSON에 없는 DB 필드를 지운다. 그래서 대상 하나만 반영할 때도 먼저 `git status`와 DB↔JSON 비교를 한다.
 - 오래 걸리고 락을 잡는다.
 
 **대체 수단**
+
 1. DocType: `bench --site eclestra reload-doc <app> doctype <scrubbed_name>`.
    - 순서: DB↔JSON DocField 차이 확인 → `set session lock_wait_timeout=5` → `frappe.db.updatedb` → `reload_doc(force=True)` → `clear_cache` → commit.
    - reload 뒤에는 `clestra_app.utils.custom_permissions.ensure_custom_permissions`를 다시 실행한다.
@@ -91,12 +93,14 @@
 5. 번역·www: `clear-cache`.
 
 **Workspace 규칙**
+
 - `reload-doc` 금지. `accounting_kr`은 `accounting_kr.setup.sync_menu`를 쓴다.
 - Clea 이름으로 Workspace doc을 save해서 JSON을 export한다. 저장 전에 DB 내용과 파일이 같은지 assert해서 다른 세션의 편집을 지킨다.
 - module이 있는 코어 Workspace(예 HR)를 저장하면 코어 앱 파일이 바뀐다.
 - Desk는 workspace 페이지 데이터를 브라우저 메모리(`this.pages`)에 캐시한다. 바뀐 Workspace가 안 보이면 전체 새로고침.
 
 **migrate가 허용되는 경우**
+
 - 세용님이 **그 배포에 대해** 승인한 경우만. supervisor 재시작도 같다. 그 밖의 운영 변경은 먼저 묻는다.
 - 배포 순서는 `bench migrate` → `bench restart`. 롤백은 코드 revert + `bench --site eclestra --force restore <백업>` + migrate + restart 뒤 `ensure_custom_permissions` 재실행(Item 이름 역전 계획 기준, [Item](#item)).
 - `bench setup supervisor` / `bench setup production`은 쓰지 않는다.
@@ -288,10 +292,12 @@ bench --site eclestra execute clestra_app.utils.clea.run --kwargs '{"method": "<
 ## Git 이력
 
 **서버 저장소 브랜치**
+
 - 12-07 이전: GitHub `main`은 04-23, 서버 `main`은 05-15에서 멈춰 있었다. 실제 작업은 `zone-child-table-migration` 브랜치(push됨)에 쌓였고 main보다 674커밋 앞섰다.
 - 2026-12-07(세용님 요청): 모든 세션이 자기 경로를 커밋한 뒤 서버 브랜치를 `main`(같은 커밋 `7e10f1d7`, 파일 변경 없음)으로 바꾸고 GitHub main에 push했다. 이후 모든 커밋은 `main`. 규칙은 [멀티 세션 운영 규칙](#session-protocol).
 
 **이 위키의 근거로 쓴 저장소 스냅샷**(GitHub `unspaces/clestra_app`의 `main`, 최신 커밋 `9d1ae84`)
+
 - 2026-02-06 `133d50a` "Complete Snapshot: Core modifications included" → 2026-05-15 `9d1ae84`(Wave 14). 운영 서버가 push하는 저장소는 `unspaces/eClestra`(`main`)이다(2026-12-15 Wiki 세션 정보로 확인). `unspaces/clestra_app`은 옛 스냅샷이라 12-07 이후 커밋이 없다.
 - live bench보다 오래돼 Feedback, Session Topic, SO Scan, Billing Master Preview, `clestra_bot` 등이 없다.
 
@@ -328,6 +334,7 @@ bench --site eclestra execute clestra_app.utils.clea.run --kwargs '{"method": "<
 | `9d1ae84` | 05-15 | ERPNext Wave 14 — `.gitignore`(마지막 Wave) |
 
 **남아 있는 코어 수정(Frappe/ERPNext 업데이트 때마다 재적용)**
+
 - erpnext `bom_configurator.bundle.js`(+1117줄): apps.txt 순서 때문에 앱에서 덮어쓸 수 없다.
 - frappe `tree.js`, `treeview.js`, `treeview.py`, `tree.scss`: BOM Creator의 `idx`·`parent_row_no` 기반 트리.
 - frappe `FetchFromControl.vue`: 빌드 시 컴파일되는 upstream 버그 수정(upstream PR 후보).
@@ -337,6 +344,7 @@ bench --site eclestra execute clestra_app.utils.clea.run --kwargs '{"method": "<
 - 의도적으로 버린 동작: `.ellipsis` 두 줄 말줄임, CJK `word-break: keep-all`(Wave 1 trade-off).
 
 **다음 override Wave 체크리스트(BOM Creator Wave 교훈)**
+
 1. drift로 남긴 번들의 RPC ↔ 트리 상태 콜백 그래프를 먼저 그린다.
 2. `mutate → save → repair → save` 같은 순서는 하중을 받는 순서로 보고 바꾸지 않는다(`set_new_name`은 첫 save에서 자식 행 이름을 정한다).
 3. `frappe.call` monkey patch는 전역 상태다. 객체형·축약형 인자를 그대로 넘긴다.

@@ -74,8 +74,8 @@
 
 ## 이 위키를 고치는 방법
 
-- eClestra 위키에도 사본이 있습니다. Wiki Space "지식 베이스", route `wiki-kb/<id>`, 29페이지. 2026-12-15 Wiki 세션이 올렸고, 세용님 결정으로 비공개입니다(published=0, Desk에서 System Manager만 조회). 이유: eClestra 위키는 역할별로 막을 수 없어 공개하면 외부 감사 계정도 읽게 됩니다.
-- 원본(이 저장소)을 고친 뒤에는 Wiki 세션에 사본 갱신을 요청합니다. 사본은 eClestra 렌더링에 맞춰 형식만 바꿨습니다(첫 줄 제목 제거, 내부 링크 `/wiki-kb/<id>`, 굵게를 `<strong>`으로, 자리표시 `<…>` 이스케이프).
+- eClestra 위키에도 사본이 있습니다. Wiki Space "지식 베이스", route `wiki-kb/<id>`, 29페이지. 2026-12-15 Wiki 세션이 올렸습니다. 세용님 결정으로 **System Manager만** 웹(`/wiki-kb/<id>`)에서 볼 수 있습니다. 페이지는 published=0이고, clestra_app의 렌더러(`utils/kb_wiki.py`, hooks `page_renderer`)가 System Manager에게만 보여 줍니다. 다른 사용자·게스트는 404이고 위키 검색에도 나오지 않습니다. 이유: eClestra 위키 자체는 역할별로 막을 수 없어 그냥 공개하면 외부 감사 계정도 읽게 됩니다. (`kb` 대신 `wiki-kb`를 쓴 이유: Frappe 기본 `/kb` 경로와 겹침.)
+- 원본(이 저장소)을 고친 뒤에는 Wiki 세션에 사본 갱신을 요청합니다. 사본은 eClestra 렌더링에 맞춰 형식만 바꿨습니다(첫 줄 제목 제거, 내부 링크 `/wiki-kb/<id>`, 굵게를 `<strong>`으로, 자리표시 `<…>` 이스케이프). eClestra Markdown은 목록 앞에 빈 줄이 있어야 목록으로 그리므로, 원본에서도 목록 앞에는 빈 줄을 둡니다.
 
 - 원본은 저장소의 `knowledge-wiki/wiki/*.md`입니다. 목차는 `knowledge-wiki/wiki/manifest.json`, 뷰어는 `knowledge-wiki/index.html`입니다.
 - 페이지 하나에 주제 하나를 둡니다. 다른 페이지의 사실은 `[제목](#page-id)` 링크로 가리킵니다.

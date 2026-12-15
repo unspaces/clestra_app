@@ -224,6 +224,7 @@
 | Formula Library | KR/EN 따로 | `T(ko,en)`과 서버 `get_variable_catalog`가 회사 기준으로 바뀜 |
 
 **촬영 규격**
+
 - headless Chromium(Playwright, bench `env/bin/python`), 공통 설정은 [서버·배포 운영](#server-ops)의 headless 검증. JP 화면용으로 Noto CJK 폰트를 추가했다.
 - 데스크 폼: viewport 1400, DSR 2, `.form-dashboard`와 `.layout-side-section` 숨김, `.layout-main-section-wrapper` bbox를 높이 약 900으로 자른다.
 - 도구: `shot_form2.py`(폼), `shot_sotab.py`(SO 탭, `cur_frm.layout.tabs.find(t=>t.df.fieldname===fn).set_active()`), `shot_region.py`(form 모드 / head 모드 — head는 제목·상태 배지·액션 버튼 포함). 공백·괄호가 있는 문서 URL은 `urllib.parse.quote`.
@@ -241,6 +242,7 @@
 | Project Contract No | `wiki-project-contract-{button,dialog}.png` |
 
 **마스킹** (원칙은 [보안 원칙](#security))
+
 - 회계·마케팅 등 민감한 화면은 DOM 값을 예시 값으로 바꾸고 빨간 배지를 붙인다: "예시 값 (실제 자료 아님)" / "가상 데이터 (실제 회계 자료 아님)".
 - 쓰기 요청은 가로챈다: `savedocs`, `submit`, `cancel`, `delete`, `run_doc_method`, `generate`, `approve`, `publish`, `send_report`, `back_to_review`, `update_derived_formulas`, `register_formula_variables`, `reload_from_previous`, `create_team_reports`.
 - Marketing Post에서는 Approve/Publish/Generate/Regenerate를 누르지 않는다. Clea 채팅 카드는 Confirm하지 않고 Cancel하거나 화면에만 그려서 찍는다. Instagram Access Token은 넣지 않는다.

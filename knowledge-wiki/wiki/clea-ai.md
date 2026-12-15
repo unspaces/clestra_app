@@ -63,6 +63,7 @@
 - 그 밖의 조회 도구 목록은 기록에 없다(확인 필요).
 
 **`project_specs` 규칙** (커밋 `6f947b09`, `a4a75b82`)
+
 - docstatus < 2인 SO만 쓰고, revision은 최고값만 쓴다.
 - 같은 (job, contract, sub, serial)이면 CSO를 OC SO보다 우선한다.
 - 색상은 `finished_items.color`(Panel/Door/Leaf 행). `TBC`는 미정이다.
@@ -110,6 +111,7 @@
 - 메모리: `feedback_edit_as_clea.md`(Main), `feedback_write_as_clea.md`(Account).
 
 **Clea 계정이 이 방식을 받쳐 준다** (설정 상세는 [계정·권한](#permissions))
+
 - System User, 자동 역할과 KC Auditor를 뺀 업무 역할 전부 + System Manager. System Manager만으로는 Item·Customer·BOM 권한이 부족해서다.
 - **disabled 상태**다. 로그인·비밀번호 재설정이 막혀 있어도 `frappe.set_user`는 동작하므로 기록자로 쓸 수 있다.
 - 역할 기반 Notification은 disabled 사용자를 건너뛴다. Clea 앞으로 오는 알림은 없다고 보면 된다.

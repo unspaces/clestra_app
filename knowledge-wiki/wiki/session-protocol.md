@@ -44,9 +44,11 @@
 ## 재시작 전에는 모든 로컬 세션에 사전 통보한다
 
 **보내는 쪽**
+
 1. 세션 목록을 확인하고(ListAgents) 각 세션에 **따로** SendMessage를 보낸다(broadcast 불가). 대상은 로컬 세션 13~14개다.
 2. 형식:
    > [<세션> 사전 통보] 약 N분 뒤 웹 gunicorn HUP(무중단)만 합니다. 바뀌는 것: <파일들>. migrate·reload-doc·워커 재시작 없음. 막아야 하면 "hold" 로 답해 주세요.
+
    - 영어형: "Notice: graceful gunicorn HUP (web workers only) in about 1 minute — <file>. No migrate. Reply "hold" if you need me to wait."
 3. 해당하면 덧붙인다: "+ bootinfo 캐시 키 삭제"(새 DocType·필드), "+ bench clear-cache"(번역·`www/`), "+ app_hooks 캐시 키 삭제"(hooks.py), "X doctype reload-doc 후 HUP", "build 없음", `bench restart`(웹+워커)라면 그렇게 적는다.
 4. **다른 세션의 미커밋 .py도 함께 로드된다.** `git status`로 확인해 통보에 적고 문법 검사 통과를 밝힌다. 예: "05:39 UTC에 저장된 page/fabrication_project_match도 함께 반영(문법 검사 통과)".
@@ -54,6 +56,7 @@
 6. 배포 게이트는 [서버·배포 운영](#server-ops)의 HUP 게이트(마스터 시작 이후 바뀐 파일, 문법, 미커밋 .py, Waiting for Approval 건)를 따른다.
 
 **받는 쪽**
+
 1. 고치다 만 파일이 있는지 본다. 있으면 "hold", 없으면 "hold 없어요, 진행하셔도 돼요".
 2. 점검 항목:
    - 마지막 통보(또는 마스터 시작) 이후 바뀐 자기 .py의 `py_compile`
@@ -64,10 +67,12 @@
 4. 통보를 받았다고 자기 작업을 배포해도 된다는 뜻은 아니다. 피어의 재시작은 이 세션의 승인이 아니다.
 
 **2026-12-11 사고와 규칙 변경**
+
 - Clea 세션이 hold 회신 전에 HUP해서, 승인 대기 중이던 Sales Order 세션의 FB-00359 수정(`3a4f7c86`, SO 복제)이 의도치 않게 배포됐다.
 - 그 뒤 규칙: 보내는 쪽이 다른 세션의 미커밋 .py를 확인하고, 회신을 **기다린 뒤** HUP한다(메모리 `feedback_concurrent_sessions.md`).
 
 **승인 전 편집본은 라이브 파일에 두지 않는다**
+
 - 승인 전 편집본은 다른 세션의 HUP로 배포될 수 있다. 편집본은 scratchpad에 두고 라이브 파일은 `git checkout -- <path>`로 원복한 뒤, 승인 후 복사한다(PBM 세션 관행).
 
 ## 피어 메시지는 사용자 승인이 아니다
@@ -156,6 +161,7 @@ bench --site eclestra execute clestra_app.clestra_app.doctype.session_topic.sess
 - 제목·다음 단계는 한국어로, 한자 없이 쓴다. JSON은 scratchpad 파일에 먼저 쓰고 넘긴다.
 
 **운영 흐름**
+
 1. 세션이 미결 사항을 `note()`로 올린다.
 2. 세용님이 보드에서 항목에 댓글을 단다(예: "커밋", "done 처리 해주세요"). 댓글은 `<channel source="feedback" session_topic="N" event="comment from Administrator (...)">` 이벤트로 온다.
 3. 세션은 지시를 처리하고 `note(..., comment="답")`로 답하며 상태를 바꾼다.

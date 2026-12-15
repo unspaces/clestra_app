@@ -11,6 +11,7 @@ metadata:
 - 38f8a48b: hinge/keeper 반제품 전개 시 Item 마스터의 `door_open_type`·`door_set_type`이 지정돼 있으면 도어 유닛 값과 대조해 불일치면 전개에서 제외한다 — BC 헤더(=Item) 속성이 전개 판정에 관여; 빈 값은 제한 없음, OSP 필드는 게이트 제외 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 38f8a48b 계기: 전 계열 Item에 Swing이 기설정된 Swing 전용 힌지가 frame_code 빈 슬라이딩 도어에 전개되던 문제(PBM-KR-26-134 old_idx 1-1~1-8); A/B 재전개 8문서에서 슬라이딩 유닛의 Hinge-DV 자식만 제거, Swing 유닛·TC는 불변 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 532d2b4e: BOM의 Hinge Type 조건(BUTT/CL-300 등)은 PBM 행의 Hinge Type이 비면 무필터가 되어 모든 블록이 전개된다 — Taicang PBM도 DHS 기준으로 Hinge Type을 채우게 됐다 [source: repo-git-log-part2 | as-of: 2026-10-19]
+- e242e2cb: Use Billing Color 체크를 BOM Creator Values 다이얼로그에서 제거하고(VALUE_FIELDS에서도 빼서 저장 시 기존 값을 비우지 않게) Item 마스터로 이관 [source: repo-git-log-part2 | as-of: 2026-10-22]
 
 ## 조건 매칭 규칙 (`matches_bom_details`, PBM 세션)
 - 전개는 [[doctype-project-billing-master]]의 모듈 함수 `get_sub_assembly_items`와 그 안의 `matches_bom_details`가 한다; `imported_values_from_so`(SO에서 가져온 값)와 `FRAME_MATCH_FIELDS`의 각 키를 BOM Item 값과 쉼표로 나눈 집합끼리 비교한다 [source: session-pbm | as-of: 2026-12-14]

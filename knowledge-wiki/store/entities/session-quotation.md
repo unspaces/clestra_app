@@ -53,3 +53,13 @@ metadata:
 - 2026-12-03 hooks.py 빈 파일 사고(14:39:33 KST부터 약 1분) 뒤 독립 확인: 새 웹 프로세스는 복구 뒤 시작했고, 워커·스케줄러는 14:42 재시작, doc_events 훅 33개 정상, 그 사이 견적·견적 마스터·PCS·SO 저장 0건, SO Scan 요청 0건이었다. [source: session-quotation | as-of: 2026-12-03]
 - 다른 세션의 매 화면 실행 함수(What's New, Project 일정)는 문서를 고치지 않고 미리 실행해 오류가 없는지 확인했다(What's New는 영·한·중·일 4개 언어 각 20건, Project 일정은 최근 Project 5건). [source: session-quotation | as-of: 2026-12-04]
 - 재시작 점검 때마다 hooks.py에 PCS·SO Scan·테마·User 회사 변경 제한 훅, What's New, Project 일정 설정이 있는지 확인하고 ping은 `X-Frappe-Site-Name: eclestra` 헤더로 한다. [source: session-quotation | as-of: 2026-12-09]
+- 반드시 있어야 할 훅은 grep 기준 9개다: PCS `on_source_change`(Quotation·SO), SO Scan 권한 훅 2개, 테마 v2 CSS, User `block_company_change`, `extend_bootinfo`(What's New `boot_feed`), `additional_timeline_content`(Project `get_timeline`) 등. [source: session-quotation | as-of: 2026-12-09]
+- 2026-12-07부터 저장소 브랜치는 `main`(origin/main 추적)이며 옛 `zone-child-table-migration`에는 커밋·푸시하지 않는다. main 전환 뒤 커밋·푸시 요청 때 이 세션은 커밋할 것이 없었다. [source: session-quotation | as-of: 2026-12-07]
+- 2026-12-01~12-09 사이 다른 세션 재시작·HUP 통보를 모두 점검했고 막은 것은 없다(Project 7, Main 9, Sales Order 2, PBM 4, Formula Library 2, QR 1, Clea 9회). [source: session-quotation | as-of: 2026-12-09]
+
+## 상태 (이 자료 끝 시점, 2026-12-15)
+- 2026-12-09~12-13 일일 점검에서 견적 주제 13개는 그대로였고 새 댓글·커밋이 없었다(PCS 0, Quotation Master 181, 견적 3, PCS Cost Code 47, PCS 권한 행 11). [source: session-quotation | as-of: 2026-12-13]
+- 2026-12-14 주제 126을 새로 올렸다: PCS 권한 행이 11에서 12로 늘었다. 그날 22:48 KST에 Clea 이름으로 읽기 전용 API 계정(역할 `Read Only API` 하나, API 키 있음)이 만들어져 PCS, 견적, Quotation Master, SO, Design Request, Door Hardware Spec 6종을 읽고 내보낼 수 있고 회사는 Clestra Korea로 제한된다. [source: session-quotation | as-of: 2026-12-14]
+- 결정 대기(주제 126): 이 읽기 전용 API 계정이 PCS까지 읽어야 하는지. 필요 없으면 PCS 권한 한 줄만 빼면 되며, 계정과 권한은 건드리지 않았다. 만든 세션은 기록에서 확인하지 못했다. [source: session-quotation | as-of: 2026-12-14]
+- 이 자료 끝까지 직접 사용자 요청은 2026-11-30의 세 건(PCS 생성, A21:B66 시트, 권한)뿐이고, 나머지는 세션 간 통보와 일일 점검이었다. 가장 먼저 답이 필요한 것은 71(PCS 승인자)과 79(회사 제한 없는 5개 계정)다. [source: session-quotation | as-of: 2026-12-15]
+- 2026-12-15 Wiki 세션의 `page_renderer` 훅(웹 페이지 요청마다 실행)을 운영 데이터를 바꾸지 않고 미리 실행해 홈·로그인·포장 화면·공개 위키·`app/pcs` 등에서 손님·관리자 모두 오류 없이 "해당 없음"이고 비공개 지식 베이스(`wiki-kb/sources`)는 관리자에게만 보이는 것을 확인했다. [source: session-quotation | as-of: 2026-12-15]

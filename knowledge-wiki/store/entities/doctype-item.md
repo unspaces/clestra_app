@@ -107,3 +107,10 @@ metadata:
 - 2026-11-30 기준 `Item.item_code == Item.name`이 15,286건 중 어긋난 것 0건이다(`item_rename.autoname`이 둘 다 세팅) [source: session-pbm | as-of: 2026-11-30]
 - `item_code` 컬럼에는 인덱스가 없어 item_code로 조회하면 전 건 스캔이 된다; PBM은 2026-11-30부터 이름(name)으로 조회한다 [source: session-pbm | as-of: 2026-11-30]
 - `exclude_from_cover` 체크 필드가 PBM에서 그 품목을 Door Cover에서 빼고 Sub Items에 둘지를 정한다(예: TC-P95-NON-WD-GL-LEAF는 2026-12-01 Taicang 사용자가 1→0으로 바꿔 Door Cover로 옮겨짐) [source: session-pbm | as-of: 2026-12-01]
+
+## 변경 이력 (repo-git-log-part2)
+- e242e2cb: Item에 `use_billing_color`(Use Billing Color) 체크박스를 Color 아래 추가 — BOM Creator에서 Item 마스터로 이관, 패치가 활성 BOM에서 켜져 있던 아이템(KR-PVCBLOCK-1T/4T)을 그대로 켬 [source: repo-git-log-part2 | as-of: 2026-10-22]
+- a0ffe30e: Item `use_screw_color`(Check)를 use_billing_color 바로 다음에 추가(Custom Field + field_order 삽입, is_system_generated=False), 데이터 이관 없음 [source: repo-git-log-part2 | as-of: 2026-10-22]
+- `door_set_type`(Single/Pair)과 `door_open_type`이 CSO Pair 도어 경고, 견적 Pair 도어, PBM 하드웨어 전개 게이트의 판정 근거로 쓰인다(2026-09-18~29 커밋) [source: repo-git-log-part2 | as-of: 2026-09-29]
+- Item의 Door 사양 힌지 필드는 `frame_hinge_type`(Butt/Pivot/Floor)이다(`hinge_type`은 Item에 없음) [source: repo-git-log-part2 | as-of: 2026-10-02]
+- 품목 `app_country`에 사용 국가 코드가 적히고(일본 품목은 JP), CSO는 주문 회사 abbr로 대조한다 [source: repo-git-log-part2 | as-of: 2026-10-08]

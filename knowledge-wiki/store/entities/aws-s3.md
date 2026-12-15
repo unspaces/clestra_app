@@ -26,6 +26,7 @@ metadata:
 - 진행 순서 계획: 버킷 비공개 확인 → 서버 JSON 사본 업로드 → gumi용 업로드 스크립트를 보드 38번에 첨부 → 25GB 전체 해시 확인 보고. [source: session-one-clestra | as-of: 2026-12-02]
 - 서버의 IAM 사용자(기본 자격 파일)는 CreateBucket이 거부되고 `clestrabucket`의 ListBucket·PutObject도 거부된다; goofys는 다른 자격 증명으로 마운트하며 그 자격 증명은 찾거나 쓰지 않는다. [source: session-one-clestra | as-of: 2026-12-02]
 - 버킷·정책이 생기지 않아 12-02~12-05 동안 업로드는 사용자의 AWS 콘솔 작업을 기다렸다. [source: session-one-clestra | as-of: 2026-12-05]
+- 2026-12-15 00:00 KST 점검까지도 `archive_s3.py check`가 404(버킷 없음)를 반환해 S3 보관은 시작되지 않았다. [source: session-one-clestra | as-of: 2026-12-15]
 
 ## 보관 도구 archive_s3 (eClestra 서버 `oc_audit/archive_s3/`, 폴더 700)
 - 실행: `env/bin/python -I archive_s3.py check|server|gumi-script <out.ps1>|verify|log`; 버킷은 env `ARCHIVE_BUCKET`(기본 `clestra-oneclestra-archive`), 리전 ap-northeast-2, 저장 등급 `GLACIER_IR`. [source: session-one-clestra | as-of: 2026-12-02]

@@ -28,3 +28,6 @@ metadata:
 - ezdxf로 직접 SVG를 그리는 방법은 한 파일에서 636MB SVG가 나오고 다른 파일은 오류가 나서 쓸 수 없었다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 결정(2026-12-14, [[seyong]]): 0.13.4는 `/usr/local`에 미리보기용으로 남기고, 0.15는 물량 산출 등 새 코드에서만 `dwg2dxf`를 전체 경로로 불러 쓴다; 되돌리려면 그 폴더만 지우면 된다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 이 결정 전 사용자는 "서버 libredwg 를 0.15로 올리세요"라고 했으나, 미리보기 손상 때문에 병행 방식으로 확정됐다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- eClestra Main 검증(2026-12-14): 0.15에서 가장 큰 DXF는 123MB였고 ezdxf로 23초 안에 읽혔으며, PL-07 Clestra 블록은 146개로 앞선 집계와 같았다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 큰 도면을 다른 렌더링 경로로 돌리는 시험은 파일 하나에 SVG 636MB, 249초, 메모리 4.8GB를 써서 쓸 수 없었다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 결정 원문(Netflix 세션 전달): "0.13.4는 미리보기용으로 남겨 두고 0.15는 물량 산출 코드에서만 쓰도록 하는 권장안으로 확정할게요"; `/usr/local` 교체·PATH 변경·재시작 없음 [source: session-eclestra-main | as-of: 2026-12-14]

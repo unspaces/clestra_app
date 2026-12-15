@@ -112,6 +112,10 @@ metadata:
 - 회사 제한 없이 모든 회사 PCS를 볼 수 있는 계정은 2026-11-30 3개였다가, 2026-12-03 KC 감사 계정 2개가 더해져 5개가 됐다(보드 79). [source: session-quotation | as-of: 2026-12-03]
 - [[clea]] 계정은 회사가 지정돼 있지 않고 회사 제한도 없어 모든 회사의 PCS를 다룰 수 있다. [source: session-quotation | as-of: 2026-12-03]
 - PCS 문서는 2026-12-15까지 0건이다(71번 승인자와 79번 계정 결정 전에는 사용 시작을 미루도록 요청). [source: session-quotation | as-of: 2026-12-15]
+- PCS Custom DocPerm 행 수: 2026-11-30 10행 → 2026-12-03 KC Auditor 읽기(read·report·print) 한 줄이 더해져 11행 → 2026-12-14 `Read Only API` 역할 한 줄이 더해져 12행. [source: session-quotation | as-of: 2026-12-14]
+- 2026-12-14 만들어진 읽기 전용 API 계정(역할 `Read Only API`, 회사 Clestra Korea로 제한)은 PCS를 읽고 내보낼 수 있다. 이 계정이 PCS까지 읽어야 하는지는 결정 대기(Quotation 보드 126)다. [source: session-quotation | as-of: 2026-12-14]
+- 견적 계산 엔진은 formula_helper나 formula_library 모듈에 의존하지 않는다(import는 math, re, frappe, flt, safe_eval, safe_exec). 그래서 Formula Library 코드 변경은 견적·PCS 원가 계산에 영향을 주지 않는다. [source: session-quotation | as-of: 2026-12-09]
+- 2026-12-11 SO 복제 시 기존 DHS 재사용(FB-00359) 변경에서도 PCS가 쓰는 SO Computation 함수 `get_computation_data`는 바뀌지 않았다. [source: session-quotation | as-of: 2026-12-11]
 ## Formula Library와의 관계 (Quotation 세션 통보)
 - PCS 원가는 견적 엔진이 계산한 [[doctype-formula-library]] 결과(Cost Code별)를 쓴다; 견적 수식이 바뀌면 승인 전 예산 금액도 다음 업데이트 때 바뀌고, 승인된 예산은 그대로다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 2026-11-30 배포에는 새 DocType PCS(커밋 `7e23f50a`)와 hooks.py의 견적·SO `on_change` 훅이 함께 들어갔고, Formula Library 파일은 바뀌지 않았다 [source: session-formula-library-part2 | as-of: 2026-11-30]

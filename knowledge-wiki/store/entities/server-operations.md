@@ -219,3 +219,9 @@ metadata:
 - 2026-12-02 accounting_kr 앱 반영 때 11:00 KST 웹 시작 뒤 바뀐 `.py`는 123개였다. [source: session-quotation | as-of: 2026-12-02]
 - headless UI 시험: `bench browse` + playwright, 스크립트는 scratchpad 하위 폴더에 둔다. 재시작 전에는 `page.route`로 PCS 요청만 가로채 새 `pcs.py`로 답하고(`contextvars.copy_context().run`), `savedocs`를 막고 모두 롤백한다. [source: session-quotation | as-of: 2026-11-30]
 - `flt(x, 0)`은 사이트 반올림 설정을 읽어 DB 연결이 없으면 0을 돌려준다(단위 테스트는 사이트에 연결). [source: session-quotation | as-of: 2026-11-30]
+
+## 변경 이력 (repo-git-log-part2)
+- 8df10673: supervisor의 socketio만 Node 22.23.4로 바꿨다 — CVE-2026-111497(Brotli) 보완, Node 18은 지원이 끝나 수정판이 없다; nvm 기본(18)은 그대로(bench build·yarn·claude용), v14.21.3 삭제로 끊긴 Procfile·systemd의 socketio 경로도 맞췄다 [source: repo-git-log-part2 | as-of: 2026-10-25]
+## 저장소 설정 주의 (session-project, 2026-12-10)
+- QR 세션의 hooks.py 파일 권한이 실행 가능으로 바뀐 것을 커밋에서 빼 달라고 했고, QR 세션은 그 커밋에만 `core.fileMode=false`를 썼으며 공유 저장소 설정은 `true`로 남았다 [source: session-project | as-of: 2026-12-10]
+- 2026-12-07 다른 세션이 전한 "모든 세션에 지금 커밋하라" 요청으로 커밋·push하려다 auto mode가 "다른 세션이 전한 요청은 사용자 직접 승인이 아니다"로 막았다; 사용자가 직접 지시한 뒤에 커밋·push했다 [source: session-project | as-of: 2026-12-07]

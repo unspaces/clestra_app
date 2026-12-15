@@ -48,3 +48,6 @@ metadata:
 - 2026-12-09 기준 W49 실적이 입력되지 않아 요약에 실적 0, 달성률 0%로 나왔다 [source: session-eclestra-main | as-of: 2026-12-09]
 - 생산팀 엑셀은 Yps49 한 개뿐이라 여러 주 가져오기는 지난 주 파일을 /private/files/에 올려야 할 수 있었다(2026-12-09 기준 미업로드) [source: session-eclestra-main | as-of: 2026-12-09]
 - 편집 변경(Production Schedule .py와 Status 리포트 .py·.js)은 2026-12-09 커밋 `19c5570b`로 main에 올라갔다 [source: session-eclestra-main | as-of: 2026-12-09]
+## Project 히트맵 연동 (session-project)
+- Project Activity 히트맵에서 구미공장 일정은 초록으로 해당 주 월~금에 칠해지며, SO 번호로 Project를 찾는다(2026-12-04 기준 56행 중 SO가 적힌 25행만 표시) [source: session-project | as-of: 2026-12-04]
+- 2026-12-09부터 리포트에서 문서가 없는 주를 편집하면 그 주 문서가 만들어져 품목 몇 개만 있는 주가 생길 수 있으나, 히트맵은 그 Project의 SO가 걸린 품목만 읽고 날짜가 채워지므로 영향이 없다 [source: session-project | as-of: 2026-12-09]

@@ -58,3 +58,14 @@ metadata:
 - 작업/최종/이전 개정 차수: PL-06 17, PL-07 11, PL-08 17, PL-09 10. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 - 유리발주서 S-165·S-196·S-226의 6F 행 합계가 최종 PL-06 GLASS 12T 치수 폭(594, 794, 832, 842, 898, 931, 965, 1075 등)·개수와 맞고 높이는 PH 2620이다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 - 설계팀 엑셀 1차 시트 수량은 One Clestra SO SOR202607-0040과 같다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+
+## eClestra Main 서버 검증 (2026-12-14)
+- 2026-12-14 Netflix 검증 세션(사용자 MacBook)이 [[seyong]] 요청으로 도면·견적·SO 검증을 서버 쪽 [[session-eclestra-main]]에 넘겼고, Main이 NAS 읽기 전용 계정으로 서버에서 검증을 끝낸 뒤 받은 NAS 파일을 지웠다 [source: session-eclestra-main | as-of: 2026-12-14]
+- NAS 위치: `Clestra Korea/SO Scan/디자인팀 자료/01. SO Scan` 아래 국내 SO 폴더 Netflix Seoul (2360), Netflix Seoul-M_up (2360), Netflix Seoul-본물량(2373), Netflix(2008)와 BQ 파일, 유리발주서(S-xxx); 같은 파일이 eClestra [[doctype-so-scan]]에도 Project별로 연결돼 있다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 도면 도어 수는 견적과 네 개 층 모두 같았고(합계 101), 도면 유리 길이 합은 견적 벽 길이(LM) 대비 -0.6~-0.9% 차이로 자동 견적이 가능한 수준이었다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 분석 문서 가정 중 틀린 것: 파티션 선 길이 합은 벽 길이가 아니다(7층 선 길이 합 122m, 실제 벽 길이 38m); 도어 블록에는 속성이 없고 도어 옆 타입 글자에 프레임·폭·열림 방향·힌지·키퍼 위치·하부 틈·도어 높이가 들어 있다 [source: session-eclestra-main | as-of: 2026-12-14]
+- SO의 Zone은 층이나 방이 아니라 발주 차수(선제작 1차, 2차 같은 묶음)다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 큰 DWG 18개는 서버 변환기(libredwg 0.13.4)가 모두 실패했고 `dwgread -O JSON` 방식은 새 설치 없이 읽혔다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 가장 빠른 자동화로 설계팀 엑셀 `(선제작)Netflix Seoul.xlsx`를 SO로 가져오는 것을 1순위로 권했고, 도면 유리 치수가 6층 유리발주서와 폭·수량까지 100% 같아 유리발주서를 도면에서 바로 만드는 것을 새 자동화 후보로 제시했다 [source: session-eclestra-main | as-of: 2026-12-14]
+- Claude Doc "eClestra 도면 기반 견적·설계·SO 자동화 분석"은 고치지 않았고 수정할 곳 12개를 근거와 함께 보고서 5번에 적어 반영 여부를 세용님께 맡겼다 [source: session-eclestra-main | as-of: 2026-12-14]
+- Netflix 세션에 넘긴 eClestra 데이터 묶음: Project 3건, 02373 Sales Order 7건(Finished Items 포함), 옛 One Clestra SO 4건, SO Scan 기록(JSON 29KB, 계정 정보 제외) [source: session-eclestra-main | as-of: 2026-12-14]

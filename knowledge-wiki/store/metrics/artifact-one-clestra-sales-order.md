@@ -1,0 +1,7 @@
+COMPUTATION H/W Code 행 수 | 30 (A 3, B 1, C 6, D 20) | One Clestra SO 원가 그룹 | 2026-07-30 | [source: artifact-one-clestra-sales-order]
+SO 탭 수 | 6 | COVER PAGE, INFORMATION, ITEMS, COMPUTATION, REPORT, LIST | 2026-07-30 | [source: artifact-one-clestra-sales-order]
+예시 SO V.P(Point Val.) | 304 | DOW CHEMICAL 3K0.01985.003.001.01184-00 | 2026-07-29 | [source: artifact-one-clestra-sales-order]
+예시 SO Fab 원가(AA10) | 403,157.2 KRW | DOW CHEMICAL | 2026-07-29 | [source: artifact-one-clestra-sales-order]
+예시 SO Locks -by DIV.(AD01_D) | 603,750 KRW | DOW CHEMICAL | 2026-07-29 | [source: artifact-one-clestra-sales-order]
+예시 SO G-Total | 1,006,907.20 KRW | DOW CHEMICAL | 2026-07-29 | [source: artifact-one-clestra-sales-order]
+예시 Zone 높이 | CH/UH 2,715, PH 2,715 | DOW CHEMICAL, System M1, Floor 4 | 2026-07-29 | [source: artifact-one-clestra-sales-order]

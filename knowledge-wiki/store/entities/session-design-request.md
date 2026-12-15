@@ -20,3 +20,9 @@ metadata:
 - 2026-12-03 Project 이름 정리 뒤 DR 5건 이름을 Project 번호에 맞췄고(같은 이름은 작성 순으로 -01, -02) 보드 48을 Done으로 닫았다 [source: session-design-request | as-of: 2026-12-03]
 - 2026-12-03 사용자가 직접 고친 DR 리스트 설정(job_id를 리스트 열·리스트 필터에 표시)을 design_request.json만 커밋해 보존했다(커밋 fc2a9e99, 푸시 안 함) [source: session-design-request | as-of: 2026-12-03]
 - DR 5건 이름 변경과 댓글은 Clea 기록 규칙 이전에 실행돼 Administrator 이름으로 남아 있다 [source: session-design-request | as-of: 2026-12-03]
+
+## 브랜치와 상태
+- 2026-12-03까지 브랜치는 zone-child-table-migration(로컬·원격 일치)이었고, 2026-12-07 저장소가 `main`으로 바뀐 뒤 `main`에만 커밋·푸시한다. 12-03 커밋 fc2a9e99는 origin/main에 올라가 있다 [source: session-design-request | as-of: 2026-12-07]
+- 주인이 확인되지 않은 미커밋 파일(워크스페이스 JSON 36개, `site_check.json`, `print_format/po/`, `project_before_exxon_01800.sql.gz`)은 이 세션이 만든 것이 아니라 손대지 않았다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-03 hooks.py 빈 파일 사고 때 DR 쪽 영향을 확인했다: SO 저장·삭제 때 DR SO Status를 갱신하는 훅 2개가 정상이고, 14:39~14:41 KST에 수정된 DR·SO가 없어 놓친 갱신이 없었다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-04~2026-12-15 이 세션은 새 작업 없이 다른 세션 재시작 통보 확인과 보드 일일 점검만 했다. 열린 주제는 36번(On Hold) 하나다 [source: session-design-request | as-of: 2026-12-15]

@@ -33,7 +33,7 @@ metadata:
 - 동작 방식: Clea는 직접 만들거나 게시하지 않고 답변 아래에 카드(Create Post / Create Campaign / Approve Post)를 만들며, 사용자가 Confirm을 눌러야 그 사람의 권한으로 실행된다. 카드 문구는 Clea가 아니라 서버가 확인한 값으로 쓴다. [source: session-clea | as-of: 2026-12-11]
 - 승인 카드 안전장치: 카드를 준비한 뒤 게시물이 바뀌면(modified 비교) 실행되지 않는다; 승인 카드 문구는 "Approve MKT-…: "headline". It is published on the company Instagram account (… 18:00). This cannot be undone from eClestra." 형식이다. [source: session-clea | as-of: 2026-12-11]
 - Announcement 게시물은 사진 업로드가 필요해 Clea로 만들 수 없고 폼에서 만든다; 알 수 없는 필드는 거부한다. [source: session-clea | as-of: 2026-12-11]
-- 사용 조건: Clea 권한(Clestra Bot User)과 Marketing Manager 권한이 모두 있어야 하며, 2026-12-11 기준 [[gilles]], [[chris-lai]], [[jenny]]가 해당한다. Role Profile "Division Manager (Marketing)"에 Clestra Bot User를 추가해 Gilles에게 Clea 권한을 줬다. [source: session-clea | as-of: 2026-12-11]
+- 사용 조건: Clea 권한(Clestra Bot User)과 Marketing Manager 권한이 모두 있어야 하며, 2026-12-11 기준 [[gilles]], [[chris-lai]], Jenny([[jenny-lee]])가 해당한다. Role Profile "Division Manager (Marketing)"에 Clestra Bot User를 추가해 Gilles에게 Clea 권한을 줬다. [source: session-clea | as-of: 2026-12-11]
 - 막히는 경우(시험 확인): 두 번 Confirm, 다른 사람의 카드 누르기, Marketing Manager가 아닌 사람의 요청, 바뀐 게시물 승인. [source: session-clea | as-of: 2026-12-11]
 - 코드: `clestra_bot/marketing.py`(도구 `propose_campaign`, `propose_post`, `propose_approval`, `_propose`가 [[doctype-clestra-bot-pending-action]] 삽입, `apply(action)`), `tools.py`(TOOL_DEFINITIONS에 marketing 추가), `runner.py`(`frappe.flags.clestra_bot_message`, 이전 대화에 "[Card under this answer: …]" 줄 추가), `api.py`(`confirm_action`, `cancel_action`, 본인·Pending 확인), `prompts.py`("Marketing (Instagram)" 절), Page `clea.js`/`clea.css`(카드 렌더링). [source: session-clea | as-of: 2026-12-11]
 - 이전 대화를 넘길 때 카드 정보가 빠져 Clea가 "카드를 안 만들었다"며 같은 카드를 또 만들던 문제를 `_cards` 줄과 프롬프트 한 줄로 고쳤다. [source: session-clea | as-of: 2026-12-11]
@@ -74,6 +74,20 @@ metadata:
 - 2026-12-04부터 Formula Library 세션의 수식 수정(`A-COND(leaf_open_height)` 오타, `A-COND(leaf_width)` 행 순서, `has_any` 변환, `COND(width-30)` 수정)은 수정자 Clea로 기록된다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - Formula Library 검토 기능(`formula_review.queue_review`)은 Clea 사용자가 저장한 것은 검토 요청을 만들지 않는다(세션 자신의 수정이 다시 돌아오지 않게) [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 검토 댓글은 `review_comment`가 Clea 이름으로 문서에 남긴다; 위키 세션도 Formula Library 페이지 `has_any` 반영을 Clea로 저장했다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+## README 기준 구조와 운영 (clestra_bot/README.md, 최종 커밋 2026-12-08)
+- Clea는 사내 AI 어시스턴트로 직원이 자연어로 eClestra 데이터를 조회·요약한다. 화면 이름은 Clea, 코드·DocType·설정 이름은 `Clestra Bot`이며, 이 README 버전은 읽기 전용이고 `Clestra Bot User` 역할 사용자(와 Administrator)만 쓴다. 화면 `/app/clea`, 설정 `/app/clestra-bot-settings`. [source: repo-docs | as-of: 2026-12-08]
+- 파일 역할: `access.py`(`ensure_bot_access`, 접근 판단 유일 지점), `api.py`(whitelist, `frappe.enqueue`만 하고 바로 반환), `runner.py`(백그라운드: 모델 호출 → 도구 실행 → 답변·기록·realtime·예산·반복 상한), `tools.py`(읽기 전용 도구 5개 JSON Schema), `guard.py`(허용 DocType·제외 필드·제외 Company·행 수 상한), `providers/anthropic_provider.py`(Anthropic Messages API, 프롬프트 캐싱), `prompts.py`, Desk 페이지 `page/clea/`. [source: repo-docs | as-of: 2026-12-08]
+- `document_request.py`(2026-12-08): 📎로 첨부한 엑셀 + 요청 문장을 Feedback "Document Request"(inbox main = eClestra Main 세션)로 만들며 모델 호출은 없다. 그 세션이 기존 DocType·연결을 검토하고 세용님 승인 뒤에만 문서를 만든다. 파일은 대화에 private 첨부. [source: repo-docs | as-of: 2026-12-08]
+- `project_specs.py`(2026-12-08): 읽기 도구 `project_specs(project)`가 프로젝트의 제품·색상·HW를 서버에서 묶어 요약하고 sub item 수량은 읽지도 않으며, One Clestra SO·OC Hardware Spec은 허용 목록에 있을 때만 쓴다. [source: repo-docs | as-of: 2026-12-08]
+- 기록 DocType: `Clestra Bot Conversation`, `Clestra Bot Message`(토큰·추정 비용 포함), `Clestra Bot Tool Call`. 설정 하위 표: Clestra Bot Allowed DocType, Excluded Field, Excluded Company. 모듈 이름 "Clestra Bot". [source: repo-docs | as-of: 2026-12-08]
+- 설정 항목: API Key(Password 필드라 암호화 저장, 코드는 `get_password`로만 읽음), Model(기본값 `claude-opus-5-5`), Price per million tokens(추정 비용용), Allowed DocTypes(비면 아무것도 조회 못 함, 자식 행을 보려면 자식 DocType도 추가), Excluded Fields(출력·필터·정렬·그룹 어디에도 못 씀), Excluded Companies(Company 링크가 있는 DocType만 걸러짐; Item·Customer 등은 허용 목록으로 통제), Enabled. [source: repo-docs | as-of: 2026-12-08]
+- 답변은 `long` 큐 워커에서 만들어지므로 그 워커가 떠 있어야 하고, 조회 결과는 모델 제공자(Anthropic API)로 전송되며 무엇이 나갈 수 있는지는 허용·제외 세 목록이 정한다. [source: repo-docs | as-of: 2026-12-08]
+- 사용자 추가: User Roles에 `Clestra Bot User` 체크(역할은 패치 `add_clestra_bot_user_role`이 만듦, Page `clea` roles에도 같은 역할). 조회는 요청 사용자 권한(get_list·has_permission·User Permission)으로 실행되어 그 사용자가 못 보는 문서는 Clea도 안 보여 준다. 월 예산은 모든 사용자가 함께 쓴다. [source: repo-docs | as-of: 2026-12-08]
+- 제공자 추가는 `providers/`에 `Provider` 상속 어댑터를 넣고 `get_provider`·Settings 선택지에 등록하며, `TOOL_DEFINITIONS`(JSON Schema)와 `runner.py`는 바꾸지 않는다. [source: repo-docs | as-of: 2026-12-08]
+- 되돌리기: 즉시 중지는 Settings Enabled 해제(모든 API·대기 작업 거부), 코드 제거는 커밋 revert + migrate + 재시작(기존 DocType·hooks.py를 건드리지 않음), 데이터까지 제거는 Clestra Bot DocType 7종·Page clea·Module Def 삭제(대화·비용 기록 삭제). [source: repo-docs | as-of: 2026-12-08]
+- 테스트 `clestra_app.clestra_bot.tests.test_clestra_bot`은 Settings를 덮어쓰고 커밋하므로 테스트 사이트에서만 돌린다. [source: repo-docs | as-of: 2026-12-08]
+- 2단계 설계(README 시점 미구현): 봇에게 쓰기 도구를 주지 않고 변경 "제안"만 만든다 — `Clestra Bot Pending Action`(대상·변경안 JSON·제안 시점 modified·상태 Pending/Applied/Rejected/Expired), 도구 `propose_change`(guard·쓰기 권한 확인 후 제안만 저장), 사용자 클릭으로만 부르는 `apply_pending_action`(modified 일치 확인 후 사용자 권한으로 저장), 삭제 도구는 어떤 단계에서도 만들지 않는다. [source: repo-docs | as-of: 2026-12-08]
+
 ## Clea Page 역할 (2026-11-24)
 - 2026-11-24 [[session-clea]]이 Clea `access.py`(커밋 dc3b04b8)를 웹 서버만 재시작(`supervisorctl restart frappe-bench-web:`)해 반영했다; Page `clea.json` 역할은 DB `tabHas Role`에 `['Administrator', 'Clestra Bot User']`로 JSON과 이미 일치해 reload-doc이 필요 없었다 [source: session-formula-library-part1 | as-of: 2026-11-24]
 ## project_specs 도구 (session-project, 2026-12-08)

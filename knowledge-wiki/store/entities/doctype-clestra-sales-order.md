@@ -101,6 +101,8 @@ metadata:
 - f9caa14f: Codes Sum 화면의 행·그룹 합계 LM·㎡를 3자리로, 인쇄의 `"%.2f"|format(...)` 14곳을 모두 `"%.3f"`로 바꿨다(Codes Sum 행·합계, Items 소계, Zone별 L/M·㎡, 제품타입 합계, 표지 총계) — 개정본과 원본이 같은 치수인데 6.59 vs 6.587로 달라 보이던 문제 [source: repo-git-log-part2 | as-of: 2026-09-17]
 - f9caa14f: VP 요율 표시는 화면·인쇄 모두 2자리로 되돌렸다(vp 필드 precision이 2로 올라갔기 때문, b6b74354) [source: repo-git-log-part2 | as-of: 2026-09-17]
 - f7c9fd73: finished_items 그리드에서 VP·VP Amount 열을 Unit Price·Price Amount 앞에 두어 Codes Sum 탭·인쇄 Codes Sum과 같은 VP→가격 순서로 맞췄다 [source: repo-git-log-part2 | as-of: 2026-09-21]
+- 0c7860a4: 화면·리스트·Report·인쇄 숫자를 소수 최대 2자리 반올림 + 끝 0 제거로 바꿨다 — Float/Percent 포맷터를 SO와 자식 표에만 덮어씀(입력칸·저장값은 그대로, exchange_rate_multiplier 제외), Computation·Codes Sum HTML 표는 공용 `frappe.utils.clestra_num2`, 인쇄는 n2 매크로로 `%.3f`(14곳)·fmt_money 2자리(3곳)·할인율·VP 포인트 단가 교체 — 09-17의 LM·㎡ 3자리 표시는 이로써 대체됐다 [source: repo-git-log-part2 | as-of: 2026-10-22]
+- 630f4643: 원화 단가도 단위(M2/LM/MH)면 측정치 × 단가로 계산한다 — VP 행에만 있던 단위 환산 규칙(`_apply_vp_unit_amounts` / `_fi_vp_amount`)을 unit_price에도 적용; 사례: KR-SC-256(Item Price ㎡당 74,750)이 최상위 Sub Contract라 단가 × 수량만 계산(01260-00: 448,500 → 1,157,578.5 = 15.486㎡ × 74,750); 초안은 열 때 고쳐 자동 저장, 승인 1건은 미변경 [source: repo-git-log-part2 | as-of: 2026-10-24]
 
 ## 변경 이력: finished_items 트리·그리드
 - 20372770: finished_items 트리 연결선을 화면에 그려지는(선택 Zone) 행만으로 계산하게 했다; 부모가 다른 Zone에 있는 행은 부모 링크를 끊어 최상위로 표시한다(21064-07에 5건) [source: repo-git-log-part2 | as-of: 2026-09-17]
@@ -114,6 +116,8 @@ metadata:
 - 0d0f85de 배경: 마지막 칸 Tab·행 추가로 생긴 빈 행 때문에 `_fi_confirm_zero_qty` "Quantity is 0" 경고가 잦았고, Save anyway로 넘기면 빈 행째 저장돼 Amend로 계속 복사됐다 [source: repo-git-log-part2 | as-of: 2026-09-21]
 - f1d993f1: 행 드래그가 의도한 위치로 안 가거나 동작하지 않던 문제 수정 — 1c05112e 이후 `grid.data`가 Zone 부분집합이 되어 코어 Sortable onUpdate(data-idx)가 첫 Zone 외에서 실패했다; Sortable 패치, 전용 그립, 그룹 단위 이동 추가 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - c3865b16: 드래그 2차 — 재도출이 옮기지 않은 행의 부모까지 바꿔 Door 직속 옵션을 Leaf가 '훔치던' 문제; 이제 옮긴 행 하나만(only_name) 다시 도출하고 `_reorder_finished_items_dfs`(서버 `reorder_items_hierarchically`와 같은 규칙)로 트리 순서를 정규화하며 `_fi_snap_drop`은 삭제, 저장 후 순서 '튐'도 사라졌다 [source: repo-git-log-part2 | as-of: 2026-09-22]
+- 5ae83ff0: 최상위(메인) Sub Contract에도 Add Sub Item ⊕ — `CONTAINER_TYPES` / `FI_CONTAINER_TYPES`(서버·화면 같은 집합)에 Sub Contract 추가; 2026-08-12에 Sub Contract를 '항상 말단'으로 정했던 규칙을 바꿨다(Price Study처럼 메인 아이템 역할 외주가 실제로 쓰임, 01273-00 KR-SC-101 밑 KR-OPT-090) [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 5ae83ff0: 단 화면은 최상위 외주만 컨테이너로 본다 — Door/Panel 직속 외주(1,700여 행)까지 컨테이너로 보면 드래그 스냅이 바로 아래 Option을 외주 밑에 붙인다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 
 ## 변경 이력: 표시 높이·상속 치수
 - 381cd702: 새 행 추가(`finished_items_add`)가 같은 Zone 마지막 최상위 행에서 exclude 목록 외 전부 복사해 `ceiling_visible`/`base_visible_h`까지 따라오면서 Ceiling Type/Base Type 자동 입력이 막히던 문제 — 두 필드를 exclude에 넣었다 [source: repo-git-log-part2 | as-of: 2026-09-18]
@@ -136,12 +140,17 @@ metadata:
 - 83c95a9a: `render_hw_spec_summary`가 매핑에서 탈락한 DHS를 참조하는 행을 발견하면 같은 슬롯의 대체 spec으로 일괄 갱신을 confirm한다(No/대체 없음이면 비움) — 매핑 밖 spec이 행에 남아 PBM까지 흘러가던 사고 방지 [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 8b587701: Door Hardware Spec 체크 칸을 10 → 30(`hw_check_11`~`hw_check_30`)으로, 화면·서버 `HW_SPEC_SLOTS = 30`, Spec 조회 limit 20 제거(Spec 11개 이상 프로젝트, 예 30543: 14개); 체크박스 영역은 약 5줄 넘으면 스크롤(max-height 200px) [source: repo-git-log-part2 | as-of: 2026-10-08]
 - 8b587701: 인쇄(`get_hw_spec_summary`)가 `hw_spec_mapping`을 무시하고 생성순 처음 10개를 칸 위치로 짝지어 Spec을 지우고 다시 만들면 화면과 다른 Spec이 인쇄됐다(라이브 11건, 승인 8건) — 이제 화면과 같은 매핑(칸 → Spec) 중 체크된 칸을 칸 번호 순으로 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 63ea3a79: Pair Door도 Leaf 손잡이 방향 = Door로 전파·저장 보정하고 Leaf 서브행에 Handle을 표시 — 기존 전파·서버 보정·제출 경고는 'Pair는 공장이 LH/RH 하나씩 잡는다'며 Pair를 제외했다; 실데이터 Pair 73개 중 53개가 Leaf=Door이고 BOM 변형도 그 기준 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 63ea3a79 사고: PBM-TC-26-152(42679-00)에서 Pair Door 28을 LH→RH로 바꿨는데 Leaf 2장이 LH로 남아 TC-TC2044-TOP이 반대 변형(-011)으로 골라져 공장 인쇄가 반대로 나왔다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 
 ## 변경 이력: 인쇄
 - 4fc2db7d: 인쇄 Codes Sum 컬럼 폭 재배분 — Item Name 20→15, LM 6→7, M² 7→8, VP 7→9, Total VPs 9→11, Price 9→8(합 100%, table-layout:fixed); VP 단위(/M2·/LM)는 숫자 아래 줄로 내렸다 [source: repo-git-log-part2 | as-of: 2026-09-17]
 - 8544e395: 인쇄 ITEMS 섹션 Unit Price를 굵게 표시하지 않는다(Height·Width와 같은 굵기), Qty는 굵게 유지 [source: repo-git-log-part2 | as-of: 2026-09-21]
 - 첨부 PDF 인쇄 변환·캐시·진행률은 [[print-attachments]]에서 다룬다(2026-09-18~21 변경) [source: repo-git-log-part2 | as-of: 2026-09-21]
 - 5e8d9e08: 인쇄 ITEMS 코드 아래 Color 표시 — Panel: Color (12T+10T)(glass_a/glass_b, 숫자로 끝나면 T), Door: Color, Leaf: Color (leaf_glass_a+leaf_glass_b), Panel에 PH가 있으면 높이 아래 `PH={ph}`; 병합 키에 ph·glass 5필드 추가(362건 중 6건이 갈라짐) [source: repo-git-log-part2 | as-of: 2026-10-13]
+- c70c8cf6: TRH를 Door 하단 바에서 빼고 Height 칸 아래 `TRH=`로 표시(Door·Panel) [source: repo-git-log-part2 | as-of: 2026-10-22]
+- e00f7a61: 최상위(indent 0) Price Study·Sub Contract도 Item Code 아래 Color (Glass A+Glass B) 표시; 하위(indent>0) 행은 Add Sub Item이 부모 color·glass를 복사해 둔 값이라 제외(Sub Contract 하위 712행에 부모 유리 값이 남아 있음) [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 8ec41a8a: 하위 Price Study·Sub Contract도 크기가 있으면 Items 섹션에 Height·Width 표시 — 값이 있는 칸만(LM 품목은 폭만, MH는 높이만), 부모에서 복사돼 남은 PH·TRH·CRH는 하위 행에 찍지 않음 [source: repo-git-log-part2 | as-of: 2026-11-09]
 
 ## 변경 이력: 초기 구축 (2026-03~07, repo-git-log-part1)
 - 2026-03-09 Sales Order·Quotation Pricing·PBM 동시 업데이트 커밋이 있었다(clestra_sales_order.json/py/js) [source: repo-git-log-part1 | as-of: 2026-03-09]
@@ -256,12 +265,41 @@ metadata:
 - 494510f7: Project를 바꿔도 품목 행의 Zone(zone_name·zone_selected)을 지우지 않는다 — Zone이 Project 소속이던 시절 코드; 지금 Zone은 문서의 zone_summary(고유 id)에 속해 Project와 무관하다; 사례 SO-3K0-01892-006-006-01239-01(취소·Amend 후 Project 005→006 변경으로 2행이 숨고 재입력해 Codes Sum 두 배) [source: repo-git-log-part2 | as-of: 2026-10-06]
 - 8878ccd3: Zone 밖 품목 행 안전장치 — 서버 `_place_rows_without_zone`(before_save, Zone 집계 전)이 부모 행 Zone이 유효하면 그 Zone, 아니면 Zone이 하나뿐일 때 그 Zone에 넣고, 화면 `_fi_stray_zone_alert`가 남은 행을 상단에 알리고 'Move to {Zone}' 버튼 제공(Draft만) [source: repo-git-log-part2 | as-of: 2026-10-06]
 - 8878ccd3 배경: Zone이 비었거나 없는 Zone을 가리키는 행은 그리드·인쇄 ITEMS에서 빠지는데 Codes Sum·LM/㎡·VP 합계에는 잡혀 인쇄물과 금액이 어긋났다(01239-01) [source: repo-git-log-part2 | as-of: 2026-10-06]
+- ff9e2717: Zone Delete 오인 삭제 방지 — 버튼 이름 Delete → Delete Zone, 품목 행이 체크돼 있으면 Zone 삭제를 막고 그리드 Delete 안내, 확인 문구에 Zone 이름과 지워질 품목 수; 사고: 21072-01에서 빈 행을 지우려다 Zone 툴바 'Delete'를 눌러 Zone과 품목 18행이 함께 지워졌다 [source: repo-git-log-part2 | as-of: 2026-10-29]
 
 ## 변경 이력: 할인
 - c91af7cc: Manufacturer Discount를 규칙으로 기록 — 숨김 JSON 필드 `manufacturer_dc_rules`에 Apply 시 {범위, 요율, Product Type}을 순서대로 기록(같은 범위는 교체, 마지막 규칙이 이긴다, 0 = 제거), 범위 판정 `_mfr_dc_scope_match`를 다이얼로그·자동 적용·서버가 공유, 새 행은 품목 선택 후 규칙 요율(`_mfr_dc_rule_rate`), 기존 행은 개별 수정 존중 [source: repo-git-log-part2 | as-of: 2026-10-12]
 - c91af7cc 배경: 할인 요율을 Apply 시점에 있던 행에만 찍어 그 뒤 추가한 행이 0%로 남았다(SO-1V1-11984-000-003-42505-00: 적용 뒤 추가한 35행을 -01에서 다시 15%) [source: repo-git-log-part2 | as-of: 2026-10-12]
 - 8b82cee8: Sub Contract(외주) 행은 Manufacturer Discount를 받지 않는다 — 서버 before_save가 SC 행 manufacturer_dc = 0, 화면은 품목 선택 시 0·Edit Price and Discount 요율 칸 읽기 전용; Add Sub Item·복제가 부모 요율(15%)을 복사해 31023-04의 SC 3행에 할인이 붙었고, 일괄 적용 'All Items (without SC)'는 외주를 건드리지 않아 남았다(라이브 할인 붙은 외주 53행 전부 부모 요율 복사) [source: repo-git-log-part2 | as-of: 2026-10-14]
 - 5b0ccacf: 외주 할인이 남은 초안은 열 때(refresh) SC 행 manufacturer_dc를 0으로 고치고 자동 저장한다(쓰기 권한 있는 Draft만) — 예: AD03_G 할인 26,100이 그대로 보이던 31023-04 [source: repo-git-log-part2 | as-of: 2026-10-14]
+- b504d02d: VP를 가진 Option·Price Study는 Manufacturer Discount 0%로 두지 않는다 — 0%로 남은 VP 옵션/PS의 자식은 부모(Door·Leaf·Panel까지 위로) 요율, 최상위는 주문 요율(할인 받은 행들의 요율이 하나일 때만)을 서버 before_save에서 채우고 초안은 열 때 채워 자동 저장; 사례 31027-00/-01: 새 최상위 행이 외주 0%를 복제해 KR-PS-350만 0%, 할인율 9.672% [source: repo-git-log-part2 | as-of: 2026-10-20]
+
+## 변경 이력: 2026-08 중순 — 개정·가격표·Equal W·인쇄 (repo-git-log-part1)
+- 2026-08-14 `2c982ce9` 즉시 개정: 승인된 주문에 PBM이 걸려 있어도 개정(Revise)·반려를 막지 않고, before_cancel의 `_cancel_related_billing_masters`가 sales_order로 연결된 docstatus<2 PBM을 모두 취소하고 cancel_reason을 남긴다(Draft PBM은 Document.cancel()이 안 돼 docstatus를 직접 2로) [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 이전에는 PBM이 걸린 승인 주문의 개정·반려가 차단돼 사용자가 PBM을 먼저 손으로 취소해야 했다(~2026-08-14까지); 당시 라이브 PBM 195건이 모두 Draft였다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 말단 행(Option/Sub Contract 등, 자식을 못 받는 행)을 드래그하면 바로 위의 '자식을 받을 수 있는' 행이 부모가 된다(Door와 Leaf 사이 → Door의 자식, Leaf A 밑 → Leaf A의 자식, Leaf B 밑 → Leaf B의 자식); Move Under 버튼은 숨겼다; 컨테이너 행(Door/Panel/Leaf/Price Study)은 기존 규칙 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 clch_type/base_type 드롭다운을 [[doctype-selection-library]]의 제품 적용범위(새 자식 표 Selection Library Product Type)로 거른다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 clch_type → ceiling_visible, base_type → base_visible_h에 Selection Library.numeric_value를 자동 입력한다(CSO finished_items·zone_summary, DR dr_finished_items); fetch_from을 쓰지 않은 이유는 수기 값 보존(ceiling_visible: clch_type 지정 907행 중 592행이 numeric_value와 다름, base_visible_h: 868행 중 538행) [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-14 Codes Sum에서 자식 OSP 행의 LM/M2는 0으로 잡는다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-17 일반 단가(get_calculated_price standard_rate)를 공장 창고별 가격표에서 조회한다: TC → Standard Selling CN(CNY), GUMI → Standard Selling KR(KRW), PUNE → Standard Selling IN(INR), 매핑 없는 창고(판매법인 창고 등)는 KR 기본 [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 2026-08-17 이전에는 "Standard Selling KR" 하드코딩이라 Taicang 창고 문서에서 CNY 가격만 있는 하드웨어 단가가 0으로 나왔다(예: TC-S-HW-221 239, TC-S-HW-143 402, TC-S-HW-016 159 CNY) [source: repo-git-log-part1 | as-of: 2026-08-17]
+- 2026-08-18 인쇄 Amount 헤더에 할인율을 붙인다("2. Discount Cost (15%)"): 행별 manufacturer_dc가 한 종류일 때만 붙이고 섞이면 비운다(라이브 할인 문서 16건은 모두 한 종류), '%g' 형식 [source: repo-git-log-part1 | as-of: 2026-08-18]
+- 인쇄 format_data는 중첩 JSON이라 삽입 문자열의 줄바꿈을 리터럴 `\n`으로 넣어야 하며, 실제 개행을 넣으면 json.loads가 깨져 인쇄 전체가 500이 된다(2026-08-18 작업 중 한 번 발생) [source: repo-git-log-part1 | as-of: 2026-08-18]
+- 2026-08-20 set_warehouse가 'All Warehouses - PUNE'이면 finished_items item_code 검색과 Item Search Helper가 Item.company='Clestra India'로 한정된다(라이브 310건); 창고→회사 매핑을 `FI_ITEM_COMPANY_BY_WAREHOUSE` + `_item_company_for_warehouse`로 통합 [source: repo-git-log-part1 | as-of: 2026-08-20]
+- 2026-08-20 VP 재동기화(_resync_leaf_vp) 대상을 Door/Leaf/Panel로 넓히고 치수가 하나라도 있으면 재조회한다(예: dimension_rule=WIDTH인 IN-MP-KLP30); 치수 없는 부속(BRK-2W-SET 등)은 vp가 비었을 때만 — 이전에는 Leaf이고 height·width가 둘 다 있을 때만 돌아 vp=0이 굳었다 [source: repo-git-log-part1 | as-of: 2026-08-20]
+- 2026-08-21 인쇄 ITEMS: 같은 부모 밑 자식 행(Leaf/Option/Sub Contract)은 병합하지 않는다 — 자식 planned_qty는 부모 수량이 전파된 파생값(_sync_child_qty_to_parent)이라 합산은 중복 계상이다(신고 건 SO-1G0-61282-000-003-32118-00 zone 'R&S (GF)' 12행이 8행으로 합쳐짐) [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 인쇄 ITEMS: 품목이 지정되지 않은 행은 출력하지 않는다(데이터는 그대로; 라이브 12문서 25행); 표 마감선은 더미 행 대신 표 자체 border-bottom 1.5px [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 Pair Door의 Leaf subrow에 'Eq.W'(Equal W) 체크박스: 체크하면 row.equal_leaf_w에 저장하고 Leaf width = 부모 Door width / 2; 부모 Door가 Pair일 때만 보이고(판정 Item.door_set_type, get_effective_dim_rules 반환), 제출본에서는 disabled [source: repo-git-log-part1 | as-of: 2026-08-21]
+- equal_leaf_w 필드는 이미 Sales Order Finished Items · Design Request Finished Items · BOM Creator Item에 있었다(Check); 2026-08-21부터 체크/해제가 같은 Door·같은 깊이의 Leaf 형제 모두에 전파되며 해제 시 폭은 그대로 둔다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 `_DIM_RULE_CACHE` 일괄 적재(apply_all_dimension_rule_readonly)가 dimension_rule/include_lm만 담아 stock_uom·door_set_type이 빠졌던 결함(Equal W 미표시, OSP 치수 미리보기 폴백)을 고쳤다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-21 Single Door에 Leaf가 2장 이상이면 경고한다(화면 토스트 + 제출 시 서버 orange msgprint); 사례 SO-1G0-99995---32186-02/-01의 Single Door TC-MP-P1B-C26-4054-B에 Active/Inactive 두 장(입력 오류) [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-24 Serial 슬롯은 주문의 당해 연도 + 공장(레거시 행 factory)이 맞을 때만 유효하다(`_slot_matches`; pool 행은 공장 검사 제외, amended_from 개정본은 원본 슬롯 승계로 면제); Job 61056 사고: 2024년 Gumi 레거시 행(31082)이 2026년 Taicang 주문의 개정 슬롯으로 배정돼 공장이 처리할 수 없었다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-24 개정본 삭제 시 시리얼 슬롯이 잘못 풀리던 문제(release_serial_on_trash의 year 문자열·int 비교)와 revision_change_report에서 자식 테이블 변경이 빠지던 문제를 고쳤다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-24 개정본은 최초 승인 환율·배율·기준일을 승계한다(`_original_exchange_rate()`; 원본에 배율이 없거나 통화쌍이 바뀌면 평소대로 조회) — 이전에는 개정마다 시세를 다시 잡아 21053 주문 인쇄 금액이 00 180.33 / 01 181.0 / 03 176.55로 달라졌다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-25 PUNE 창고 VP 가격표 매핑을 추가했다(IN-OPT-137 VP 57이 조회되지 않던 문제); 공장별 가격표 매핑은 STANDARD_PRICE_LIST_BY_WAREHOUSE와 같은 dict 형태 [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-25 Auto Drop Seal이 'Other'면 화면(Hardwares 탭)·인쇄(HARDWARE SPECIFICATIONS, get_hw_spec_summary) 모두 실제 제품명(other_auto_drop_seal)을 보인다(라이브 13건 중 9건이 제품명 보유) [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-25 Door의 handle_direct 변경을 그 Door의 Leaf 자식에 전파한다(`_fi_propagate_handle_to_leaves`; Pair Door는 공장이 LH/RH를 하나씩 잡으므로 제외, Option/Sub Contract 자식 제외) + 제출 시 불일치 경고; 당시 불일치 102행 중 100행이 Single 부모였다 [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-25 VP Table.unit이 M2/LM인 품목은 VP 금액에 면적·길이를 곱한다(Door/Panel/Leaf 제품 행 포함; 예 KR-OPW-KR-AL-IPD-1200 2722×1200 = 3.27㎡ × 4,490 = 14,682, 이전엔 4,490); 판별은 VP Table.unit(M2 138행/LM 327행/EA 156,973행), get_effective_dim_rules의 vp_measure를 서버(_apply_vp_unit_amounts)와 그리드(_fi_vp_amount)가 공유; 측정치는 소수 2자리(이후 2026-09-17 3자리로 변경) [source: repo-git-log-part1 | as-of: 2026-08-25]
 ## 상태별 건수와 리비전 규칙 (session-project, 2026-12-08)
 - 2026-12-08 CSO 상태: Draft 60, Submitted 13, Reviewed 1, Approved 564 (docstatus<2); Rejected 205, Cancelled 141 (docstatus 2) [source: session-project | as-of: 2026-12-08]
 - 리비전을 만들면 이전 것이 docstatus 2가 되므로 보통 SO 하나에 살아 있는 문서는 1건이다; 예외로 `SO-3K0-02210-002-013-01169`의 -00과 -01이 둘 다 Approved다(07-21 따로 생성, amended_from 없음) — 이름 끝 "-NN"을 뗀 기준으로 가장 높은 리비전만 쓴다 [source: session-project | as-of: 2026-12-08]

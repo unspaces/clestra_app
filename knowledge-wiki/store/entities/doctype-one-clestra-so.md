@@ -5,6 +5,11 @@ aliases: ["One Clestra SO", "OC SO"]
 metadata:
   type: doctype
 ---
+## 원래 화면 (One Clestra SO 화면 캡처)
+- 이관 원천인 One Clestra SO 화면의 탭·필드·원가 그룹·팝업은 [[artifact-one-clestra-sales-order]]에 있다(2026-07-30 화면) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 원래 화면 REPORT 탭의 원가 칸 이름: 1.Fabrication Cost (AA10), 할인(%), 3. Plus Values Cost (AA11), 4. Transport Cost (AB10), 5. Sub Cost (Group D), G-Total Cost (2+3+4+5) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 원래 화면 COMPUTATION 탭은 H/W Code 30행이다: Group A 3(AA10, AA11, AA60), B 1(AB10), C 6(AC20, AC32, AC44–AC47), D 20(AD01–AD10 각 _D/_G) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+
 ## DocType 정의
 - `One Clestra SO`는 One Clestra 모듈(폴더 `one_clestra`)의 커스텀 DocType이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 플래그: 변경 이력 기록(track_changes) [source: repo-doctypes | as-of: 2026-12-14]

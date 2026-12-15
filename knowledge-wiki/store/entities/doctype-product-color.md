@@ -26,3 +26,7 @@ metadata:
 - monkey-patch 로드를 보장하려고 `clestra_app/__init__.py`에서 product_color 모듈을 import하고, hooks.py의 before_validate 훅은 지워 `doc_events = {}`가 됐다(2026-03-09 시점). [source: repo-docs | as-of: 2026-03-09]
 - `is_active` 필드에 `in_standard_filter`를 더해 리스트에서 거를 수 있게 했다. [source: repo-docs | as-of: 2026-03-09]
 - 2026-03-09 일괄 검증: 기존 Product Color 문서 275개, Link 필드에 저장된 값 중 누락된 color 0개라 추가 생성이 필요 없었다. [source: repo-docs | as-of: 2026-03-09]
+
+## 변경 이력 (repo-git-log-part2)
+- a0ffe30e: `billing_color` 라벨 'Billing Color' → 'PVC Block Color (Gumi)', `color_screw` 추가(Select 'Screw Color (Gumi)', 옵션 SUS / Black) [source: repo-git-log-part2 | as-of: 2026-10-22]
+- db8b10aa: `company`(Link, in_standard_filter, ignore_user_permissions=1) 추가 — 색상은 회사 간 공유라 User Permission(Company, 84명 apply_to_all)으로 가려지지 않게(Taicang PBM이 쓰는 색상 39개 중 36개가 타 회사 작성); 새 문서는 User.company 자동 입력, 기존 333건은 작성자 회사로 일괄 입력(KR 288·CN 26·TC 10·SG 6·KK 3) [source: repo-git-log-part2 | as-of: 2026-10-22]

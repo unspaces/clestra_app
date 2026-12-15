@@ -21,3 +21,8 @@ metadata:
 ## 사례
 - 0106의 Package #60 "C2SG 1083*2294"(11-27 포장, 15개 품목)와 #87 "accy box4"(12-09 포장, 9개 품목)에 TC-SCREW-M4x8 M/C-C2SG 7개와 TC-SCREW-M4x19 Flat Self-Drilling-C2SG 5개가 중복 기록돼, PBM 청구(7·5)보다 포장이 두 배(14·10)로 나왔다. [source: session-qr | as-of: 2026-12-09]
 - 12-10 15:28 중복 나사가 상자 #87에서 빠져 #60에만 남았다(세션 보드 111번 Done). [source: session-qr | as-of: 2026-12-10]
+
+## 변경 이력 (repo-git-log-part2)
+- 033e8bf5: Packing Package / Packing Package Item 신규 doctype(Taicang 상향식 포장) [source: repo-git-log-part2 | as-of: 2026-10-19]
+- 529880e8: 문서명(`package_token`)은 라벨 QR이 가리키는 값이라 바꾸지 않고 `package_label`만 수정한다; 이름은 content_hash에 들어가므로 인쇄 이력이 있으면 자동으로 stale 표시 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- ff437e33: 라벨 인쇄 프린터는 서버가 `Packing Package.company`로 해석한다(Taicang Factory = Agent transport), ZPL 생성·전송은 `zebra_print.print_package_label` [source: repo-git-log-part2 | as-of: 2026-11-09]

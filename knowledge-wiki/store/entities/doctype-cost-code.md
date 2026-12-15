@@ -12,5 +12,9 @@ metadata:
 - [[doctype-item]]의 `cost_code` Custom Field가 Data에서 Link(Cost Code)로 바뀌었다(값 501건 보존, orphan 0); 필드 description에 A~D 분류 영문 안내가 있다 [source: repo-git-log-part1 | as-of: 2026-07-15]
 - 권한 규칙은 custom_permissions에 Cost Code 항목으로 추가됐다 [source: repo-git-log-part1 | as-of: 2026-07-15]
 
+## One Clestra의 원가 코드 (레거시 화면)
+- One Clestra SO COMPUTATION 탭의 H/W Code는 Group A(AA10 Fab, AA11 Plus Values, AA60 Total points), B(AB10 Transport (Local trucking)), C(AC20 Installation, AC32 Handling, AC44 Cleaning, AC45 Travelling Fees, AC46 Travelling time, AC47 Living allowances), D(AD01 Locks ~ AD10 ETC, 각 `_D` -by DIV. / `_G` -by Factory)였다([[artifact-one-clestra-sales-order]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 각 코드 행은 Cost, Cost Division, Factory Discount (%), Sale Price, Sale Price Division 값을 가졌다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+
 ## 사고
 - Cost Code 작업 중 report_structure 헬퍼 분리로 `get_computation_data`의 whitelist가 빠져 [[doctype-clestra-sales-order]] Computation 탭이 'Method Not Allowed'로 막혔고 2026-07-16 복구했다 [source: repo-git-log-part1 | as-of: 2026-07-16]

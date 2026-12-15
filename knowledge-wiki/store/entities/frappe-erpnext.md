@@ -85,3 +85,10 @@ metadata:
 - `bench execute --kwargs`는 Python으로 평가되므로 `True`로 쓴다; `bench mariadb`는 1,000행에서 자르므로 `set sql_select_limit = default;`로 시작한다; SQL LIKE의 `_`는 와일드카드다. [source: session-one-clestra | as-of: 2026-12-01]
 - RQ 워커는 job마다 fork하며, 워커 프로세스마다 문자열 해시 시드가 달라 set 순서에 기대는 코드는 워커에 따라 결과가 바뀐다(SO Scan 사례, `sorted()`로 해결). [source: session-one-clestra | as-of: 2026-12-14]
 - Headless Chromium은 PDF를 그리지 않는다(화면 점검은 `bench browse` sid + Playwright). [source: session-one-clestra | as-of: 2026-12-14]
+
+## override-with-drift 이관 체크리스트 (UPSTREAM_DRIFT.md, BOM Creator Wave 교훈)
+- 다음 이관(Production Plan, BOM 등) 전에 할 일 1: drift 번들의 RPC ↔ 트리 상태 콜백 그래프를 그린다(어떤 JS가 부르는지, callback이 트리·폼 상태에 무엇을 하는지, 그 트리 메서드의 부작용). [source: repo-docs | as-of: 2026-07-05]
+- 2: 원래 코드의 순서 의존(`mutate → save → repair → save` 등)을 찾아 각 save를 "검증 관문"(옮기지 않음) 또는 "저장"(옮길 수 있음)으로 표시한다. [source: repo-docs | as-of: 2026-07-05]
+- 3: `frappe.call` monkey-patch는 전역 상태로 다루고 `(...args)`를 그대로 넘긴다(객체형과 `frappe.call("method", args, callback)` 단축형 둘 다 쓰이며, 두 번째 인자를 버리면 목록 화면이 깨진다). [source: repo-docs | as-of: 2026-07-05]
+- 4: 이관 시험 전에 운영 데이터의 깨끗한 상태를 스냅숏한다. 5: 실제 문서로 UI 스모크 매트릭스(열기·전체 펼치기·접기·수량/조건 편집·루트/하위 추가·삭제·복제·저장)를 돌린다. 6: 방어 분기(고아 처리, 재귀 종료, 빈 데이터)를 실제로 시험한다. [source: repo-docs | as-of: 2026-07-05]
+- 7: 목록·폼 레이아웃 Property Setter를 조사한다 — Customize Form으로 만든 Property Setter는 DB 행에만 있어 "upstream JSON 복원 + Custom Field 패치" 루프에서 보이지 않으므로, 필드 단위(in_standard_filter, in_list_view, length 등)와 DocType 단위(allow_rename, naming_rule, autoname 등)를 `add_<doctype>_property_setters.py` 패치로 코드화한다(멱등, 끝에 commit + clear_cache). [source: repo-docs | as-of: 2026-07-05]

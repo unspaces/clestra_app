@@ -31,3 +31,8 @@ metadata:
 - SOF는 Leaf 행마다 그 Leaf Item의 속성(`leaf_glazing` 등)으로 따로 계산하므로 Pair의 Leaf B도 자기 속성을 받는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 2026-12-04 수식 함수 `has_any(values, *candidates)`를 `sales_order_formula.py`에 정의하고 `_SAFE_GLOBALS`에 넣었다(커밋 `62c42880`); PBM도 이 함수를 import해 쓴다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 2026-12-03부터 Sales Order Formula에는 Custom DocPerm이 있어 권한은 JSON이 아니라 Role Permission Manager(`/app/permission-manager`)에서만 바꾼다([[role-kc-auditor]] 읽기 권한 부여 때 생김) [source: session-formula-library-part2 | as-of: 2026-12-03]
+
+## hooks.py 자동 동기화 (repo, 2026-12-14)
+- Formula Library 저장 시(`on_update` → `on_formula_library_update`) 그 수식을 참조하는 Sales Order Formula의 수식 복사본을 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
+- BOM Creator 저장 시(`on_update` → `on_bom_creator_update`) leaf_height/leaf_width 수식을 가진 item_code 레코드를 upsert한다([[doctype-bom-creator]]) [source: repo-hooks | as-of: 2026-12-14]
+- 코드 모듈: `clestra_app.clestra_selling.doctype.sales_order_formula.sales_order_formula` [source: repo-hooks | as-of: 2026-12-14]

@@ -17,3 +17,6 @@ metadata:
 ## 이력 (Formula Library 세션 관찰)
 - 2026-11-10 무렵 `qr_label/`·`qr_label_bundle/` doctype 폴더는 워킹트리에서 미추적 상태였지만 DB에는 이미 설치돼 있었다(Quotation 세션이 DB DocField와 대조해 차이 0 확인) [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 같은 시기 Quotation 세션의 `git mv`(폴더 이동) 계획은 결국 전부 되돌려졌다(커밋 69508a2f) [source: session-formula-library-part1 | as-of: 2026-11-10]
+
+## 변경 이력 (repo-git-log-part2)
+- 033e8bf5: QR Label 신규 doctype — 공유 원시객체, 토큰=문서명, 입도=인쇄단위(cover 행); 이미 토큰이 있는 cover 행은 재사용해 배포된 인쇄물 바코드를 유지한다 [source: repo-git-log-part2 | as-of: 2026-10-19]

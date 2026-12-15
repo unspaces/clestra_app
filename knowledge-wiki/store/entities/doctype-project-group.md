@@ -44,3 +44,10 @@ metadata:
 - Job ID 수기 입력은 2026-07-20에 한 번 적용했다가 2026-07-21 자동 생성으로 원복했다 [source: repo-hooks | as-of: 2026-12-14]
 - hooks.py 주석의 수기 입력 전환 절차: 이 "Project Group" 훅을 주석 처리하고, project_group.json의 job_id에서 read_only를 없애고 `"reqd": 1`, `"set_only_once": 1`을 더하며(unique는 유지) description을 수기 입력 안내로 바꾼다 [source: repo-hooks | as-of: 2026-12-14]
 - 관련 패치: `make_project_group_id_required`, `backfill_dhs_project_group`, `fix_giordano_job_id_0669`, `backfill_stale_project_job_id` [source: repo-hooks | as-of: 2026-12-14]
+
+## 그룹 병합 결정 (2026-11-27, Photo 세션 경유)
+- 기준(사용자, One Clestra 세션): job_id가 같으면 하나의 Project Group으로 묶는다 [source: session-photo-part1 | as-of: 2026-11-27]
+- 같은 (job, 회사)인데 그룹이 둘로 나뉜 01693(KR-Apple 11F / KR-APPLE KOREA 아셈타워)과 02337(KR-CGB 차병원 R&D / KR-CGB 차병원 판교)은 그룹만 합치기로 했고(사용자 지시 "01693, 02337 그룹 합쳐주세요"), 2026-11-27 Project 세션이 합쳤다 [source: session-photo-part1 | as-of: 2026-11-27]
+- APPLE 01693 Project끼리의 병합은 8/24 질문("한 층에 계약이 여러 개 붙는 게 정상인지, SO 가 잘못 연결된 건지") 답이 올 때까지 보류다 [source: session-photo-part1 | as-of: 2026-11-27]
+- job_id가 같고 회사가 다른 73개는 회사별 별도 그룹으로 두자는 제안이 있었다(사용자 확인 대기) [source: session-photo-part1 | as-of: 2026-11-27]
+- 결정: 99999 그룹은 그대로 둔다 [source: session-photo-part1 | as-of: 2026-11-27]

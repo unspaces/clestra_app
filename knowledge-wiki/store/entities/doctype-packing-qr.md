@@ -80,3 +80,9 @@ metadata:
 - 2026-07-14 items 그리드 헤더: Pallet# · Zone · PBM No · Group · Item Name · Size · Qty · Color [source: repo-git-log-part1 | as-of: 2026-07-14]
 - 2026-07-16 items 그리드 Group 열 검색을 문서 내 distinct 그룹 드롭다운으로 바꿨다(grid.filter + go_to_page(1)로 코어 필터 재사용) [source: repo-git-log-part1 | as-of: 2026-07-16]
 - 2026-11-27 Project & Project Group 세션이 Packing QR 버튼 403 수정(커밋 47b564d6)을 web restart로 배포했다 [source: session-formula-library-part1 | as-of: 2026-11-27]
+
+## 변경 이력 (repo-git-log-part2)
+- 033e8bf5: `packing_mode`(Top-down 기본 / Bottom-up) 추가 — Bottom-up은 Taicang 상향식 포장 [source: repo-git-log-part2 | as-of: 2026-10-19]
+- c9cd4dae: Taicang 신규 문서는 Bottom-up으로 시딩, 자재 행 삭제 차단; 'Open Packing App' 버튼은 Bottom-up일 때만 뜬다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- ed88ec32: PBM 표에 취소된 PBM이 남아 빌링 집계가 두 배가 되던 문제 — `check_packed_vs_billing`·`package_api._pbm_names`가 `_live_pbms()`(docstatus<2)를 쓰고 Add PBM 다이얼로그 자동 적재도 취소본 제외 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 529880e8/0e926c0e: Packages 다이얼로그에서 Package 이름(✎ → `package_label`)을 바로 수정(Taicang 요청), Rename 프롬프트 z-index 2001로 목록 앞에 표시 [source: repo-git-log-part2 | as-of: 2026-11-09]

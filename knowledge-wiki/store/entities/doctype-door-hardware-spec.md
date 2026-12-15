@@ -27,6 +27,16 @@ metadata:
 - hw_spec_code 형식은 `SW-{S|P}-{TAG}`(S=Single, P=Pair 도어)이며 TAG는 설계팀 엑셀 도어 이름의 대괄호 태그다(예: `[GEN-2000]` → `SW-P-GEN-2000`, SW-P-GEN-01, SW-P-GEN-1600). 태그가 없으면 시트 날짜를 쓴다(예: 휴온스 `SW-S-[2026.12.03]`) [source: session-sales-order | as-of: 2026-12-14]
 - SO 복제 시 같은 프로젝트면 DHS를 복사하지 않고 원본을 그대로 쓰고, 다른 프로젝트면 그쪽으로 복사한다(2026-12-11부터) [source: session-sales-order | as-of: 2026-12-11]
 
+## Project Group 필드 (FB-00166, Design Request 세션)
+- DHS Feedback은 [[session-design-request]]가 맡는다(feedback.py 라우팅) [source: session-design-request | as-of: 2026-12-02]
+- FB-00166(DHS를 Project Group 단위로 관리해 달라는 요청)은 이전에 해결 메모가 "fixed"였지만 실제로는 고쳐지지 않았었다 [source: session-design-request | as-of: 2026-12-02]
+- DHS를 Project Group 소속으로 통째로 바꾸는 안은 권하지 않았다: 한 그룹 안 여러 Project의 같은 코드 중복 5건 중 2건은 내용이 다르고, CSO·PBM·이름 규칙이 Project 기준이며, Project Group 2,549개 중 Project가 없는 그룹은 14개뿐이다 [source: session-design-request | as-of: 2026-12-02]
+- 대신 읽기 전용 `project_group` 필드를 더했다(커밋 b682db0a): Link Project Group, `fetch_from: project.project_group_id`, in_standard_filter, `depends_on: eval:!doc.is_template`, description "Filled from the Project. Use it to find every spec in the same Project Group." [source: session-design-request | as-of: 2026-12-02]
+- 패치 `patches/backfill_dhs_project_group.py`가 Project의 project_group_id로 640건을 채웠고 불일치 0건이었다. FB-00166은 Resolved, What's New 항목이 만들어졌다 [source: session-design-request | as-of: 2026-12-02]
+- 주의: Project가 다른 그룹으로 옮겨지면 DHS를 다시 저장할 때까지 저장된 project_group 값이 옛 값으로 남는다 [source: session-design-request | as-of: 2026-12-02]
+- 위키 "Door Hardware Spec" 페이지 4개 언어에 "Finding specs by Project Group (2026-11)" 절을 더했다 [source: session-design-request | as-of: 2026-12-02]
+- CSO에서 다른 Project(같은 그룹)의 DHS를 재사용하는 것은 SO 세션 몫의 제안으로 남았다 [source: session-design-request | as-of: 2026-12-02]
+
 ## 필드 (2026-12-14 SO 세션 조사)
 - 하드웨어를 구조화된 필드로 저장한다: mortise, handle, lockset_black_color, dummy, security_access_control(Data), wiring(Data), key_cylinder, door_closer(+door_closer_name), inactive_leaf, al_strip, auto_drop_seal, ads_inactive_leaf, hinge_type/butt/pivot, flush_bolt, fgd_info, fix_screw_cap, astragal, key_painted, by_gumi/by_tc/by_local 등 [source: session-sales-order | as-of: 2026-12-14]
 - door_closer_name의 "Y"는 영업이 구매한 도어클로저를 뜻한다 [source: session-sales-order | as-of: 2026-12-14]

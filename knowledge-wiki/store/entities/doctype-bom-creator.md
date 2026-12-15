@@ -50,7 +50,15 @@ metadata:
 - 2026-06-02 정정: 전체 BOM 3,094개 중 336개 BOM(730 BOM Item 행, 1,611 필드)이 BOM Creator와 불일치했고, sub-tree aware backfill(size_fields·detail_fields 전체)로 1,611 필드를 정정했다. [source: repo-docs | as-of: 2026-07-05]
 - 메타 무결성 기대값: Custom Field BOM ≥ 66, BOM Item ≥ 63, BOM Creator ≥ 80, BOM Creator Item ≥ 78. 부족하면 add_bom_creator_custom_fields, add_bom_creator_property_setters, add_bom_custom_fields_mirror 패치를 다시 돌린다. [source: repo-docs | as-of: 2026-07-05]
 - 다시 불일치가 나면 진단 순서: 증상 확정(BOM Creator 이름·발행 시각) → BOM Creator Item vs BOM/BOM Item SQL 비교 → create_boms/create_bom 로깅 → Custom Field 수 확인 → override 컨트롤러 활성 확인(`clestra_app.overrides.bom_creator.bom_creator`) → upstream 대비 diff. [source: repo-docs | as-of: 2026-07-05]
+
+## BOM Creator Wave(2026-05-13) 이관 교훈 (UPSTREAM_DRIFT.md)
+- 이관 코드 자체는 정상 데이터에서 맞게 돌았고, 뒤따른 수정 연쇄의 원인 비율은 drift 경계 상태 결합 약 45%, 테스트 중 스스로 만든 데이터 손상 약 25%, 그 수정 중 들어간 2차 버그 약 20%, 통합 중 나온 UX 요구 약 10%였다. [source: repo-docs | as-of: 2026-07-05]
+- drift 경계: 번들이 서버 변경 RPC 뒤마다 `_bom_reload_tree()` → `tree.load_children(root, true)`를 부르고, Clestra판 `render_children_of_all_nodes`가 `root.$ul.empty()` 뒤 최상위 노드를 다시 만들며 조건 pill이 사라졌다. 그래서 clestra_app에서 `tree.load_children`을 monkey-patch해 BOMConfigurator 전체를 다시 만들고 펼친 노드를 복원한다. [source: repo-docs | as-of: 2026-07-05]
+- 데이터 손상: 삭제 재귀의 `get_children`이 `parent_row_no = "None"` 문자열로 걸러 손자 행이 남아 고아(`fg_reference_id=NULL`)가 됐고, 이후 "At row N: set Parent Row No for item …" 오류가 났다. `reorder_items_hierarchically`에 고아를 최상위로 올리고 `fg_item`을 정규화하는 자가 복구를 넣었다. [source: repo-docs | as-of: 2026-07-05]
+- 2차 버그: `add_item`/`add_sub_assembly`를 `save → reorder → save`에서 `reorder → save`로 바꾸자, Frappe `set_new_name`이 첫 save 때에만 새 자식 행 name을 주기 때문에 `renumber_and_update_parent_links`가 name 없는 새 행의 parent_row_no를 비웠다. name이 없으면 `fg_reference_id`로 대체하도록 다시 고쳤다. `save → reorder → save` 순서는 지켜야 하는 순서다. [source: repo-docs | as-of: 2026-07-05]
+- Wave 7에서 BOM Creator의 DB에만 있던 Property Setter(필드 9개 + doctype 1개)가 이관 뒤 검증에서야 드러났다. [source: repo-docs | as-of: 2026-07-05]
 ## Cancelled → Draft 되돌림 (session-project, 2026-12-08)
 - 사용자 요청으로 BOM Creator 7건(KR-M1-KDV1835, KR-M1-KDV1850, KR-M1-KDV3550, KR-M1-KDV5050, KR-M1-KDV3535, KR-M1-KLS18, KR-M1-KLS35; 행 수 13·14·14·14·24·6·6)을 Cancelled에서 Draft로 되돌렸다; 같은 날 16:18~16:38에 한 사용자가 제출했다가 바로 취소한 문서들이었다 [source: session-project | as-of: 2026-12-08]
 - Amend를 쓰면 `KR-M1-KDV1835-1`처럼 새 번호가 생기므로 같은 문서 번호를 그대로 Draft로 바꾸고 품목 행도 Draft로 바꿨다; 이 문서들로 만든 BOM이 없어 영향받는 문서는 없었다 [source: session-project | as-of: 2026-12-08]
 - Clea 이름으로 고치고 문서마다 "Cancelled에서 Draft로 되돌림" 댓글을 남겼으며, 되돌리기 전 내용을 백업했다; 이미 Completed인 `KR-M1-KLS35-B`는 손대지 않았다 [source: session-project | as-of: 2026-12-08]
+- 2026-12-09 PBM 세션이 `back_to_draft` 기능을 넣었다(commit 55b9f765): 취소된 BOM Creator 상단 "Back to Draft / Draft로 되돌리기" 버튼으로 부모 docstatus 0 + status Draft, BOM Creator Item 행 docstatus 0, 기록 댓글; 이 문서로 만든 BOM이 있으면 막고 Amend 권한이 필요하다 [source: session-project | as-of: 2026-12-09]

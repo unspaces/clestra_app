@@ -68,3 +68,16 @@ metadata:
 - 주제 12: 2026-12-03 사용자 댓글("accounting.json 은 Accounting 세션에서 작업한 내용입니다. 나머지 미커밋은 그냥 무시해주세요.")로 Done [source: session-project | as-of: 2026-12-03]
 - 주제 48: Design Request 세션의 주제(MPR 변경 시 Project 이름 연동, FB-00349 후속)로, 사용자 "네 진행해주세요." 뒤 Project 세션이 넘겨받아 처리했다 [source: session-project | as-of: 2026-12-03]
 - 주제 97(2026-12-03 신설, Waiting on Seyong): Project MPR 칸 잠금(저장 후 읽기 전용) — project.js 커밋 여부, "Change MPR" 버튼·서버 차단 여부 [source: session-project | as-of: 2026-12-03]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- Comment `after_insert` → `session_topic.on_comment`: Session Topic에 단 댓글을 그 주제의 세션에 push한다(같은 훅 목록의 `feedback_thread.link_comment` 다음) [source: repo-hooks | as-of: 2026-12-14]
+- cron `0 0 * * *`(매일 0시 KST) → `session_topic.daily_request`: 세션마다 자기 Session Topic 점검을 요청한다 [source: repo-hooks | as-of: 2026-12-14]
+
+## Project Billing Master 카드 주제 (session-pbm)
+- daily update 제목은 "Daily review of the Project Billing Master topics"다 [source: session-pbm | as-of: 2026-12-01]
+- 이름 바꾸기는 `note()`에 `"name": <id>`를 준다 [source: session-pbm | as-of: 2026-11-30]
+- 27·28·29·51·52·56: 2026-11-30 모두 Done(28 = FB-00344 미회신 종료, 52 = 단계 버튼 속도, 29·56 = 사용자 결정으로 종료) [source: session-pbm | as-of: 2026-11-30]
+- 83(FB-00352) 2026-12-01 Done; 84(Door Cover 힌지 개수) 2026-12-03 사용자 결정으로 Done; 91(SO 승인 시 Zone 순서 정렬) 2026-12-03 Done [source: session-pbm | as-of: 2026-12-03]
+- 100 "BMP 메일: PBM 이 이미 있는 SO 는 발송 제외"(2026-12-03 신설, Waiting on Seyong): next_step에 매일 BMP 메일 수를 적는다 [source: session-pbm | as-of: 2026-12-14]
+- 123 "PBM-TC-26-200: SO 수정 후 BOM 다시 만들기"(2026-12-14 신설, Waiting on Others, FB-00363) [source: session-pbm | as-of: 2026-12-14]
+- 2026-11-30 eClestra Main 세션이 보드에 "Quotation" 세션 카드를 추가하는 `session_topic.py` 변경을 웹 재시작으로 올렸다 [source: session-pbm | as-of: 2026-11-30]

@@ -70,3 +70,13 @@ metadata:
 - 2026-07-10 Zone&Location 섹션을 Item Information 위로, 키워드 최상단, Handle은 우측 컬럼, size 텍스트 대신 치수 칩 2행(W·CH / LW·LH), 섹션배지·BOM·조립 섹션 indent_level 표시 제거 [source: repo-git-log-part1 | as-of: 2026-07-10]
 - 2026-07-10 현장 가독성을 위해 폰트를 2배로 키웠다가 1.5배, 최종 약 1.3배로 낮췄다 [source: repo-git-log-part1 | as-of: 2026-07-10]
 - 2026-07-10 브라우저 언어(Accept-Language)를 자동 감지해 표시 언어를 고른다(qr_item.py) [source: repo-git-log-part1 | as-of: 2026-07-10]
+
+## 변경 이력 (repo-git-log-part2)
+- 033e8bf5: QR 서브시스템을 공유 원시객체 [[doctype-qr-label]](토큰=문서명)로 재구축하고 Taicang 공장용 상향식(bottom-up) 포장 계층(바코드→Package→Pallet)을 추가했다 [source: repo-git-log-part2 | as-of: 2026-10-19]
+- 033e8bf5: QR Label / QR Label Bundle 신규 doctype, 입도=인쇄단위(cover 행); `qr_label_api`(ensure_qr_labels/ensure_all_qr_labels/save_label_bundles)는 cover 행에 토큰이 이미 있으면 재사용한다 — 배포된 인쇄물 바코드가 무효화되지 않도록; 소비처(qr_code_api, zebra_print, packing_qr, item_qr.js, qr_item.html) 재배선 [source: repo-git-log-part2 | as-of: 2026-10-19]
+- 033e8bf5: Packing QR에 `packing_mode`(Top-down 기본 / Bottom-up) 추가 [source: repo-git-log-part2 | as-of: 2026-10-19]
+- ddb2d102: 현장 화면 문구를 사용자 회사의 country로 분기한다(`clestra.t(en, ko)` / `clestra.is_korea()`, boot_session이 User.company → Company.country로 `bootinfo["clestra_is_korea"]` 노출) — 구미(Korea) 사용자에게만 한글, 그 외 공장(Taicang 등)엔 영어; QR 문구 영문화 [source: repo-git-log-part2 | as-of: 2026-11-05]
+- ddb2d102 이유: `__()` 번역으로는 못 가른다 — 소스가 한글이면 번역 없는 언어가 한글로 폴백하고, 영어로 바꾸면 language=en-US인 구미 사용자 26명에게 한글이 안 나온다 [source: repo-git-log-part2 | as-of: 2026-11-05]
+- c9cd4dae: Taicang 신규 Packing QR 문서를 Bottom-up으로 시딩하고 자재 행 삭제를 막았다 — [[freddy]](Taicang) 2026-11 피드백 확인 결과 상향식 포장은 구현돼 있었으나 한 번도 켜진 적이 없었다(Taicang Packing QR 2건 전부 Top-down, Packing Package 0건, Item Barcode 1,561건 발급 완료) [source: repo-git-log-part2 | as-of: 2026-11-09]
+- c9cd4dae 원인: packing_mode 기본값(Top-down, 구미 기준)을 Taicang도 그대로 물고 생성돼 데스크의 'Open Packing App' 버튼(Bottom-up 조건)이 뜨지 않았고 작업자가 /pack에 닿을 길이 없어 바코드가 포장에 쓰이지 않았다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- ed88ec32: 취소된 PBM이 빌링 수량을 두 배로 만들던 문제 — PROJ-1V4-11941에서 PBM-TC-26-141 취소 → 150 재발행인데 Packing QR의 PBM 표에 둘 다 남아 빌링 집계가 정확히 두 배(778 = 389 × 2), /pack의 "billed N"으로 나가 현장이 실제로 두 배를 담았다; 공용 헬퍼 `_live_pbms()`(docstatus<2만)와 `get_pbm_list()` 취소본 제외 [source: repo-git-log-part2 | as-of: 2026-11-09]

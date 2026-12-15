@@ -11,3 +11,7 @@ metadata:
 - 디자인 스케줄 엑셀의 Sales 이니셜 LSJ와 "Jenny"는 같은 사람으로 매핑이 제안됐다 [source: session-eclestra-main | as-of: 2026-12-09]
 - Design 팀에 있는 LEE S.J는 다른 사람으로 보고 연결하지 않았다 [source: session-eclestra-main | as-of: 2026-12-10]
 - 2026-12-03 MBR 팀별 작성자 후보 목록에서 SALES 팀 작성자 후보였으나 계정 확정이 필요했다 [source: session-eclestra-main | as-of: 2026-12-03]
+
+## 마케팅 도구 권한 (Clea 세션)
+- Jenny는 Marketing Manager 4명(Gilles, Chris, Jenny, Jung-min) 중 한 명이며, [[clea]] 채팅 마케팅 카드도 쓸 수 있다(2026-12-11 기준; 소개 메일 초안에는 빠져 있었으나 실제 권한이 있어 넣음). [source: session-clea | as-of: 2026-12-11]
+- Jenny의 Clea 권한을 유지할지는 세용님 결정 대기였다. [source: session-clea | as-of: 2026-12-11]

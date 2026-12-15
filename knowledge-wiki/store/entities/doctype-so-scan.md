@@ -123,3 +123,4 @@ metadata:
 - 이 생성 뒤 One Clestra 세션이 SO Scan을 다시 동기화해 PDF 3,110개가 붙었고, 연결 안 된 SO Scan은 2,095개→115개로 줄었다 [source: session-project | as-of: 2026-11-27]
 - 보류된 01745 OLD에는 PDF 96개가 있다 [source: session-project | as-of: 2026-11-27]
 - 2026-11-27 collect_mpr_crops 스크립트가 읽기 뒤 commit을 안 해 SO Scan에 metadata lock을 잡고 One Clestra 세션의 ALTER를 막았다; 프로세스를 죽이고 commit을 넣어 재개했다 [source: session-project | as-of: 2026-11-27]
+- 2026-12-10 commit af96d765 이전에는 SO Scan이 발주서·BQ 파일을 같은 이름의 Project 쌍 사이에서 밤마다 바꿔 연결했고, 수정 뒤에는 이름이 앞서는 Project 하나에 계속 연결된다 [source: session-project | as-of: 2026-12-10]

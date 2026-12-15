@@ -19,6 +19,12 @@ metadata:
 - Project에 Shipping Information(Consignee, Incoterms, Requested EXW Date, Shipping Type, Global Flag)과 CH Information(Sales, Main/Sub PM, Main/Sub Design, Main/Sub ID)이 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 2026-07-30 시점에도 One Clestra에 새 Project(PRJ202607-0055 등)가 접수되고 있었다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 
+## Sales Order 화면 (화면 캡처 아티팩트 기준)
+- One Clestra SO 화면은 COVER PAGE, INFORMATION, ITEMS, COMPUTATION, REPORT, LIST 탭과 SO02xxPxx 코드의 팝업들로 되어 있다. 상세는 [[artifact-one-clestra-sales-order]] [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 문서 종류는 Sales Order / 설계요청 / Pre Sales Order 셋이며 Order List에 Copy and Revision, Renumbering, Accept 동작이 있었다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 원가는 H/W Code 그룹 A(Fab·Plus Values·Total points), B(Transport), C(설치·취급·청소·출장), D(하드웨어·유리·블라인드·필름·액세서리, 각 by DIV./by Factory)로 집계했다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- SO는 Zone(층·시스템·CH/UH·PH·색·CL/CH·Base·유리 두께) 아래 Panel·Door·Price Study·Sub Contract 요소로 구성되고, Door에는 하드웨어 항목(Mortise, Handle, Key Cylinder, Door closer, Auto Drop-seal, Hinge, Flush Bolt 등)이 있었다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+
 ## SO 데이터 범위 (Sales Order 세션)
 - One Clestra SO 데이터는 2022년 4월부터 있고, 그 이전 주문은 스캔 이미지만 있다([[doctype-so-scan]]) [source: session-sales-order | as-of: 2026-12-08]
 - Clestra Korea 발주 One Clestra SO는 2020년~2026년 6월 2,648건(주문마다 마지막 리비전 기준)이다 [source: session-sales-order | as-of: 2026-12-08]

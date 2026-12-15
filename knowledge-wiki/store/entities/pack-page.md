@@ -48,3 +48,8 @@ metadata:
 - 확인 스크립트 `clestra_manufacturing/test_package_readonly.py`는 save·insert·db_set·delete_doc·commit·set_value를 모두 예외로 stub한 채, K.K. 사용자는 get_package만 되고 나머지는 PermissionError, 포장 사용자는 `_check_write` 통과를 검사한다. [source: session-qr | as-of: 2026-12-10]
 - `52bb4d08`(v26.12.10d): 팔레트 화면에서 상자 줄(`.pk-line`)을 탭하면 그 상자를 연다(보기 전용 사용자도 내용 확인 가능). [source: session-qr | as-of: 2026-12-10]
 - `translations/ja.csv`에 /pack 문구 17줄(예: Loaded=積載済, LABEL OUT OF DATE (reprint)=ラベルが古い(再印刷が必要), Pallet {0}=パレット {0})을 더해 일본어 화면을 보강했다. [source: session-qr | as-of: 2026-12-10]
+
+## 변경 이력 (repo-git-log-part2)
+- ba057edc: /pack 중국어 지원 + 첫 로드에 한 번도 동작한 적 없던 boot 경쟁·CSRF 수정 — Freddy(Taicang) 2026-11 "Weblink is not easy to use for the workers in English"; /pack에는 중국어 문자열이 0개였다 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- ba057edc 언어 결정 `pack.py _resolve_lang`: `?lang=` > 회사 country > User.language > en — Taicang/China 사용자 23명 중 21명이 en/en-US라 계정 설정이 아니라 회사로 가른다; 번역 원본은 translations/zh.csv 하나 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- ff437e33: 작업자 화면에서 Package 라벨 인쇄(Print label 버튼) + 수량 프롬프트의 zone 표기를 "Zone 1"로(숫자만 붙어 "剩余 2 · 1"처럼 수량으로 읽혔다) [source: repo-git-log-part2 | as-of: 2026-11-09]

@@ -15,3 +15,12 @@ metadata:
 - Clea에 "매주 프로젝트 2개, 인사이트 1개 캠페인 만들고 첫 묶음 바로 만들어 줘"처럼 요청하면 Create Campaign 카드가 생기고, Confirm 시 캠페인을 만들고(`run_method("validate")` 검증) 원하면 첫 묶음도 `generate_posts()`로 만든다. 카드 문구 예: "Create the Social Media Campaign "X" (Weekly, from …). Each set: …, about $… ." [source: session-clea | as-of: 2026-12-11]
 - 2026-12-10 Clea 세션이 새 DocType Social Media Campaign·Marketing User와 새 Role Marketing Manager(Custom DocPerm 6개 doctype), Scheduled Job Type 3개와 hooks.py scheduler_events의 marketing 3줄을 웹에 반영했다(사전 통보). [source: session-account | as-of: 2026-12-10]
 - 2026-12-10 Social Media Campaign에 Infographic 유형이 추가됐다. [source: session-account | as-of: 2026-12-10]
+## DocType 정의 (repo 기준)
+- `Social Media Campaign`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `MKC-.YYYY.-.###`, title_field `campaign_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Marketing Manager, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: 소셜 미디어 게시물 요청으로 방향, 주제, 게시물 수와 Clea([[clea]])가 만드는 주기를 정한다 [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 11개; 필수(*): `campaign_name`, `start_date` [source: repo-doctypes | as-of: 2026-12-14]
+- `frequency` 값: Once / Weekly / Monthly; `status` 값: Active / Paused / Ended [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: end_date:Date, showcase_posts:Int("Project Showcase Posts"), insight_posts:Int("Insight Posts"), last_run:Datetime("Last Set Made"), theme:Data("Theme / Concept"), direction:Text("Campaign Direction"), posts_html:HTML [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-marketing-post]]의 `campaign`이 이 DocType을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]

@@ -22,3 +22,6 @@ metadata:
 - 2026-10-30까지 Teams로 피드백을 주고받은 뒤, 11월 초 5개 문제(사전 계획·수동 입력, 웹링크·영어·브라우저 멈춤, Delete가 전체 수량 삭제, 바코드 미사용, 한 문서에 2~4개 계정)를 메일로 한꺼번에 보냈다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 - 2026-11-09 Seyong은 오류는 Teams로 즉시 알리라고 요청했고, packing 문서 소유자 1명·팀별 Package 작업 등 작업 방식 변경을 Freddy가 결정해 달라고 했다([[artifact-taicang-packing-reply]]) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 - 2026-11-09 Freddy와 [[alvin]]이 같은 Packing QR 문서(PPL-PROJ-1V4-11941-000-001-0101)를 1분 남짓 간격으로 저장한 기록이 있다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+
+## 변경 이력 (repo-git-log-part2)
+- 2026-11 Freddy(Taicang)의 피드백("barcode seems no any use during the packing", /pack 영어가 작업자에게 어렵다, 박스 QR을 현장에서 뽑을 길이 없다)으로 Taicang Bottom-up 시딩(c9cd4dae), /pack 중국어(ba057edc), Package 라벨 인쇄(ff437e33)가 커밋됐다 [source: repo-git-log-part2 | as-of: 2026-11-09]

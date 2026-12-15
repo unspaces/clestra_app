@@ -10,6 +10,38 @@ metadata:
 - 2026-12-02 Project 계약번호 정정 때 `DR-3K0-02393-001-01` → `DR-3K0-02393-002-01`로 rename하고(contract_no 002, Info Comment 남김) tabSeries `DR-3K0-02393-002-`를 1로 맞췄다 [source: session-project | as-of: 2026-12-02]
 - 2026-12-02 결정된 "Change Contract No"(3안)는 계약번호 변경 시 [[doctype-project]]와 함께 DR 이름도 바꾼다 [source: session-project | as-of: 2026-12-02]
 
+## 이름 연동 규칙 (Design Request 세션)
+- DR.mpr와 DR.contract_no는 project에서 fetch_from하는 Data 칸이며, 제출된 DR에서는 다시 가져오지 않는다 [source: session-design-request | as-of: 2026-12-02]
+- Project는 `project_group_id`로 Project Group에 연결되고 Project.mpr는 "MPR Code" Link다 [source: session-design-request | as-of: 2026-12-02]
+- 2026-12-02까지는 job_id 변경만 이름 연쇄 변경이 됐다(propagate_job_id_change → rekey_project_name → design_request.rename_for_job_id) [source: session-design-request | as-of: 2026-12-02]
+- 2026-12-02 Project 세션이 계약번호 연쇄 변경을 배포했다: Project의 "Change Contract No" 버튼으로 바꾸면 그 Project DR 이름의 계약번호 자리만 바뀐다(`DR-{mpr}-{job}-{새 번호}-{tail}`, 제출본 포함). 옛 계약번호가 이름에 있는 DR만 바꾸고, 바꿀 이름이 이미 있으면 건너뛰며, contract_no 값·Info Comment·tabSeries 카운터를 맞춘다(utils/project_naming.py `_rename_children_for_contract`, `change_contract_no`, `propagate_contract_no_change`) [source: session-design-request | as-of: 2026-12-02]
+- 2026-12-03 Project 세션이 MPR 연쇄 변경을 배포했다: Project.mpr를 바꿔 저장하면 on_update(propagate_id_change)가 Project → DR 전부(제출본 포함) → Draft CSO 이름의 MPR 자리와 mpr 값·tabSeries·Info Comment를 맞춘다(project_naming._rename_children). 제출된 CSO가 있으면 MPR 변경을 막고(guard_mpr_change) MPR 칸은 잠그지 않았다 [source: session-design-request | as-of: 2026-12-03]
+- 이름의 MPR·계약번호 자리가 옛 값도 새 값도 아닌 DR은 연쇄 변경에서 건너뛴다. DR 쪽 새 함수 없이 project_naming.py 안에서 처리하며 design_request.*는 수정되지 않았다 [source: session-design-request | as-of: 2026-12-03]
+- 같은 이름이 되는 DR은 작성 순으로 -01, -02를 다시 매긴다(사용자 지시 2026-12-03: "같은 이름의 DR의 경우 먼저 작성된 순으로 -01, -02를 다시 매겨주세요.") [source: session-design-request | as-of: 2026-12-03]
+- `frappe.model.rename_doc.rename_doc(..., force=True)`는 커밋하지 않고 File/DocShare/Comment 참조를 옮기므로 롤백으로 시험 실행할 수 있다 [source: session-design-request | as-of: 2026-12-02]
+
+## FB-00349 이름 불일치 정리 (2026-11~12)
+- 원인: 2026-11-04 사용자 ej.cho가 Project.mpr를 3K0→1K0(계약번호 1000→000)로 바꿨는데 이름 연쇄 변경이 없었다 [source: session-design-request | as-of: 2026-12-02]
+- 조치: `DR-3K0-99999-1000-01` → `DR-1K0-99999-1000-01`로 바꾸고 DR.mpr=1K0, Info Comment, 파일 1·공유 1·댓글을 옮겨 Resolved [source: session-design-request | as-of: 2026-12-02]
+- 남은 불일치(2026-12-02): 계약번호 자리 1000 vs Project 000, Project 이름 PROJ-3K0-99999-1000-001, 이름의 MPR이 어긋난 Project 21건과 DR 5건. 인계 문서로 Project 세션에 넘겼다(보드 48) [source: session-design-request | as-of: 2026-12-02]
+- 2026-12-03 Project 세션이 계약번호가 어긋난 Project 10건과 MPR이 어긋난 Project 18건(사용자 승인) 이름을 정리했고, 99999 그룹은 사용자 결정으로 그대로 둔다 [source: session-design-request | as-of: 2026-12-03]
+- 제출된 CSO가 있는 Project 3건(02266, 00539, 01800)은 사용자 결정이 필요한 건으로 분류됐다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-03 DR 5건 이름 변경: DR-X-02386-X-01 → DR-1K0-02386-000-01(9-23 작성), DR-1K0-02387-001-01 → DR-7K0-02387-001-02(9-28), DR-1K0-02389-000-01 → DR-1K0-02389-001-01(9-30), DR-1K0-02389-001-01 → DR-1K0-02389-001-02(10-16), DR-1W0-11277-001-01 → DR-1W0-11277-000-02(10-22). 첨부·공유·댓글·연결 SO가 새 이름으로 옮겨졌고 MPR·계약번호 칸도 맞췄다 [source: session-design-request | as-of: 2026-12-03]
+- 02387은 사용자 지시대로 -02로 했지만, 이 문서(9-28)가 기존 DR-7K0-02387-001-01(9-29)보다 먼저 작성돼 번호가 작성 순서와 반대다 [source: session-design-request | as-of: 2026-12-03]
+- 그대로 둔 것: 99999 그룹 DR 5건(사용자 결정), 취소본 2건, 계약번호가 비어 이름에 `--`로 들어간 Draft 3건 [source: session-design-request | as-of: 2026-12-03]
+
+## 리스트·첨부·훅
+- 2026-12-03 사용자가 DR 리스트 뷰를 고쳐 job_id 필드를 리스트 열과 리스트 필터에 보이게 했다(design_request.json, 커밋 fc2a9e99). 기존 리스트 스크립트는 Assigned To와 SO Status 열을 끼워 넣는다 [source: session-design-request | as-of: 2026-12-03]
+- 1366px 이하 화면에서는 Frappe가 리스트 열을 4개로 잘라 Job ID 열이 안 보일 수 있다(직접 확인은 안 함) [source: session-design-request | as-of: 2026-12-03]
+- DR.print_attachments는 공유 자식 doctype [[doctype-clestra-sales-order-attachment]]를 쓰고, eClestra Main이 여기에 file_category를 더했다 [source: session-design-request | as-of: 2026-12-02]
+- hooks.py CSO on_change 목록: billing_master_preview.on_cso_workflow_change, design_request.on_cso_change, pcs.on_source_change(Quotation 세션); after_delete: design_request.on_cso_after_delete. 이 두 DR 훅이 SO 저장·삭제 때 DR SO Status를 갱신한다 [source: session-design-request | as-of: 2026-12-03]
+- DR 대시보드는 DR.so_status를 읽도록 SO 세션이 바꿨다(보드 35 Done) [source: session-design-request | as-of: 2026-12-02]
+- [[doctype-additional-features]]와 [[doctype-drawing-type]]은 2026-12-03부터 Custom DocPerm이 있어 권한은 Role Permission Manager에서만 바꾼다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-03 Photo 세션이 Additional Features 값 "Auto Blind"를 "Blind"로 바꿨다(rename_doc). 이 값을 쓰는 DR과 DR.extra_features는 0건이었다 [source: session-design-request | as-of: 2026-12-03]
+
+## 제안만 된 개선 (보드 36, On Hold)
+- 7건: Create > Sales Order를 Approved일 때만, Submitted 단계 공유, DR track_changes, CSO 통화 규칙 맞추기, 옛 extra_features 문구 4개, end_client read_only 해제, CSO에서 같은 Project Group의 DHS 고르기(SO 세션 몫). 사용자가 요청할 때만 진행 [source: session-design-request | as-of: 2026-12-02]
+
 ## 변경 이력 (repo-git-log-part1)
 - 2026-08-12 [[doctype-clestra-sales-order]]의 DR 불러오기 목록 누락과 DR 스크롤 위치를 고쳤다 [source: repo-git-log-part1 | as-of: 2026-08-12]
 - 2026-08-12 `Design Request.company`를 `fetch_from="project.company"` + read_only=1로 바꿨다; project가 reqd라 회사가 비지 않고, fetch_if_empty가 없어 project를 바꾸면 company도 따라간다(예: PROJ-1G0-62004-000-001 → Clestra Singapore) [source: repo-git-log-part1 | as-of: 2026-08-12]

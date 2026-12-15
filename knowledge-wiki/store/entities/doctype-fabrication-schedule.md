@@ -76,3 +76,12 @@ metadata:
 - `[CH-FRANCE]` 같은 지역 머리글은 REGION에 넣고, 모르는 `[...]` 머리글은 오류를 내며, 총량 없는 줄은 주 합계를 총량으로 넣는다 [source: session-eclestra-main | as-of: 2026-12-09]
 - 리포트 기본 보기: W50 PTN 405, 주차 미정 잔량 330이 엑셀과 같고, W01~W13 범위는 Done 포함 75줄이다 [source: session-eclestra-main | as-of: 2026-12-09]
 - 시험 편집이 실제 데이터(MEDTRONIC W51, AMAZON W51)에 저장되어 Clea 이름으로 되돌렸다 [source: session-eclestra-main | as-of: 2026-12-09]
+## Project 쪽 제안과 진행 (session-project, 보드 110)
+- 2026-12-09 사용자 결정(Main 전달): Fabrication Schedule은 Project당 문서 1개(Project 링크, 제품 종류별 Quantity 표: total·produced·scheduled·balance, Weeks 표)로 바꾸고 나머지 머리 칸은 Project Details 탭으로 옮긴다 [source: session-project | as-of: 2026-12-09]
+- Project 세션 칸 대응 제안: Region(KOREA, KOREA-DEALER, CH-PUNE, CH-FRANCE CIC, CH-HK, CH-SGP, CH-KK, CH-TAICANG)은 새 칸 없이 MPR+회사로 표현(KOREA=1K0, KOREA-DEALER=7K0, CH-HK=1W0, CH-SGP=1G0, CH-KK=1J0, CH-PUNE=1P0, CH-FRANCE CIC=1F0) [source: session-project | as-of: 2026-12-09]
+- 새 Project 칸 3개 제안: `sales_person`(User, SO·DR과 같은 칸), `contract_status`(Waiting / Almost Contracted / Contracted; Cancelled는 Project 상태로, Delay·Completed는 디자인 진행 상태라 Fabrication Schedule에 남김), `planned_color`(글자, 예 9104, R9003 — 기존 Delivered Color는 White·Grey 같은 일반 색 선택이라 맞지 않음); S/O received는 그 Project에 SO가 있으면 "받음"으로 자동 계산 [source: session-project | as-of: 2026-12-09]
+- `contract_status`는 예비 계약번호(003P) 표시의 기준으로도 쓸 수 있다고 제안했다 [source: session-project | as-of: 2026-12-09]
+- 새 Project 약 84건이 필요해 보이지만 2026년 완료 줄 55건은 이름이 달라 못 찾았을 가능성이 커서, job 번호·SO 번호·SO의 프로젝트 이름으로 다시 짝지은 뒤 정말 없는 것만 검토 목록으로 내기로 했다; Project 칸·생성은 Project 세션 몫이라고 Main이 동의했다 [source: session-project | as-of: 2026-12-09]
+- Main 세션 자료: (region, project name)별 164개 그룹 [source: session-project | as-of: 2026-12-09]
+- 2026-12-09 사용자가 181줄 중 13줄을 기존 Project 11개에 직접 연결했고, 새 Project를 요청한 줄은 아직 없었다 [source: session-project | as-of: 2026-12-09]
+- Project 히트맵이 취소된 디자인 일정을 빼는 조건이 실제 상태 값 "Cancelled"가 아니라 "Cancel"로 되어 있던 버그를 2026-12-09 `utils/project_dashboard.py` 2곳에서 고쳤다 [source: session-project | as-of: 2026-12-09]

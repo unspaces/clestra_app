@@ -40,3 +40,8 @@ metadata:
 - PBM이 이미 있는 SO는 BMP 메일을 보내지 않도록 알림 조건을 바꾸자는 제안은 보드 100번으로 [[seyong]] 결정 대기다; 새로 승인되는 SO는 보통 PBM이 없어 주로 개정본 재승인 때 해당된다 [source: session-pbm | as-of: 2026-12-14]
 - 12-03 이후 2026-12-14까지 PBM이 있는 SO로 간 BMP 메일은 없었다(12-14에는 KR-298, KR-299, HK-381, HK-382 4통) [source: session-pbm | as-of: 2026-12-14]
 - FB-00363 이후 `equal_leaf_w=1`인 BMP 12건은 다시 만들면 메일이 또 나가서 그대로 두었다 [source: session-pbm | as-of: 2026-12-14]
+
+## 변경 이력 (repo-git-log-part1)
+- 2026-08-11 billing_master_preview.py가 트리 연결선 공용 모듈 커밋에 포함됐다 [source: repo-git-log-part1 | as-of: 2026-08-11]
+- 2026-08-24 BMP에 set_warehouse(read-only, CSO에서 복사)를 추가하고 자동 생성 때 세팅하며, 알림 'BMP - Generated (PDF)' 조건에 `doc.set_warehouse == 'All Warehouses - GUMI'`를 넣어 Gumi 창고 SO로 한정했다(기존 174건 백필) [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-24 clch_type/base_type이 PARENT_FIELDS에 들어가 생긴 Unknown column 1054로 BMP 자동 생성이 실패했던 SO(…01192-00 → BMP-KR-26-020)를 수정 후 다시 만들었다 [source: repo-git-log-part1 | as-of: 2026-08-24]

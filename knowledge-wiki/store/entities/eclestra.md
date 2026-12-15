@@ -17,6 +17,10 @@ metadata:
 - 2026-08-09부터 bench 루트 저장소 커밋 다수가 별도 apps/clestra_app 저장소의 커밋(예: eaf73a4, 730254d)을 "(bench 루트 반영)"으로 옮겨 싣는 형태다 [source: repo-git-log-part1 | as-of: 2026-08-09]
 - b722f83e: Manufacturing 워크스페이스 Master Data 섹션 끝(Product Color 다음)에 Item BOM Alias 바로가기 추가; 규칙 — after_migrate의 `apply_workspace_overrides`가 fixture로 DB를 덮어쓰므로 워크스페이스 변경은 fixture(fixtures/workspaces/manufacturing.json)와 모듈 JSON을 함께 갱신해야 한다 [source: repo-git-log-part2 | as-of: 2026-10-15]
 - 69508a2f 교훈: UI에서 DocType 모듈을 바꾸면 개발자 모드가 새 폴더에 빈 기본 컨트롤러를 만들어 재시작 시 기능이 빈 코드로 바뀔 수 있다 [source: repo-git-log-part2 | as-of: 2026-10-01]
+- f2d2e384: 태블릿에서 그리드 행 체크박스 탭 영역을 칸(.row-check, 64x54) 전체로 넓혔다 — 체크박스 input은 14x14라 세로 ±12px만 벗어나면 반응하지 않았다(1024x1366 터치 실측), 전역 스크립트 grid_touch_check_v2.js [source: repo-git-log-part2 | as-of: 2026-11-05]
+- 740e51f0: v2가 칸 안 버튼(SO Add Sub Item ⊕, PBM 펼치기, Packing QR Pallet QR)까지 체크박스 토글로 바꾼 회귀(SO-1W0-11298-000-002-21074-00 "서브 아이템 추가 불가")를 빈 곳 탭만 가로채게 고쳤다; 에셋 max-age가 1년이라 파일명을 v3로 바꾼다 [source: repo-git-log-part2 | as-of: 2026-11-06]
+- 운영 관례: 정적 JS 에셋은 max-age 1년 캐시라 바꿀 때 파일명 버전(_v2, _v3)을 올린다(브레드크럼·그리드 터치 스크립트 사례) [source: repo-git-log-part2 | as-of: 2026-11-06]
+- ddb2d102: 사용자 회사 country 기준 한/영 문구 분기 `clestra.t(en, ko)`(public/js/clestra_kr_text_v1.js)가 도입됐다 [source: repo-git-log-part2 | as-of: 2026-11-05]
 
 ## 권한 설계·API 접근
 - 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]

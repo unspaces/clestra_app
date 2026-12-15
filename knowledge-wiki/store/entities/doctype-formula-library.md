@@ -169,6 +169,7 @@ metadata:
 - f7f7a9c2: 수식 빌더 UI 정리 — 시각 언어 셋(모노스페이스 알약=수식 토큰 / btn-group 세그먼트=탭 / 텍스트 링크(+ 변수)=등록 동작), Item 픽커를 '코드' 라벨 행으로, `__ITEM__` 특수 토큰 제거, 변수 검색(견적 변수 63개), 커서 위치 삽입(기존엔 항상 수식 맨 뒤에 붙었다) [source: repo-git-log-part2 | as-of: 2026-09-30]
 - 85ff73b7: track_changes 활성화 — 저장 시 Version 문서가 생겨 폼 Activity에서 formula·conditions 변경 내역을 본다 [source: repo-git-log-part2 | as-of: 2026-10-01]
 - d687cd2f: Formula Library 브레드크럼을 'Clestra Manufacturing' 워크스페이스로(`breadcrumbs.preferred`), 모듈은 Clestra App 유지 [source: repo-git-log-part2 | as-of: 2026-10-01]
+- 4167d082: 결과식 허용 변수(`GENERAL_ALLOWED_VARS`)에 `open_width`/`open_height` 추가 — 조건절에는 있는데 결과식에 없어 `open_width > 0 → open_width` 패스스루 행이 저장할 때마다 "Uses potentially unallowed variables" 오탐을 띄웠다; 두 변수 모두 PBM SIZE_FIELDS / SOF가 공급한다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 
 ## Formula Code Set 도입 (2026-09-10, 안내 문서)
 - 2026-09-10 조건부 수식이 도어 프레임 item code를 한 행씩 나열하던 방식이 [[doctype-formula-code-set]] 이름(`door_frame in {LEAF_H_42}`)을 쓰는 방식으로 바뀌었다: 조건 행 2,242 → 561, 수식 74개(KR 50, TC 24) 재작성, 코드 세트 82개 [source: artifact-formula-code-sets | as-of: 2026-09-10]
@@ -188,3 +189,18 @@ metadata:
 - 2026-12-04 `has_any` 함수는 PBM·Sales Order Formula 스코프에만 추가됐고 견적 엔진과 Quotation 카테고리 빌더에는 나오지 않는다. [source: session-quotation | as-of: 2026-12-04]
 - 2026-11-30 운영 데이터의 2차(파생) 수식 25건은 모두 1차 수식과 일치했다. 2차 수식을 실제로 업데이트하면 견적 금액이 바뀔 수 있어 Quotation 세션이 전후 비교를 다시 돌린다. [source: session-quotation | as-of: 2026-11-30]
 - 2026-11-30 Formula Library 270건 전부에서 변경 전후 변수 카탈로그를 읽기 전용으로 비교해 차이·오류가 없었다(영어 안내 문구 변경 때). [source: session-quotation | as-of: 2026-11-30]
+
+## hooks.py 연결 (repo, 2026-12-14)
+- `doc_events` Formula Library `on_update` → `sales_order_formula.on_formula_library_update`: 이 수식을 참조하는 [[doctype-sales-order-formula]] 레코드의 수식 복사본을 갱신한다 [source: repo-hooks | as-of: 2026-12-14]
+- `breadcrumb_preferred_v2.js`(app_include_js)로 Formula Library(Clestra App 모듈)의 브레드크럼은 Manufacturing 워크스페이스로 간다 [source: repo-hooks | as-of: 2026-12-14]
+- 관련 패치: `fix_formula_condition_item_codes` [source: repo-hooks | as-of: 2026-12-14]
+
+## PBM이 쓰는 방식 (PBM 세션 관찰)
+- [[doctype-project-billing-master]]는 Formula Library에서 `formula`와 `formula_type`만 읽는다(`get_formula_from_library`) [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 Formula Library 세션 배포: 세용님 요청으로 1차 수식을 저장할 때 2차(파생) 수식도 업데이트할지 묻고 동의할 때만 업데이트하며, 그때까지의 자동 재생성은 없어졌다; 새 파생 문서 저장 때의 "Conditions is required" 오류도 고쳤다(이전 base_formula 구현 커밋 b153764d) [source: session-pbm | as-of: 2026-11-30]
+- 같은 배포에서 JSON·DB 필드는 15개 그대로였고 `conditions`의 `mandatory_depends_on`과 설명만 바뀌었으며 formula 생성 형식·계산 엔진은 그대로였다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 `api/formula_helper.py` 변경: 수식 빌더의 연산자 그룹 이름과 변수 툴팁을 Clestra Korea가 아닌 사용자에게 영어로 보낸다(변수 이름·공급 목록·계산 불변) [source: session-pbm | as-of: 2026-11-30]
+- Hinge Type 자동 채움은 Formula Library 문서 "Hinge Type - Mplus"를 쓴다(Taicang은 2026-12-01부터 모든 제품 종류에 적용) [source: session-pbm | as-of: 2026-12-01]
+- 2026-12-04 `formula_library.py`의 on_update 4줄과 새 파일 `formula_review.py`가 배포됐다 [source: session-pbm | as-of: 2026-12-04]
+- `COND (leaf_open_height)` 4행(Half Glazing)이 3행과 달리 `under_cut` 대신 `panel_crh`를 빼는 것이 의도인지는 사용자만 답할 수 있다고 PBM 세션이 제안했으나, 그 제안(보드 29)은 2026-11-30 사용자가 닫았다 [source: session-pbm | as-of: 2026-11-30]
+- PBM-TC-26-177 width 수식 중 하나에서 `name 'a' is not defined` 오류가 난다(Get BOM Items마다 2건, 어느 수식인지 미확인) [source: session-pbm | as-of: 2026-12-01]

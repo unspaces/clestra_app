@@ -11,3 +11,9 @@ metadata:
 
 ## 권한
 - 12-03 Custom DocPerm 전환 때 기존 권한이 그대로 복사되고 읽기 전용 KC Auditor 한 줄만 더해졌다. 이후 권한은 Role Permission Manager에서만 바꾼다. [source: session-qr | as-of: 2026-12-03]
+
+## DocType 정의 (repo 기준)
+- `Print Group`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙 `field:cat_name` [source: repo-doctypes | as-of: 2026-12-14]
+- DocType JSON의 권한 역할: Manufacturing Manager, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 2개: cat_name:Data("Group Name", 필수), product_type → Link [[doctype-product-type]] [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-multiple-print-group]] 자식 표의 `group_name`(필수)이 Print Group을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]

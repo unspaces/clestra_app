@@ -1,6 +1,6 @@
 ---
 name: doctype-door-combi-multiselect
-description: Door Combi Multiselect. Door Combi 값을 여러 개 고르는 자식 표
+description: Door Combi Multiselect. Door Combi 값을 여러 개 고르는 자식 표; Project References의 door 표로 쓰인다
 aliases: ["Door Combi Multiselect"]
 metadata:
   type: doctype

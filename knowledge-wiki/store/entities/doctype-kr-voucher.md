@@ -34,12 +34,12 @@ metadata:
 - 미구현(2026-12-02 기준): 부가세·어음·자산·차입금 연동 보조창(5~7단계), 더존식 승인 옵션(회계번호 재채번, 번호 직접 지정, 일자 변경 승인). [source: session-account | as-of: 2026-12-02]
 
 ## 설계 (회계 계획 문서)
-- 계획상 헤더 필드는 회계단위, 작성부서·사원, 회계일자, 전표구분(대체·입금·출금), 전표유형, 상태(미결·승인), 회계번호, 승인자다. [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 계획상([[artifact-accounting-plan]]) 헤더 필드는 회계단위, 작성부서·사원, 회계일자, 전표구분(대체·입금·출금), 전표유형, 상태(미결·승인), 회계번호, 승인자다. [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 계획상 분개 라인(KR Voucher Line)은 차대, 계정, 금액, 적요, 거래처, 관리항목 1~8(코드·내역), 외화·환율, 예산, 자금과목, 반제 원인 라인, 연동 문서를 담는다. [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 계획상 전표승인 화면은 일괄 선택, 승인·승인해제, 회계번호 재채번, 번호 지정, 일자 변경을 지원한다(2단계). [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 이카운트 방식 입력
-- 이카운트 입력 화면(입금보고서, 지출결의서, 매출전표 I, 매입전표 I; Page `kr-fast-entry`)도 저장하면 같은 KR Voucher를 만든다. [source: session-account | as-of: 2026-12-02]
+- 이카운트([[ecount]]) 입력 화면(입금보고서, 지출결의서, 매출전표 I, 매입전표 I; Page `kr-fast-entry`)도 저장하면 같은 KR Voucher를 만든다. [source: session-account | as-of: 2026-12-02]
 
 ## 변경 이력 (repo-git-log-part2)
 - c4ce093c: 전표입력 화면 — 분개 라인을 선택하면 그 계정의 관리항목을 아래 패널에서 입력(필수 표시), 적요 선택, 반제 계정은 원인전표 잔액을 조회해 일부·여러 건 반제(서버가 잔액 초과·계정 불일치 차단), 단축키 F5 라인 추가 / Alt+A 차액채움 / Alt+S 전표추가 / Alt+C 전표복사(Frappe가 Alt+A를 Save에 배정해 capture 단계에서 먼저 처리) [source: repo-git-log-part2 | as-of: 2026-12-02]

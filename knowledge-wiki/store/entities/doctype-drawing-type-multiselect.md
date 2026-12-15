@@ -1,6 +1,6 @@
 ---
 name: doctype-drawing-type-multiselect
-description: Drawing Type Multiselect. Drawing Type 값을 여러 개 고르는 자식 표
+description: Drawing Type Multiselect. Drawing Type 값을 여러 개 고르는 자식 표; Design Request.drawing_type(2026-09-08부터 Table MultiSelect)에 쓰인다
 aliases: ["Drawing Type Multiselect"]
 metadata:
   type: doctype

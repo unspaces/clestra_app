@@ -1,6 +1,6 @@
 ---
 name: doctype-glass-purchase-order-table
-description: Glass Purchase Order Table. 유리 발주 치수 행(Zone·두께·폭·높이·수량·도면 번호)
+description: Glass Purchase Order Table. 유리 발주 치수 행(Zone·두께·폭·높이·수량·도면 번호); Glass Blind Purchase Order의 purchase_table 표
 aliases: ["Glass Purchase Order Table"]
 metadata:
   type: doctype

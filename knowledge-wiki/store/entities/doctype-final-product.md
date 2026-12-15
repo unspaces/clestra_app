@@ -1,6 +1,6 @@
 ---
 name: doctype-final-product
-description: Final Product. 완제품(Panel/Door/Etc.) 트리 구조와 하위 조립품(Sub Assembly) 표를 두는 DocType
+description: Final Product. 완제품(Panel/Door/Etc.) 트리 구조와 하위 조립품(Sub Assembly) 표를 두는 DocType; Sub Assembly가 parent_final_product로 이 트리에 매달린다
 aliases: ["Final Product"]
 metadata:
   type: doctype

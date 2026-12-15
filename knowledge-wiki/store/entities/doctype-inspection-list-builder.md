@@ -1,6 +1,6 @@
 ---
 name: doctype-inspection-list-builder
-description: Inspection List Builder. 검수 종류(자재 검수·최종 검수)별 체크 항목 템플릿
+description: Inspection List Builder. 검수 종류(자재 검수·최종 검수)별 체크 항목 템플릿; Inspection이 inspection_type으로 링크하며 두 모듈 폴더에 정의가 따로 있다
 aliases: ["Inspection List Builder"]
 metadata:
   type: doctype

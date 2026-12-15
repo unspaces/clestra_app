@@ -1,6 +1,6 @@
 ---
 name: doctype-inspection-items
-description: Inspection Items. 현장 검수 체크 항목(구역·O/X·상세·사진) 자식 표
+description: Inspection Items. 현장 검수 체크 항목(구역·O/X·상세·사진) 자식 표; Inspection과 Inspection List Builder가 쓰며 두 모듈 폴더에 정의가 따로 있다
 aliases: ["Inspection Items"]
 metadata:
   type: doctype

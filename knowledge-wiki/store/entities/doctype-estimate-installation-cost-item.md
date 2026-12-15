@@ -1,6 +1,6 @@
 ---
 name: doctype-estimate-installation-cost-item
-description: Estimate Installation Cost Item. 설치 단가 그룹에 속한 품목 행
+description: Estimate Installation Cost Item. 설치 단가 그룹(Estimate Installation Cost)의 items 표에 드는 품목 행
 aliases: ["Estimate Installation Cost Item"]
 metadata:
   type: doctype

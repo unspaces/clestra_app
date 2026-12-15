@@ -1,7 +1,7 @@
 ---
 name: doctype-marketing-user
-description: Marketing User. Marketing Settings의 승인자·보고 수신자 사용자 행
-aliases: ["Marketing User"]
+description: Marketing User. Marketing Settings의 승인자(approvers)·보고 수신자(report_recipients) Table MultiSelect가 쓰는 사용자 행 child DocType
+aliases: ["Marketing User", "marketing_user"]
 metadata:
   type: doctype
 ---

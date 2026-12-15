@@ -1,6 +1,6 @@
 ---
 name: doctype-finish-material-details
-description: Finish Material Details. 마감재(재료·상세·적용 부위 Ceiling/Wall/Floor) 자식 표
+description: Finish Material Details. 마감재(재료·상세·적용 부위 Ceiling/Wall/Floor) 자식 표; Site Check와 Finish Material List Builder의 finish_material 표로 쓰인다
 aliases: ["Finish Material Details"]
 metadata:
   type: doctype

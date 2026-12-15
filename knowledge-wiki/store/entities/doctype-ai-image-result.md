@@ -1,6 +1,6 @@
 ---
 name: doctype-ai-image-result
-description: AI Image Result. AI 이미지 생성 결과 1건(이미지·토큰·비용·모델·프롬프트)을 담는 자식 표
+description: AI Image Result. AI 이미지 생성 결과 1건(이미지·토큰·비용·모델·프롬프트·수정 요청)을 담는 자식 표. 생성 비용과 "Fix this image" 이력의 기록
 aliases: ["AI Image Result"]
 metadata:
   type: doctype

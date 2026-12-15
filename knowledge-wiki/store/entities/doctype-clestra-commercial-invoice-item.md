@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-commercial-invoice-item
-description: Clestra Commercial Invoice Item. 송장 코드별 행(전체 수량·이전 청구·이번 수량·포인트·단가·금액)
+description: Clestra Commercial Invoice Item. 송장 코드별 행(전체 수량·이전 청구·이번 수량·포인트·단가·금액). 회차별 청구 차감의 단위
 aliases: ["Clestra Commercial Invoice Item"]
 metadata:
   type: doctype

@@ -1,6 +1,6 @@
 ---
 name: doctype-ai-image-reference
-description: AI Image Reference. AI 이미지 생성에 넣는 참고 이미지(제품 상세·마감·하드웨어) 자식 표
+description: AI Image Reference. AI 이미지 생성에 넣는 참고 이미지(제품 상세·마감·하드웨어) 자식 표. 이미지마다 무엇을 가져올지 적어 Gemini 프롬프트에 쓴다
 aliases: ["AI Image Reference"]
 metadata:
   type: doctype

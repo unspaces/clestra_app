@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-quotation-child
-description: Clestra Quotation Child. Quotation Master의 계산 변수 입력 행(품목·VP 사용·값·변수·CH·폭·원가 코드)
+description: Clestra Quotation Child. Quotation Master의 계산 변수 입력 행(품목·VP 사용·값·변수·CH·폭·원가 코드). 견적 단가 계산 엔진의 입력
 aliases: ["Clestra Quotation Child"]
 metadata:
   type: doctype

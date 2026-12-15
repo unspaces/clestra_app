@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-bot-message
-description: Clestra Bot Message. Clea 대화의 메시지 1건(역할·상태·내용·출처·모델·토큰·비용)
+description: Clestra Bot Message. Clea 대화의 메시지 1건(역할·상태·내용·출처·모델·토큰·비용). Clea 사용량·비용 집계의 원천
 aliases: ["Clestra Bot Message"]
 metadata:
   type: doctype

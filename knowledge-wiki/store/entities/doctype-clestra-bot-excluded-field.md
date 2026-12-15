@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-bot-excluded-field
-description: Clestra Bot Excluded Field. Clea(Clestra Bot) 조회에서 뺄 DocType·필드 행
+description: Clestra Bot Excluded Field. Clea(Clestra Bot) 조회에서 뺄 DocType·필드 행(Clestra Bot Settings 자식 표)
 aliases: ["Clestra Bot Excluded Field"]
 metadata:
   type: doctype

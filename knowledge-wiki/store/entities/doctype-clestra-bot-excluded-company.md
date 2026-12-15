@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-bot-excluded-company
-description: Clestra Bot Excluded Company. Clea(Clestra Bot) 조회에서 뺄 회사 행
+description: Clestra Bot Excluded Company. Clea(Clestra Bot) 조회에서 뺄 회사 행(Clestra Bot Settings 자식 표)
 aliases: ["Clestra Bot Excluded Company"]
 metadata:
   type: doctype

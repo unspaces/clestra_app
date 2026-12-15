@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-bot-conversation
-description: Clestra Bot Conversation. Clea(Clestra Bot) 대화 1건
+description: Clestra Bot Conversation. Clea(Clestra Bot) 대화 1건. 메시지·도구 호출·승인 대기 카드가 이 대화에 매달린다
 aliases: ["Clestra Bot Conversation"]
 metadata:
   type: doctype

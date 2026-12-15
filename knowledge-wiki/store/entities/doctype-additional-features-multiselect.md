@@ -1,6 +1,6 @@
 ---
 name: doctype-additional-features-multiselect
-description: Additional Features Multiselect. Additional Features 값을 여러 개 고르는 자식 표(Table MultiSelect용)
+description: Additional Features Multiselect. Additional Features 값을 여러 개 고르는 자식 표(Table MultiSelect용). Project References와 Design Request가 함께 쓴다
 aliases: ["Additional Features Multiselect"]
 metadata:
   type: doctype

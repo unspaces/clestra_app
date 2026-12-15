@@ -1,10 +1,18 @@
 ---
 name: doctype-team-monthly-report
-description: Team Monthly Report(팀 월간보고). Monthly Business Review 회의마다 팀별로 만드는 월간 실적·계획 보고서
-aliases: ["Team Monthly Report", "팀 월간보고", "팀 보고서", "팀별 보고", "TMR"]
+description: Team Monthly Report(팀 월간보고). Monthly Business Review 회의마다 팀별로 만드는 월간 실적·계획 보고서(제출형) — 지난달 초안 자동 생성, 엑셀 붙여넣기, SO·스케줄 자동 채우기를 지원
+aliases: ["Team Monthly Report", "팀 월간보고", "팀 보고서", "팀별 보고", "TMR", "월간보고"]
 metadata:
   type: doctype
 ---
+## DocType 정의 (repo 기준)
+- `Team Monthly Report`는 Clestra App 모듈(폴더 `clestra_app`)의 제출형(is_submittable) 커스텀 DocType이다; 이름 규칙 `format:{operation_meeting}-{report_team}`, title_field `team_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: KR Team Leader, System Manager; DocType 설명은 "월간 운영회의를 위한 한 팀의 보고로 수치와 주요 이슈를 담는다" [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 11개; 필수 `operation_meeting` → Link [[doctype-monthly-business-review]], `report_team` → Link [[doctype-operation-report-team]] [source: repo-doctypes | as-of: 2026-12-14]
+- Table `numbers` ("Figures") → [[doctype-team-report-number]] (자식 표 12개 필드: section, row_no, row_label, col_label, col_no, value, text, is_percent, period, unit, is_calc, has_value) [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: meeting_month, result_month, team_name, sequence, figures_html(HTML), key_issues·key_issues_plan(Text Editor "Key Issues"/"Plans"), amended_from [source: repo-doctypes | as-of: 2026-12-14]
+- 보고 수치를 채우는 원천 DocType: [[doctype-fabrication-schedule]](설계팀), [[doctype-production-schedule]](생산팀) — 두 DocType 설명에 명시 [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 구조와 이름
 - [[doctype-monthly-business-review]] 회의 하나에 팀별 보고서가 붙고, 이름은 `OM-2026-12-SALES`처럼 회의 번호 + 팀이다 [source: session-eclestra-main | as-of: 2026-12-03]
 - 2026-12-03 기준 팀 보고서는 238건이었다 [source: session-eclestra-main | as-of: 2026-12-03]
@@ -15,19 +23,18 @@ metadata:
 - 편집 권한은 [[doctype-operation-report-team]]의 `can_edit(team, user)` 규칙을 따른다(작성자 목록이 비면 모두 가능, Administrator·System Manager는 항상 가능) [source: session-eclestra-main | as-of: 2026-12-03]
 - 편집 권한이 없으면 JS `tmr_can_edit`가 `frm.disable_form()`과 안내 문구를 띄운다 [source: session-eclestra-main | as-of: 2026-12-03]
 
-## 작성 편의 기능 (2026-12-03)
-- 2026-12-03 "팀 월간보고 작성 편의 제안 5가지"가 모두 진행됐다: 붙여넣기 그리드, 키보드 이동, 지난달 대비 변경 강조, 마감 3일 전 알림 메일, Dealer L/M 자동 채우기와 사용 방법 위키 [source: session-eclestra-main | as-of: 2026-12-03]
-- `tmr_paste`: 클릭한 칸부터 탭/줄바꿈 그리드를 붙여넣고 입력칸이 없는 칸은 건너뛰며 잘못된 값·표 밖 칸 수를 알려 준다; `tmr_parse`는 `,` `₩$€¥`를 받고 `(x)`를 `-x`로 읽는다 [source: session-eclestra-main | as-of: 2026-12-03]
-- `tmr_move`: Enter/Shift+Enter와 화살표로 칸 이동 [source: session-eclestra-main | as-of: 2026-12-03]
-- 사용 방법 위키 /wiki-kr/team-monthly-report가 발행되었고 보고서 안내 문구에 "사용 방법" 링크가 있다 [source: session-eclestra-main | as-of: 2026-12-03]
-
-## 화면 동작 (Wiki 세션이 코드로 확인)
+## 화면 동작 ([[session-wiki]]가 코드로 확인)
 - 회의를 만들면 팀별 초안이 지난달 내용으로 채워지고, Draft에서만 고치며 다 쓰면 Submit한다; "Load Previous Month"는 지난달 내용으로 다시 채운다; Submit 뒤 수정은 위키에 Cancel → Amend로 안내됐다. [source: session-wiki | as-of: 2026-12-03]
 - 엑셀 붙여넣기는 회색 칸(합계·비율)을 건너뛰고 저장할 때 자동 계산하며, 숫자가 아닌 칸은 그대로 두고 표 밖으로 넘친 값은 버린다. [source: session-wiki | as-of: 2026-12-03]
 - Key Issues / Plans는 보고서 폼에서는 위·아래로, 회의 화면에서만 왼쪽·오른쪽으로 놓인다; 작성자가 정해지지 않은 팀 보고서는 [[role-kr-team-leader]] 누구나 고칠 수 있다; "+ Row" 버튼은 월별 실적처럼 달마다 쌓이는 표에는 없다(eClestra Main의 요청 문구와 달라 코드 기준으로 위키에 씀). [source: session-wiki | as-of: 2026-12-03]
 - 알림 메일은 회의 날짜 3일 전 09:00에 가고, 지난달과 바뀐 줄은 노란색으로 표시된다. [source: session-wiki | as-of: 2026-12-03]
 - "Fill Dealer L/M from Sales Orders"는 결과 월 Dealer 물량과 물량 연 실적 누계 두 칸만 채우며 금액·CH 칸은 채우지 않는다. [source: session-wiki | as-of: 2026-12-03]
-- 2026-12-03 Monthly Business Review 첫 회의(OM-2026-12)의 실제 작성 현황은 0 / 10이었다. [source: session-wiki | as-of: 2026-12-03]
+
+## 작성 편의 기능 (2026-12-03)
+- 2026-12-03 "팀 월간보고 작성 편의 제안 5가지"가 모두 진행됐다: 붙여넣기 그리드, 키보드 이동, 지난달 대비 변경 강조, 마감 3일 전 알림 메일, Dealer L/M 자동 채우기와 사용 방법 위키 [source: session-eclestra-main | as-of: 2026-12-03]
+- `tmr_paste`: 클릭한 칸부터 탭/줄바꿈 그리드를 붙여넣고 입력칸이 없는 칸은 건너뛰며 잘못된 값·표 밖 칸 수를 알려 준다; `tmr_parse`는 `,` `₩$€¥`를 받고 `(x)`를 `-x`로 읽는다 [source: session-eclestra-main | as-of: 2026-12-03]
+- `tmr_move`: Enter/Shift+Enter와 화살표로 칸 이동 [source: session-eclestra-main | as-of: 2026-12-03]
+- 사용 방법 위키([[eclestra-wiki]]) /wiki-kr/team-monthly-report가 발행되었고 보고서 안내 문구에 "사용 방법" 링크가 있다 [source: session-eclestra-main | as-of: 2026-12-03]
 
 ## Sales Order 자동 채우기 (영업팀 Dealer L/M)
 - 2025-01~2026-11 보고 값을 SO 자료와 대조한 결과 맞는 항목은 영업팀 Dealer 물량(L/M) 하나였고, 8~10월 보고 값 38.26 / 1.70 / 28.30과 일치했다 [source: session-eclestra-main | as-of: 2026-12-03]
@@ -49,10 +56,6 @@ metadata:
 - 12월 보고서 모의 채우기: DESIGN 49주 국내 20, 해외 262; PRODUCTION 49주 국내 28, 해외 273.6, 인원 25/950/0/1/38 [source: session-eclestra-main | as-of: 2026-12-04]
 - 연 누계 시험(롤백): 국내 4177 + 48.31 = 4225.31, 해외 3875 + 238.82 = 4113.82 [source: session-eclestra-main | as-of: 2026-12-04]
 - 위키 /wiki-kr/team-monthly-report에 "디자인팀·생산팀: 스케줄에서 채우기" 절이 2026-12-04 추가됐다 [source: session-eclestra-main | as-of: 2026-12-04]
-## DocType 정의 (repo 기준)
-- `Team Monthly Report`는 Clestra App 모듈(폴더 `clestra_app`)의 제출형(is_submittable) 커스텀 DocType이다; 이름 규칙 `format:{operation_meeting}-{report_team}`, title_field `team_name` [source: repo-doctypes | as-of: 2026-12-14]
-- 권한 역할: KR Team Leader, System Manager; DocType 설명은 "월간 운영회의를 위한 한 팀의 보고로 수치와 주요 이슈를 담는다" [source: repo-doctypes | as-of: 2026-12-14]
-- 필드 11개; 필수 `operation_meeting` → Link [[doctype-monthly-business-review]], `report_team` → Link [[doctype-operation-report-team]] [source: repo-doctypes | as-of: 2026-12-14]
-- Table `numbers` ("Figures") → [[doctype-team-report-number]] (자식 표 12개 필드: section, row_no, row_label, col_label, col_no, value, text, is_percent, period, unit, is_calc, has_value) [source: repo-doctypes | as-of: 2026-12-14]
-- 기타 필드: meeting_month, result_month, team_name, sequence, figures_html(HTML), key_issues·key_issues_plan(Text Editor "Key Issues"/"Plans"), amended_from [source: repo-doctypes | as-of: 2026-12-14]
-- 보고 수치를 채우는 원천 DocType: [[doctype-fabrication-schedule]](설계팀), [[doctype-production-schedule]](생산팀) — 두 DocType 설명에 명시 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 운영 현황
+- 2026-12-03 Monthly Business Review 첫 회의(OM-2026-12)의 실제 작성 현황은 0 / 10이었다. [source: session-wiki | as-of: 2026-12-03]

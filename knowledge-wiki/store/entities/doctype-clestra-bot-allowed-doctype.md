@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-bot-allowed-doctype
-description: Clestra Bot Allowed DocType. Clea(Clestra Bot)가 조회할 수 있는 DocType 목록 행
+description: Clestra Bot Allowed DocType. Clea(Clestra Bot)가 조회할 수 있는 DocType 목록 행(Clestra Bot Settings 자식 표)
 aliases: ["Clestra Bot Allowed DocType"]
 metadata:
   type: doctype

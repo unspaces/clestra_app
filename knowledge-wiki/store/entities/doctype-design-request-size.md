@@ -1,6 +1,6 @@
 ---
 name: doctype-design-request-size
-description: Design Request Size. 설계 요청 높이 치수 행(CH·PH·CL/CH H·Base H·LSH·CRH·TRH)
+description: Design Request Size. 설계 요청의 높이 치수 행(CH·PH·CL/CH H·Base H·LSH·CRH·TRH)을 담는 자식 표; repo 정의에는 이를 쓰는 부모 표가 없다
 aliases: ["Design Request Size"]
 metadata:
   type: doctype

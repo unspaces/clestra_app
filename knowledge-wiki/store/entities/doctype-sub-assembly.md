@@ -1,6 +1,6 @@
 ---
 name: doctype-sub-assembly
-description: Sub Assembly. Final Product의 하위 조립품(이름·수량·폭·높이·깊이) 행
+description: Sub Assembly. Final Product의 하위 조립품(이름·수량·폭·높이·깊이) 자식 표 행 — 수량 필드 철자가 `qunatity`로 틀려 있다
 aliases: ["Sub Assembly"]
 metadata:
   type: doctype

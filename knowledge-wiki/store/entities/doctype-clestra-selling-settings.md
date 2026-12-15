@@ -1,6 +1,6 @@
 ---
 name: doctype-clestra-selling-settings
-description: Clestra Selling Settings. 판매 모듈 설정(Single): CSO 아카이브 기준일
+description: Clestra Selling Settings. 판매 모듈 설정(Single)으로, 유일한 값은 CSO 아카이브 기준일(cso_archive_cutoff_date)이다
 aliases: ["Clestra Selling Settings"]
 metadata:
   type: doctype

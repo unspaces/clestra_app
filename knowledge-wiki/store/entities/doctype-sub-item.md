@@ -1,6 +1,6 @@
 ---
 name: doctype-sub-item
-description: Sub Item. 하위 품목
+description: Sub Item(하위 품목). 표준 Sales Order Item 행에 딸린 하위 품목 코드·수량을 담는 Items 모듈 커스텀 DocType(System Manager 전용)
 aliases: ["Sub Item"]
 metadata:
   type: doctype

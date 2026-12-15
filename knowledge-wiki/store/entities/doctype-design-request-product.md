@@ -1,6 +1,6 @@
 ---
 name: doctype-design-request-product
-description: Design Request Product. Design Request의 제품 사양 행(제품 타입·높이·색·유리·패널 모듈·도어·하드웨어)
+description: Design Request Product. Design Request의 제품 사양 자식 표 행으로, 설계팀이 받을 제품 타입·높이·색·유리·패널 모듈·도어·하드웨어 요구를 한 행에 담는다
 aliases: ["Design Request Product"]
 metadata:
   type: doctype
@@ -29,4 +29,7 @@ metadata:
 - `panel_module_size` 값: 1000 / Equal / Customize; Pipe Box·Booking System·P/C Cutout·Power Column 여부를 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 - 도어 하드웨어(락셋 높이, 실린더, 오토드롭씰, 힌지 종류, 도색 필요·색상, 도어클로저, 테이프씰·고정나사 색, FGD 종류)를 행 안에 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-design-request]](`dr_product_table`) [source: repo-doctypes | as-of: 2026-12-14]
-- `Design Request Product`에는 `zone_name` 칸이 없어, SO 세션의 2026-12-14 조사에서 zone 정보는 이 표에서 가져오지 않았다([[doctype-clestra-sales-order]]의 "Get Items from Design Request") [source: session-sales-order | as-of: 2026-12-14]
+- `Design Request Product`에는 `zone_name` 칸이 없어, SO 세션([[session-sales-order]])의 2026-12-14 조사에서 zone 정보는 이 표에서 가져오지 않았다([[doctype-clestra-sales-order]]의 "Get Items from Design Request") [source: session-sales-order | as-of: 2026-12-14]
+## 변경 이력
+- 2026-08-25 Design Request Product의 auto_drop_seal을 [[doctype-door-hardware-spec]]과 같은 [[doctype-selection-library]] Link로 통일했다(5개 doctype이 한 옵션 소스) [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-09-14 Item.hinge_type을 frame_hinge_type으로 바꿀 때 Design Request Product의 `hinge_type`은 이름을 그대로 두었다([[doctype-item]]) [source: repo-git-log-part1 | as-of: 2026-09-14]

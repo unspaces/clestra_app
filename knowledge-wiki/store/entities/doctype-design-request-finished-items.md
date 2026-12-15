@@ -1,6 +1,6 @@
 ---
 name: doctype-design-request-finished-items
-description: Design Request Finished Items. Design Request의 제품(완제품) 행: 제품 타입·품목·치수·리프·색·유리·하드웨어
+description: Design Request Finished Items. Design Request의 제품(완제품) 행(제품 타입·품목·치수·리프·색·유리·하드웨어)으로, SO 불러오기 때 CSO finished_items로 옮겨진다
 aliases: ["Design Request Finished Items"]
 metadata:
   type: doctype

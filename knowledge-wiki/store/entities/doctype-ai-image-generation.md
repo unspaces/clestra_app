@@ -26,6 +26,8 @@ metadata:
 - 업로드 한도 50MB(System Settings `max_file_size` 50, nginx `client_max_body_size 50m`) 때문에 문까지 넣은 66MB 벽 GLB는 올라가지 않는다; 가벼운 문 모델이냐 한도 상향(nginx, sudo 필요)이냐는 세용님 결정 대기 [source: session-photo-part2 | as-of: 2026-12-07]
 - 담당은 Photo 세션이었다(~2026-12-07 05:55까지). 이후 [[session-clea]]가 맡고 보드 105번 주제도 Clea 카드로 옮겼다 [source: session-photo-part2 | as-of: 2026-12-07]
 - Clea 세션은 화면 옵션 이름을 [[photo-ai-labeling]]의 v4 라벨에 맞췄다 [source: session-photo-part2 | as-of: 2026-12-07]
+- 2026-12-07 Clea 세션의 reload-doc으로 DB에만 있던 칸 9개(`room_type`, `panel_finish`, `outside_view` 등)가 지워지고 새 칸 `config` 하나가 생겼다; 문서가 0건이라 잃은 데이터는 없었다. AI Image Settings·Product·Reference·Result는 DB와 JSON 칸이 같았고 문서는 Product 1건뿐이었다. [source: session-qr | as-of: 2026-12-07]
+- 2026-12-08 reload-doc으로 AI Image Generation에 `results_gallery`, [[doctype-ai-image-result]]에 `fix_of`·`fix_request`가 더해졌다(지워진 칸 없음). [source: session-qr | as-of: 2026-12-08]
 ## 옵션 (사진 1,000장 분석 반영)
 - 2026-12-08 Photo 세션이 사진 1,000장 분석으로 추가 옵션 12가지·기본값 조정 3가지를 제안했다 [source: session-photo-part2 | as-of: 2026-12-08]
 - 기본값 변경 결정([[seyong]], 2026-12-08): Partition Double glazed → Single glazed, Solid panel colour Light grey → White, Floor Light oak → Carpet [source: session-photo-part2 | as-of: 2026-12-08]

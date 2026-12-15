@@ -14,6 +14,7 @@ metadata:
 - 사용자의 기본 회사는 `frappe.db.get_value("User", user, "company") or frappe.defaults.get_user_default("company", user)`로 구한다(`resolve_printer`와 `get_print_context` 둘 다). [source: session-qr | as-of: 2026-12-10]
 - 팔레트 라벨 인쇄는 이전에 Project의 회사로 프린터를 골랐다(~2026-12-10까지). [source: session-qr | as-of: 2026-12-10]
 - 12-10 커밋 `71f1e3be`부터 `_packing_company(ppl_name)`가 Packing QR의 `company`(포장하는 공장)를 쓰고, 비었을 때만 Project 회사를 쓴다. [source: session-qr | as-of: 2026-12-10]
+- 문서 인쇄의 프린터는 `_resolve_doc_printer(explicit_company, doc_company)`가 `resolve_printer`를 불러 정한다. 원인 사례: Clestra K.K. 프로젝트의 팔레트 라벨을 7개 회사 권한이 있는 Taicang 포장 사용자가 Windows PC에서 5번 인쇄하려다 매번 "Multiple printers available"이 났다. [source: session-qr | as-of: 2026-12-10]
 - `zebra_print.py`의 관리자 예외는 `user == "Administrator" or "System Manager" in roles`이다. [source: session-qr | as-of: 2026-12-09]
 - 테스트 인쇄는 실제 Taicang 프린터로 나오므로 보내지 않는 것이 작업 규칙이다. [source: session-qr | as-of: 2026-12-10]
 

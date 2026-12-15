@@ -15,4 +15,4 @@ description: session-clea 자료를 읽다 생긴 빈틈과 결정 대기 항목
 - Facebook 자동 게시는 회신에서 "바로 가능"이라 했지만 eClestra에는 아직 코드가 없고 Facebook Page 접근 토큰이 필요하다; LinkedIn 연동 방법도 이 자료에는 없음. [source: session-clea | as-of: 2026-12-11]
 - Chris 메일 제목의 "Photo Tagging"이 무엇을 뜻하는지 본문에 설명이 없었다. [source: session-clea | as-of: 2026-12-11]
 - 메일함 관리자 비밀번호 파일이 메일 서버에 실제로 있는지 2026-12-15 기준 확인되지 않았다(사용자가 잘못된 서버에서 시도). [source: session-clea | as-of: 2026-12-15]
-- Clea 세션 요약의 운영 버전 표기(Frappe 15.33 / ERPNext 15.29)와 repo 기록의 bench update(v15.33→v15.110, 2026-07-05)가 어긋난다. [source: session-clea | as-of: 2026-12-11]
+- Clea 세션 요약의 운영 버전 표기(Frappe 15.33 / ERPNext 15.29)와 repo 기록의 bench update(v15.33→v15.110, 2026-07-05)가 어긋난다. [source: session-clea | as-of: 2026-12-11] → 답: 15.33/15.29는 bench update 이전 값이다 — 커밋 기록에서 v15.33.0(Frappe)·v15.29.0(ERPNext)은 2026-05 upstream restoration의 기준 버전이었고, 2026-07-05 커밋 `1e7c4726`은 "bench update(v15.33→v15.110) 이후" upstream 트리 스냅샷이다(2026-07-05는 저장소 반영일이며 업데이트 실행일은 아님) [source: repo-git-log-part1 | as-of: 2026-07-05]

@@ -11,7 +11,7 @@ metadata:
 - PBM 엔진 파일(`project_billing_master.py`)은 [[session-pbm]](Project Billing Master 세션)의 핫파일이라 FL 세션은 읽기만 하고, 엔진 쪽 변경은 PBM 세션에 넘긴다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - Formula Library 관련 Feedback 티켓(FB-00339, FB-00341 등)을 조사·처리한다 [source: session-formula-library-part1 | as-of: 2026-11-19]
 ## 주요 산출물 (part1)
-- Formula Library DocType에 변경 이력 추적(`track_changes=1`)을 켰다(사용자 요청, 커밋 85ff73b7) [source: session-formula-library-part1 | as-of: 2026-11-10]
+- Formula Library DocType에 변경 이력 추적(`track_changes=1`)을 켰다(이월된 사용자 요청, 커밋 85ff73b7 — part1 이전 기간 작업으로 11-10 SUMMARY에 완료로 기록; 이후 여러 동료 migrate·reload 뒤에도 DB·meta 모두 1로 유지됨을 확인) [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 결과식 허용 변수에 `open_width`/`open_height`를 추가해 저장 시 오탐 경고를 없앴다(커밋 4167d082) [source: session-formula-library-part1 | as-of: 2026-11-09]
 - `COND (leaf_open_width)`가 `COND(leaf_width)`의 9개 속성 행과 1:1로 일치하고 `-271`만 붙은 형태임을 검증했다 [source: session-formula-library-part1 | as-of: 2026-11-09]
 - Leaf Item 속성(`leaf_glazing` 등)을 수식 조건에서 쓰도록 PBM 세션에 공급 작업을 넘기고(PBM 커밋 f793b450), FL 쪽 변수 팔레트·린트를 반영했다(커밋 23ca2776) [source: session-formula-library-part1 | as-of: 2026-11-10]

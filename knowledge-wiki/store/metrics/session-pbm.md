@@ -47,4 +47,3 @@ gunicorn 워커 | 5개, max-requests 50000(jitter 5000) | 운영 웹 서버 | 20
 정기 DB 백업 주기 | 6시간마다(cron 0 */6 * * *) | clestra_backup.sh | 2026-12-01 | [source: session-pbm]
 Equal Leaf Width 칸이 1인 BOM 행 | 0행 | BOM Item Check 조건 equal_leaf_w(거의 모두 기본값 0) | 2026-12-14 | [source: session-pbm]
 FB-00352 비교 Draft PBM(P95/C45) | 14건, 품목별 행 수 불변 | 수량·사이즈는 비교 안 함 | 2026-12-01 | [source: session-pbm]
-사용자 요청으로 Draft로 되돌린 BOM Creator | 7건(요청 3건) | 2026-12-09 Back to Draft 버튼 이전 수작업 | 2026-12-09 | [source: session-pbm]

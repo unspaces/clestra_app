@@ -127,6 +127,12 @@ metadata:
 - autoname "prompt"에서 `__newname`이 있으면 `set_new_name`이 일찍 끝나 자식 행 이름이 `before_save`에서 임시 이름으로 남는다; `submit()`은 validate + before_submit을 돌리고 before_save는 돌리지 않는다 [source: session-pbm | as-of: 2026-12-09]
 - 브라우저는 doctype을 modified 키로 localStorage에 캐시하고, `frappe.clear_cache(doctype=X)`가 `reset_metadata_version()`으로 이를 비운다 [source: session-pbm | as-of: 2026-12-09]
 
+## 동작 주의 (QR 세션 관찰, 2026-12-09 ~ 12-10)
+- `frappe.get_all` 필터에 `["between", [120,130]]`을 쓰면 SQL 문법 오류가 나서 raw SQL로 대신했다. Single DocType은 테이블이 없어 행 수는 tabSingles·DocField로 확인한다. [source: session-qr | as-of: 2026-12-09]
+- `frappe.call` 오류 처리에서 404 상태 핸들러는 `opts.silent`이어도 msgprint 창을 띄운다. [source: session-qr | as-of: 2026-12-10]
+- Desk 폼 스크립트 함수는 전역이 아니어서 Playwright 시험은 UI를 직접 누르고 `frappe.ui.Scanner`를 monkeypatch해 `on_scan`을 잡는다. 그리드 터치 떨림은 CDP `Input.dispatchTouchEvent`(touchStart → +1/+2px touchMove → touchEnd)로 재현한다. [source: session-qr | as-of: 2026-12-10]
+- www 페이지 스크립트에서 jQuery `$`는 `frappe.ready` 전에는 없어서 `$(document).on('hidden.bs.modal', ...)` 같은 핸들러는 `frappe.ready(boot)` 안에서 등록한다. [source: session-qr | as-of: 2026-12-10]
+
 ## hooks.py 기준 ERPNext 대체·우회 (2026-12-14 main 5e52238b)
 - `override_doctype_class`로 BOM Creator·BOM Creator Item을 Clestra 포크 클래스(`clestra_app.overrides.bom_creator`)로 바꿨다; 도어·리프·패널 도메인 로직(크기 전파, 해시 기반 BOM 중복 제거 등) 전체를 clestra_app으로 옮겨 ERPNext 소스를 upstream 원본으로 되돌릴 수 있게 했다([[doctype-bom-creator]]) [source: repo-hooks | as-of: 2026-12-14]
 - `override_whitelisted_methods`로 bom_creator.js 등이 부르는 upstream BOM Creator RPC 11개를 Clestra 포크로 돌린다 [source: repo-hooks | as-of: 2026-12-14]

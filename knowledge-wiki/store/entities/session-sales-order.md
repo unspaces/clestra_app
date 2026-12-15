@@ -11,6 +11,7 @@ metadata:
 - 요청자이자 승인자는 [[seyong]](세용님)이다 [source: session-sales-order | as-of: 2026-12-03]
 - 다른 세션 소유라 건드리지 않는 파일: utils/project_naming.py, utils/codification.py([[session-project]] 소유), clestra_selling/doctype/design_request/*([[session-design-request]] 소유). 읽기는 허용 [source: session-sales-order | as-of: 2026-12-03]
 - 같은 bench를 쓰는 피어 세션: eClestra Main, Clea, Project & Project Group, Photo, PBM, QR, Quotation, Formula Library, Drawings management, Design Request, #2 One Clestra, Account, Wiki(이름 frappe-bench-f6) [source: session-sales-order | as-of: 2026-12-03]
+- 2026-12-07 요약부터 재시작 통보 대상 피어에 eCount 세션이 더해졌고, 클라우드 세션에는 알리지 않는다 [source: session-sales-order | as-of: 2026-12-07]
 - `_sub_no_taken_under_job(row, job_id, exclude=None)`의 시그니처를 바꿀 때는 Project & Project Group 세션에 먼저 알린다 [source: session-sales-order | as-of: 2026-12-03]
 
 ## 상시 작업 규칙 (세션이 지키는 운영 규칙)

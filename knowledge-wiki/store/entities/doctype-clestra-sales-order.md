@@ -49,6 +49,8 @@ metadata:
 - 2026-12-03(FB-00357, 커밋 db77280d)부터 Door의 Overall Color를 바꾸면 그 Door 아래 Leaf 행 색도 같이 바뀐다(행 입력, 상세 색상 창, Bulk Edit 모두). Leaf 손잡이 방향이 Door를 따라가는 것과 같은 방식 [source: session-sales-order | as-of: 2026-12-03]
 - 그 전에는 Leaf 색을 Leaf 행에서 따로 입력했다(~2026-12-03) [source: session-sales-order | as-of: 2026-12-03]
 - 저장 시 서버가 Leaf 색을 Door 색으로 강제하지 않으므로 기존 SO는 열어서 저장해도 바뀌지 않고, Leaf에서 다시 고칠 수 있다 [source: session-sales-order | as-of: 2026-12-03]
+- 의도적으로 Leaf 색을 Door와 다르게 넣은 것으로 보이는 예: 1K0-02389 Door 1035-GOLD / Leaf 7099. 이런 SO도 Door 색을 다시 바꾸면 Leaf가 같이 바뀐다 [source: session-sales-order | as-of: 2026-12-03]
+- FB-00357 원인 SO(42726-02)에서는 요청자가 확정 색 SPBS04454를 Panel 행과 Door 행에만 한 줄씩 넣어, 각 Door 아래 Leaf 10행과 Price Study 행 TC-P-AC-742가 TBC로 남았다 [source: session-sales-order | as-of: 2026-12-03]
 - 인쇄 Summary 색상은 2026-12-03 전까지 zone 안 모든 행 색을 쉼표로 모았다(예: "SPBS04454, TBC") [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-03부터 인쇄 Summary 색상은 Panel/Door/Leaf 행만 모은다(화면 Zone 요약의 Overall Color와 같은 규칙). Price Study 같은 부속 행 색은 Summary에서 빠지고 ITEMS 섹션에는 그대로 인쇄된다 [source: session-sales-order | as-of: 2026-12-03]
 - 공장 주문 시 색이 미확정이면 비고에 "color to be confirmed (TBC)"로 넣고 나중에 amend로 확정 색을 넣는 운용이 있다(Taicang) [source: session-sales-order | as-of: 2026-12-03]
@@ -62,6 +64,7 @@ metadata:
 
 ## 제출 시 행 정렬
 - 2026-12-03부터 SO를 제출할 때 품목 행을 출력물 Zone 순서로 한 번 정렬한다(clestra_sales_order.py, 사용자 승인, 12:10 KST bench restart로 반영) [source: session-design-request | as-of: 2026-12-03]
+- 이미 승인된 SO의 행을 일괄 재정렬하는 것은 2026-12-03 시점 승인되지 않았다 [source: session-sales-order | as-of: 2026-12-03]
 
 ## 자식 테이블
 - 완제품 행 자식 테이블은 "Sales Order Finished Items"(`tabSales Order Finished Items`), zone 테이블은 "Sales Order Zone"이다 [source: session-sales-order | as-of: 2026-12-07]
@@ -114,6 +117,7 @@ metadata:
 
 ## 데이터 범위
 - 2022년 4월 이전 주문은 [[one-clestra]] SO 데이터가 없고 스캔 이미지만 있어 색상 등 항목 집계가 불가능하다. 집계 가능 범위는 2022년 4월부터다 [source: session-sales-order | as-of: 2026-12-08]
+- 다만 1분 뒤(2026-12-08 06:24 UTC) 실제 컬러 집계는 One Clestra SO 2,648건을 2020년~2026년 6월 범위로 셌고, 2020년분은 주문 45건·프로젝트 20개만 있어 일부만 있는 데이터(과소 집계 가능)로 보았다 — 2022년 4월 이전 데이터가 전혀 없다는 앞 보고와 같은 자료 안에서 어긋난다 [source: session-sales-order | as-of: 2026-12-08]
 - 사용자 결정(2026-11-27): CSO 목록은 레거시(One Clestra) 주문을 기본으로 숨긴다(생성일 정렬 시 872건이 묻히는 문제); 두 시스템에 모두 입력된 주문 19건은 이관에서 제외; 2022-04 이전 주문은 SO 스캔 기반 CSO로 만든다는 계획은 승인 대기([[one-clestra-migration]]). [source: session-one-clestra | as-of: 2026-11-27]
 
 ## 변경 이력: VP·금액·자리수

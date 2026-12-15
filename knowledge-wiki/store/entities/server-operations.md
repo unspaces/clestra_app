@@ -120,6 +120,9 @@ metadata:
 - `feedback_channel/server.py`는 bench 프로세스가 아니라 각 Claude 세션의 자식 MCP 프로세스라, `bench restart`·`clear-cache`로 반영되지 않고 각 세션이 MCP 연결을 다시 맺어야 적용된다(2026-11-27 기준 11개 가동) [source: session-formula-library-part1 | as-of: 2026-11-27]
 - DocType `allow_copy: 1`은 실제 라벨이 "Hide Copy"라 1이면 Duplicate 메뉴를 숨긴다; `in_create: 1`은 UI 전용이라 서버 insert는 막지 않는다 [source: session-formula-library-part1 | as-of: 2026-11-27]
 - DocType JSON의 `roles: []`(Page)는 "제한 없음"이라 Desk 접근자 전원이 볼 수 있다 [source: session-formula-library-part1 | as-of: 2026-11-26]
+- Frappe `Notification`에는 `recipients` 열이 없다(조회 시 Unknown column 오류); 수신자는 자식 표 `Notification Recipient` 행에 있다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 워크스페이스 fixture(`fixtures/workspaces/projects.json`)의 새 바로가기가 `type: URL` + `link_to: null`이면 폐기된 링크 때문에 migrate가 깨지는 패턴에 해당하지 않는다(2026-11-23 Photo 세션 migrate 전 점검) [source: session-formula-library-part1 | as-of: 2026-11-23]
+- 2026-11-10~11-24 FL 세션 gatekeeping이 잡은 것(위 항목 외): 통보한 커밋(22ac651a) 뒤에 다른 커밋(b71aef51)이 함께 실리던 restart, 동료가 없다고 한 미추적 `www/meet.py`, Raven 관련 restart 전 편집 중이던 `.py` 5개(모두 `ast.parse` 통과) [source: session-formula-library-part1 | as-of: 2026-11-24]
 ## Formula Library 세션 재시작 절차 (part2, 2026-11-30~12-04)
 - 절차: gunicorn 시작 시각보다 새 `.py` 목록 확인·컴파일 → RQ 워커(4개) idle 확인 → 동료 세션(PBM, Sales Order, Quotation, eClestra Main, Project & Project Group, QR; 12-04에는 Account 포함) 사전 통보 → 3분 대기 → `bench restart` → ping과 Error Log 확인 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - ping 확인은 8000번 포트에 `Host: eclestra` 헤더로 `/api/method/ping`을 부른다; FL 세션 기록으로는 :8000에 `Host: eclestra.com`을 주면 404가 난다 [source: session-formula-library-part2 | as-of: 2026-11-30]

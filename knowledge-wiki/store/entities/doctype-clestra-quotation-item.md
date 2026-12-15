@@ -8,6 +8,7 @@ metadata:
 ## DocType 정의
 - `Clestra Quotation Item`는 Clestra Selling 모듈(폴더 `clestra_selling`)의 커스텀 DocType이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 플래그: 자식 테이블(istable) [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-02-11 `c810c42d` ClestraQuotationItem import 경로를 `clestra_app`에서 `clestra_selling`으로 고쳤다(이때 이미 clestra_selling 모듈 소속) [source: repo-git-log-part1 | as-of: 2026-02-11]
 ## 필드
 - 필드 47개; 필수(*): `qty` [source: repo-doctypes | as-of: 2026-12-14]
 - Link → [[doctype-item]]: `item_code` ("Item Code") [source: repo-doctypes | as-of: 2026-12-14]

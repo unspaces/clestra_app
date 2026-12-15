@@ -7,8 +7,8 @@ metadata:
 ---
 ## 구조
 - [[accounting-kr]] 앱의 전표 DocType이며 자식 테이블 KR Voucher Line을 가진다. [source: session-account | as-of: 2026-12-02]
-- KR Voucher Line 필드: dc, account, amount, partner, remark_code, remark, is_auto_cash, mng_item_1..8 / mng_code_1..8 / mng_name_1..8, currency / exchange_rate / foreign_amount, budget_code, fund_item, settles_line. [source: session-account | as-of: 2026-12-02]
-- 관리항목 슬롯 i는 계정([[doctype-kr-account]])의 i번째 관리항목이며 validate_lines가 mng_item_i를 채운다(최대 8개). [source: session-account | as-of: 2026-12-02]
+- KR Voucher Line 필드: dc, account, amount, partner([[doctype-kr-partner]]), remark_code, remark, is_auto_cash, mng_item_1..8 / mng_code_1..8 / mng_name_1..8, currency / exchange_rate / foreign_amount, budget_code, fund_item, settles_line. [source: session-account | as-of: 2026-12-02]
+- 관리항목([[doctype-kr-management-item]]) 슬롯 i는 계정([[doctype-kr-account]])의 i번째 관리항목이며 validate_lines가 mng_item_i를 채운다(최대 8개). [source: session-account | as-of: 2026-12-02]
 - `source_key`(Data, read_only, no_copy, search_index) 필드로 결산·상각 등 자동 생성 전표의 중복을 막는다(예: `DEPR|from|to`, `REV|name`, `PREPAID|from|to`). [source: session-account | as-of: 2026-12-02]
 - 번호 규칙은 [[code-kr-voucher-number]]: 전표번호 `<abbr>-V<yyyymmdd>-00001`, 승인 시 회계번호 `<abbr>-A<yyyymmdd>-00001`. [source: session-account | as-of: 2026-12-02]
 
@@ -18,13 +18,13 @@ metadata:
 - 계정에 연결한 관리항목은 차대필수·차변필수·대변필수·필수아님 설정대로 검사한다. [source: session-account | as-of: 2026-12-02]
 - 미결(Pending) 전표를 승인하면 회계번호가 붙고 Approved가 되며, 승인해제하면 다시 미결이 된다. 승인 상태는 docstatus가 아니라 status 필드다. [source: session-account | as-of: 2026-12-02]
 - 승인·승인해제는 [[role-kr-accounting-manager]]만 가능하다(_approval_guard). [source: session-account | as-of: 2026-12-02]
-- 결의마감·승인마감된 날짜는 입력·승인이 막힌다(utils.check_not_closed, KR Voucher Closing). [source: session-account | as-of: 2026-12-02]
+- 결의마감·승인마감된 날짜는 입력·승인이 막힌다(utils.check_not_closed, KR Voucher Closing; [[doctype-kr-fiscal-period]]). [source: session-account | as-of: 2026-12-02]
 - 장부·보고서는 승인된 전표만 반영한다. [source: session-account | as-of: 2026-12-02]
 - 전표 목록에서 여러 건을 체크해 일괄 승인·승인해제(`accounting_kr.api.approve_many`, KR Accounting Manager만)하며 이미 그 상태인 전표는 건너뛴다. [source: session-account | as-of: 2026-12-02]
-- 회계환경설정의 auto_approve(저장 즉시 승인, 이카운트 방식)가 추가되었으나 꺼져 있다. [source: session-account | as-of: 2026-12-02]
+- 회계환경설정([[doctype-kr-accounting-settings]])의 auto_approve(저장 즉시 승인, [[ecount]] 방식)가 추가되었으나 꺼져 있다. [source: session-account | as-of: 2026-12-02]
 
 ## 더존식 입력 화면 (kr_voucher.js)
-- 관리항목 패널: 분개 라인을 선택하면 표 아래에 그 계정의 관리항목 입력란이 나오고, 필수 항목이 표시되며 거래처 같은 항목은 마스터에서 골라 코드와 이름이 함께 들어간다. [source: session-account | as-of: 2026-12-02]
+- 관리항목 패널([[douzone-erp-iu]] 방식): 분개 라인을 선택하면 표 아래에 그 계정의 관리항목 입력란이 나오고, 필수 항목이 표시되며 거래처 같은 항목은 마스터에서 골라 코드와 이름이 함께 들어간다. [source: session-account | as-of: 2026-12-02]
 - 적요 선택: 계정별적요(KR Account Remark)에 등록한 적요를 패널에서 고르면 적요코드와 적요가 채워진다. [source: session-account | as-of: 2026-12-02]
 - 건별 반제: 반제 계정을 반대변으로 입력하면 반제 버튼이 나오고, 원인전표별 잔액을 보여 주며 일부 금액·여러 건을 반제할 수 있다. 잔액 초과와 계정 불일치는 서버(voucher_api.validate_settlement)에서도 막는다. [source: session-account | as-of: 2026-12-02]
 - 단축키: F5 분개라인 추가, Alt+A 차액채움, Alt+S 전표추가(저장 후 새 전표), Alt+C 전표복사. 차액채움은 표 아래 버튼으로도 된다. [source: session-account | as-of: 2026-12-02]

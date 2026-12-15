@@ -23,3 +23,7 @@ metadata:
 
 ## 사고
 - Cost Code 작업 중 report_structure 헬퍼 분리로 `get_computation_data`의 whitelist가 빠져 [[doctype-clestra-sales-order]] Computation 탭이 'Method Not Allowed'로 막혔고 2026-07-16 복구했다 [source: repo-git-log-part1 | as-of: 2026-07-16]
+
+## 변경 이력 (repo-git-log-part1, 2026-08~09)
+- 2026-08-26 CSO 인쇄 Amount에서 cost_code가 없어 그룹 A~D 어디에도 안 든 금액을 '5. Sub Cost (Group D)'에 합산하게 됐다(당시 미분류 32품목 모두 Sub Contract) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 Manufacturing Manager·Item Manager 권한이 Desk에서 추가됐다(2026-09-15 `8c43f763`이 JSON으로 기록) [source: repo-git-log-part1 | as-of: 2026-09-15]

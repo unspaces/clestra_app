@@ -69,6 +69,16 @@ metadata:
 - 코어는 숨은 컨트롤을 hide-control 클래스(display:none !important)로 숨기므로 `$wrapper.show()`가 아닌 df.hidden 변경 + control.refresh()로 보여야 한다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 코어 Sortable 드래그는 행 하나만 옮기고, render_result_rows는 기존 행의 DOM 위치를 옮기지 않는다(신규 행만 append) [source: repo-git-log-part1 | as-of: 2026-08-14]
 - JS `frappe.db.get_list`는 reportview.get_list 경유라 child doctype 조회 시 `parent`가 아니라 `parent_doctype`을 써야 한다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- v15 서버는 mandatory_depends_on을 강제하지 않아 API·임포트로 빈 값이 들어올 수 있다(CSO sales_person 서버 검증을 따로 둔 이유) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- on_update에서 frappe.rename_doc을 부르면 DB는 새 이름이 되지만 self.name은 옛 이름으로 남아, 뒤에 도는 코어 훅(Workflow Action 생성 등)이 'Could not find Reference Name'으로 저장 전체를 롤백시킨다 — rename 직후 self.name을 맞춰야 한다 [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 그리드 페이지 전환(grid_pagination.go_to_page)은 grid.refresh가 아니라 render_result_rows만 부르므로, 행 렌더를 꾸미는 코드는 render_result_rows도 래핑해야 2페이지 이후에 적용된다 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 코어 copy_doc은 개정(amend)일 때 no_copy를 무시하고 값을 그대로 복사한다(create_new.js: `is_no_copy = !from_amend && df.no_copy`); frm.copy_doc()은 값을 반환하지 않으므로 새 문서는 onload(newdoc) 콜백으로 받는다 [source: repo-git-log-part1 | as-of: 2026-09-02]
+- private 첨부의 열람 권한은 File.attached_to 문서의 읽기 권한으로 판정된다 — 새 문서 화면에서 저장 전에 올린 파일은 임시 이름(new-…)에 붙어 남아 업로더 외에는 열 수 없다 [source: repo-git-log-part1 | as-of: 2026-09-02]
+- Frappe 코어는 disabled Check 필드를 가진 doctype을 링크 검색에서 자동 제외하지만(desk/search.py), 저장 때 _validate_links는 존재만 보고 disabled는 보지 않는다 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 코어 DocField(예 ERPNext Project.sales_order/department/priority/project_template)는 앱에서 지울 수 없어 hidden Property Setter로 숨긴다 — 2026-04/05 upstream restoration 이후 코어 JSON을 고치지 않는 방침; Column Break를 hidden으로 해도 layout.js make_column이 df.hidden을 보지 않아 빈 컬럼이 자리를 차지한다 [source: repo-git-log-part1 | as-of: 2026-09-08]
+- Frappe 리스트뷰 컬럼은 in_list_view인 docfield만 setup_columns가 만들므로, 표준 필드(_assign, creation 등)를 컬럼으로 보이려면 setup_columns 결과에 직접 끼워 넣어야 한다; col.df는 공유 docfield 객체라 label을 바꾸면 폼 라벨도 바뀐다 [source: repo-git-log-part1 | as-of: 2026-09-16]
+- frappe.meta는 docname마다 docfield를 copy_dict로 복제하고 그리드는 그 복사본으로 그리므로, 그리드 셀 formatter는 `frappe.meta.set_formatter(dt, fieldname, docname, fn)`으로 걸어야 한다 [source: repo-git-log-part1 | as-of: 2026-09-14]
+- 2026-09-16 `3c89bfa1` 리스트뷰 적용 필터가 세션 간에 남지 않게 했다(user_settings의 filters만 저장·반환에서 빼고 sort_by/sort_order는 유지; 코어 수정 없이 app_include_js `no_filter_persistence_v1.js`) [source: repo-git-log-part1 | as-of: 2026-09-16]
 
 ## v15 동작 주의 (One Clestra 세션 관찰)
 - title_field 칼럼의 formatter HTML은 목록에서 글자로 보이므로 링크는 `listview_settings.button`(992px 미만에서 숨겨짐)으로 둔다. [source: session-one-clestra | as-of: 2026-12-01]

@@ -24,6 +24,9 @@ metadata:
 - 2026-05-13 Frappe user DocType을 upstream으로 복원하고 User Custom Field(full_name 계열 등)는 `add_frappe_core_custom_fields` 패치로 옮겼다 [source: repo-git-log-part1 | as-of: 2026-05-13]
 - 2026-07-20 User에 `custom_multi_company` 체크 필드를 추가했다(patches/add_user_multi_company_field.py): 다중 회사 사용자를 회사 User Permission 자동 sync에서 제외해 충돌을 막는다 [source: repo-git-log-part1 | as-of: 2026-07-20]
 - 2026-08-24 기준 활성 사용자 83명 전원 언어가 en-US/en이었다(한국 사용자 28명 포함); 회사 분포(한국 외): Taicang 4, China 17, HK 12, KK 9, SG 7, India 4 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-28 CSO 리스트의 Design Request Dashboard는 User.company로 요청을 거른다(당시 활성 사용자 전원이 company 보유) [source: repo-git-log-part1 | as-of: 2026-08-28]
+- 2026-09-15 이 사이트에는 Company 기준 User Permission이 116건 있어 다른 회사 Design Request와 그 첨부(File 권한은 부모 문서 권한을 따름)를 볼 수 없었고, 그래서 Approved DR을 everyone 읽기 공유하게 했다([[doctype-design-request]]) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-17 기준 사용자 언어 설정은 85명 중 81명이 en-US/en이었다(Frappe 번역이 어색해 영어로 맞춰 둔 상태) — Home 공지 언어를 Company로 고르는 근거 [source: repo-git-log-part1 | as-of: 2026-09-17]
 
 ## custom DocType에서의 참조 (repo 기준)
 - User는 Frappe 표준 DocType이라 clestra_app custom DocType 목록에는 정의가 없고, custom DocType 24개의 Link 필드 43개가 User를 가리킨다 [source: repo-doctypes | as-of: 2026-12-14]

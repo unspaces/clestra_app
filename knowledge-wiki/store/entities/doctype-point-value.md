@@ -7,6 +7,8 @@ metadata:
 ---
 
 ## 변경 이력
+- 2026-08-28 trade_type에 Domestic Dealer / Overseas Dealer 옵션이 추가됐다(Desk 편집분을 2026-09-15 `8c43f763`이 기록) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-08-28 `1de929e0` CSO 딜러 사본 인쇄(Dealer Copy)는 저장된 point_value 대신 alt_point_value(같은 공장 + Active Point Value만)로 Computation/Codes Sum을 다시 계산한다([[doctype-clestra-sales-order]]) [source: repo-git-log-part1 | as-of: 2026-08-28]
 - 2026-09-28 이전에 Point Value는 company 필드 대신 `set_warehouse`/`status` 구조로 개편돼 있었다; CQ는 문서 Factory(set_warehouse)+Active 기준, QM은 Active 최신 1건으로 조회(d4f70f44) [source: repo-git-log-part2 | as-of: 2026-09-28]
 - d667da73: Quotation Master `vp_rate`가 Point Value Link가 됐다 — 기본 GUMI-DO-26-01(=304), Active만 선택 [source: repo-git-log-part2 | as-of: 2026-09-30]
 

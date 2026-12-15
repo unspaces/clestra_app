@@ -27,6 +27,8 @@ metadata:
 - 2026-08-25 월 1회를 넘는 임포트에서 중복 오류가 나 `format:VP-{product_name}-{YY}-{MM}-{DD}`로 일자를 추가했다(DB DocType.autoname 동기 반영) [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 2026-08-25 `0843a4ec` controller autoname `make_autoname('VP-.product_name.-.YY.-.MM.-.DD.-.##.')`로 같은 제품을 같은 날 다시 임포트해도 -01/-02… 순번이 붙는다; meta format autoname의 `{##}`는 전역 카운터로 동작해(-99부터 발번) 쓰지 않고 JSON/DB autoname은 일자 형식 폴백으로 남겼다 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 이름 예: VP-KR-OPW-KR-AL-STD-TELE-26-08 [source: repo-git-log-part1 | as-of: 2026-08-23]
+- 위 autoname들의 품목 필드 이름 product_name은 ~2026-09-15까지 쓰였다 — 2026-09-15 `ca82d94f`가 product_name → item_name(라벨 Item Name)으로 바꾸고, 같은 날 `03783c6d`가 요청 정정으로 item_name → item_code(라벨 Item Code)로 다시 바꿨다; 두 번 모두 autoname(controller/JSON)·fetch_from 3종·참조 지점(vp_matrix_import 임포트/purge, quotation_master, clestra_sales_order SQL 3곳, dimension_rule 패치, JS 쿼리·리스트 필터)을 함께 고치고 DB는 rename_field로 10,297건 이관(불일치 0) 후 옛 컬럼 drop, List View Settings 갱신 [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-15 `ca82d94f` product_type을 fetch_from(품목 링크.product_type)으로 자동 지정하고 기존 문서 2,058건을 Item 마스터 기준으로 백필했다(product_type 보유 8,731/10,297, 나머지는 Item에 값 없음) [source: repo-git-log-part1 | as-of: 2026-09-15]
 
 ## MES BM_ITEMS_VP 일괄 적재 (VP_MANAGEMENT_IMPORT_NOTES.md, 작성 2026-06-16, 최종 커밋 2026-09-15)
 - One Clestra MES의 `BM_ITEMS_VP`((item × 높이 구간 × 폭 구간)별 VP 생산점수 매트릭스)를 VP Management로 옮겼다. `(PLANT_ID, ITEM_ID)` 그룹 1개가 문서 1개, 각 행이 `vp_table` 자식 행이다. 적재 스크립트는 `analysis_scripts/22_import_vp_management.py`. [source: repo-docs | as-of: 2026-09-15]
@@ -50,6 +52,8 @@ metadata:
 ## 단위
 - VP Table.unit이 EA가 아니면(M2/LM) VP는 단위당 요율이며 2026-08-25부터 CSO 금액에 면적·길이를 곱한다; 당시 VP Table 행 단위 분포 M2 138 / LM 327 / EA 156,973 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - PUNE 창고용 VP 가격표 매핑이 2026-08-25 추가됐다(Item Price currency='VP' 폴백) [source: repo-git-log-part1 | as-of: 2026-08-25]
+- 2026-08-26 VP Table의 height_from/to(또는 width_from/to)가 둘 다 0인 축은 '그 축은 보지 않는다'(치수 제한 없음)로 해석한다(공제 품목 NO-DOOR-FRAME/NO-LEAF-AL 등 136건이 이 형태); 음수 VP(공제 옵션)도 정상값이다(0만 '값 없음') [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 단위 MH(미터-높이)도 요율 단위로 보아 CSO 금액에 높이를 곱한다(VP Table unit MH 307행); 2026-09-04부터 단위 판정 우선순위는 VP Table.unit → Item Price(VP).uom → Item.stock_uom, 2026-09-09부터 EA면 OSP 자식도 개당 계산 [source: repo-git-log-part1 | as-of: 2026-09-09]
 
 ## 규모와 AI 예시 (EXCOM 덱, 2026-11)
 - VP Management에는 VP 문서 1,000개 이상이 있고, 그 뒤에 시스템 267개, 자재 단가 610개, VP 값 4,987개가 한 연결 구조로 있다(출처: VP sample sheet(KDV)와 VP Computation workbook). [source: artifact-ai-excom | as-of: 2026-11-17]

@@ -43,3 +43,15 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - 60ba6331: Work Schedule(모듈 Site Operations) 신규 — 공사팀 스케줄 doctype + 간트 뷰(팀 색·정렬), Site Operation(목록·간트)·Selling(간트) 바로가기, Project Connections의 Site 칸 [source: repo-git-log-part2 | as-of: 2026-12-07]
+
+## DocType 정의 (repo 기준)
+- 모듈은 Site Operations(폴더 `site_operations`)이고 플래그는 track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이름 규칙(autoname)은 `WS-.YY.-.####`이고 제목 필드는 gantt_title이다 [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 정의(JSON)의 권한 역할은 System Manager 하나다 [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: PM팀이 관리하는 설치 일정으로 작업(job)마다 한 건이며 설치 날짜 기준 Gantt 차트로 보인다 [source: repo-doctypes | as-of: 2026-12-14]
+
+## 필드 (repo 기준)
+- 필드 31개이며 필수 필드는 title 하나다 [source: repo-doctypes | as-of: 2026-12-14]
+- Link 필드: customer→[[doctype-customer]], project("Project ID")→[[doctype-project]], service_request→[[doctype-service-request]], sales·pm→[[doctype-user]] [source: repo-doctypes | as-of: 2026-12-14]
+- Select: china_glass(Yes/No), shift(Day/Night/Weekend), status(Scheduled/In Progress/Completed/On Hold/Cancelled), team(시공팀 이름들과 기타) [source: repo-doctypes | as-of: 2026-12-14]
+- 그 밖의 필드: job_id, location, main_contractor, chance(Percent), product, lm_new, lm_reinstall, measurement_date, contract_received_date, so_status, so_deadline, so_done, factory_ship_date, on_site, install_start, install_end, todo, remark, purchasing_note, gantt_title, color(Color) [source: repo-doctypes | as-of: 2026-12-14]

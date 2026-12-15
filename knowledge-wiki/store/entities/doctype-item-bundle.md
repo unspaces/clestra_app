@@ -15,3 +15,6 @@ metadata:
 - 기타 필드: door_code:Data, leaf_code:Data, sample_count:Int [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 쓰임
 - 옛 코드(`door_code`, `leaf_code` "Legacy")와 표본 수(`sample_count`)를 두고, 추천 품목은 Item Bundle Recommendation 행에 둔다 [source: repo-doctypes | as-of: 2026-12-14]
+## 변경 이력 (repo-git-log-part1)
+- 2026-09-17 이전 집계는 (Door + Leaf) 쌍만 시그니처로 잡고 Leaf가 없으면 버려, Item Bundle 997쌍과 당시 CSO 실사용 344쌍이 15쌍밖에 겹치지 않았다(누락: Panel 부모 161 그룹, Leaf 없는 Door 17 그룹)(~2026-09-17까지) [source: repo-git-log-part1 | as-of: 2026-09-17]
+- 2026-09-17 `a8a5fc0b` rebuild_item_bundles가 부모를 Door와 Panel까지 잡고 Leaf가 없으면 (부모, None) '부모만' 시그니처로 집계한다(이미 반영한 SO를 다시 훑어도 중복 가산되지 않게 마커를 부모+Leaf / 부모만 둘로 나눔); 추천 조회(get_bundle_recommendations)와 CSO 화면도 함께 고쳤다 [source: repo-git-log-part1 | as-of: 2026-09-17]

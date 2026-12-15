@@ -30,6 +30,10 @@ metadata:
 - 2026-08-25 Multi-level BOM Creator 다이얼로그: Item Code 선택 시 Name에 같은 값을 자동 입력하고 이미 있으면 -01, -02… 순번으로 유일화 [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 2026-08-25 BOM Tree Add Item에 'Search All Companies' 체크박스: 체크하면 회사 필터를 풀고 전 회사 카탈로그를 검색한다(기본은 doc.company) [source: repo-git-log-part1 | as-of: 2026-08-25]
 - 2026-08-21 equal_leaf_w(Check) 필드가 BOM Creator Item에도 있다 [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-27 BOM Creator로 BOM을 다시 만들어 옛 BOM 트리가 일괄 취소되면 PBM의 낡은 bom_no가 저장을 막던 문제를 PBM 쪽 resolve_active_bom(같은 아이템 최신 활성 BOM으로 교체)으로 고쳤다([[doctype-project-billing-master]]) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-07 `95189c7e` BOM Creator 리스트뷰 컬럼을 개인 List Settings와 무관하게 ID/Status/Item Name/Company로 강제한다(setup_columns 래핑 + before_render 재적용, PBM 리스트와 같은 패턴) [source: repo-git-log-part1 | as-of: 2026-09-07]
+- 2026-09-14 `e465b69f` frame 속성 조건 필드 5종(FRAME_MATCH_FIELDS: frame_code/transom/door_leaf_thk/frame_hinge_type/product_type)을 BOM 행 조건으로 쓸 수 있게 BOM Item(코어 JSON DocField)·BOM Creator Item(Custom Field)에 추가하고, BC→BOM 복사 체인 BOM_DETAIL_FIELDS와 PBM matches_bom_details에 넣었다; Condition Settings 다이얼로그 Door Unit에 5필드(CSV 다중값)와 트리 조건 pill 라벨 추가; door_set_type/door_open_type은 기존 SO행 매칭 유지 [source: repo-git-log-part1 | as-of: 2026-09-14]
+- 2026-09-15 `68949a40` Condition Settings frame 5필드 입력 UX: Transom·Frame Hinge Type은 Item 필드 옵션과 같은 Select, Product Type은 Link, Frame Code·Door Leaf Thk는 Glass A와 같은 Awesomplete pill 다중 선택(door_leaf_thk 옵션은 Product Thickness type=Leaf 조회); `01f22026` 다이얼로그를 다시 열 때 저장값 pill이 비어 보이던 문제(df.default 폴백) 수정 [source: repo-git-log-part1 | as-of: 2026-09-15]
 
 ## 담당과 후속 변경 (session-pbm 노드에서 옮김)
 - [[session-pbm]]이 BOM Creator 영역을 맡는다 [source: session-pbm | as-of: 2026-12-14]

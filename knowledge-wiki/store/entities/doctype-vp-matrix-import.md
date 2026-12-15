@@ -31,3 +31,5 @@ metadata:
 - 2026-07-13 공장(factory)별 naming series: `VP-IMP-TC` / `VP-IMP-GUMI` / `VP-IMP-PUNE`(JS가 factory에 따라 자동 설정) — [[taicang-factory]], [[gumi-factory]], [[pune-factory]] [source: repo-git-log-part1 | as-of: 2026-07-13]
 - 사고(2026-08-19): Replace All purge가 (company, factory, start_date)만으로 전삭제해, Wall Cladding(019) 임포트가 2분 전 올린 Operable Wall(020) 84건을 지웠다 — "KR-OPW-KR-AL-STD-TELE 미존재" 문의의 원인 [source: repo-git-log-part1 | as-of: 2026-08-23]
 - 2026-08-23 `441ac08a` Replace All purge 대상을 이번 파일의 product_type 집합에 속하는 문서(+product_name 없는 고아)로 한정했고, 020 재실행으로 OPW 84건을 복원했다(타 제품군 무손실 검증) [source: repo-git-log-part1 | as-of: 2026-08-23]
+- 2026-09-02 Desk에서 company 표준 필터와 imported_on 리스트 표시를 켰다(2026-09-15 `8c43f763`이 Desk 자동 내보내기 JSON으로 기록) [source: repo-git-log-part1 | as-of: 2026-09-15]
+- 2026-09-15 VP Management 품목 필드가 product_name → item_name → item_code로 바뀌면서 임포트/purge 코드와 설명 문구의 필드명도 item_code로 갱신됐다(`ca82d94f`, `03783c6d`, `c0787648`) — 위 README의 "Product No→VP Management.product_name"은 ~2026-09-15까지의 필드명 [source: repo-git-log-part1 | as-of: 2026-09-15]

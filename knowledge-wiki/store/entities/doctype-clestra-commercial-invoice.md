@@ -8,6 +8,8 @@ metadata:
 
 ## 변경 이력
 - 2026-07-05 `66a0755f` 커밋에서 SO Archive Index, Exchange Rate Hedge와 함께 신규 doctype으로 들어갔다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- 2026-08-26 이전에는 Clestra Sales Order 분기가 One Clestra 키 이름(code/qty)을 읽어, CSO로 만든 인보이스가 전 라인 수량 0·코드 공란·금액 0이 됐고, 회차 차감 키도 code라 코드가 비면 다른 품목이 한 키로 상계될 수 있었다(~2026-08-26까지) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-26 `78bcc78a` CSO 코드섬 행은 Sales Order Finished Items 필드명(item_code/planned_qty/unit_price)으로 읽는다; 검증 라이브 3개 SO에서 수량 0→361/57/660, 금액 0→18,744/1,096/42,196으로 원본과 일치; 당시 CCI 문서는 0건이라 실사용 피해는 없었다 [source: repo-git-log-part1 | as-of: 2026-08-26]
 
 ## DocType 정의 (repo 기준)
 - `Clestra Commercial Invoice`는 Clestra Selling 모듈(폴더 `clestra_selling`)의 제출형(is_submittable) 커스텀 DocType이다; 이름 규칙 `CCI-.YYYY.-.#####`, title_field `order_no` [source: repo-doctypes | as-of: 2026-12-14]

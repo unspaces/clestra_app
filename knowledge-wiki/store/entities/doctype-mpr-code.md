@@ -29,5 +29,11 @@ metadata:
 - 나머지 필드: mpr(Data "MPR Code"), disabled [source: repo-doctypes | as-of: 2026-12-14]
 - 다른 커스텀 DocType(CSO·PBM·DR·One Clestra SO 등)은 MPR을 Link가 아니라 Data 필드(`mpr`, `mpr_code`)로 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 
+## 변경 이력 (repo-git-log-part1)
+- 2026-09-09 `d482d84f` disabled 체크박스를 추가했다 — Frappe 코어는 disabled Check 필드를 가진 doctype을 링크 검색에서 자동 제외한다(관례 이름) [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `84446a5a` Project 이관에서 나온 잘못된 코드 000/001/110/113의 order_type/country_code/local_currency를 비우고 disabled=1로 감췄다(넷 다 "Partition - New / Gumi / Without Region"으로 뭉뚱그려져 있었다); 지우지 않은 이유: Project 7건이 mpr로 물고 있고(000×3, 001×1, 110×2, 113×1) 이름 PROJ-{mpr}-…에도 박혀 있다 — 코어 _validate_links는 존재만 보고 disabled는 보지 않아 기존 문서 저장은 통과한다 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `3c45daf6` 죽은 중복 doctype 폴더 clestra_app/doctype/mpr_code/(Clestra App 모듈로 선언된 옛 스냅샷)를 지웠다; 라이브는 clestra_manufacturing/doctype/mpr_code/(DocType.module = Clestra Manufacturing) — modules.txt 순서상 Clestra App이 먼저 동기화돼 매 migrate마다 7필드짜리 옛 정의가 DocType을 덮어 disabled 필드를 지웠다가 다시 넣는 상태였다 [source: repo-git-log-part1 | as-of: 2026-09-09]
+- 2026-09-09 `f6ee56fb` MPR Code.country_code는 나라가 아니라 공장/거점 라벨(Gumi, Pune, Taicang, Japan, HongKong, Singapore, France, USA)이고, Project.mpr 드롭다운은 사용자 회사의 거점 MPR을 위로 정렬한다(`COUNTRY_TO_MPR_SITE`, mpr_query.py) [source: repo-git-log-part1 | as-of: 2026-09-09]
+
 ## 변경 이력 (repo-git-log-part2)
 - 6fd6bcad: Region 선택지에 "Oversea Project"(셋째 자리 7) 추가, 1V7(Partition - New)·2V7(Ceiling) 생성(FB-00353) [source: repo-git-log-part2 | as-of: 2026-12-02]

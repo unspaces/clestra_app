@@ -23,5 +23,9 @@ metadata:
 - 피드백을 고치면 표준 절차로 What's New를 4개 언어(EN/KR/CN/JP) 제목으로 등록하고, 관련 위키 페이지가 있으면 링크를 붙인다 [source: session-pbm | as-of: 2026-12-03]
 - itlmeaoudk(FB-00352 Taicang Hinge Type 자동 채움, 한국어 위키 링크), 2peafjnitr(FB-00356 PBM 인쇄 SIZE), ci1hai0ob3(FB-00358, category BOM Creator, 위키 `/wiki-{en,kr,cn,jp}/modifying-a-completed-bom-creator-document`), h3k9a5i4h7(FB-00363, 위키 링크 없음); FB-00355도 4개 언어로 등록 [source: session-pbm | as-of: 2026-12-14]
 
+## 변경 이력 (repo-git-log-part1)
+- 2026-09-17 `82be551e` Home 워크스페이스 헤더 아래 Sales Order 업데이트 공지 블록(Custom HTML Block)을 넣고 사용자 Company로 언어를 골라 보인다: Clestra Korea → 한국어(/wiki-kr/…), Clestra China·Taicang Factory → 中文(/wiki-cn/…), Clestra K.K. → 日本語(/wiki-jp/…) 등; 언어 기준을 Company로 한 이유는 사용자 언어 설정이 85명 중 81명 en-US/en이어서(Frappe 번역이 어색해 영어로 맞춰 둠) [source: repo-git-log-part1 | as-of: 2026-09-17]
+- 2026-09-17 `bbb28265` 공지 문구를 코드에 박지 않고 데이터로 옮기려고 Whats New doctype을 만들었다: title(영문, 필수) + title_kr/cn/jp, wiki_en/kr/cn/jp(varchar(500) — Data 기본 140자로는 인코딩된 한글 앵커가 잘림, TRH 항목 한국어 링크가 150자), category(기본 Sales Order), published; 이름을 'Whats New'로 한 이유는 아포스트로피가 SQL 문자열 보간에서 깨져서(화면 문구만 What's New); 권한 All=read, System Manager 전권; Home 블록은 category로 골라 읽는다 [source: repo-git-log-part1 | as-of: 2026-09-17]
+
 ## 변경 이력 (repo-git-log-part2)
 - fc2dda54: 데스크 Notifications의 What's New 탭이 eClestra What's New를 보인다(frappe.io 소식 대체) [source: repo-git-log-part2 | as-of: 2026-12-07]

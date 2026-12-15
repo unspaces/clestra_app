@@ -14,6 +14,9 @@ metadata:
 - 등록기관은 Register S.p.A.(이탈리아), 최초 등록 2000-01-07, 만료일 2027-01-07(2025년 1월 갱신), 이전·삭제·수정 금지 잠금이 설정되어 있다 [source: session-clea-domain | as-of: 2026-11-20]
 - 네임서버와 A 레코드가 설정되어 있으나 웹사이트는 HTTP/HTTPS 모두 무응답이고 메일용 MX 레코드만 살아 있어, 2000년부터 이메일 용도로만 쓰는 개인·소규모 사업자일 가능성이 높다고 판단했다 [source: session-clea-domain | as-of: 2026-11-20]
 - 남은 방법: 소유자 직접 제안(WHOIS 연락 양식, Sedo·GoDaddy 브로커), 만료 대기(백오더, 가능성 낮음), 대체 도메인(clea.io, clea.co, clea.ai, getclea.com 등) [source: session-clea-domain | as-of: 2026-11-20]
+- 사이트 내용이나 판매 매물 여부는 확인하지 않았다 [source: session-clea-domain | as-of: 2026-11-20]
+- 발음 가능한 4글자 .com은 보통 1만~5만 달러대에서 거래되고, 구매자가 기업임이 드러나면 10만 달러 이상을 부르기도 한다고 판단했다 [source: session-clea-domain | as-of: 2026-11-20]
+- 전문 판매자가 아니라 시세보다 싸게 살 수도 있지만, 오래 쓴 이메일 주소라 팔지 않거나 답장이 없을 가능성도 꽤 있다고 보았다 [source: session-clea-domain | as-of: 2026-11-20]
 
 ## 협상 권고 (2026-11-20)
 - 권고: 첫 제안 5,000~8,000달러, 내부 상한 3만 달러 안팎(실제 거래 사례로 검증하지 않은 4글자 .com 시세 감각 추정) [source: session-clea-domain | as-of: 2026-11-20]

@@ -14,6 +14,7 @@ metadata:
 - 이 버전에서 `huggingface-cli` 명령은 없어지고 `hf`로 바뀌었다(`hf --version` 2.6.0, 로그인은 `hf auth login`) [source: session-hf-tools | as-of: 2026-12-04]
 - 맥북에는 Python이 둘이다: `pip3`는 Homebrew Python 3.13(`/usr/local`, Intel x86_64 빌드), `python3`는 python.org Python 3.10(arm64 네이티브) [source: session-hf-tools | as-of: 2026-12-05]
 - `pip3 install ... --break-system-packages` 요청으로 3.13 쪽에도 설치되어 `transformers` 5.26.0이 들어갔고, 터미널의 `hf`는 3.13 쪽이 먼저 잡힌다 [source: session-hf-tools | as-of: 2026-12-04]
+- 다운로드·로그인 용도로는 3.13 쪽 `hf`도 문제없지만, 3.10 쪽을 확실히 쓰려면 python.org 3.10 설치 경로의 `bin/hf`를 직접 호출하라고 안내했다 [source: session-hf-tools | as-of: 2026-12-05]
 - Hugging Face 로그인은 사용자가 직접 `hf auth login`을 실행해야 하는 상태로 남았다 [source: session-hf-tools | as-of: 2026-12-04]
 
 ## PyTorch (2026-12-05)

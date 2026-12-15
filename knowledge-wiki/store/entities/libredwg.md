@@ -35,3 +35,5 @@ metadata:
 - 0.13.4로 검증할 때는 `dwgread -O JSON`을 스트리밍으로 읽어 조사했고, 그 뒤 0.15를 빌드해 64/64 통과했다 [source: session-eclestra-main | as-of: 2026-12-14]
 - `drawing_converter` 상수: pipeline.py `_EZDXF_MAX_DWG_BYTES` = 8MB(넘으면 SVG 경로), svg_to_png.py `_MAX_SVG_BYTES` = 25MB; pipeline의 `run`은 Clestra Sales Order on_update 훅이다 [source: session-eclestra-main | as-of: 2026-12-14]
 - PL-07 검증 값: [M+] 블록 삽입 146개, GLASS 치수 합 48.26m [source: session-eclestra-main | as-of: 2026-12-14]
+- `dwgread -O JSON` 스트리밍 해석 규칙: 객체 하나는 `    {` 줄과 `    },` 줄 사이에 있고, handle의 절대값은 리스트의 마지막 원소이며, `entmode` 2는 modelspace, LWPOLYLINE은 `flag & 512`면 닫힌 선, ATTRIB의 ownerhandle은 그 INSERT다 [source: session-eclestra-main | as-of: 2026-12-14]
+- eClestra 서버의 0.15 설치 prefix는 244MB이고, 소스 tarball과 dist.sha256만 남기고 빌드 트리는 지웠다 [source: session-eclestra-main | as-of: 2026-12-14]

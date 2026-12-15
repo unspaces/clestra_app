@@ -5,5 +5,5 @@
 결정 대기: Photo — 지금 커밋해도 되는지 [source: artifact-session-board-topics]
 결정 대기: One Clestra — 미러 정리 허용 여부 [source: artifact-session-board-topics] → 답: 2026-12-14 세용님이 "미러 정리해주세요"로 허용했고 같은 날 폴더 삭제·nginx 경로 제거(5e52238b)까지 끝났다; 서비스 파일 삭제·nginx reload용 sudo 두 줄은 12-15까지 미실행 [source: session-one-clestra | as-of: 2026-12-14]
 결정 대기: PBM — 100번 주제의 다음 단계(관련 메일 미발송) [source: artifact-session-board-topics]
-QR 116번 주제는 다른 사람 회신 대기, 4번은 보류 상태 — 누구의 회신인지 이 자료에는 없음 [source: artifact-session-board-topics]
+QR 116번 주제는 다른 사람 회신 대기, 4번은 보류 상태 — 누구의 회신인지 이 자료에는 없음 [source: artifact-session-board-topics] → 답: 116번(Taicang 태블릿 스캔건)은 Taicang 현장이 스캔건을 다시 시험하기를 기다린다 — 12-10 약 17:00 중국어 입력기 경고 반영 뒤 12-14까지 /pack 포장 기록이 없었다; 4번(개선 제안 4건)은 On Hold 그대로다 [source: session-qr | as-of: 2026-12-14]
 Design Request 36번(보류, 제안 7건)의 내용이 이 자료에는 없음 [source: artifact-session-board-topics]

@@ -23,7 +23,14 @@ metadata:
 - 2026-12-08 2020~2026 Clestra Korea 발주 기준 최다 사용 컬러 20개 집계를 요청했다 [source: session-sales-order | as-of: 2026-12-08]
 - 2026-12-11 FB-00359/00360을 승인하며 "Sub no를 빼주세요"(같은 프로젝트 복제 시 Sub No 유지)로 정했다 [source: session-sales-order | as-of: 2026-12-11]
 - 2026-12-14 선제작 엑셀 → SO 설계에서 "1. 권장안대로 2. 권장안대로, 3. 2단계 상세 설계 하죠."라고 답하고, 업로드 대신 CSO 안에서 엑셀처럼 작성하는 방식을 물었다([[preproduction-request]]) [source: session-sales-order | as-of: 2026-12-14]
-- 이름 표기 "Seyong EOM"(계정 신청 메일 서명)과 One Clestra 화면 사용자 표시 "엄세용"이 자료에 있다 [source: session-sales-order | as-of: 2026-12-14]
+- 이름 표기 "Seyong EOM"이 M365 계정 신청 메일 서명으로 쓰인다(2026-12-14 사용자 요청으로 발신자는 Clea, 서명만 "Seyong EOM") [source: session-sales-order | as-of: 2026-12-14]
+- 레거시 [[one-clestra]] CRM 화면 바닥글의 사용자 표시는 "엄세용"이다(2026-07-30 Project 화면) [source: artifact-one-clestra-project | as-of: 2026-07-31]
+
+## Design Request 관련 결정 (session-design-request)
+- FB-00349 DR 이름 변경을 "승인합니다."로 승인했고, FB-00166 DHS Project Group 필드는 "네 진행해주세요"로 진행시켰다([[doctype-design-request]], [[doctype-door-hardware-spec]]) [source: session-design-request | as-of: 2026-12-02]
+- 2026-12-03 보드 48에 "네 진행해주세요."를 남겨 MPR 변경 연쇄 인계 문서를 Project 세션에 넘기게 했다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-03 DR rename 지시: "같은 이름의 DR의 경우 먼저 작성된 순으로 -01, -02를 다시 매겨주세요. DR-1K0-02387-001-01 → DR-7K0-02387-001-02 로 해주세요." [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-03 DR 리스트뷰를 직접 고쳐 job_id를 리스트 열·리스트 필터에 보이게 했다(세션이 design_request.json을 fc2a9e99로 커밋) [source: session-design-request | as-of: 2026-12-03]
 
 ## QR 라벨 피드백 대응
 - [[freddy]]의 QR 라벨 피드백에 항목별 영문 답장을 보냈다([[artifact-freddy-qr-label]]). [source: artifact-freddy-qr-label | as-of: 2026-10-13]

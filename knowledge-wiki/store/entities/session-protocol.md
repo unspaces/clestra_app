@@ -30,6 +30,6 @@ metadata:
 - 2026-12-07 Project 세션 재시작: OC Hardware Spec·OC Hardware Spec SO 문서 유형 추가, 같은 날 만든 "One Clestra Hardware" 리포트 삭제(eClestra Main은 공유 리포트 폴더에서 자기 스케줄 현황 리포트 2개가 남아 있음을 확인) [source: session-eclestra-main | as-of: 2026-12-07]
 - 2026-12-07 Clea 세션: AI Image 문서 유형 3개(AI Image Generation, AI Image Product, AI Image Settings)만 reload-doc하고 웹 HUP [source: session-eclestra-main | as-of: 2026-12-07]
 - 2026-12-09 QR 세션 HUP(`packing_qr.py` 수량 확인의 문짝 헤더 판정 수정), PBM 세션 재시작(FB-00358, BOM Creator 관련 파일 2개) [source: session-eclestra-main | as-of: 2026-12-09]
-- 2026-12-10 QR 세션 HUP 3회: `zebra_print.py`(Packing QR 라벨 프린터를 Packing QR.company·User.company로 해석), hooks.py app_include_js `grid_touch_check_v3.js` → `v4.js`(태블릿에서 체크박스 칸 탭이 행 끌기로 먹히던 문제), `packing_qr.py`(저장 때 상향식 팔레트 QR 토큰이 지워지던 문제) [source: session-eclestra-main | as-of: 2026-12-10]
+- 2026-12-10 QR 세션 HUP 4회: `zebra_print.py`(Packing QR 라벨 프린터를 Packing QR.company·User.company로 해석), hooks.py app_include_js `grid_touch_check_v3.js` → `v4.js`(태블릿에서 체크박스 칸 탭이 행 끌기로 먹히던 문제), `packing_qr.py`(저장 때 상향식 팔레트 QR 토큰이 지워지던 문제), `www/pack.py`·`pack.html`(/pack 화면에서 스캔건으로 팔레트 QR 인식, [[alvin]] 요청, zh/ko 번역 4줄씩, bench clear-cache 함께) [source: session-eclestra-main | as-of: 2026-12-10]
 - 2026-12-14 Project 세션은 eClestra Main의 HUP 전에 바뀐 .py가 `m365_account_request.py` 하나이고 임시 Email Account를 지워도 참조가 0건임을 확인해 OK를 보냈다 [source: session-eclestra-main | as-of: 2026-12-14]
 - 2026-12-15 01:05 Wiki 세션(frappe-bench-f6) HUP 통보를 받았고 막을 이유가 없어 답하지 않았다 [source: session-eclestra-main | as-of: 2026-12-15]

@@ -55,9 +55,9 @@ metadata:
 - 24 "오래된 미결 4건"(Waiting on Others): 12-03 보낸 확인 메일 세 건 회신 대기 — ② SO-3W0-21075-001-001-21077-02 ↔ DR-3W0-21075-001-01, ③ KR-SC-256 품목, ④ 42679-00 LH Leaf. 2026-12-15까지 변화 없음 [source: session-sales-order | as-of: 2026-12-15]
 - 49, 82(Waiting on Seyong): 2026-12-15까지 사용자 결정 대기(내용 상세는 이 자료에 없음) [source: session-sales-order | as-of: 2026-12-15]
 - 95 "SO 옵션 자리를 품목 Product Section 으로 결정(Door/Leaf)"(Waiting on Others): 설계팀 담당자 1의 Product Section 정리 대기. KR 132개는 정리됐고 KR-OPT-108은 Panel로 남아 의도 확인 필요, TC 옵션 다수는 비어 있음 [source: session-sales-order | as-of: 2026-12-15]
-- 99 FB-00357 승인된 42726-02의 Leaf 색 TBC(2026-12-03 신설, Waiting on Others): 요청자가 -04로 amend해 12-14 승인되며 Leaf 10행이 SPBS04454가 되어 2026-12-15 Done [source: session-sales-order | as-of: 2026-12-15]
+- 99 FB-00357 승인된 42726-02의 Leaf 색 TBC(2026-12-03 신설, Waiting on Others): 요청자가 -04로 amend해 12-14 승인되며 Leaf 10행이 SPBS04454가 되어 2026-12-14 15:01 UTC(일일 점검, 12-15 KST) Done [source: session-sales-order | as-of: 2026-12-14]
 - 122 "선제작 엑셀 → SO 초안 가져오기 설계"(2026-12-14 신설, Waiting on Seyong): [[preproduction-request]] 설계 결정 대기 [source: session-sales-order | as-of: 2026-12-15]
-- 127 SO-32267 Pair 도어 옵션(2026-12-15 신설, Waiting on Seyong): SO 수정 방법(요청자 amend 또는 승인 후 직접 수정)과 "Leaf 1 / Leaf 2" 선택 창 개선 여부 [source: session-sales-order | as-of: 2026-12-15]
+- 127 SO-32267 Pair 도어 옵션(2026-12-14 15:01 UTC 일일 점검 때 신설, Waiting on Seyong): SO 수정 방법(요청자 amend 또는 승인 후 직접 수정)과 "Leaf 1 / Leaf 2" 선택 창 개선 여부 [source: session-sales-order | as-of: 2026-12-15]
 - 끝난 작업(예: SO Scan 바로가기·미리보기)은 보드에 새로 올리지 않았다 [source: session-sales-order | as-of: 2026-12-07]
 
 ## #2 One Clestra 카드 주제 (session-one-clestra)
@@ -111,7 +111,7 @@ metadata:
 - 86: 2026-12-03 제목을 "Monthly Business Review(옛 운영회의) 팀별 보고"로 바꾸고 결정 사항 다섯 가지를 next_step에 적었다(Waiting on Seyong) [source: session-eclestra-main | as-of: 2026-12-03]
 - 98(2026-12-03 신설): 12-03 작업 중 미커밋분의 커밋 결정; 2026-12-07 커밋 `fc2dda54` 뒤 Done [source: session-eclestra-main | as-of: 2026-12-07]
 - 102: "디자인·생산팀 스케줄 문서(Fabrication / Production Schedule) → 월간보고 채우기"(Waiting on Seyong); 2026-12-13 점검 때 FS 181줄 중 13줄만 Project에 연결되어 있었다 [source: session-eclestra-main | as-of: 2026-12-13]
-- 14(Jenny LEE와 LEE S.J가 같은 사람인지): 같은 사람으로 정리하고 Done(2026-12-14 이전) [source: session-eclestra-main | as-of: 2026-12-14]
+- 14(Jenny LEE와 LEE S.J가 같은 사람인지): 같은 사람으로 정리하고 2026-12-10에 Done으로 바꿨다 [source: session-eclestra-main | as-of: 2026-12-10]
 - 15(Department 편집 권한을 HR Manager에게): 2026-12-13에는 HR Manager·HR User를 가진 사람이 없었고, 2026-12-14 HR·회계 담당자 1명이 Role Profile로 HR Manager를 갖게 되어 일일 점검에서 Done [source: session-eclestra-main | as-of: 2026-12-14]
 - 112(2026-12-14 신설, FreshMint 로고·iPhone 파비콘): 같은 날 iOS 아이콘을 넣고 일일 점검에서 Done [source: session-eclestra-main | as-of: 2026-12-14]
 - 119(2026-12-14 신설, Waiting on Seyong): 법인 지급 결재(공장·현지 거래처·운송·자재 등) — [[payment-approval]] 제안 [source: session-eclestra-main | as-of: 2026-12-14]

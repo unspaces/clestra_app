@@ -38,6 +38,7 @@ metadata:
 - `opt_name`(값 분류) 선택지(요약 자료에서 잘림): Astragal / Auto Drop Seal / Base Type / CL CH Type / Door Closer / door_hw_values / FGD / Fixing Screw Cap / Flush Bolt / Glass Type / Glas… [source: repo-doctypes | as-of: 2026-12-14]
 - Table MultiSelect `related_product` → [[doctype-product-type-multiselect]](Link 대상 Product Name); `related_product_type` → [[doctype-selection-library-product-type]](product_type → [[doctype-product-type]], 필수) [source: repo-doctypes | as-of: 2026-12-14]
 - 구매 Item 매핑 자식 표 [[doctype-selection-library-item-map]](company·item_code 필수, item_name, qty "Qty per Door", note)은 Items 모듈 폴더에 정의돼 있다 [source: repo-doctypes | as-of: 2026-12-14]
+- 다만 이 요약의 Selection Library 필드 8개에는 이 자식 표를 담는 Table 필드(`item_map`)가 없다 — validate 훅과 패치 `add_selection_library_item_map`(위 절)으로 보아 부모 필드는 DocType JSON 밖에서 추가되는 것으로 보이며, 이 자료만으로는 확인되지 않는다 [source: repo-doctypes | as-of: 2026-12-14]
 ## 참조 (repo 기준)
 - 커스텀 DocType의 Link 필드 61개가 Selection Library를 가리켜 가장 많이 참조되는 DocType이다(12개 DocType) [source: repo-doctypes | as-of: 2026-12-14]
 - [[doctype-project-billing-master-item]] 16개(handle_direct, keeper, hinge, hinge_type, hinge_num, astragal, flush_bolt, auto_drop_seal, tape_seal_color, fix_screw_cap, fgd_info, door_closer, leaf_b_auto_drop_seal, key_cylinder, clch_type, base_type) [source: repo-doctypes | as-of: 2026-12-14]

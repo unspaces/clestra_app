@@ -1,6 +1,6 @@
 - 결정 대기: Clestra Crissier와 Clestra UK를 `COMPANY_COUNTRY`에 넣을지(넣지 않으면 이 회사 Project Group은 job_id가 빈칸).
 - 결정 대기: Packing QR 위키 스크린샷을 QR 세션 작업이 끝난 뒤 진행할지, 다른 위키 페이지부터 할지.
-- 결정 대기: Item QR 버그 수정 3개 파일(item_qr.js, zebra_print.py, www/qr_item.html) 커밋 여부(2026-11-26 시점 미커밋).
+- 결정 대기: Item QR 버그 수정 3개 파일(item_qr.js, zebra_print.py, www/qr_item.html) 커밋 여부(2026-11-26 시점 미커밋). → 답: 2026-12-03 00:21 UTC 주인인 frappe-bench-f6 세션(tmux `wiki`)이 `d176754e`로 세 파일을 커밋했다 [source: session-qr | as-of: 2026-12-03]
 - 코드 `COUNTRY_CODE`에는 France(7)·USA(8)가 남아 있고 위키·description에서는 지웠다; 코드에서도 지울지 이 자료에는 없음.
 - 메모리 `project_job_id_division_rule.md`가 2026-11-26 시점 옛 위키 상태와 편집 규칙 미반영 상태로 남았다는 점이 정리됐는지 이 자료에는 없음.
 - Item QR 문서와 QR Label DocType의 관계(같은 실체인지)가 이 자료에는 없음.

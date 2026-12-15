@@ -9,5 +9,5 @@
 - skip된 Gumi/Taicang 신규 품목 3,420 그룹의 Item을 만들지, MES CH_MES 증분 정기 동기화를 도입할지는 이 자료에는 없음.
 - VP Table Select 옵션(unit의 M2, panel_type의 CEILING 등)을 넓혀 원본 값을 보존하는 재적재를 할지는 이 자료에는 없음.
 - VP Matrix Import의 대용량 enqueue 처리, .xls 지원, mapping CSV 경로 필드화가 구현됐는지는 이 자료에는 없음.
-- Taicang 라벨 프린터 현장 설치가 체크리스트대로 끝났는지, BLE 직접 인쇄가 실물에서 됐는지, 에이전트를 어느 기기에서 상시 실행하는지는 이 자료에는 없음.
+- Taicang 라벨 프린터 현장 설치가 체크리스트대로 끝났는지, BLE 직접 인쇄가 실물에서 됐는지, 에이전트를 어느 기기에서 상시 실행하는지는 이 자료에는 없음. → 답(일부): 2026-12-10 기준 Label Printer "Taicang Factory"는 Agent 방식으로 활성이고 팔레트 라벨이 실제 Taicang 프린터로 나온다; BLE 결과와 에이전트 기기는 그 자료에도 없음 [source: session-qr | as-of: 2026-12-10]
 - Clea 2단계(Pending Action·propose_change·apply_pending_action)가 README 이후 어디까지 구현됐는지는 이 README에는 없음(clea 노드의 다른 출처 참고). → 미해결(resolver): 2026-12-11 마케팅 범위로만 구현 — `propose_campaign`·`propose_post`·`propose_approval`이 Clestra Bot Pending Action(Create Campaign/Create Post/Approve Post)을 만들고 사용자 Confirm 때 `marketing.apply`가 실행된다; 운영 반영됐으나 2026-12-15까지 미커밋이며, 범용 `propose_change`·`apply_pending_action` 구현 기록은 자료에 없음 [source: session-clea | as-of: 2026-12-11]

@@ -3,3 +3,4 @@ clea.com 만료일 | 2027-01-07 | WHOIS, 2025년 1월 갱신 | 2026-11-20 조회
 clea.com 권장 첫 제안가 | 5,000~8,000 USD | 거래 사례 미검증 시세 추정 | 2026-11-20 | [source: session-clea-domain]
 clea.com 권장 내부 상한 | 약 30,000 USD (대체 가능 시 15,000 USD) | 거래 사례 미검증 시세 추정 | 2026-11-20 | [source: session-clea-domain]
 도메인 브로커 수수료 | 10~20% | Sedo·GoDaddy 등 일반 수수료 | 2026-11-20 | [source: session-clea-domain]
+4글자 .com 도메인 거래 시세 | 보통 10,000~50,000 USD (기업 구매자임이 드러나면 100,000 USD 이상) | 거래 사례 미검증 시세 감각 | 2026-11-20 | [source: session-clea-domain]

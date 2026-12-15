@@ -30,3 +30,7 @@
 [[session-qr]] | coordinates_with | [[session-eclestra-main]] | valid_from=2026-12-02 | valid_to=open | [source: session-qr]
 [[session-qr]] | coordinates_with | [[session-project]] | valid_from=2026-12-02 | valid_to=open | [source: session-qr]
 [[session-qr]] | coordinates_with | [[session-sales-order]] | valid_from=2026-12-03 | valid_to=open | [source: session-qr]
+[[session-qr]] | coordinates_with | [[session-formula-library]] | valid_from=2026-12-04 | valid_to=open | [source: session-qr]
+[[session-qr]] | coordinates_with | [[session-photo]] | valid_from=2026-12-11 | valid_to=open | [source: session-qr]
+[[session-qr]] | coordinates_with | [[session-wiki]] | valid_from=2026-12-15 | valid_to=open | [source: session-qr]
+[[taicang-factory]] | prints_labels_via | [[label-print-agent]] | valid_from=2026-12-10 | valid_to=open | [source: session-qr]

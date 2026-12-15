@@ -163,6 +163,9 @@ metadata:
 - 예약 작업은 migrate 없이 Scheduled Job Type 레코드를 손으로 넣어 등록한다 [source: session-eclestra-main | as-of: 2026-12-03]
 - Email Queue에서 retry < 3인 Not Sent 항목은 queue.flush("All", 약 4분마다)가 다시 보낸다 [source: session-eclestra-main | as-of: 2026-12-03]
 - 워크스페이스 `hide_custom=1`이면 자동 "Custom Documents" 카드가 사라지고, 바로가기의 stats_filter는 누를 때 route_options가 된다 [source: session-eclestra-main | as-of: 2026-12-03]
+- developer_mode에서 module이 있는 공개 워크스페이스를 저장하면 JSON이 앱 파일로 내보내진다(HR 워크스페이스는 hrms 코어 파일 `hr.json`); module이 없는 워크스페이스는 DB에만 남는다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 워크스페이스 is_hidden=1은 편집 모드가 아니면 사이드바에서 숨겨진다(CSS `[item-is-hidden="1"]`) [source: session-eclestra-main | as-of: 2026-12-14]
+- 서버에서 헤드리스 화면 확인용 Playwright를 돌리려면 따로 풀어 둔 크롬 라이브러리 경로를 `LD_LIBRARY_PATH`로 넘겨야 한다 [source: session-eclestra-main | as-of: 2026-12-14]
 
 ## 2026-12-03 hooks.py 빈 파일 사고 (eClestra Main 원인 보고)
 - 원인: Operation Meeting → Monthly Business Review 이름 변경 중 파일 속 경로를 바꾸는 스크립트가 `open(p,"w").write(open(p).read()...)` 형태라 읽기 전에 파일을 비워, hooks.py와 team_monthly_report.py가 14:39:33 KST에 0바이트가 됐다 [source: session-eclestra-main | as-of: 2026-12-03]

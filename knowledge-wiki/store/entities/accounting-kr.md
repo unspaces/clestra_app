@@ -156,7 +156,8 @@ metadata:
 - 2026-12-04 기준 KR doctype 26개 중 14개는 Accounting KR 카드에 링크가 있고, 12개(KR Asset, Asset Type, Budget, Card, Closing Data, Deposit Account, Fund Plan, Loan, Note, Payment, Payment Term, Prepaid Expense)는 어디에도 링크가 없었다 [source: session-eclestra-main | as-of: 2026-12-04]
 - Business Review KR 워크스페이스는 왼쪽 메뉴에서 회계관리(Accounting KR) 바로 아래에 둔다([[business-review-kr]]) [source: session-eclestra-main | as-of: 2026-12-03]
 - 번역 주의: accounting_kr의 ko.csv가 "Add Line"을 "분개라인 추가"로 번역해 다른 앱 버튼에도 적용되므로, Production Schedule 화면 버튼은 "Add Order Line"으로 이름을 바꿨다 [source: session-eclestra-main | as-of: 2026-12-09]
-- 회계 계획 문서와 이카운트 안내 문서는 [[artifact-accounting-plan]], [[artifact-ecount-accounting-guide]]에 정리했다 [source: artifact-accounting-plan | as-of: 2026-12-03]
+- 한국 회계 모듈 계획 문서는 [[artifact-accounting-plan]](2026-12-02)이다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 이카운트 회계 사용 안내는 ECOUNT 공식 영상 11편을 정리한 [[artifact-ecount-accounting-guide]](2026-12-02)에 있다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 
 ## 변경 이력 (repo-git-log-part2)
 - 9cd29ce1: 한국 회계 앱 accounting_kr 첫 커밋 — [[douzone-erp-iu]] 회계관리 매뉴얼 기준, ERPNext 회계 doctype은 쓰지 않는다; doctype 15개(KR Account, KR Partner, KR Voucher 등), 역할 2개, 보고서 5개(분개장·원장·거래처원장·시산표 등) [source: repo-git-log-part2 | as-of: 2026-12-02]

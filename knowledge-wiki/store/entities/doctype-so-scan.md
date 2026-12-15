@@ -16,6 +16,7 @@ metadata:
 - DocType 설명: 서울 사무소 NAS의 SO 폴더에 있는 파일(스캔 SO PDF, BQ, 유리 발주, 요청서, 도면 등)을 sales order·project에 연결하며, 파일은 NAS에 두고 여기서 열거나 내려받는다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할: Design Manager, Design Master, Design User, Manufacturing Manager, Manufacturing User, Sales Manager, Sales Order Approver, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 16개: file_name, project → [[doctype-project]], category(SO / BQ / Glass Order / Request Form), folder_project_name, folder_job_id, issued_date, job_id("Job ID (File Name)"), so_number, revision, match_rule, clestra_sales_order → [[doctype-clestra-sales-order]], one_clestra_so → [[doctype-one-clestra-so]], company → [[doctype-company]], nas_path, size(bytes), issued_checked("Issued Date Read") [source: repo-doctypes | as-of: 2026-12-14]
+- 위 16개는 레이아웃 칸(Section/Column Break)을 뺀 데이터 필드 수다 — 이 요약에는 레이아웃 칸이 하나도 없으므로, 2026-12-01 기록의 "18개 필드"와는 세는 기준이 다를 수 있다(2026-12-07 Collapsible Section 추가도 이 요약에는 나타나지 않는다) [source: repo-doctypes | as-of: 2026-12-14]
 - `match_rule` 값: SO Name / Sub No / Contract No / Same Folder / Project Only / Project Name / Manual / Unmatched [source: repo-doctypes | as-of: 2026-12-14]
 - SO Scan은 NAS를 DSM FileStation API와 읽기 전용 계정으로 읽으며 "01. SO Scan" 폴더만 본다(설계 폴더 03. dwg(backup CD)는 대상 아님). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 

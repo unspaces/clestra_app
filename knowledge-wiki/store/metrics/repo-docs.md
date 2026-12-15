@@ -34,3 +34,5 @@ Taicang 라벨 프린터 해상도 | 300dpi | Zebra ZT231 | 2026-08-09 | [source
 인쇄 에이전트 폴링 간격 | 2초 | config poll_seconds | 2026-08-09 | [source: repo-docs]
 Taicang 중국어 폰트 크기 | 4.6MB | WenQuanYi Micro Hei 배포 파일 | 2026-08-09 | [source: repo-docs]
 환율 예시 | KRW→HKD 고시가 180.33 / 배율 0.005545389; CNY→JPY 23.763 / 23.763 | EXCHANGE_RATE_GUIDE | 2026-08-14 | [source: repo-docs]
+BOM Creator Custom Field 정의 수 | 158개 | add_bom_creator_custom_fields.py (BOM Creator·BOM Creator Item) | 2026-07-05 | [source: repo-docs]
+Oracle Instant Client 크기 | 약 100MB | 유지 여부 결정 대상 | 2026-07-05 | [source: repo-docs]

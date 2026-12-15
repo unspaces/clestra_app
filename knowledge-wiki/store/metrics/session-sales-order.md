@@ -55,3 +55,7 @@ Leaf 행 Active/Inactive 분포 | Active 2,966, Inactive 138, 미지정 460 | �
 7월 이후 한국 SO 행 구성 | 전체 2,431행 = 맨 위 1,010 + Leaf 173 + 그 아래 옵션 1,212 | 한국 SO | 2026-12-14 | [source: session-sales-order]
 Netflix 2차 엑셀 줄 대비 SO 행 | 엑셀 4줄 → SO 46행 | 2차(양개) | 2026-12-14 | [source: session-sales-order]
 MEMORY.md 압축 | 163줄 → 129줄 | Sales Order 세션 메모리 | 2026-12-14 | [source: session-sales-order]
+엑셀에 없는 SO 옵션 행 | 2차 35, 3차 13, 4차 6, 휴온스 3 | 선제작 시트 대비 실제 SO | 2026-12-14 | [source: session-sales-order]
+엑셀 행 재현 | 1차-R2최종 23/23, 2차 10/10, 3차 3/3, 4차 2/2, 휴온스 2/2 | 파서 시제품 vs 실제 SO(읽기 전용) | 2026-12-14 | [source: session-sales-order]
+수작업 규칙 재생 초과·누락 원인 | 재사용·영업구매 초과 13, CDCM 검정/표준 초과 4·누락 4, 2000폭 DHS 오지정 초과 1, 비하드웨어(OPT-070·OPT-003) 누락 3 | 규칙 17개, 4개 SO | 2026-12-14 | [source: session-sales-order]
+승인된 42726-03의 TBC Leaf 행 | 10행 | 2026-12-13 점검 | 2026-12-13 | [source: session-sales-order]

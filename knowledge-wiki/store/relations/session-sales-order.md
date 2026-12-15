@@ -29,3 +29,7 @@
 [[eclestra-wiki]] | documents | [[doctype-clestra-sales-order]] | valid_from=2026-12-03 | valid_to=open | [source: session-sales-order]
 [[taicang-factory]] | uses | [[doctype-clestra-sales-order]] | valid_from=2026-12-03 | valid_to=open | [source: session-sales-order]
 [[clestra-singapore]] | sources_from | [[taicang-factory]] | valid_from=2026-12-14 | valid_to=open | [source: session-sales-order]
+[[session-sales-order]] | handed_off_to | [[session-project]] | valid_from=2026-12-14 | valid_to=open | [source: session-sales-order]
+[[nam-nguyen-trinh]] | raised | [[doctype-feedback]] | valid_from=2026-12-14 | valid_to=open | [source: session-sales-order]
+[[doctype-clestra-sales-order]] | uses | [[doctype-product-color]] | valid_from=2026-12-03 | valid_to=open | [source: session-sales-order]
+[[preproduction-request]] | maps_to | [[doctype-door-hardware-spec]] | valid_from=2026-12-14 | valid_to=open | [source: session-sales-order]

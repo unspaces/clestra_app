@@ -69,8 +69,13 @@ metadata:
 - 흐름: 고정자산등록(자산·감가상각충당금·감가상각비 계정, 정액법/정률법, 내용연수, 잔존가치, 수량관리) → 고정자산증가/감소 → 감가상각계산 → 전표 생성 → 고정자산대장·수불부·손익계산서 확인 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 이카운트 사용 전 취득·매각 내역은 고정자산전표조회 하단 내역등록으로 분개 없이 기록한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 처분손익 숫자가 양수면 유형자산처분이익, 음수면 유형자산처분손실 계정을 쓴다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 고정자산 유형등록에 유형명·각 계정·계산 방법을 미리 저장해 두면 고정자산등록에서 유형만 골라 감가상각 계산 여부와 수량관리만 추가로 넣으면 된다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 감가상각계산: 메뉴 하단 신규 → 계산할 기간 선택 → 저장 → 계산 처리의 전체 계산으로 내역 확인 → 전표 생성 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 
 ## 11 수입비용 관리
 - 수입 한 건의 물품 대금과 부대비용을 관리번호로 묶어 모으고 통관이 끝나면 자산 계정으로 대체하며, 메뉴는 회계 II > 수입비용 아래다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 흐름: 관리번호등록(코드는 임의 숫자 또는 수입신고번호) → 서류(매입대금 청구서·세금계산서·일반영수증 수령) → 지급(거래대금 지급/관세사 지급) → 통관 완료 시 본계정대체 → 수입관리대장 확인 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 외화 청구서는 Fn에서 외화를 골라 외화 금액과 환율을 넣으면 원화로 환산되고, 관세사가 대신 출금하면 세금계산서 수령 때 출금계좌를 관세사로 넣는다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 원하는 비용 항목이 없으면 왼쪽 비용항목등록에서 추가하거나 불필요한 항목을 삭제한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 본계정대체: 수입관리대장에서 수입 건의 총 금액을 확인한 뒤 통관된 날짜, 구입 자산(대체할 자산 계정), 관리번호, 통관 완료까지의 총 수입비용을 넣어 저장하면 수입관리대장 잔액이 0이 되고 전액이 대체 금액으로 이관된다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 수입 관련 전표의 확인·수정·삭제는 수입비용전표검색에서 한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]

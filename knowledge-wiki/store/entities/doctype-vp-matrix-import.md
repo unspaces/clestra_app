@@ -22,7 +22,7 @@ metadata:
 - 전처리 4단계: ① `_`→`-` ② `mp-` 시작이면 mp mapping CSV 1열→2열 치환(대문자 키) ③ `at-` 시작이면 at mapping CSV로 같은 방식 ④ 결과가 Item.name에 없으면 `{Company.abbr}-{code}`(예: KR-MP-...)를 시도. mapping CSV는 BOM 포함 utf-8-sig이고, 새 버전 파일이 오면 컨트롤러 상수 `MAPPING_FILES`의 경로만 바꾼다. [source: repo-docs | as-of: 2026-07-05]
 - 엑셀 컬럼 매핑(헤더는 밑줄·공백 양쪽 허용): Product No→VP Management.product_name(Item 매칭 후), Height/Width From·To→VP Table 범위, Panel_Type·Unit·Include_LM_Flag→Select, VP→Int, Activation_Column→dimension_rule(HEIGHT/WIDTH/ALL/NONE); Product_Description·Remarks는 무시. factory·start_date·company는 Import 문서 값을 VP Management에 넣는다. [source: repo-docs | as-of: 2026-07-05]
 - 처리 흐름: [Process & Import] 버튼 → whitelisted `process_import(name)`이 status Processing → mapping CSV 로드 → openpyxl로 첫 시트 읽기 → Product No별 그룹 → Item 매칭 실패는 skip(로그에 사유) → VP Management 생성·vp_table 행 추가·insert(권한 무시) → 요약 로그 → Completed 또는 Failed+error_log(`frappe.log_error`). [source: repo-docs | as-of: 2026-07-05]
-- 권한: System Manager 전부, Manufacturing User 읽기·쓰기·생성(삭제 없음). [source: repo-docs | as-of: 2026-07-05]
+- 권한은 System Manager 전부, Manufacturing User 읽기·쓰기·생성(삭제 없음)이었다(README 2026-07-05 기준; ~2026-12-14 이전 어느 시점까지 — 2026-12-14 repo JSON 역할은 Manufacturing Manager·System Manager·VP Manager이고 바뀐 날짜는 자료에 없음). [source: repo-docs | as-of: 2026-07-05]
 - 알려진 한계(README 시점): Item 마스터가 없으면 skip되고 자동 생성 옵션이 없음; pandas 없이 openpyxl만 써 .xls는 미지원; 9,000행 이상도 enqueue 없이 동기 처리라 큰 파일은 timeout 위험(enqueue 도입 권장); mapping CSV 경로가 코드에 하드코딩(필드 분리 권장). [source: repo-docs | as-of: 2026-07-05]
 
 ## 변경 이력

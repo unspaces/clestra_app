@@ -11,6 +11,7 @@ metadata:
 
 ## DocType 정의 (repo 기준)
 - `OC Hardware Spec`은 One Clestra 모듈(폴더 `one_clestra`)의 커스텀 DocType이다; 이름 규칙 `OCHW-.#####`, title_field `door_code`, 권한 역할 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
+- repo JSON의 권한 역할은 System Manager 하나뿐이지만, 2026-12-07 기록상 실제로는 One Clestra SO와 같은 Sales·Design 역할과 KC Auditor가 읽을 수 있다(아래 회사 구분과 권한·결정과 구조 절) — 실효 권한은 JSON 밖 DB 권한 설정에 있고 JSON 역할 목록과 다르다; 이름 규칙 `OCHW-.#####`는 결정 기록의 `OCHW-#####`(5자리 순번) 형식을 만든다 [source: repo-doctypes | as-of: 2026-12-14]
 - DocType 설명: One Clestra SO Hardware 탭에서 넘어온 도어 하드웨어 사양(읽기 전용)이며 Project + 도어 코드 + 같은 사양 값마다 1건이고, SOs 표가 그 사양을 쓴 모든 SO 리비전을 나열한다 [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 64개; 필수 `project` → [[doctype-project]]; Link → [[doctype-company]]: `company`; [[doctype-one-clestra-so]]: `latest_so`; so_count("SOs") [source: repo-doctypes | as-of: 2026-12-14]
 - Table `sos` → [[doctype-oc-hardware-spec-so]] (one_clestra_so → [[doctype-one-clestra-so]], revision_no, plant, seq) [source: repo-doctypes | as-of: 2026-12-14]

@@ -17,3 +17,5 @@ C가 붙은 컬러 코드(C9104, C9123 등)의 C가 무엇을 뜻하는지 확�
 FB-00361(복제한 SO의 Revision 번호를 0으로) 처리 결과가 이 자료에는 없다. → 답: 2026-12-11 커밋 `5f42b69f`로 반영 — revision_no에 no_copy와 기본값 00을 주어 복제 SO는 00부터 시작하고 Amend는 원본+1 그대로다(repo head JSON에서 확인) [source: repo-git-log-part2 | as-of: 2026-12-11]
 FB-00362(Project Group Job ID 직접 입력)의 Project 세션 처리 결과가 이 자료에는 없다. → 답: Project 세션이 2026-12-14 Resolved로 닫음 — 12개 그룹 Job ID 변경은 가능하나 공장 Project Billing Master도 바꿔야 하므로 공장 협의 후 재요청하라고 답했고, 재요청 대비 매핑·순서를 저장하고 보드 121(Waiting on Others)로 올렸다 [source: session-project | as-of: 2026-12-14]
 Leaf 색이 Door를 따르는 기능을 실제 브라우저에서 Door 색을 바꿔 확인한 기록이 이 자료에는 없다.
+SO-1G0-62027-001-001-32267-01의 Inactive Leaf에 자체 클로저·드롭씰이 필요한지(두 번째 옵션 묶음이 Inactive Leaf 몫인지) 요청자 확인이 이 자료에는 없다.
+One Clestra SO에 2022년 4월 이전 주문이 얼마나 들어 있는지(같은 날 "2022년 4월 이전은 스캔만"이라는 보고와 2020년 주문 45건을 센 집계가 어긋남) 이 자료에는 정리가 없다.

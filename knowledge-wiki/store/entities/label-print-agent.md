@@ -32,3 +32,4 @@ metadata:
 - Tailscale은 인쇄 시스템에는 필요 없고, 현장에서 막혔을 때 폰으로 AWS의 Claude Code에 접속하는 백업 용도로만 쓴다(터미널에선 영어 대화 권장). [source: repo-docs | as-of: 2026-08-09]
 - 체크리스트 작성 시점에 서버 쪽(Label Printer Taicang=Agent/300, 인쇄 큐, 에이전트 API, 회사별 권한 강제)은 구축·테스트 완료 상태였고, API 키 발급·검증과 파일 3종(zip·폰트·체크리스트) 배포도 끝나 있었다. [source: repo-docs | as-of: 2026-08-09]
 - 실제 설치 완료 여부와 현장 기록(프린터 IP·실측 라벨 크기 등)은 이 자료에는 없음. [source: repo-docs | as-of: 2026-08-09]
+- 2026-12-10 기준 [[doctype-label-printer]] "Taicang Factory"는 Agent 방식으로 등록돼 있고, 팔레트 라벨 인쇄는 실제 Taicang 프린터로 나온다(그래서 QR 세션은 시험 인쇄를 보내지 않는다). [source: session-qr | as-of: 2026-12-10]

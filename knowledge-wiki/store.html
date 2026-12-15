@@ -189,6 +189,7 @@ function prep(md){
   h=h.replace(/@@CIT(\d+)@@/g,(m,i)=>{const [s,d]=C[+i];return `<span class="cit" title="출처 ${esc(s)} · 기준일 ${esc(d)}">${esc(s)} · ${esc(d)}</span>`});
   h=h.replace(/@@RED([^@]+)@@/g,(m,s)=>`<a class="red" title="아직 노드가 없는 링크">${esc(decodeURIComponent(s))}</a>`);
   h=h.replace(/CONFLICT:/g,'<span class="conflict">CONFLICT:</span>');
+  h=h.replace(/<code>((?:relations|metrics|open_questions|entities)\/[a-z0-9-]+\.md|_index\.md|SKILL\.md|escalations\.md|_schema\.md)<\/code>/g,(m,p)=>F[p]?`<a href="#f/${esc(p)}"><code>${esc(p)}</code></a>`:m);
   return h;
 }
 function table(p,t){

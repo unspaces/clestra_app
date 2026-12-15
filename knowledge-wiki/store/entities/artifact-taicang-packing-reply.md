@@ -1,13 +1,13 @@
 ---
 name: artifact-taicang-packing-reply
-description: Taicang 포장 피드백 5개 항목에 대한 Seyong의 영문 답장(2026-11-09). /pack 작업자 화면 버그 수정, bottom-up 전환, 동시 저장 충돌을 막는 작업 방식 결정 요청
+description: Taicang 포장 피드백 5개 항목에 대한 Seyong의 영문 답장(2026-11-09). /pack 작업자 화면 버그 수정, bottom-up 전환, 동시 저장 충돌을 막는 작업 방식(문서 소유자 1명) 결정 요청의 근거 문서
 aliases: ["Taicang Packing Reply", "Reply to Freddy — Taicang packing", "Packing QR — the worker screen was broken"]
 metadata:
   type: document
 ---
 ## 문서 개요
 - claude.ai 아티팩트 "Taicang Packing Reply", 마지막 수정 2026-11-09; 제목 "Packing QR — the worker screen was broken, and what has to change at TC"의 Outlook용 영문 메일이다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
-- 발신 [[seyong]], 수신 [[freddy]]([[taicang-factory]]); 시각은 Freddy 기준(Asia/Shanghai)이고 위키(중문/영문) 절 링크 표를 포함한다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 발신 [[seyong]], 수신 [[freddy]]([[taicang-factory]]); 주제는 [[packing-and-qr-labels]]의 Taicang bottom-up 포장([[artifact-freddy-bottom-up-packing]] 참조)이며, 시각은 Freddy 기준(Asia/Shanghai)이고 위키(중문/영문) 절 링크 표를 포함한다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 - 위키 링크 대상: Bottom-up packing 전체 절, 0) 사무실 준비(3단계 Packing Mode를 Bottom-up으로, 4단계 Pallet 먼저 생성), 1) billing master의 바코드 위치, 2) 작업자 화면(New package → Scan item → quantity → Close) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 
 ## 발견한 버그

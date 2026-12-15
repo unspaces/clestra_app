@@ -1,6 +1,6 @@
 ---
 name: artifact-session-board-topics
-description: "이번 주 세션 보드별 정하실 주제" 아티팩트. 2026-12-14(월) 기준 각 작업 세션이 사용자 결정을 기다리는 주제를 모은 주간 요약
+description: 아티팩트 「이번 주 세션 보드별 정하실 주제」. 2026-12-14(월) 기준 각 작업 세션이 Seyong의 결정을 기다리는 주제를 모은 주간 요약으로, 결정 대기 항목의 우선순위를 보여 줌
 aliases: ["이번 주 세션 보드별 정하실 주제", "세션 보드 주제 요약", "주간 결정 대기 요약"]
 metadata:
   type: document
@@ -11,9 +11,9 @@ metadata:
 
 ## 세용님 답을 기다리는 세션 (2026-12-14)
 - [[session-quotation]]: PCS 승인자 범위, 회사 제한이 없는 계정 5개 처리 방법을 정해야 하며 정할 주제가 가장 많은 보드다 [source: artifact-session-board-topics | as-of: 2026-12-14]
-- [[session-project]] (Project & Project Group): Shirleyley 그룹이 받을 Job ID, Mckinsey Azabudai의 현지 ID, 그 밖의 기존 그룹 여부를 알려 줘야 한다 [source: artifact-session-board-topics | as-of: 2026-12-14]
+- [[session-project]] (Project & Project Group, [[doctype-project-group]]): Shirleyley 그룹이 받을 Job ID([[code-job-id]]), Mckinsey Azabudai의 현지 ID, 그 밖의 기존 그룹 여부를 알려 줘야 한다 [source: artifact-session-board-topics | as-of: 2026-12-14]
 - [[session-drawings-management]]: DXF 파일 3개를 main에 커밋·푸시해도 되는지, 상세도면 목록 작업을 이어갈지 결정 대기 [source: artifact-session-board-topics | as-of: 2026-12-14]
-- [[session-clea]]: 커밋 승인, 인스타그램 새 토큰, Chris 의견 중 반영할 항목을 기다린다 [source: artifact-session-board-topics | as-of: 2026-12-14]
+- [[session-clea]]: 커밋 승인, 인스타그램([[instagram]]) 새 토큰, Chris([[chris-lai]]) 의견 중 반영할 항목을 기다린다 [source: artifact-session-board-topics | as-of: 2026-12-14]
 - [[session-photo]]: 지금 커밋해도 되는지 기다린다 [source: artifact-session-board-topics | as-of: 2026-12-14]
 - [[session-one-clestra]]: 미러를 정리해도 되는지 답을 기다린다 [source: artifact-session-board-topics | as-of: 2026-12-14]
 

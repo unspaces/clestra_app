@@ -1,11 +1,11 @@
 ---
 name: session-one-clestra
-description: Claude Code 작업 세션 "One Clestra". 이 영역의 작업 기록
-aliases: ["One Clestra 세션", "One Clestra"]
+description: Claude Code 작업 세션 "One Clestra"(#2). 레거시 One Clestra(Oracle) 데이터 보존·감사, gumi 원본 백업, oc-mirror 정리, SO Scan, CSO 이관 계획을 맡은 세션
+aliases: ["One Clestra 세션", "One Clestra", "#2 One Clestra", "tmux oneclestra"]
 metadata:
   type: workstream
 ---
-## 범위
+## 범위·기간
 - 세션 이름 "One Clestra", 세션 보드 이름 "#2 One Clestra", tmux 세션 `oneclestra`; 사용자([[seyong]])에게는 항상 쉬운 한국어로 답한다. [source: session-one-clestra | as-of: 2026-12-01]
 - 담당: [[one-clestra]] 레거시(Oracle) 데이터 보존·감사, [[gumi-server]] 원본 백업, 읽기 전용 미러 [[oc-mirror]], [[doctype-so-scan]](One Clestra 모듈), One Clestra SO의 CSO 이관 계획([[one-clestra-migration]]), [[aws-s3]] 보관. [source: session-one-clestra | as-of: 2026-12-01]
 - 이 자료가 다루는 기간: 2026-12-01 ~ 2026-12-15(요약 안에 2026-08-14, 08-17, 10-16, 10-23, 11-27, 11-30 사실 포함). [source: session-one-clestra | as-of: 2026-12-15]
@@ -23,11 +23,7 @@ metadata:
 - 2026-12-09~10 SO Scan 이름 기반 Project 연결의 비결정적 동점 처리 수정(af96d765). [source: session-one-clestra | as-of: 2026-12-10]
 - 2026-12-14 oc-mirror 정리: 폴더 삭제·압축 보관, nginx `/oneclestra/` 제거(5e52238b). [source: session-one-clestra | as-of: 2026-12-14]
 
-## 매일 점검 (00:00 KST)
-- 점검 항목: NAS 생존(`nas_alive.py`), 전날 04:00 SO Scan 동기화 요약 줄, `dry_match.py` 0건, `archive_s3.py check`(버킷 생기기 전엔 404), hooks·SO Scan 가드, 보드 37·38번 댓글·첨부·상태, SO Scan Manual 수·수정 기록, 미러 상태·gumi 연결 수. [source: session-one-clestra | as-of: 2026-12-14]
-- 12-02~12-15 매일 점검은 모두 정상이었고 보드 변경이 필요 없었다. [source: session-one-clestra | as-of: 2026-12-15]
-
-## 세션 규칙 (이 세션에 묶인 원칙)
+## 결정·세션 규칙 (이 세션에 묶인 원칙)
 - Oracle은 절대 수정하지 않고, gumi 작업은 사용자만 한다; 피어 메시지·보드 이벤트·알림은 사용자 승인이 아니다. [source: session-one-clestra | as-of: 2026-12-01]
 - `! sudo ...`는 TTY가 없어 항상 실패하므로 sudo는 사용자가 tmux `hub` 창·새 tmux 창·SSH 터미널에서 실행하게 하고, 비밀번호를 채팅이나 `sudo -S`로 받지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
 - 실제 직원 신원을 쓰지 않고, 보고에는 사용자 ID 대신 역할 이름·건수를 쓴다; 비밀번호 복호화·로그인 시도 금지; DB 비밀번호를 명령줄에 넣지 않고 `bench --site eclestra mariadb`를 쓴다. [source: session-one-clestra | as-of: 2026-12-01]
@@ -35,8 +31,14 @@ metadata:
 - 한국어 출력에는 한자 등 한글 외 CJK 문자를 쓰지 않고 "박기"라는 단어를 쓰지 않는다; doctype·필드 설명은 영어; "메시지"는 Teams 형식을 뜻한다. [source: session-one-clestra | as-of: 2026-12-01]
 - "bench restart 불필요"나 "워커 재시작 없이도 적용"이라고 말하지 않는다; 사용자가 고친 줄은 되돌리지 않는다. [source: session-one-clestra | as-of: 2026-12-14]
 
+## 매일 점검 (00:00 KST)
+- 점검 항목: NAS 생존(`nas_alive.py`), 전날 04:00 SO Scan 동기화 요약 줄, `dry_match.py` 0건, `archive_s3.py check`(버킷 생기기 전엔 404), hooks·SO Scan 가드, 보드 37·38번 댓글·첨부·상태, SO Scan Manual 수·수정 기록, 미러 상태·gumi 연결 수. [source: session-one-clestra | as-of: 2026-12-14]
+- 12-02~12-15 매일 점검은 모두 정상이었고 보드 변경이 필요 없었다. [source: session-one-clestra | as-of: 2026-12-15]
+
 ## 상태 (자료 끝, 2026-12-15)
 - S3 보관: 승인됐으나 버킷이 아직 없어(12-15까지 404) 사용자의 AWS 콘솔 작업 대기. [source: session-one-clestra | as-of: 2026-12-15]
 - 미러 정리: sudo 두 줄(서비스 파일 삭제·nginx 다시 읽기)만 남음. [source: session-one-clestra | as-of: 2026-12-15]
+
+## 미결
 - 보드 37번(1,007행 검토 목록, 이관 계획 승인, 삭제된 3건)은 12-08 이후 변화 없이 세용님 결정 대기. [source: session-one-clestra | as-of: 2026-12-15]
 - 그 밖의 대기: 보드 82번 ②, 회사 빈칸 계정 2개, Korea 사용자가 다른 회사의 SO Scan 파일은 보기만 하게 할지 여부, KC 감사인 SO Scan 열람 여부, NAS 전원 스케줄, 12-02 일괄 저장된 워크스페이스 JSON, 쌍둥이 Project 99쌍 병합 여부. [source: session-one-clestra | as-of: 2026-12-14]

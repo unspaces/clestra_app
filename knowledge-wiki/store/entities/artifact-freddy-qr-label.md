@@ -13,7 +13,7 @@ metadata:
 ## 항목별 답변(운용 규칙 요약)
 - 1번(PBM 잠금 후 수정): 승인된 [[doctype-project-billing-master]]는 잠기지만 "Amend"로 수정할 수 있고, Amend는 새 revision을 만들고 QR 라벨을 다시 생성한다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 1번: 현장 변경이나 공장 문제로 청구 변경이 필요하면 PBM을 Amend하고 갱신된 라벨을 뽑으며, 따로 다시 만들 것은 없다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
-- 2번(특수·임시 품목): Packing QR에서 품목을 수동으로 추가하고 스캔할 수 있으나, QR이 생성되려면 품목이 [[doctype-item]] 마스터에 있어야 한다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 2번(특수·임시 품목): Packing QR([[doctype-packing-qr]])에서 품목을 수동으로 추가하고 스캔할 수 있으나, QR이 생성되려면 품목이 [[doctype-item]] 마스터에 있어야 한다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 2번: 반복되는 품목은 Item에 한 번 등록하는 것이 최선이고, 진짜 일회성 품목은 수요가 잦으면 가벼운 수동 옵션을 검토하기로 했다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 3·5번(작업자의 포장 생성·실제 수량): 미리 설계된 분할은 현장에서 실용적이지 않다는 데 동의했다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 3·5번: 현재 시스템은 작업자가 품목 QR을 스캔해 팔레트에 배정할 수 있다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]

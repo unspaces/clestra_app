@@ -1,6 +1,6 @@
 ---
 name: artifact-item-attribute-coverage
-description: "Item Attribute Coverage" 아티팩트. 품목 검색 메일에 붙일, Item Type별 속성(필터) 값 채움률 표(Outlook 붙여넣기용)
+description: 아티팩트 「Item Attribute Coverage」(2026-10-02). Item Type별 필터 속성 값 채움률 표로, 품목 검색 필터가 실제로 얼마나 쓸모 있는지(빈 속성)를 보여 줌(Outlook 붙여넣기용)
 aliases: ["Item Attribute Coverage", "Item attribute coverage", "품목 속성 채움률 표"]
 metadata:
   type: document

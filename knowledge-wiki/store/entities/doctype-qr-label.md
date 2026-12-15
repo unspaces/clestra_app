@@ -22,3 +22,10 @@ metadata:
 - 033e8bf5: QR Label 신규 doctype — 공유 원시객체, 토큰=문서명, 입도=인쇄단위(cover 행); 이미 토큰이 있는 cover 행은 재사용해 배포된 인쇄물 바코드를 유지한다 [source: repo-git-log-part2 | as-of: 2026-10-19]
 - 73588e99: `QR Label.name = qr_token`이라 같은 토큰을 든 행이 둘 이상이면 두 번째 라벨 insert가 DuplicateEntryError로 터져 Load Items / QR 생성 전체가 멈췄다 — 생성 길목 `_ensure_one_label`에서 토큰이 다른 행에 이미 쓰였으면 새로 발급; 토큰 복제 경로는 문서 Duplicate/Amend(자식 행이 qr_token째 복사)와 update_sorting 집계 분할 [source: repo-git-log-part2 | as-of: 2026-11-19]
 - 73588e99 검증: PBM-TC-26-162 라벨 145건 생성, 행↔라벨 1:1, 중복 토큰 0; 남은 58건(141/150/157, KR-155)은 해당 PBM에서 Load Items 할 때 해소 [source: repo-git-log-part2 | as-of: 2026-11-19]
+## DocType 정의 (repo 기준)
+- `QR Label`은 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `field:qr_token`, title_field `item_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 29개; 필수(*): `qr_token`; Link → [[doctype-project-billing-master]]: `pbm`; [[doctype-project]]: `project`; [[doctype-item]]: `item_code` [source: repo-doctypes | as-of: 2026-12-14]
+- Table `bundles` → [[doctype-qr-label-bundle]] (자식 표 3개 필드: bundle_no, qty, zone) [source: repo-doctypes | as-of: 2026-12-14]
+- 원본 추적 필드: pbm_child_name("PBM Row"), source_table, source_row_name; 품목 필드: item_name, product_section, product_type, product_keyword, handle_direct("Opening Side"), zone, color, size, qty [source: repo-doctypes | as-of: 2026-12-14]
+- 인쇄·위치 필드: is_active, print_count, last_printed, qr_image, print_no, group_label, product_position_desc, drawing_ref, floor_level, grid_ref, position_note, auto_position_data(JSON) [source: repo-doctypes | as-of: 2026-12-14]

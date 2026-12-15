@@ -114,3 +114,11 @@ metadata:
 - dc3b04b8: Clestra Bot User 역할이 있는 사용자도 Clea를 쓸 수 있다(패치 add_clestra_bot_user_role) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 7b2ed18a/a66f89ec: Feedback 댓글란 대화에서 Clea가 댓글 작성자·알림 발신자가 된다(owner를 비활성 Website User Clea로 바꿈 — 타임라인이 owner를 표시해 Administrator로 보였다) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 53090a2b/4c90066b: Clea 로고를 화면 제목·답변 아바타·Feedback 메일 서명에 사용 [source: repo-git-log-part2 | as-of: 2026-11-24]
+
+## PBM 세션에서의 Clea 기록 규칙 적용
+- 예외: Email Queue 행은 Frappe 규칙상 Administrator만 지울 수 있어("Only Administrator can delete Email Queue") 2026-12-03 BMP 메일 104행 삭제는 Administrator로 했다 [source: session-pbm | as-of: 2026-12-03]
+- PBM 세션은 이 규칙에 따라 2026-12-03 인쇄 양식 4개 DB 반영, 12-04 Manufacturing 워크스페이스 "Production Schedule" 바로가기 추가, 12-09 BOM Creator Draft 되돌림·위키 6쪽 수정, 12-14 PBM-TC-26-200 재생성을 Clea 이름으로 했다 [source: session-pbm | as-of: 2026-12-14]
+- 같은 규칙을 담은 메모 파일 3개(`feedback_write_as_clea.md`, `feedback_edit_as_clea.md`, `feedback_data_writes_as_clea.md`)가 2026-12-03 여러 세션에서 동시에 만들어졌다 [source: session-pbm | as-of: 2026-12-03]
+
+## 계정 요청 메일 발신자 (PBM 세션이 받은 통보)
+- 2026-12-14 eClestra Main이 `m365_account_request.py` 2줄을 고쳐 계정 요청 메일 발신자를 Seyong EOM 계정으로 바꿨다가(~2026-12-14까지), 같은 날 사용자 요청으로 발신자를 다시 Clea로 돌리고 서명만 "Seyong EOM"으로 했다; 두 번 모두 웹 서버만 무중단 재적재(HUP)했다 [source: session-pbm | as-of: 2026-12-14]

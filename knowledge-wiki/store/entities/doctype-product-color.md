@@ -39,3 +39,7 @@ metadata:
 ## 참조 (repo 기준)
 - 커스텀 DocType의 Link 필드 56개가 Product Color를 가리킨다(Selection Library 61, Item 58 다음으로 많음) [source: repo-doctypes | as-of: 2026-12-14]
 - 주요 참조처: [[doctype-sales-order-finished-items]]·[[doctype-design-request-finished-items]]·[[doctype-design-request-product]]·[[doctype-sales-order-finished-items-new]]·[[doctype-sales-order-zone]]의 부위별 색(CL/CH·Transom·Base·Frame·Panel·Leaf·Junction·Lip Seal), [[doctype-project-billing-master-item]]·[[doctype-project-billing-master-sub-item]]·[[doctype-panel-cover]]의 color, [[doctype-door-hardware-spec-child]]·[[doctype-door-summary]]의 color, [[doctype-product-color-multiselect]] [source: repo-doctypes | as-of: 2026-12-14]
+
+## hooks.py 기준 자동 생성 위치 (2026-12-14 main 5e52238b)
+- 2026-12-14 hooks.py의 doc_events 앞 주석: Product Color 자동 생성은 `product_color.py` 모듈의 monkey-patch로 `_validate_links` 이전에 실행되며, doc_events `before_validate`는 `_validate_links` 이후에 돌아 Link 유효성 오류를 막지 못했기 때문이다 [source: repo-hooks | as-of: 2026-12-14]
+- 2026-12-14 hooks.py doc_events 목록에서 Product Color 항목은 이 자료에는 없음; doc_events 자체는 Communication·Comment·Item·Project 등 11개 DocType 항목으로 채워져 있다(2026-03-09 시점의 `doc_events = {}`는 그 뒤 바뀌었다) [source: repo-hooks | as-of: 2026-12-14]

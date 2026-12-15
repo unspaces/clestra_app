@@ -42,6 +42,8 @@ metadata:
 - `rank_candidates`는 점수가 같을 때(같은 job의 여러 계약) 계약 연도(`project_year`)가 앨범 연도에 가까운 Project를 앞에 둔다 [source: session-photo-part1 | as-of: 2026-11-28]
 - `test_project_photo.py`에 같은 job·두 계약 시험(앨범 연도 2023이면 project_year 2023 쪽을 골라야 함)을 더해 6개 시험이 모두 통과했다 [source: session-photo-part1 | as-of: 2026-11-28]
 - 11-26 동기화로 새로 생긴 앨범 42개는 2026-11-28 기준 아직 하나도 연결되지 않았고, 사용자가 `/app/project-match`에서 연결할 차례였다 [source: session-photo-part1 | as-of: 2026-11-28]
+- 2026-11-30 블루그레이 테마 적용 뒤에도 후보 버튼에 계약번호·연도가 정상 표시됐고, KR 기준 아직 연결하지 않은 앨범은 221개였다 [source: session-photo-part1 | as-of: 2026-11-30]
+- 2026-12-03 Project 세션이 고친 중복 저장 수정(`save()`의 `r.saving` 가드, 3줄)을 페이지 주인인 Photo 세션이 검토해 맞다고 확인했으며, 12-03 기준 미커밋이었다; 그날 사용자가 연결한 앨범 2개(ILJIN Constuction, Korea 2023 (Mplus) / 20200515 남산스테이트타워스타벅스)는 정상 저장돼 있었고 새 앨범 42개는 여전히 0개 연결이었다 [source: session-photo-part1 | as-of: 2026-12-03]
 
 ## 변경 이력 (repo-git-log-part2)
 - eb274c01: /app/project-match 페이지 — 사용자 회사의 division 기본, 사진 많은 순 20건씩, 대표 썸네일; 후보 = 앞부분 일치 + 현지어 이름·고객명 + difflib 유사 이름, 연도 ±1 가산, 5개; 후보가 없으면 Project 직접 선택 또는 No project(no_project 체크 → 목록에서 빠짐); Find Project 대화상자도 같은 순위 함수(15개) [source: repo-git-log-part2 | as-of: 2026-11-23]

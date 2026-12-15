@@ -9,6 +9,14 @@ metadata:
 - [[doctype-clestra-sales-order]](CSO)가 승인되면 BMP가 자동으로 만들어지고 PDF를 붙인 메일이 나간다; 담당은 [[session-pbm]]이다 [source: session-eclestra-main | as-of: 2026-12-03]
 - BMP 이름 예: BMP-HK-26-360 [source: session-eclestra-main | as-of: 2026-12-03]
 
+## DocType 정의 (repo 기준)
+- `Billing Master Preview`는 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `BMP-.company_abbr.-.YY.-.###` [source: repo-doctypes | as-of: 2026-12-14]
+- DocType 설명: Clestra Sales Order가 승인될 때 자동으로 만들어지는 예비 billing 미리보기이며 읽기 전용 스냅숏이고, 공식 기록은 [[doctype-project-billing-master]]다 [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Design Manager, Design User, Manufacturing Manager, Manufacturing User, PBM Approver, Sales User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 53개로 PBM과 같은 구성이며(PBM의 amended_from·cancel_reason·pbm_title·project_display_name 없음), 생성 상태 필드 `preview_status`(Generating / Generated / Failed), `generated_on`, `generation_error`가 더 있다 [source: repo-doctypes | as-of: 2026-12-14]
+- 필수(*): `company` → [[doctype-company]], `created_by` → [[doctype-user]]; Link → [[doctype-clestra-sales-order]]: `sales_order`; [[doctype-project]]: `project`; [[doctype-project-group]]: `project_group`; [[doctype-warehouse]]: `sub_assembly_warehouse`, `set_warehouse`; [[doctype-city]]: `city`; [[doctype-country]]: `country`("Site Location"); [[doctype-user]]: `so_prepared_by`, `pm` [source: repo-doctypes | as-of: 2026-12-14]
+- 자식 표: `po_items` → [[doctype-project-billing-master-item]]; `panel_cover`·`door_cover`·`detail_bom_items`·`sub_items` → [[doctype-project-billing-master-sub-item]]; `prod_summary` → [[doctype-product-cover]]; `sales_order_attachments`·`print_attachments` → [[doctype-project-billing-master-attachment]]; `annotation_overrides` → [[doctype-pbm-annotation-override]] [source: repo-doctypes | as-of: 2026-12-14]
+
 ## 2026-12-03 중복 생성 버그
 - 최근 30일 메일 실패 109건 중 104건이 BMP 중복 생성 때문이었다: 예를 들어 12-03 12:07 CSO 1건 승인에 3초 동안 BMP 6개가 생기고 4개가 바로 지워졌다 [source: session-eclestra-main | as-of: 2026-12-03]
 - 지워진 BMP의 메일은 PDF를 붙일 문서가 없어 실패했고, 남은 2개는 둘 다 발송되어 같은 메일이 두 번 갔으며, 지난주 승인 건마다 같은 SO에 BMP가 2~4개씩 남았다 [source: session-eclestra-main | as-of: 2026-12-03]

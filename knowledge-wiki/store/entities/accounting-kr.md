@@ -143,6 +143,10 @@ metadata:
 ## 데이터 작성자 규칙
 - 2026-12-03부터 회계 표본 데이터 추가 같은 데이터 작업은 Administrator 대신 [[clea]] 이름으로 실행하고, reload-doc·sync_menu 같은 설정 작업은 그대로 한다. 12-02~03에 넣은 표본 데이터·전표는 Administrator 이름으로 남아 있다(소급 변경 안 함). [source: session-account | as-of: 2026-12-03]
 
+## 앱 README (apps/accounting_kr/README.md, 최종 커밋 2026-12-02)
+- README의 앱 설명은 "Korean accounting (vouchers, ledgers, tax)"이며, 설치는 bench `get-app`(develop 브랜치)과 `install-app accounting_kr`로 안내한다. [source: repo-docs | as-of: 2026-12-02]
+- 코드 형식·린트는 pre-commit(ruff, eslint, prettier, pyupgrade)을 쓰고 라이선스는 MIT다. 그 밖의 운영 내용은 README에 이 자료에는 없음. [source: repo-docs | as-of: 2026-12-02]
+
 ## 상태 (2026-12-15 기준)
 - 2026-12-03 이후 accounting_kr에는 미커밋 변경이 없고 명시적으로 남은 요청도 없다; 12-15까지 다른 세션의 재시작·HUP 통보만 받았다. [source: session-account | as-of: 2026-12-15]
 - [[artifact-accounting-plan]] 문서의 변경 감시가 2026-12-11 연결 끊김으로 종료되었고 다시 걸지 않았다. [source: session-account | as-of: 2026-12-11]

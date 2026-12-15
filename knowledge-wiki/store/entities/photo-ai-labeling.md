@@ -56,3 +56,7 @@ metadata:
 - v3 드문 태그 12개를 눈으로 보니 10개가 맞았고(Curved Glass(Baosteel), French Window, Operable Wall 등), 틀린 2개는 벽·문의 작은 흰 상자를 예약 패널로 본 Room Booking이었다 [source: session-photo-part1 | as-of: 2026-11-26]
 - 검토 방식: 사용자가 CSV 마지막 칸에 틀린 줄은 N, 빠진 태그는 직접 적으면 정의를 고친다 [source: session-photo-part1 | as-of: 2026-11-26]
 - 태그 권한은 사용자가 정할 때까지 바꾸지 않는다(사용자: 나중에 정함) [source: session-photo-part1 | as-of: 2026-11-27]
+- 2026-12-03 사용자 결정(보드 9번 댓글 "화분은 제외할게요"): Greenery는 벽이나 칸막이에 설계로 들어간 식물만이며 화분은 개수와 상관없이 제외한다; 위 "사용자가 원하면 화분 포함" 단서는 이로써 닫혔다. v3 100장에는 Greenery가 없어 시험 결과는 그대로다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-12-03 사용자 결정(보드 5번 댓글 "Auto Blind 는 Blind로 명칭을 변경할게요."): AI 태그 Auto Blind를 Blind로 바꾸고 뜻을 유리 칸막이 안쪽·뒤에 달린 블라인드(수동·전동 모두)로 넓혔다; 건물 창문 블라인드는 넣지 않았다. v3 100장 중 6장에 이 태그가 있었고 이미 보낸 CSV에는 옛 이름이 남았다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 같은 날 선택 목록 Additional Features의 Auto Blind 값도 Blind로 바꿔 앨범 필터와 AI 태그 이름을 맞췄다([[doctype-additional-features]]) [source: session-photo-part1 | as-of: 2026-12-03]
+- 위 라벨 변경은 시험용 라벨 규칙(16개 라벨)에만 들어갔고 운영 태그 데이터는 바꾸지 않았다; 보드 9번에는 태그 권한만 남아 보류, 보드 5번에는 v3 CSV 검토(틀린 행 N 표시)와 전체 약 3만 장 실행 여부(약 $6, Batch 약 $3)가 남았다 [source: session-photo-part1 | as-of: 2026-12-03]

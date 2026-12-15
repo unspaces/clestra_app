@@ -30,5 +30,5 @@ metadata:
 - 중국 본토에서는 claude.ai에 직접 접속할 수 없어 문서·파일·API 키를 출발 전에 확보하도록 했다. 에이전트 묶음 zip, 중국어 폰트(WenQuanYi Micro Hei, 간체+영문+한글, 4.6MB), 체크리스트 HTML을 eClestra 파일로 내려받게 했다. [source: repo-docs | as-of: 2026-08-09]
 - 현장 단계: Phase 1 프린터 LAN 연결·고정 IP·설정 라벨로 300dpi 확인·중국어 폰트 업로드(`E:WQYMH.TTF`) → Phase 2 Label Printer에 Printer IP·Font 입력 → Phase 3 에이전트 실행·상시화 → Phase 4 태블릿에서 Item QR → Print (PBM Style) → 🖨 프린터 Taicang Factory 선택 → Phase 5 선택 인쇄로 상태 변화·라벨(중국어·QR·크기) 확인. [source: repo-docs | as-of: 2026-08-09]
 - Tailscale은 인쇄 시스템에는 필요 없고, 현장에서 막혔을 때 폰으로 AWS의 Claude Code에 접속하는 백업 용도로만 쓴다(터미널에선 영어 대화 권장). [source: repo-docs | as-of: 2026-08-09]
-- 체크리스트 작성 시점에 서버 쪽(Label Printer Taicang=Agent/300, 인쇄 큐, 에이전트 API, 회사별 권한 강제)은 구축·테스트 완료 상태였다. [source: repo-docs | as-of: 2026-08-09]
+- 체크리스트 작성 시점에 서버 쪽(Label Printer Taicang=Agent/300, 인쇄 큐, 에이전트 API, 회사별 권한 강제)은 구축·테스트 완료 상태였고, API 키 발급·검증과 파일 3종(zip·폰트·체크리스트) 배포도 끝나 있었다. [source: repo-docs | as-of: 2026-08-09]
 - 실제 설치 완료 여부와 현장 기록(프린터 IP·실측 라벨 크기 등)은 이 자료에는 없음. [source: repo-docs | as-of: 2026-08-09]

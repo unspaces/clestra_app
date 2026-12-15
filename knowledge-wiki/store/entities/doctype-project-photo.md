@@ -87,3 +87,11 @@ metadata:
 - d0720e8a: Project Photo 신규 — 사진 1장 = 1건, 원본은 NAS에만 두고 Synology가 만든 480px 썸네일만 ~/photo-cache에 캐시(S3 마운트·git·백업 밖), 1920px 미리보기와 원본은 요청 시 DSM API로 바로 전달 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - d0720e8a: nas.py는 Tailscale 경유로 DSM FileStation API(읽기 전용 계정)를 쓰고, 매일 03:00 photo·pictures 폴더를 동기화하며 폴더 이름에서 연도·division·제품을 빈 칸에만 채운다; 목록이 끊긴 날엔 삭제하지 않고, 로그인 실패는 5분간 재시도하지 않는다 [source: repo-git-log-part2 | as-of: 2026-11-23]
 - e9a282c5: Project Photo.`project`는 앨범(Project References)의 Project를 복사해 사진을 Project로 필터한다 [source: repo-git-log-part2 | as-of: 2026-11-23]
+
+## Project Disclosure 불일치 발견과 권한 변화 (session-photo-part1, 2026-11-30 ~ 12-03)
+- 2026-11-30 11:54 KST에 Project & Project Group 세션이 Project에 Disclosure·Industry·Reference Link·Reference Remark 칸을 추가했고 Project 4건이 Hidden이었다; Disclosure 설명은 "Hidden이면 사진은 Project Photo Confidential 역할에게만 보인다"였지만 실제 사진 숨김은 앨범 Disclosure와 NAS 경로만 보므로 Project에서 Hidden으로 바꿔도 사진은 계속 보였다(Industry 필터도 앨범 값 사용) [source: session-photo-part1 | as-of: 2026-11-30]
+- Photo 세션은 "Project 값이 기준(Project가 Hidden이면 연결된 모든 앨범 사진 숨김)"을 권했고 "앨범 값 기준 + Project 칸 설명 수정"을 대안으로 보드 62번(Waiting on Seyong)에 올렸다; eClestra Main은 결정 전까지 `nas.py`를 바꾸지 말라고 했다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-12-03 KC Auditor 역할 생성으로 Project Photo·Project References·Additional Features 권한이 Custom DocPerm(Role Permission Manager에서만 변경)으로 바뀌었다; 기존 행은 그대로이고 KC Auditor 읽기·인쇄 한 줄만 더해졌다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 감사 계정 두 개(역할 KC Auditor만)는 비공개 사진 1,557장을 볼 수 없고(Confidential 역할·System Manager만), 공개 사진과 앨범 목록은 본다; 숨김 앨범도 앨범 기록(이름·NAS 경로)은 보이는데 숨김 규칙이 앨범이 아니라 사진에만 걸려 있기 때문이며 영업 역할에도 원래 그렇게 보였다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 2026-11-30 블루그레이 테마 v2 전체 적용(18:00 KST) 뒤 Photo 세션이 이미지 보기·Project Match·Project References 리포트 보기를 확인했고 깨진 곳이 없었다(상단바 대비 9.5:1, 리포트 머리글 7.4:1); 어두운 모드와 휴대폰 폭은 확인하지 않았다 [source: session-photo-part1 | as-of: 2026-11-30]
+- Project 이름이 `rename_doc`으로 바뀌어도 사진과 앨범의 Project 칸이 Link라 연결이 유지된다; 단 `rename_doc`은 `additional_features_filter` 같은 파생 텍스트 칸은 고치지 않는다 [source: session-photo-part1 | as-of: 2026-12-03]

@@ -76,3 +76,14 @@ metadata:
 - SA-26:20(CVE-2026-123007)은 Critical·Ongoing 상태였고, 공개 PoC는 있으나 실제 악용 보고는 없었다; SA-26:21(OAuth CVE-2026-120382, 9.8)도 Ongoing이었다 [source: session-photo-part1 | as-of: 2026-11-28]
 - SA-26:19(Auth API SQL 주입 9.8, rsync 인증 우회)의 수정 버전은 7.4.1-90080-1 / 7.3.2-86009-5 / 7.2.2-72806-10 / 7.2.1-69057-13이며, SA-26:18은 낮은 등급 25건, SA-26:13(9월)은 로그인 없이 가능한 9.8 취약점(CVE-2026-13684/13639)이다 [source: session-photo-part1 | as-of: 2026-11-28]
 - NAS의 DSM 버전은 어디에도 기록돼 있지 않아 미상이었다(~2026-11-30까지); 보드 54번 주제의 당시 다음 단계는 NAS를 다시 연결하거나 DSM 제어판 > 정보 센터의 버전을 알려 달라는 것이었다 [source: session-photo-part1 | as-of: 2026-11-28]
+
+## DSM 버전 확인과 점검 종료 (Photo 세션, 2026-11-30 ~ 12-03)
+- NAS 모델은 DS918+, DSM 버전은 7.3.2-86009 Update 6이다(2026-11-30 12:57 KST에 NAS에서 직접 읽음, 12-03 재확인) [source: session-photo-part1 | as-of: 2026-12-03]
+- 이 버전은 SA-26:20(CVE-2026-123007, -6 필요), SA-26:21(CVE-2026-120382, -6), SA-26:19(-5), SA-26:18(-5), SA-26:13(9월 8건, -4)의 DSM 7.3 수정 버전을 모두 충족해 DSM 본체 취약점은 패치돼 있었다; SA-26:20 공지가 Ongoing인 것은 DSM Enterprise 등 다른 제품 수정이 남아서다 [source: session-photo-part1 | as-of: 2026-11-30]
+- 패치가 적용돼 있으므로 HTTP/2를 끌 필요는 없다고 안내됐다 [source: session-photo-part1 | as-of: 2026-11-30]
+- 패키지 공지 SA-26:22(PHP 8.2~8.4, 11-24), SA-26:15(Node.js), SA-26:17(Plex)는 사진용 계정에 패키지 목록이 일부만 보여 확인하지 못했다 [source: session-photo-part1 | as-of: 2026-11-30]
+- 2026-12-03 사용자(보드 54번 댓글): "PHP 8.2, Node.js 모두 삭제했습니다." → 두 패키지 공지는 해당 없음이 됐고, Plex는 말이 없어 설치되지 않은 것으로 보았으며 보드 54번은 Done으로 닫혔다 [source: session-photo-part1 | as-of: 2026-12-03]
+- 삭제 뒤 사진용 계정에 보이는 앱이 17개에서 10개로 줄었다: Synology Photos, Synology Drive, Calendar, Contacts, MailPlus 웹메일(MailClient), Spreadsheet, Synology Application Service가 목록에서 사라졌다(Node.js 의존으로 중지 또는 삭제된 것으로 보이나 어느 쪽인지 구분 불가) [source: session-photo-part1 | as-of: 2026-12-03]
+- eClestra 사진 기능(폴더 목록·썸네일)은 삭제 뒤에도 정상이었다; Synology Photos가 빠지면 `/photo`에 새로 올린 사진은 NAS가 썸네일을 미리 만들지 않을 수 있지만 eClestra가 직접 줄여 보여 준다 [source: session-photo-part1 | as-of: 2026-12-03]
+- NAS가 2026-11-30 00:00 KST에 다시 켜졌는데, 가동 시간으로 계산한 값이라 Tailscale만 멈춘 것이 아니라 NAS 자체가 재시작된 것이다; 11-27 저녁부터 꺼져 있던 원인과 Update 6 설치 시점은 이 자료에는 없음 [source: session-photo-part1 | as-of: 2026-11-30]
+- 사진용 NAS 계정은 관리자가 아니다: `SYNO.DSM.Info` v2 `getinfo`(버전·가동 시간·모델)는 되지만, 업그레이드·웹 설정 API는 105, 시스템 API는 1006 오류를 주고 패키지 목록은 일부만 보인다 [source: session-photo-part1 | as-of: 2026-12-03]

@@ -17,6 +17,7 @@ metadata:
 - 조회 규칙: CSO는 `date <= 기준일`인 최신 레코드를 쓰고, 2026-08-14부터 그 레코드 날짜를 exchange_rate_date로 기록한다 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 예: KRW→HKD는 시장 고시가 반대 방향(1 HKD = 180.33 KRW)뿐이다; 정방향 예 CNY→JPY 23.763, CNY→HKD 1.156 [source: repo-git-log-part1 | as-of: 2026-08-14]
 - 역방향 레코드 연결은 [[doctype-exchange-rate-hedge]]가 2026-08-14부터 지원한다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- Clestra Sales Order는 정방향·역방향 레코드가 모두 없으면 실시간 환율을 조회해 Currency Exchange 레코드를 자동으로 만들어 두고 다음부터 그 레코드를 쓴다. 레코드 이름 예: `2026-08-12-HKD-KRW-Selling-Buying`. [source: repo-docs | as-of: 2026-08-14]
 
 ## API 키 보관 변경 준비 (eClestra Main, 2026-12-15)
 - 한국은행 ECOS API 키가 환율 모듈 코드에 평문으로 들어 있어, 키를 Currency Exchange Settings의 Password 칸 `ecos_api_key`에서 읽도록 바꾸는 변경을 준비했다(scratchpad에만 있음, 운영 미반영) [source: session-eclestra-main | as-of: 2026-12-15]

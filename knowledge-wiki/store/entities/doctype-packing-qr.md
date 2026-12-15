@@ -31,6 +31,18 @@ metadata:
 - 폼의 Details 탭에 Pallets, Shipments, Items 표가 있다. [source: session-qr | as-of: 2026-12-10]
 - Bottom-up(Taicang) 포장 방식에서는 Items 표의 품목에 pallet_no가 배정되지 않고, 상자([[doctype-packing-package]])를 팔레트에 싣는다. [source: session-qr | as-of: 2026-12-10]
 
+## DocType 정의 (repo 기준)
+- `Packing QR`은 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `format:PPL-{project}-{####}`, title_field `project_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 권한 역할: Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 21개; 필수(*): `project` → [[doctype-project]], `packing_mode`(Top-down / Bottom-up) [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-customer]]: `customer`; [[doctype-company]]: `company`; `status` 값: Draft / In Progress / Packed / Shipped / Delivered [source: repo-doctypes | as-of: 2026-12-14]
+- Table `pbm_items` ("Project Billing Masters") → [[doctype-packing-list-pbm-item]] (15개 필드: project_billing_master(필수) → [[doctype-project-billing-master]], MPR·Job·Contract·Sub·Serial·Rev, 도어·리프·패널·서브 품목 수, 배정/미배정 수) [source: repo-doctypes | as-of: 2026-12-14]
+- Table `shipments` → [[doctype-packing-shipment]] (shipment_no, ship_date, status Draft/Packed/Shipped, remark) [source: repo-doctypes | as-of: 2026-12-14]
+- Table `items` → [[doctype-packing-list-detail]] (28개 필드: print_no, group_label, pallet_no, qty, item_code, 치수·색·Zone, source_table/source_row_name, combined_qty/combined_from, item_qr_token·item_qr_image) [source: repo-doctypes | as-of: 2026-12-14]
+- Table `pallets` → [[doctype-packing-pallet]] (pallet_no, shipment_no, label, pallet_size, qr_token, qr_image) [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: project_name, lm("L/M"), packing_date, pbm_display(HTML), pallet_prefix("Pallet Serial No"), pallet_count("Pallet Count (legacy)"), pallet_qr_list(HTML), items_toolbar(HTML), total_pallets, total_items, pallet_qr_tokens(JSON), remarks [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-packing-package]]의 `packing_qr`(필수)가 Packing QR을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
+
 ## Quantity check(수량 확인)
 - Bottom-up 수량 확인 `_check_against_packages`는 품목 코드별 합계로 청구(billing)와 포장(packed)을 비교한다. [source: session-qr | as-of: 2026-12-09]
 - 청구 수량 = PBM의 door_cover + panel_cover + sub_items 행(sub_total/print_hide 제외)에서 "헤더"(자식이 있는 커버 행)를 뺀 것이다. 포장 수량 = 취소되지 않은 Packing Package의 Packing Package Item qty 합이다. [source: session-qr | as-of: 2026-12-09]

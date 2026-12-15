@@ -16,3 +16,7 @@ metadata:
 - 여기서 코드나 설명을 바꾸면 이미 만든 [[doctype-pcs]] 목록에도 반영되고 승인된 금액은 그대로다. [source: session-quotation | as-of: 2026-11-30]
 - 초기 데이터는 멱등 patch `patches/seed_pcs_cost_codes.py`로 넣었다(수동 실행 후 patches.txt 등록). [source: session-quotation | as-of: 2026-11-30]
 - 2026-11-30 기준 PCS Cost Code에는 Custom DocPerm이 없고 표준 권한은 System Manager 한 줄뿐이었다. [source: session-quotation | as-of: 2026-11-30]
+## DocType 정의 (repo 기준)
+- `PCS Cost Code`는 Clestra Quotation 모듈(폴더 `clestra_quotation`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `field:code`, title_field `description`, DocType JSON 권한 역할은 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
+- 필드 12개: code(필수), description, guide, sort_order, is_active("Active"), source("Default Source": Manual / Quotation / % of Sales), so_codes("Sales Order Cost Codes"), rate(%), threshold("Sales Threshold"), rate_above("Rate from Threshold", %), is_labor("Labor Cost"), sales_only("Sales Team Only") [source: repo-doctypes | as-of: 2026-12-14]
+- [[doctype-pcs-cost]] 자식 표의 `cost_code`가 이 DocType을 Link로 참조한다; [[doctype-pcs]] 노드의 alias "PCS Cost Code"는 이 별도 마스터 DocType을 가리킨다 [source: repo-doctypes | as-of: 2026-12-14]

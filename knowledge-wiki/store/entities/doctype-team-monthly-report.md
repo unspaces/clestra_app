@@ -21,6 +21,14 @@ metadata:
 - `tmr_move`: Enter/Shift+Enter와 화살표로 칸 이동 [source: session-eclestra-main | as-of: 2026-12-03]
 - 사용 방법 위키 /wiki-kr/team-monthly-report가 발행되었고 보고서 안내 문구에 "사용 방법" 링크가 있다 [source: session-eclestra-main | as-of: 2026-12-03]
 
+## 화면 동작 (Wiki 세션이 코드로 확인)
+- 회의를 만들면 팀별 초안이 지난달 내용으로 채워지고, Draft에서만 고치며 다 쓰면 Submit한다; "Load Previous Month"는 지난달 내용으로 다시 채운다; Submit 뒤 수정은 위키에 Cancel → Amend로 안내됐다. [source: session-wiki | as-of: 2026-12-03]
+- 엑셀 붙여넣기는 회색 칸(합계·비율)을 건너뛰고 저장할 때 자동 계산하며, 숫자가 아닌 칸은 그대로 두고 표 밖으로 넘친 값은 버린다. [source: session-wiki | as-of: 2026-12-03]
+- Key Issues / Plans는 보고서 폼에서는 위·아래로, 회의 화면에서만 왼쪽·오른쪽으로 놓인다; 작성자가 정해지지 않은 팀 보고서는 [[role-kr-team-leader]] 누구나 고칠 수 있다; "+ Row" 버튼은 월별 실적처럼 달마다 쌓이는 표에는 없다(eClestra Main의 요청 문구와 달라 코드 기준으로 위키에 씀). [source: session-wiki | as-of: 2026-12-03]
+- 알림 메일은 회의 날짜 3일 전 09:00에 가고, 지난달과 바뀐 줄은 노란색으로 표시된다. [source: session-wiki | as-of: 2026-12-03]
+- "Fill Dealer L/M from Sales Orders"는 결과 월 Dealer 물량과 물량 연 실적 누계 두 칸만 채우며 금액·CH 칸은 채우지 않는다. [source: session-wiki | as-of: 2026-12-03]
+- 2026-12-03 Monthly Business Review 첫 회의(OM-2026-12)의 실제 작성 현황은 0 / 10이었다. [source: session-wiki | as-of: 2026-12-03]
+
 ## Sales Order 자동 채우기 (영업팀 Dealer L/M)
 - 2025-01~2026-11 보고 값을 SO 자료와 대조한 결과 맞는 항목은 영업팀 Dealer 물량(L/M) 하나였고, 8~10월 보고 값 38.26 / 1.70 / 28.30과 일치했다 [source: session-eclestra-main | as-of: 2026-12-03]
 - 영업팀(SALES) 초안에 "Fill Dealer L/M from Sales Orders" 버튼이 있고, 해당 월 주문 목록을 보여 준 뒤 확인하면 월 값과 연 누계를 넣는다(저장은 작성자가 직접) [source: session-eclestra-main | as-of: 2026-12-03]

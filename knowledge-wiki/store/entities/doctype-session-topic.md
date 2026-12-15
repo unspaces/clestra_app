@@ -100,6 +100,20 @@ metadata:
 - Clea 카드 열린 주제(2026-12-11~15): 113 "Marketing Post(SNS 게시물) - 사진 자동 선택, 배너, 승인 시 Instagram 게시"(Waiting on Seyong), 105 "AI 이미지 생성(Gemini) 1단계 설치"(Waiting on Seyong), 32 "encryption_key 가 GitHub 이력에 남아 있음(미교체)"(On Hold). [source: session-clea | as-of: 2026-12-15]
 - 2026-12-15 Marketing 담당이 [[session-marketing]]으로 넘어갔지만 보드의 세션 목록에 "Marketing"이 없어 113은 Clea 아래에 남아 있다; 옮기려면 Session Topic의 세션 목록(DocType)에 항목을 추가해야 해서 세용님 승인 대기다. [source: session-clea | as-of: 2026-12-15]
 - 주제 10 제목이 2026-12-14 "6건 정리"로 바뀌었다(KR-HERMES-X 추가) [source: session-project | as-of: 2026-12-14]
+
+## eClestra Main 카드 주제 (session-eclestra-main)
+- daily update 제목은 "Daily review of the eClestra Main topics"이고, 답은 `session_topic.note(..., comment=...)`로 하며 feedback.apply는 쓰지 않는다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 2026-12-03 세용님 결정 대기 주제: 63, 64, 76, 78, 46, 16, 15, 14, 86 [source: session-eclestra-main | as-of: 2026-12-03]
+- 86: 2026-12-03 제목을 "Monthly Business Review(옛 운영회의) 팀별 보고"로 바꾸고 결정 사항 다섯 가지를 next_step에 적었다(Waiting on Seyong) [source: session-eclestra-main | as-of: 2026-12-03]
+- 98(2026-12-03 신설): 12-03 작업 중 미커밋분의 커밋 결정; 2026-12-07 커밋 `fc2dda54` 뒤 Done [source: session-eclestra-main | as-of: 2026-12-07]
+- 102: "디자인·생산팀 스케줄 문서(Fabrication / Production Schedule) → 월간보고 채우기"(Waiting on Seyong); 2026-12-13 점검 때 FS 181줄 중 13줄만 Project에 연결되어 있었다 [source: session-eclestra-main | as-of: 2026-12-13]
+- 14(Jenny LEE와 LEE S.J가 같은 사람인지): 같은 사람으로 정리하고 Done(2026-12-14 이전) [source: session-eclestra-main | as-of: 2026-12-14]
+- 15(Department 편집 권한을 HR Manager에게): 2026-12-13에는 HR Manager·HR User를 가진 사람이 없었고, 2026-12-14 HR·회계 담당자 1명이 Role Profile로 HR Manager를 갖게 되어 일일 점검에서 Done [source: session-eclestra-main | as-of: 2026-12-14]
+- 112(2026-12-14 신설, FreshMint 로고·iPhone 파비콘): 같은 날 iOS 아이콘을 넣고 일일 점검에서 Done [source: session-eclestra-main | as-of: 2026-12-14]
+- 119(2026-12-14 신설, Waiting on Seyong): 법인 지급 결재(공장·현지 거래처·운송·자재 등) — [[payment-approval]] 제안 [source: session-eclestra-main | as-of: 2026-12-14]
+- 125(2026-12-14 신설): 배포는 끝나고 커밋만 남은 변경 세 가지(M365 신청 메일 서명, Frappe `app.html` 아이콘 한 줄, HR 워크스페이스 `hr.json`)의 커밋 여부 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 일일 점검 뒤 나머지 9건은 세용님 결정 대기로 그대로 두었다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 128(2026-12-15 신설): "보안 조치: DB 비밀번호·환율 API 키·encryption_key 교체 준비"; 보드 32는 Clea 세션 주제라 eClestra Main이 건드리지 않고 별도 주제로 올렸다 [source: session-eclestra-main | as-of: 2026-12-15]
 ## DocType 정의 (repo 기준)
 - `Session Topic`은 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `autoincrement`, title_field `topic`, 권한 역할 System Manager뿐 [source: repo-doctypes | as-of: 2026-12-14]
 - DocType 설명: Claude 세션 하나가 작업 중인 주제 하나이며 Seyong 워크스페이스 보드에 카드로 보인다([[seyong]]) [source: repo-doctypes | as-of: 2026-12-14]

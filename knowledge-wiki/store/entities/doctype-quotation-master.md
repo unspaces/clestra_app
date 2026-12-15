@@ -10,6 +10,7 @@ metadata:
 - 모듈은 Clestra Quotation(폴더 `clestra_quotation`)이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 플래그는 track_changes이다 [source: repo-doctypes | as-of: 2026-12-14]
 - 이름 규칙(autoname)은 `expression:"QP-" + str(doc.id_code) + frappe.utils.today()[2:4] + frappe.utils.today()[5:7]`(QP-+ID Code+연도 2자리+월 2자리)이고 제목 필드는 id_code이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 이 JSON 표현식대로면 이름은 `QP-<ID Code><YYMM>`(MP 자리·YYMM 앞 하이픈 없음)인데, 운영 레코드 이름은 `QP-MP-<ID Code>-<YYMM>` 형식으로 기록돼 있어(아래 ID Code와 이름 규칙 절, 예 QP-MP-P1B-C26-DG-4054(44)-2609) JSON autoname과 다르다; 실제 이름을 정하는 코드는 이 자료에 없다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할은 Sales Manager, Sales Master Manager, Sales User, System Manager이다 [source: repo-doctypes | as-of: 2026-12-14]
 
 ## 필드 (repo 기준)

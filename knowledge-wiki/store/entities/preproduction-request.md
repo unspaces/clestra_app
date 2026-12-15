@@ -56,6 +56,8 @@ metadata:
 - 구성: zone마다 시트 탭(= 차수), 열은 PART / NAME / CH / PH / UW(LW) / LH / 층별 / TOTAL / LM / Remark(TOTAL·LM 계산, 하단 합계 행), 입력 중 품목 제안(별칭 표), 도어 문법 입력 시 Door·Leaf·손잡이·DHS·K/H/U.C/LH 자동, Ctrl+D 채우기, 모르는 NAME은 빨간색 [source: session-sales-order | as-of: 2026-12-14]
 - 머리글 블록 대응: 컬러 → zone 컬러 칸, 하드웨어 → DHS(2단계), 현장 날짜 → SO On Site Date, 유리 등 메모 → SO Notes [source: session-sales-order | as-of: 2026-12-14]
 - 공장용 PDF 대신 선제작요청서 모양의 새 인쇄 형식(zone별)을 제안했다 [source: session-sales-order | as-of: 2026-12-14]
+- 시트와 기존 Order Details 표는 같은 행을 고치므로 어긋날 일이 없고 가격·Leaf 수식·PBM·QR·기존 인쇄는 그대로다; 다음 차수는 기존 zone 또는 SO를 복사해 시작한다(두 복사 기능 모두 이미 있음) [source: session-sales-order | as-of: 2026-12-14]
+- 층별 수량 데이터화 안: zone 단위 층 목록을 열로 보이고 행마다 새 구조 필드에 저장하며 계획 수량 = 층 합계로 한다; 앱에는 스프레드시트 라이브러리가 없고 코어 그리드 붙여넣기는 보이는 열에 맞춰 넣는다 [source: session-sales-order | as-of: 2026-12-14]
 - 필요 작업: 2단계(DHS → 옵션), 시트 보기 컴포넌트(Design Request 가져오기와 같은 경로로 행 기록), Order Details 행의 층별 수량 필드(계획 수량 = 층 합계), 선제작요청서 인쇄 형식 [source: session-sales-order | as-of: 2026-12-14]
 - 층별 수량을 데이터로 저장하면 나중에 층별 패킹("층별 패킹 요망")이 가능해지며, 이는 앞서 정한 "합계 + 비고" 결정을 바꾸는 것이다 [source: session-sales-order | as-of: 2026-12-14]
 - 2026-12-15 시점 시트 입력·층별 수량 데이터화·인쇄 형식 대체·구현 순서(2단계 → 시트 → 인쇄)와 시작 여부는 사용자 결정 대기(보드 122)이고 코드 변경은 없다 [source: session-sales-order | as-of: 2026-12-15]

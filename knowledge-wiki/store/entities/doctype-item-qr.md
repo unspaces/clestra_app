@@ -48,7 +48,8 @@ metadata:
 - 2026-07-16 'Print (PBM Style)' 탭 추가: PBM 인쇄물과 같은 No·Image·Description·Size·Qty·Color·Remark 흑백 표, Door/Panel/Sub 그룹과 인쇄 순번, 우측 매수 스테퍼·인쇄 버튼; 카드 탭과 데이터(frm._tqr_data)·선택·존필터 상태를 공유 [source: repo-git-log-part1 | as-of: 2026-07-16]
 - 2026-07-16 PBM Style 그룹 라벨: Door = 'Door: {hw_spec_code}', Sub = 'Sub Item: {product_type} - {print_group}'; Door 행 Description은 product_keyword만; 행 탭 = 선택, No 탭 = 라벨 미리보기, Image 탭 = 확대; 사이즈는 W:.. CH:.. / (LW·LH 또는 PW·PH) 2행 [source: repo-git-log-part1 | as-of: 2026-07-16]
 ## DocType 정의 (repo 기준)
-- `Item QR`은 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙 `expression:"QRL-" + str(doc.pbm)`(PBM 1건당 1건), title_field `pbm` [source: repo-doctypes | as-of: 2026-12-14]
+- `Item QR`은 Clestra Manufacturing 모듈(폴더 `clestra_manufacturing`)의 커스텀 DocType이다; 플래그 track_changes, 이름 규칙(JSON autoname) `expression:"QRL-" + str(doc.pbm)`, title_field `pbm` [source: repo-doctypes | as-of: 2026-12-14]
+- JSON autoname은 `expression:` 형식으로 `QRL-{PBM}` 이름을 뜻하지만, 실제 문서 이름은 g5gsgrfa7s 같은 무작위 이름이라는 2026-11-26 기록(위 생성 규칙 절)과 다르다 — 그 기록 시점에는 JSON 값대로 이름이 정해지지 않았다; `expression:` 접두사가 Frappe 코어에서 지원되지 않아 hash로 폴백된 사례는 [[doctype-vp-management]]에 있다 [source: repo-doctypes | as-of: 2026-12-14]
 - 권한 역할: Manufacturing Manager, Manufacturing User, System Manager [source: repo-doctypes | as-of: 2026-12-14]
 - 필드 9개: tablet_ui(HTML), pbm_style_ui(HTML), pbm(필수) → [[doctype-project-billing-master]], project → [[doctype-project]], is_active, generated_on, generated_by → [[doctype-user]], deactivated_on, items(Table) [source: repo-doctypes | as-of: 2026-12-14]
 - Table `items` → [[doctype-qr-item-detail]] (자식 표 24개 필드: print_no, group_label, qr_token(필수), pbm_child_name, item_code → [[doctype-item]], 품목·구역·색·치수·수량, 위치·도면 참조·층·그리드, 조립 순서·그룹·메모, qr_image, 인쇄 수·최근 인쇄, auto_position_data) [source: repo-doctypes | as-of: 2026-12-14]

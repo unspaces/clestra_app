@@ -1,6 +1,6 @@
 ---
 name: doctype-drawing-annotation-position
-description: Drawing Annotation Position. 도면 이미지 위 주석 1개의 필드·위치(%)·글꼴·회전·조건
+description: Drawing Annotation Position. Drawing Annotation의 자식 표로, 도면 이미지 위 주석 1개의 값 출처 필드·위치(%)·글꼴·회전·표시 조건을 정한다
 aliases: ["Drawing Annotation Position"]
 metadata:
   type: doctype

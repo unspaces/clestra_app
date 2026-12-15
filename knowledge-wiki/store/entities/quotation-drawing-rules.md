@@ -1,6 +1,6 @@
 ---
 name: quotation-drawing-rules
-description: 영업이 견적 때 DWG에 품목·수량을 표시하는 작도 규칙(-CLESTRA-견적- 레이어 체계). 도면→견적 수량 자동 산출의 근거
+description: 영업이 견적 때 DWG에 품목·수량을 표시하는 작도 규칙(-CLESTRA-견적- 레이어 체계, 2023-03~). NOTE(신규) LM 숫자가 견적서 LM과 일치해 도면→견적 수량 자동 산출의 근거가 된다
 aliases: ["영업 견적 표시 도면", "견적 표시 도면", "견적 표기 도면", "견적 표시 도면 규칙", "작도 규칙", "Sales layer convention", "-CLESTRA-견적-"]
 metadata:
   type: process
@@ -11,11 +11,11 @@ metadata:
 - 도어·PC·부속은 `-CLESTRA-견적-` 레이어의 텍스트 태그(DOOR, DOOR_P, PC300, KAB, KT1, ABL, ABM)로 표시하고, 라운드는 ROUND로 표기한다. [source: session-drawings-management | as-of: 2026-12-14]
 - `-CLESTRA NOTE(신규)` / `NOTE(재고)` 레이어에 LM 숫자를 적고, 범례에는 3000mm 치수가 있다. [source: session-drawings-management | as-of: 2026-12-14]
 - Netflix 규칙에서는 구역(층)이 파일 단위이고, 한 도면에 평면이 두 벌 들어 있을 수 있다. [source: session-drawings-management | as-of: 2026-12-14]
-- 설계 도면 쪽 Netflix 규칙: LM은 `-CLESTRA SCOPE` 선 길이 합, PC는 도어 옆 1,085 또는 1,385mm, 도어 태그는 최종 송부본에만 있음. [source: session-drawings-management | as-of: 2026-12-14]
+- 설계 도면 쪽 Netflix 규칙: LM은 `-CLESTRA SCOPE` 선 길이 합, PC는 도어 옆 1,085 또는 1,385mm, 도어 태그는 최종 송부본에만 있음(2011–2026 전수 분석에서는 일반화되지 않음, [[design-drawing-standard]]·[[drawing-automation]]). [source: session-drawings-management | as-of: 2026-12-14]
 - 설계팀 레이어 `-CLESTRA-BLIND`(대시 없음)와 영업 `-CLESTRA-BLIND-`(끝 대시)는 다르므로, 판정 정규식은 끝 대시를 요구한다. [source: session-drawings-management | as-of: 2026-12-14]
 
 ## 어디에 있나
-- 영업 견적 표시 도면은 설계 폴더가 아니라 NAS 견적 폴더(`/Clestra Korea/Quotation/# Project (영업_견적)/`)에 있다. 설계 폴더 2021-2030에서는 2025·2026 폴더에만 견적 폴더 사본으로 있다. [source: session-drawings-management | as-of: 2026-12-14]
+- 영업 견적 표시 도면은 설계 폴더가 아니라 NAS([[synology-nas]]) 견적 폴더(`/Clestra Korea/Quotation/# Project (영업_견적)/`)에 있다. 설계 폴더 2021-2030에서는 2025·2026 폴더에만 견적 폴더 사본으로 있다. [source: session-drawings-management | as-of: 2026-12-14]
 - 견적 폴더 DWG 6,728개 중 `-CLESTRA-견적-` 레이어가 있는 것은 1,328개 파일(프로젝트 412건)이고, 가장 이른 파일은 2023-03-02다. [source: session-drawings-management | as-of: 2026-12-14]
 - 연도별 견적 표시 도면 수: 2023년 176개, 2024년 393개, 2025년 440개, 2026년 319개. [source: session-drawings-management | as-of: 2026-12-14]
 - 2021~2022년 설계 도면은 설계팀 레이어(`-CLESTRA AREA-KDV` 등)만 쓴다. [source: session-drawings-management | as-of: 2026-12-14]
@@ -44,7 +44,7 @@ metadata:
 - "층 = 파일" 규칙은 Netflix와 AMAZON만 맞고, HUG·TTA·아이티센은 한 파일에 여러 층이 있다. [source: session-drawings-management | as-of: 2026-12-14]
 - 철거 후 재사용 현장(현대차)은 `-1CLESTRA-<품목> 신규-` / `해체재사용-`이라는 별도 레이어 체계를 쓴다. [source: session-drawings-management | as-of: 2026-12-14]
 - 레이어만 템플릿으로 들어 있고 실제로 그린 것이 없는 파일이 많다(신한카드, West Pharma, SAP 등). 레이어 존재가 아니라 레이어 위의 실제 요소로 판정해야 한다. [source: session-drawings-management | as-of: 2026-12-14]
-- 이 검증 결과는 분석 문서 1-4절 "다른 프로젝트 샘플 검증 (견적 표기 도면)"에 들어갔다(샘플 대조, 규칙별 판정, 설계·견적 자동화에 반영할 것 6가지). 1-1~1-3절은 다른 세션의 제안 상태라 문서에서 수락해야 본문에 반영된다. [source: session-drawings-management | as-of: 2026-12-14]
+- 이 검증 결과는 분석 문서([[artifact-drawing-automation-analysis]]) 1-4절 "다른 프로젝트 샘플 검증 (견적 표기 도면)"에 들어갔다(샘플 대조, 규칙별 판정, 설계·견적 자동화에 반영할 것 6가지). 1-1~1-3절은 다른 세션의 제안 상태라 문서에서 수락해야 본문에 반영된다. [source: session-drawings-management | as-of: 2026-12-14]
 
 ## 견적 LM 대비 최종 설계
 - 견적 도면 785개에서 NOTE(신규) LM 숫자를 뽑았다. [source: session-drawings-management | as-of: 2026-12-14]
@@ -56,5 +56,5 @@ metadata:
 - LM은 P열에 있거나, L열 수식 `=ROUNDUP((47.234-…)*2.7,1)`의 상수로 들어 있다. [source: session-drawings-management | as-of: 2026-12-14]
 - 부속 표 배치는 코드/단가/수량 또는 코드/수량/단가 두 가지다. [source: session-drawings-management | as-of: 2026-12-14]
 - 2023년 견적 템플릿 이름은 "견적_… 시스템칸막이 견적서 (YYYY. MM. DD).xlsx"이고 물량 시트가 있다. [source: session-drawings-management | as-of: 2026-12-14]
-- Netflix 견적 엑셀의 유리 수량 식: `ROUNDUP((LM − 단일도어×1.1 − 양개도어×1.5 − PC×0.3 [− 라운드])×2.65, 1)`, LM은 P열에 손으로 넣는다(eClestra Main 확인) [source: session-eclestra-main | as-of: 2026-12-14]
+- Netflix 견적 엑셀의 유리 수량 식: `ROUNDUP((LM − 단일도어×1.1 − 양개도어×1.5 − PC×0.3 [− 라운드])×2.65, 1)`, LM은 P열에 손으로 넣는다(eClestra Main([[session-eclestra-main]]) 확인) [source: session-eclestra-main | as-of: 2026-12-14]
 - 도면 GLASS 12T 치수 합으로 구한 유리 길이는 견적 대비 −0.6~−0.9%였고, 파티션 선 길이 합은 LM이 아니다(7F 122m 대 38m) [source: session-eclestra-main | as-of: 2026-12-14]

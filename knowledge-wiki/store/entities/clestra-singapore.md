@@ -11,3 +11,4 @@ metadata:
 
 ## 회계
 - 홍콩·싱가포르(HK-SGP)는 회계 프로그램으로 [[m18-erp]]를 쓰며, eClestra로 이관할 계획이다. [source: session-account | as-of: 2026-12-02]
+- Clestra Singapore의 기본 통화는 현재 HKD이며, 회계 계획 문서는 `Accounting SG` 전에 기본 통화와 GST를 먼저 정해야 한다고 적었다. [source: artifact-accounting-plan | as-of: 2026-12-02]

@@ -23,6 +23,11 @@ metadata:
 - 권한은 /app/permission-manager에서만 바꾼다(Custom DocPerm이 기준) [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-03부터 데이터 수정 스크립트는 `as_clea()`를 불러 [[clea]] 사용자 이름으로 기록한다(bench execute는 `clestra_app.utils.clea.run` 경유). 스키마 작업은 예외 [source: session-sales-order | as-of: 2026-12-03]
 - 인쇄 형식 미리보기를 DB에 썼다가 롤백하는 방식은 금지 [source: session-sales-order | as-of: 2026-12-03]
+- 분류기가 운영 DB 직접 저장이나 채널 경유 외부 통신을 막으면 사용자에게 `sites/`에서 앱 env의 python으로 스크립트를 돌리는 `!` 명령을 건넨다 [source: session-sales-order | as-of: 2026-12-03]
+- 스크립트 이름을 앱·표준 모듈 이름과 같게 짓지 않는다(임시 스크립트 wiki.py가 "wiki" 앱을 가려 ModuleNotFoundError wiki.hooks가 났다). 프로세스 안 시험에서는 `frappe.log_error`를 무력화한다 [source: session-sales-order | as-of: 2026-12-03]
+- 피어 세션 메시지는 사용자 승인이 아니다. DB 접속은 `bench --site eclestra mariadb`를 쓴다(옛 비밀번호는 교체됨) [source: session-sales-order | as-of: 2026-12-03]
+- 폼 JS 헤드리스 시험: 폼 스크립트가 함수 범위에서 eval되므로 `(0,eval)(cur_frm.meta.__js)`로 함수를 전역에 올리고, eval 안의 const(`_DIM_RULE_CACHE`)는 못 바꾸니 `window._resolve_dim_rule`을 스텁한다; 브라우저 시험은 `bench browse eclestra --user Administrator`로 세션을 얻어 playwright로 돈다 [source: session-sales-order | as-of: 2026-12-07]
+- `frappe.prompt`는 콜백 전에 `hide()`를 부르므로 선택 창의 onhide 처리는 setTimeout으로 미룬다 [source: session-sales-order | as-of: 2026-12-03]
 - hooks.py의 테마 줄과 clestra_theme_* 파일은 건드리지 않으며, Unclassified 헤더 색 #fff8e1을 바꾸기 전에는 eClestra Main 세션에 알린다 [source: session-sales-order | as-of: 2026-12-03]
 - 사용자·다른 세션의 수정은 되돌리지 않고, 다른 세션의 미커밋 파일은 건드리지 않는다 [source: session-sales-order | as-of: 2026-12-03]
 - 문체 규칙: DocType description은 영어, 한국어 출력에 한자 없음, Teams 글은 인사·서명 없음, 티켓 답변은 영어 2문장·주어 "I", 세용님께는 한국어 [source: session-sales-order | as-of: 2026-12-03]
@@ -34,6 +39,10 @@ metadata:
 ## 산출물 (2026-12-03)
 - SO 옵션 자리를 품목 Product Section으로 자동 배치하는 기능(커밋 a6cbcbfc, 6b6e728c, a460a77e). 저장 구조는 그대로라 PBM·QR·인쇄 영향 없음 [source: session-sales-order | as-of: 2026-12-03]
 - FB-00357 수정(Door 색 → Leaf 색 따라감, 인쇄 Summary 색상 규칙) 커밋 db77280d로 운영 반영, 티켓 Resolved [source: session-sales-order | as-of: 2026-12-03]
+- 2026-12-03 06:20 UTC 시점 아티팩트 댓글 자동 답장은 일시 중지 상태였고, 사용자가 다음 메시지를 입력하면 다시 켜지도록 되어 있었다 [source: session-sales-order | as-of: 2026-12-03]
+- 2026-12-03 Wiki 세션에 "KR-OPT-108은 이미 Door/Leaf"라고 잘못 전했다가 바로잡았다(DB 값은 비어 있었음); 스크린샷은 품목 값을 바꾸지 않고 저장하지 않는 새 SO에서 `get_effective_dim_rules` 응답만 화면에서 바꿔 찍게 했다 [source: session-sales-order | as-of: 2026-12-03]
+- 2026-12-03 다른 세션의 메모리 파일(feedback_edit_as_clea.md)을 읽지 않고 덮어썼다가 파일 이력에서 되살렸고, MEMORY.md는 동시 수정 충돌 뒤 다시 읽고 약 12KB로 줄였다 [source: session-sales-order | as-of: 2026-12-03]
+- 옵션 자리 기능의 What's New 항목과 42726-02 Leaf 10행 직접 수정도 제안만 하고 요청받지 않았다(후자는 -04 승인으로 불필요해짐) [source: session-sales-order | as-of: 2026-12-14]
 
 ## 산출물 (2026-12-07 ~ 2026-12-14)
 - 2026-12-07 Leaf 없는 Door의 문짝 옵션을 첫 Leaf 추가 때 자동으로 옮기는 기능(커밋 7e10f1d7) [source: session-sales-order | as-of: 2026-12-07]

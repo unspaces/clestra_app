@@ -42,3 +42,6 @@ Department org-chart 커스텀 필드 수 | 8 (+chart_menu_order, extra_label, e
 Custom DocPerm을 정본으로 쓰는 doctype 수 | 47 | 표준 Permissions 탭 무효 | 2026-11-27 | [source: session-formula-library-part1]
 feedback_channel MCP 자식 프로세스 수 | 11 | 세션별 1개, 가동 7일 이상 | 2026-11-27 | [source: session-formula-library-part1]
 FL 세션이 처리한 동료 restart/reload 통보 수 | 약 11건 | 2026-11-24~11-27 구간 | 2026-11-27 | [source: session-formula-library-part1]
+파생 변환 사전 수치 비교(dryrun2) | 25 동치 / 4 실제 차이 | 29쌍, 쌍마다 무작위 표본 5개로 수치 평가(문자열 비교는 29건 모두 "차이"로 오탐) | 2026-11-27 | [source: session-formula-library-part1]
+COND (leaf_open_height) R4가 under_cut도 뺄 경우 PBM-KR-26-157 Half Glazing 값 | 2192.5 (현재 2204.5) | ch 2395, cv 10, uc 12, crh 0 | 2026-11-10 | [source: session-formula-library-part1]
+Astragal Pair 도어 open width 과대 | 1~1.5 mm | COND (leaf_open_width)에 AL 40T -2 / AL 44T -3 Pair 공제 행 없음 | 2026-11-09 | [source: session-formula-library-part1]

@@ -14,8 +14,8 @@ metadata:
 - `on_update`는 등록자 본인(`frappe.session.user == self.raised_by`)이 `title`, `description`, `screenshot`, `eclestra_link` 중 하나를 바꿨을 때만 담당 세션에 "updated by requester"로 다시 알린다; 코멘트나 상태만 바뀐 것은 세션에 가지 않는다 [source: session-formula-library-part1 | as-of: 2026-11-24]
 - Notification "Feedback Status Update"는 상태가 `Resolved|Rejected|Additional Details Required`가 될 때 `raised_by`에게 메일을 보낸다 [source: session-formula-library-part1 | as-of: 2026-11-24]
 ## 메일 회신 수신
-- 한때 모든 Email Account가 `enable_incoming: 0`이고 Feedback이 `email_append_to=0`이라 요청자의 메일 회신은 시스템에 들어오지 않고 발신 메일함에만 쌓였다(~2026-11-23까지) [source: session-formula-library-part1 | as-of: 2026-11-24]
-- 그때의 수동 확인 경로: 상태로 목록 필터, Activity/Versions 탭, 발신 메일함 [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 한때 모든 Email Account가 `enable_incoming: 0`이고 Feedback이 `email_append_to=0`이라 요청자의 메일 회신은 시스템에 들어오지 않고 회사 gmail 받은편지함에만 쌓였다(~2026-11-23까지) [source: session-formula-library-part1 | as-of: 2026-11-24]
+- 그때의 수동 확인 경로: 상태로 목록 필터, Activity/Versions 탭(track_changes=1), gmail 받은편지함 [source: session-formula-library-part1 | as-of: 2026-11-24]
 - 2026-11-23 다른 세션이 수신 경로(`feedback.py`, `feedback_thread.py`, `feedback_channel/server.py`, `hooks.py`)를 붙여, 메일 회신이 Communication으로 FB 문서에 붙고 담당 세션에 `feedback` 채널 이벤트로 전달된다; 제목이 `FB-00341`만이어도 올바른 문서에 매칭된다 [source: session-formula-library-part1 | as-of: 2026-11-23]
 - 수신 메일 본문에 서명 블록이 그대로 붙어 온다 [source: session-formula-library-part1 | as-of: 2026-11-23]
 ## 회신 문체

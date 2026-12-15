@@ -20,3 +20,4 @@
 - `COND ((leaf_height)/1000*1.1)*qty`의 `qtyeight` 오타 수정 여부 [source: session-formula-library-part1]
 - Taicang C2SG 문서의 catch-all 첫 행 처리 여부 [source: session-formula-library-part1]
 - 영문 아티팩트 2건([[artifact-door-attribute-conditions]], [[artifact-formula-code-sets]])의 위키·4개 언어 게시 여부 [source: session-formula-library-part1]
+- 11-10 SUMMARY는 Quotation 세션이 `git mv` 이동을 "전부 되돌렸다(커밋 69508a2f)"고 적지만 repo 기록의 69508a2f는 견적 doctype 6종 git mv 커밋이다 — 어느 이동이 되돌려졌는지 이 자료로는 알 수 없음 [source: session-formula-library-part1]

@@ -44,7 +44,7 @@ metadata:
 - Design Request 세션에서 보드 48(MPR 변경 시 이름 연동, FB-00349 후속)을 넘겨받아 구현했다 [source: session-project | as-of: 2026-12-03]
 - MPR 변경 연동(10:30 KST 배포), 사용자 결정에 따라 MPR 불일치 18건 ID 정정·00149를 121로 정정·99999 그룹 유지, commit d49747a8; 보드 87 Done [source: session-project | as-of: 2026-12-03]
 - `/app/project-match` 이중 저장 오류("Document has been modified")를 고쳤다(Photo 세션 파일 `project_match.js`) [source: session-project | as-of: 2026-12-03]
-- 사용자 요청으로 저장된 Project의 MPR 칸을 화면에서 읽기 전용으로 만들었다(`project.js`, 미커밋, 보드 97) [source: session-project | as-of: 2026-12-03]
+- 사용자 요청으로 저장된 Project의 MPR 칸을 화면에서 읽기 전용으로 만들었다(`project.js`, 보드 97); 미커밋이었다(~2026-12-07까지, 이후 commit 60ba6331) [source: session-project | as-of: 2026-12-03]
 - 2026-12-03부터 세션·스크립트의 데이터 쓰기를 Administrator 대신 [[clea]] 이름으로 남기는 규칙(Main이 "세용님 지시"로 전달)을 따르기로 했다 [source: session-project | as-of: 2026-12-03]
 
 ## 주요 산출물 (2026-12-04)

@@ -128,7 +128,8 @@ metadata:
 - 사용자 요청: "프로젝트 생성 후 mpr 필드로 readonly 상태로 처리해주세요." [source: session-project | as-of: 2026-12-03]
 - 저장됐고 MPR 값이 있는 Project에서 MPR 칸을 읽기 전용으로 보이게 했다(`project.js`만, 재시작 불필요). 새로 만드는 중에는 자유롭게 고를 수 있다 [source: session-project | as-of: 2026-12-03]
 - MPR이 빈 Project(이관분 약 20건)는 저장 뒤에도 채울 수 있게 두고, 한 번 채워 저장하면 잠긴다 [source: session-project | as-of: 2026-12-03]
-- 화면에서만 잠그고 서버 쪽 차단은 넣지 않았다; 필요하면 세션에 요청해 바꾸며 그때 이름 자동 변경이 따라간다. "Change MPR" 버튼+서버 차단 여부와 project.js 커밋 여부는 보드 97로 결정 대기 [source: session-project | as-of: 2026-12-03]
+- 화면에서만 잠그고 서버 쪽 차단은 넣지 않았다; 필요하면 세션에 요청해 바꾸며 그때 이름 자동 변경이 따라간다. "Change MPR" 버튼+서버 차단 여부와 project.js 커밋 여부는 보드 97로 결정 대기였다(~2026-12-07까지) [source: session-project | as-of: 2026-12-03]
+- 화면 잠금(`project.js`)은 2026-12-07 commit 60ba6331로 커밋됐고, 보드 97에는 계약번호처럼 "Change MPR" 버튼과 서버 쪽 차단을 둘지만 결정 대기로 남았다 [source: session-project | as-of: 2026-12-07]
 
 ## 코드 구조: project_naming.py와 Project 훅 (2026-12-03)
 - hooks.py Project doc_events — validate: `clean_project_names`, `pad_contract_no`, `guard_job_id_change`, `guard_contract_no`, `guard_mpr_change`; on_update: `propagate_job_id_change`, `propagate_id_change`(옛 이름 `propagate_contract_no_change`) [source: session-project | as-of: 2026-12-03]

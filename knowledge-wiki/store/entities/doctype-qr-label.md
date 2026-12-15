@@ -15,8 +15,8 @@ metadata:
 ## 권한
 - 12-03 Custom DocPerm 전환 때 기존 권한이 그대로 복사되고 읽기 전용 KC Auditor 한 줄만 더해졌다. 이후 권한은 Role Permission Manager에서만 바꾼다. [source: session-qr | as-of: 2026-12-03]
 ## 이력 (Formula Library 세션 관찰)
-- 2026-11-10 무렵 `qr_label/`·`qr_label_bundle/` doctype 폴더는 워킹트리에서 미추적 상태였지만 DB에는 이미 설치돼 있었다(Quotation 세션이 DB DocField와 대조해 차이 0 확인) [source: session-formula-library-part1 | as-of: 2026-11-10]
-- 같은 시기 Quotation 세션의 `git mv`(폴더 이동) 계획은 결국 전부 되돌려졌다(커밋 69508a2f) [source: session-formula-library-part1 | as-of: 2026-11-10]
+- part1 이전 기간(2026-11-10 SUMMARY가 요약, 정확한 날짜 미상)에 `qr_label/`·`qr_label_bundle/` doctype 폴더는 워킹트리에서 미추적 상태였지만 DB에는 이미 설치돼 있었다(Quotation 세션이 DB DocField와 대조해 차이 0 확인; FL 세션의 migrate 위험 경고는 불필요했다) [source: session-formula-library-part1 | as-of: 2026-11-10]
+- 같은 SUMMARY의 별도 기록(qr_label 건이 아님): FL 세션이 Quotation 세션의 `git mv` + migrate 전에 stale HEAD 때문에 커밋 85ff73b7(Formula Library track_changes)이 되돌려질 위험을 경고했고, 그 세션이 "이동을 전부 되돌렸다(커밋 69508a2f)"고 적혀 있다 — repo 기록의 69508a2f는 견적 doctype 6종 git mv 커밋이라 서술이 어긋난다([[doctype-clestra-quotation]]) [source: session-formula-library-part1 | as-of: 2026-11-10]
 
 ## 변경 이력 (repo-git-log-part2)
 - 033e8bf5: QR Label 신규 doctype — 공유 원시객체, 토큰=문서명, 입도=인쇄단위(cover 행); 이미 토큰이 있는 cover 행은 재사용해 배포된 인쇄물 바코드를 유지한다 [source: repo-git-log-part2 | as-of: 2026-10-19]

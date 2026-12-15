@@ -29,3 +29,4 @@ metadata:
 - `panel_module_size` 값: 1000 / Equal / Customize; Pipe Box·Booking System·P/C Cutout·Power Column 여부를 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 - 도어 하드웨어(락셋 높이, 실린더, 오토드롭씰, 힌지 종류, 도색 필요·색상, 도어클로저, 테이프씰·고정나사 색, FGD 종류)를 행 안에 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-design-request]](`dr_product_table`) [source: repo-doctypes | as-of: 2026-12-14]
+- `Design Request Product`에는 `zone_name` 칸이 없어, SO 세션의 2026-12-14 조사에서 zone 정보는 이 표에서 가져오지 않았다([[doctype-clestra-sales-order]]의 "Get Items from Design Request") [source: session-sales-order | as-of: 2026-12-14]

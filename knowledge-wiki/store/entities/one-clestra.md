@@ -27,6 +27,7 @@ metadata:
 
 ## SO 데이터 범위 (Sales Order 세션)
 - One Clestra SO 데이터는 2022년 4월부터 있고, 그 이전 주문은 스캔 이미지만 있다([[doctype-so-scan]]) [source: session-sales-order | as-of: 2026-12-08]
+- 같은 날 컬러 집계는 One Clestra SO를 2020년부터 셌고 2020년분은 주문 45건·프로젝트 20개뿐이라 일부만 있는 데이터로 보았다(앞 줄의 "2022년 4월 이전은 스캔만"과 같은 자료 안에서 어긋남) [source: session-sales-order | as-of: 2026-12-08]
 - Clestra Korea 발주 One Clestra SO는 2020년~2026년 6월 2,648건(주문마다 마지막 리비전 기준)이다 [source: session-sales-order | as-of: 2026-12-08]
 - One Clestra SO 표는 items_main(code, wording, height, width, qty, keeper_code, hinge_code 등)과 zones를 가진다 [source: session-sales-order | as-of: 2026-12-14]
 - 2026-12-07 One Clestra SO의 하드웨어 행을 문서로 만든 읽기 전용 [[doctype-oc-hardware-spec]]이 생겼다 [source: session-sales-order | as-of: 2026-12-07]

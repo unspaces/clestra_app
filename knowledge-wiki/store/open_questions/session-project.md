@@ -16,7 +16,7 @@ KK-argenx Japan-30557 그룹 관련 확인 사항이 일본 담당자 확인 대
 02393의 두 번째 Project가 처음에 왜 계약번호 001을 받았는지는 변경 이력이 없어 확인하지 못했다 [source: session-project]
 Change Contract No 화면 안내문과 서버 오류 문구가 다른 상태로 남았다(뜻·제목은 같음) [source: session-project]
 2026-12-02 11:24 KST 워크스페이스 JSON 약 30개를 누가 왜 바꿨는지 이 자료에는 없음 [source: session-project]
-결정 대기: 저장된 Project MPR 칸 잠금(project.js)을 커밋할지, 계약번호처럼 "Change MPR" 버튼과 서버 차단을 둘지 (보드 97, 2026-12-03) [source: session-project]
+결정 대기: 저장된 Project MPR 칸 잠금(project.js)을 커밋할지, 계약번호처럼 "Change MPR" 버튼과 서버 차단을 둘지 (보드 97, 2026-12-03) [source: session-project] → 답(일부): 화면 잠금은 2026-12-07 commit 60ba6331로 커밋됐다; "Change MPR" 버튼·서버 차단은 2026-12-15까지 결정 대기 [source: session-project | as-of: 2026-12-07]
 `DR-1K0-02387-001-01`을 7K0으로 바꾸면 기존 `DR-7K0-02387-001-01`과 이름이 겹치는 문제를 Design Request 세션이 어떻게 처리했는지 이 자료 시점(2026-12-03)에는 없음 [source: session-project]
 `oc_migration/project_before_exxon_01800.sql.gz`(9월 21일자 Project 테이블 덤프)를 누가 만들었는지 이 자료에는 없음 [source: session-project]
 결정 대기: Work Schedule 간트에서 실측·철거·설치를 막대 여러 개로 나눌지, 휴가·팀 일정 불가를 표시할지, Activity 기록 목록 줄을 유지할지 (보드 103) [source: session-project]

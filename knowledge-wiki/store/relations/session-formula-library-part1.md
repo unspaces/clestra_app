@@ -40,3 +40,8 @@
 [[doctype-feedback]] | notifies | [[hye-jin-kim]] | valid_from=2026-11-19 | valid_to=open | [source: session-formula-library-part1]
 [[org-chart]] | part_of | [[eclestra]] | valid_from=2026-11-26 | valid_to=open | [source: session-formula-library-part1]
 [[doctype-service-request]] | part_of | [[eclestra]] | valid_from=2026-11-26 | valid_to=open | [source: session-formula-library-part1]
+[[session-project]] | maintains | [[doctype-packing-qr]] | valid_from=2026-11-27 | valid_to=open | [source: session-formula-library-part1]
+[[session-eclestra-main]] | maintains | [[doctype-session-topic]] | valid_from=2026-11-27 | valid_to=open | [source: session-formula-library-part1]
+[[session-photo]] | maintains | [[doctype-project-references]] | valid_from=2026-11-23 | valid_to=open | [source: session-formula-library-part1]
+[[session-formula-library]] | requested_confirmation_from | [[hye-jin-kim]] | valid_from=2026-11-19 | valid_to=open | [source: session-formula-library-part1]
+[[session-formula-library]] | sends_mail_via | [[clea]] | valid_from=2026-11-27 | valid_to=open | [source: session-formula-library-part1]

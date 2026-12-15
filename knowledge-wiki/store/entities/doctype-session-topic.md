@@ -83,6 +83,7 @@ metadata:
 - 주제 12: 2026-12-03 사용자 댓글("accounting.json 은 Accounting 세션에서 작업한 내용입니다. 나머지 미커밋은 그냥 무시해주세요.")로 Done [source: session-project | as-of: 2026-12-03]
 - 주제 48: Design Request 세션의 주제(MPR 변경 시 Project 이름 연동, FB-00349 후속)로, 사용자 "네 진행해주세요." 뒤 Project 세션이 넘겨받아 처리했다 [source: session-project | as-of: 2026-12-03]
 - 주제 97(2026-12-03 신설, Waiting on Seyong): Project MPR 칸 잠금(저장 후 읽기 전용) — project.js 커밋 여부, "Change MPR" 버튼·서버 차단 여부 [source: session-project | as-of: 2026-12-03]
+- 2026-12-07 주제 97 정리: 화면 잠금은 커밋됐고(60ba6331), 남은 질문은 "Change MPR" 버튼과 서버 쪽 차단을 둘지 하나다(Waiting on Seyong 유지) [source: session-project | as-of: 2026-12-07]
 
 ## hooks.py 연결 (repo, 2026-12-14)
 - Comment `after_insert` → `session_topic.on_comment`: Session Topic에 단 댓글을 그 주제의 세션에 push한다(같은 훅 목록의 `feedback_thread.link_comment` 다음) [source: repo-hooks | as-of: 2026-12-14]

@@ -45,3 +45,6 @@ metadata:
 - hooks.py `app_include_js`의 `pbm_print_default_v3.js`로 Taicang Factory 사용자는 PBM 인쇄 기본 포맷이 "Clestra PBM EN"이다(새로고침에도 유지) [source: repo-hooks | as-of: 2026-12-14]
 - Taicang 사용자는 회사 국가가 한국이 아니라 BOM Creator "Back to Draft" 버튼 등 `clestra.t` 문구를 영어로 본다 [source: session-pbm | as-of: 2026-12-09]
 - 2026-12-14 PBM-TC-26-200을 Clea 이름으로 Get BOM Items → Generate Billing 다시 실행했다(FB-00363); SO-32267 쪽 수정 뒤 재생성은 보드 123으로 Sales Order 세션을 기다린다 [source: session-pbm | as-of: 2026-12-14]
+
+## 회계
+- Taicang의 기본 통화는 현재 HKD이고 장부는 RMB로 쓴다; 회계 계획 문서는 중국 모듈 `Accounting CN`([[kingdee-k3]] 대체) 전에 이것과 发票를 먼저 정해야 한다고 적었다. [source: artifact-accounting-plan | as-of: 2026-12-02]

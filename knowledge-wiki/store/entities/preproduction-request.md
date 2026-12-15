@@ -11,7 +11,7 @@ metadata:
 - Netflix 건에는 [[doctype-design-request]]가 한 건도 없다 [source: session-sales-order | as-of: 2026-12-14]
 - 엑셀 원본은 [[synology-nas]]의 설계 폴더 `/Clestra Korea/SO Scan/디자인팀 자료/03. dwg(backup CD)-편집하지마세요(to 2019)/2021-2030/<연도>/<가나다>/<폴더>/작업/문서/*선제작*.xlsx`에 있다 [source: session-sales-order | as-of: 2026-12-14]
 - NAS 폴더 이름은 프로젝트 이름과 다를 수 있다(예: 프로젝트 휴온스 1공장 = 폴더 "휴온스 제천"). 2026년 14개 폴더 중 3개에서 이런 엑셀 약 50개가 나왔다 [source: session-sales-order | as-of: 2026-12-14]
-- 7월 이후 제출된 한국 SO 131건 중 35건에 선제작 PDF가 첨부돼 있다(주로 sjin.lee와 ws.song 작성) [source: session-sales-order | as-of: 2026-12-14]
+- 7월 이후 제출된 한국 SO 131건 중 35건에 선제작 PDF가 첨부돼 있다(주로 설계팀 담당자 1와 설계팀 담당자 2 작성) [source: session-sales-order | as-of: 2026-12-14]
 - 엑셀의 계획용 시트(예상물량, LM 수식이 있는 도면 물량)는 발주 줄과 별개다 [source: session-sales-order | as-of: 2026-12-14]
 
 ## 엑셀 형식 (9개 파일, 739행 조사)
@@ -44,7 +44,7 @@ metadata:
 
 ## 설계 2단계: DHS → 옵션·외주 행
 - HW Spec 값으로 옵션·외주 행 대부분을 자동 생성할 수 있지만 검토된 규칙 표가 필요하다. 상세는 [[doctype-door-hardware-spec]]의 "HW Spec → 옵션 행 자동 생성 설계" 절 [source: session-sales-order | as-of: 2026-12-14]
-- 규칙 표 담당은 설계팀 sjin.lee와 ws.song(Role Permission Manager로 편집 권한만)으로 제안됐다 [source: session-sales-order | as-of: 2026-12-14]
+- 규칙 표 담당은 설계팀 설계팀 담당자 1와 설계팀 담당자 2(Role Permission Manager로 편집 권한만)으로 제안됐다 [source: session-sales-order | as-of: 2026-12-14]
 - 구현 순서 제안: 2단계 먼저(엑셀에서 오지 않는 SO에도 도움) [source: session-sales-order | as-of: 2026-12-14]
 
 ## CSO 안 시트 입력 제안 (2026-12-14, 업로드 대체)

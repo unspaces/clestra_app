@@ -149,7 +149,7 @@ async function boot(){
   drawNav();route();
 }
 function drawNav(){
-  $('#nav').innerHTML=`<a href="#home" data-id="home">홈 · 전체 흐름</a>`+M.sections.map(s=>`<h3>${esc(s.title)}</h3>`+s.pages.map(p=>`<a href="#${esc(p.id)}" data-id="${esc(p.id)}">${esc(p.title)}</a>`).join('')).join('');
+  $('#nav').innerHTML=`<a href="#home" data-id="home">홈 · 전체 흐름</a><a href="store.html">에이전트 지식 저장소(출처별 사실) →</a>`+M.sections.map(s=>`<h3>${esc(s.title)}</h3>`+s.pages.map(p=>`<a href="#${esc(p.id)}" data-id="${esc(p.id)}">${esc(p.title)}</a>`).join('')).join('');
 }
 function mark(id){for(const a of document.querySelectorAll('#nav a'))a.classList.toggle('on',a.dataset.id===id)}
 function route(){

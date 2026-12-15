@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clestra Agent Knowledge</title>
+<meta name="claude:search" content="A browsable knowledge store for a manufacturing company's ERP: entity nodes grouped by type (companies, plants, systems, DocTypes, processes, code schemes), every fact tagged with its source and as-of date, wikilinks with backlinks, per-source relation, metric and open-question tables, and full-text search. Also known as a knowledge graph, agent memory or provenance wiki.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1f22);--side:light-dark(#f2fbf8,#0f2a2e);--ink:light-dark(#12302c,#e3f4ef);--mute:light-dark(#4f6460,#9bb8b2);
+--line:light-dark(#d5ebe5,#1f4146);--mint:#14c9a6;--deep:light-dark(#0c9c8c,#6fe3cb);--band:light-dark(#0f2a2e,#071618);--chip:light-dark(#eafbf6,#123338);--hl:light-dark(#fff3a8,#4d4a12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:var(--deep)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.app{display:grid;grid-template-columns:290px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);border-right:1px solid var(--line);padding:18px 14px 40px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:4px 6px 14px}
+.brand svg{width:34px;height:34px;flex:none}
+.brand b{font-size:17px;line-height:1.15;display:block}
+.brand small{color:var(--mute);font-size:13px}
+.search{position:relative;margin:0 2px 14px}
+.search input{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 12px;font-size:16px}
+nav h3{font-size:13px;color:var(--mute);margin:16px 8px 4px;font-weight:500}
+nav a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35}
+nav a:hover{background:var(--chip)}
+nav a.on{background:var(--mint);color:#062a24;font-weight:500}
+main{padding:0 0 80px}
+.top{display:none}
+.wrap{max-width:1180px;margin:0 auto;padding:28px max(4vw,16px) 0}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:40px}
+.toc{position:sticky;top:20px;align-self:start;font-size:14px;border-left:2px solid var(--line);padding-left:14px;max-height:calc(100vh - 40px);overflow-y:auto}
+.toc b{display:block;color:var(--mute);font-weight:500;margin-bottom:6px}
+.toc a{display:block;text-decoration:none;color:var(--mute);padding:3px 0;line-height:1.35}
+.toc a:hover{color:var(--ink)}
+article{max-width:780px;overflow-wrap:break-word}
+article h1{font-size:clamp(30px,4vw,44px);line-height:1.1;margin:6px 0 10px;letter-spacing:-.5px}
+article h2{font-size:24px;line-height:1.25;margin:40px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+article h3{font-size:19px;margin:26px 0 6px}
+article h4{font-size:16px;margin:20px 0 4px}
+article p,article li{max-width:70ch}
+article a{overflow-wrap:anywhere}
+article ul,article ol{padding-left:1.3em}
+article li{margin:3px 0}
+article code{background:var(--chip);padding:1px 5px;border-radius:5px;font-size:.9em;overflow-wrap:anywhere}
+article pre{background:var(--chip);padding:14px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.5}
+article pre code{background:none;padding:0;overflow-wrap:normal}
+article blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--mint);background:var(--chip);border-radius:0 10px 10px 0}
+article blockquote p{margin:4px 0}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:10px}
+article table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+article th,article td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+article th{background:var(--chip);font-weight:500;white-space:nowrap}
+article tr:last-child td{border-bottom:0}
+article img{max-width:100%}
+.crumb{font-size:14px;color:var(--mute)}
+.meta{font-size:14px;color:var(--mute);margin:0 0 18px}
+mark{background:var(--hl);color:inherit;border-radius:3px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;flex-wrap:wrap}
+.pager a{flex:1 1 220px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.pager a small{display:block;color:var(--mute)}
+.pager a:last-child{text-align:right}
+.results a{display:block;border-bottom:1px solid var(--line);padding:12px 2px;text-decoration:none;color:var(--ink)}
+.results a b{display:block}
+.results a span{color:var(--mute);font-size:14.5px}
+.load{color:var(--mute);padding:30px 0}
+@media(max-width:1100px){.doc{grid-template-columns:minmax(0,1fr)}.toc{display:none}.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow a{min-height:96px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.flow a:hover{transform:none}}
+@media(max-width:600px){table{font-size:13px}}
+/* store browser */
+details{margin:2px 0}
+summary{cursor:pointer;list-style:none;padding:7px 10px;border-radius:8px;font-size:15px;display:flex;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--chip)}
+summary small{color:var(--mute)}
+details[open]>summary{font-weight:500}
+details nav,details div.l{padding-left:8px;max-height:46vh;overflow-y:auto}
+details a{display:block;padding:5px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14px;line-height:1.35}
+details a:hover{background:var(--chip)}
+a.on{background:var(--mint)!important;color:#062a24!important;font-weight:500}
+.fixed a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px}
+.fixed a:hover{background:var(--chip)}
+aside h3{font-size:13px;color:var(--mute);margin:16px 8px 4px;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--mute)}
+.chip.t{background:var(--mint);color:#062a24;border-color:transparent;font-weight:500}
+.cit{display:inline-block;font-size:12px;line-height:1.4;color:var(--mute);background:var(--chip);border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:baseline}
+.cit a{color:inherit}
+a.red{color:var(--mute);text-decoration:underline dotted}
+.conflict{background:var(--hl);border-radius:4px;padding:0 4px;font-weight:500}
+.back{margin-top:40px;border-top:1px solid var(--line);padding-top:12px}
+.back h2{border:0!important;margin-top:0!important;font-size:19px!important}
+.back a{display:inline-block;margin:0 10px 6px 0;font-size:14px}
+.note{font-size:14px;color:var(--mute);background:var(--chip);border-radius:10px;padding:10px 14px;margin:0 0 18px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin:12px 0 24px}
+.types a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.types a b{display:block;font-size:26px;line-height:1.1}
+.types a span{color:var(--mute);font-size:14px}
+.rel td:nth-child(2){color:var(--mute);white-space:nowrap}
+.tw table{min-width:620px}
+.tw td a,.tw td{overflow-wrap:normal;word-break:keep-all}
+.tw td .cit{white-space:normal}
+@media(max-width:860px){
+.app{grid-template-columns:minmax(0,1fr)}
+aside{position:fixed;inset:0 auto 0 0;width:min(330px,90vw);z-index:20;transform:translateX(-102%);transition:transform .2s;box-shadow:0 0 40px rgba(0,0,0,.25)}
+body.menu aside{transform:none}
+.top{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px}
+.top button{height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:var(--side);padding:0 12px}
+.top span{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+<a class="brand" href="#home" aria-label="홈">
+<svg viewBox="0 0 1080 1080" aria-hidden="true"><polygon points="297,24 784,158.2 784,367.3 297,306.7" fill="#6FE3CB"/><polygon points="297,398.7 784,435.4 784,644.6 297,681.3" fill="#1FC8A8"/><polygon points="297,773.3 784,712.7 784,921.8 297,1056" fill="#0C9C8C"/></svg>
+<span><b>Clestra Agent Knowledge</b><small>출처가 붙은 지식 저장소</small></span>
+</a>
+<div class="search"><input id="q" type="search" placeholder="실체·별칭·사실 검색" aria-label="지식 저장소 검색" autocomplete="off"></div>
+<div class="fixed" id="fixed"></div>
+<div id="nav"><p class="load">불러오는 중…</p></div>
+</aside>
+<main>
+<div class="top"><button id="menu" aria-label="메뉴 열기">메뉴</button><span id="toptitle">Clestra Agent Knowledge</span></div>
+<div id="view"><div class="wrap"><p class="load" id="prog">지식 저장소를 불러오는 중…</p></div></div>
+</main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPE={company:'회사',site:'공장·사이트',person:'사람',team_role:'팀·역할',system:'시스템',doctype:'DocType',module:'모듈·앱',process:'업무 프로세스',code_scheme:'코드·번호 체계',product:'제품',document:'문서',workstream:'작업 세션',decision:'결정',event:'사건',metric_definition:'지표 정의'};
+const KIND={relations:'관계',metrics:'수치',open_questions:'미결 질문'};
+let F={},E={},BACK={},UPD='';
+const ren=new marked.Renderer();
+ren.html=h=>esc(h);
+ren.table=(header,body)=>`<div class="tw"><table><thead>${header}</thead><tbody>${body}</tbody></table></div>`;
+ren.link=(href,title,text)=>{const ext=/^https?:/.test(href||'');return `<a href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>${text}</a>`};
+marked.setOptions({renderer:ren,gfm:true,breaks:false});
+
+function fm(t){
+  const m=/^---\n([\s\S]*?)\n---\n?/.exec(t);if(!m)return {meta:{},body:t};
+  const y=m[1],meta={};
+  const g=k=>{const r=new RegExp('^'+k+':\\s*(.*)$','m').exec(y);return r?r[1].trim():''};
+  meta.name=g('name');meta.description=g('description');
+  const ty=/^\s+type:\s*(\S+)/m.exec(y);meta.type=ty?ty[1]:'';
+  const al=/^aliases:\s*\[([\s\S]*?)\]\s*$/m.exec(y);
+  meta.aliases=al?[...al[1].matchAll(/"((?:[^"\\]|\\.)*)"|'([^']*)'/g)].map(x=>x[1]??x[2]):[];
+  return {meta,body:t.slice(m[0].length)};
+}
+async function boot(){
+  try{const r=await fetch('store/bundle.json');if(!r.ok)throw 0;const B=await r.json();F=B.files;UPD=B.updated}
+  catch(e){$('#prog').textContent='store/bundle.json 을 불러오지 못했습니다.';return}
+  for(const [p,t] of Object.entries(F)){
+    const m=/^entities\/(.+)\.md$/.exec(p);if(!m)continue;
+    const {meta,body}=fm(t);E[m[1]]={slug:m[1],meta,body,moved:/MOVED TO/.test(meta.description||'')};
+  }
+  for(const [p,t] of Object.entries(F)){
+    const from=p;for(const x of t.matchAll(/\[\[([^\]|#]+)/g)){const s=x[1].trim();(BACK[s]??=new Set()).add(from)}
+  }
+  drawNav();route();
+}
+function title(slug){const e=E[slug];return e?(e.meta.aliases?.[0]&&!/^(session|artifact|repo)-/.test(slug)?e.meta.aliases[0]:slug):slug}
+function label(p){const m=/^entities\/(.+)\.md$/.exec(p);if(m)return title(m[1]);const k=/^(\w+)\/(.+)\.md$/.exec(p);return k?`${KIND[k[1]]||k[1]} · ${k[2]}`:p.replace(/\.md$/,'')}
+function drawNav(){
+  const roots=[['_index.md','목록 · 어디서 시작할까'],['SKILL.md','이 위키 읽는 법'],['escalations.md','위험·차단 목록'],['_schema.md','작성 규칙(_schema)']].filter(([p])=>F[p]);
+  $('#fixed').innerHTML=`<a href="#home" data-p="home">홈</a>`+roots.map(([p,t])=>`<a href="#f/${esc(p)}" data-p="${esc(p)}">${esc(t)}</a>`).join('')+`<a href="index.html">사람용 위키(29쪽)로 가기</a>`;
+  const by={};for(const e of Object.values(E)){if(e.moved)continue;(by[e.meta.type||'기타']??=[]).push(e)}
+  const order=Object.keys(TYPE).filter(k=>by[k]).concat(Object.keys(by).filter(k=>!TYPE[k]));
+  let h=`<h3>실체 (유형별)</h3>`+order.map(k=>`<details><summary>${esc(TYPE[k]||k)}<small>${by[k].length}</small></summary><div class="l">${by[k].sort((a,b)=>title(a.slug).localeCompare(title(b.slug),'ko')).map(e=>`<a href="#e/${esc(e.slug)}" data-p="entities/${esc(e.slug)}.md">${esc(title(e.slug))}</a>`).join('')}</div></details>`).join('');
+  h+=`<h3>자료별 파일</h3>`+Object.keys(KIND).map(k=>{const fs=Object.keys(F).filter(p=>p.startsWith(k+'/')).sort();return fs.length?`<details><summary>${KIND[k]}<small>${fs.length}</small></summary><div class="l">${fs.map(p=>`<a href="#f/${esc(p)}" data-p="${esc(p)}">${esc(p.slice(k.length+1,-3))}</a>`).join('')}</div></details>`:''}).join('');
+  $('#nav').innerHTML=h;
+}
+function mark(p){for(const a of document.querySelectorAll('aside a[data-p]'))a.classList.toggle('on',a.dataset.p===p);const on=document.querySelector('aside a.on');if(on){const d=on.closest('details');if(d)d.open=true}}
+function prep(md){
+  const C=[];
+  md=md.replace(/\[source:\s*([^|\]]+?)\s*\|\s*as-of:\s*([^\]]+?)\]/g,(m,s,d)=>{C.push([s.trim(),d.trim()]);return `@@CIT${C.length-1}@@`});
+  md=md.replace(/\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/g,(m,s,t)=>{s=s.trim();return E[s]?`[${(t||s).replace(/[\[\]]/g,'')}](#e/${s})`:`@@RED${encodeURIComponent(s)}@@`});
+  let h=marked.parse(md);
+  h=h.replace(/@@CIT(\d+)@@/g,(m,i)=>{const [s,d]=C[+i];return `<span class="cit" title="출처 ${esc(s)} · 기준일 ${esc(d)}">${esc(s)} · ${esc(d)}</span>`});
+  h=h.replace(/@@RED([^@]+)@@/g,(m,s)=>`<a class="red" title="아직 노드가 없는 링크">${esc(decodeURIComponent(s))}</a>`);
+  h=h.replace(/CONFLICT:/g,'<span class="conflict">CONFLICT:</span>');
+  return h;
+}
+function table(p,t){
+  const k=p.split('/')[0];const lines=t.split('\n').filter(l=>l.trim()&&!/^(#|---|name:|description:)/.test(l));
+  if(k==='open_questions')return prep(lines.map(l=>'- '+l.replace(/^[-*]\s+/,'')).join('\n'));
+  const head=k==='relations'?['주어','관계','목적어','시작','끝','출처']:['지표','값','기준·정의','기간·시점','출처'];
+  const rows=lines.map(l=>l.replace(/^[-*]\s+/,'').split(/\s+\|\s+/));
+  const md='| '+head.join(' | ')+' |\n|'+head.map(()=>'---').join('|')+'|\n'+rows.map(r=>'| '+r.map(c=>c.replace(/\|/g,'/')).join(' | ')+' |').join('\n');
+  return `<div class="${k==='relations'?'rel':''}">`+prep(md)+'</div>';
+}
+function backs(slug){
+  const b=[...(BACK[slug]||[])].filter(p=>p!==`entities/${slug}.md`);if(!b.length)return '';
+  const ent=b.filter(p=>p.startsWith('entities/')).sort(),oth=b.filter(p=>!p.startsWith('entities/')).sort();
+  return `<div class="back"><h2>이 노드를 가리키는 곳 (${b.length})</h2>${ent.map(p=>`<a href="#f/${esc(p)}">${esc(label(p))}</a>`).join('')}${oth.length?`<p class="meta">자료별 파일: ${oth.map(p=>`<a href="#f/${esc(p)}">${esc(label(p))}</a>`).join('')}</p>`:''}</div>`;
+}
+function show(p){
+  const t=F[p];if(t==null){home();return}
+  const m=/^entities\/(.+)\.md$/.exec(p);let body,head='';
+  if(m){const e=E[m[1]];const ty=e.meta.type;
+    head=`<div class="crumb">실체 · ${esc(TYPE[ty]||ty)}</div><h1>${esc(title(m[1]))}</h1><p class="meta">${esc(e.meta.description)}</p>
+    <div class="chips"><span class="chip t">${esc(TYPE[ty]||ty)}</span><span class="chip">${esc(m[1])}</span>${(e.meta.aliases||[]).map(a=>`<span class="chip">${esc(a)}</span>`).join('')}</div>`;
+    body=prep(e.body)+backs(m[1]);
+  }else if(/^(relations|metrics|open_questions)\//.test(p)){
+    const k=p.split('/')[0];head=`<div class="crumb">자료별 파일 · ${KIND[k]}</div><h1>${esc(p.slice(k.length+1,-3))}</h1><p class="meta">자료 하나에서 나온 ${KIND[k]}. 이 파일은 그 자료를 읽은 에이전트만 씁니다.</p>`;
+    body=table(p,fm(t).body);
+  }else{const {meta,body:b}=fm(t);head=`<div class="crumb">저장소 루트</div>`+(meta.description?`<p class="meta">${esc(meta.description)}</p>`:'');body=prep(b)}
+  $('#view').innerHTML=`<div class="wrap"><article>${head}${body}</article></div>`;
+  $('#toptitle').textContent=label(p);
+}
+function home(){
+  const by={};for(const e of Object.values(E)){if(!e.moved)by[e.meta.type]=(by[e.meta.type]||0)+1}
+  const facts=Object.values(E).reduce((a,e)=>a+(e.body.match(/\[source:/g)||[]).length,0);
+  const cnt=k=>Object.keys(F).filter(p=>p.startsWith(k+'/')).reduce((a,p)=>a+F[p].split('\n').filter(l=>l.trim()&&!/^(#|---)/.test(l)).length,0);
+  $('#view').innerHTML=`<section class="hero"><div class="in"><h1>Clestra Agent Knowledge</h1>
+  <p>작업 세션 기록, 아티팩트, eClestra 저장소를 에이전트가 읽어 실체(노드)별로 정리한 지식 저장소입니다. 모든 사실 끝에 출처와 기준일이 붙어 있고, [[링크]]가 노드 사이를 잇습니다. ${esc(UPD)} 기준.</p>
+  <div class="stats"><div><b>${Object.values(by).reduce((a,b)=>a+b,0)}</b>실체 노드</div><div><b>${facts.toLocaleString()}</b>출처 붙은 사실</div><div><b>${cnt('relations').toLocaleString()}</b>관계</div><div><b>${cnt('metrics').toLocaleString()}</b>수치</div><div><b>${cnt('open_questions')}</b>미결 질문</div></div></div></section>
+  <div class="wrap"><section class="sec"><h2>어디서 시작할까</h2><p>${F['_index.md']?'<a href="#f/_index.md">목록(_index)</a>을 먼저 열고, ':''}${F['escalations.md']?'<a href="#f/escalations.md">위험·차단 목록</a>, ':''}${F['SKILL.md']?'<a href="#f/SKILL.md">읽는 법</a>을 참고하세요.':''}</p>
+  <div class="types">${Object.keys(TYPE).filter(k=>by[k]).map(k=>`<a href="#t/${k}"><b>${by[k]}</b><span>${esc(TYPE[k])}</span></a>`).join('')}</div></section></div>`;
+  $('#toptitle').textContent='Clestra Agent Knowledge';
+}
+function typeList(k){
+  const es=Object.values(E).filter(e=>e.meta.type===k&&!e.moved).sort((a,b)=>title(a.slug).localeCompare(title(b.slug),'ko'));
+  $('#view').innerHTML=`<div class="wrap"><article><div class="crumb">유형</div><h1>${esc(TYPE[k]||k)}</h1><p class="meta">${es.length}개 노드</p><div class="results">${es.map(e=>`<a href="#e/${esc(e.slug)}"><b>${esc(title(e.slug))}</b><span>${esc(e.meta.description)}</span></a>`).join('')}</div></article></div>`;
+  $('#toptitle').textContent=TYPE[k]||k;
+}
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));document.body.classList.remove('menu');
+  if(h.startsWith('e/')){const p=`entities/${h.slice(2)}.md`;show(p);mark(p)}
+  else if(h.startsWith('f/')){show(h.slice(2));mark(h.slice(2))}
+  else if(h.startsWith('t/')){typeList(h.slice(2));mark('')}
+  else{home();mark('home')}
+  window.scrollTo(0,0);
+}
+function search(q){
+  q=q.trim();if(!q){route();return}
+  const terms=q.toLowerCase().split(/\s+/).filter(Boolean),res=[];
+  for(const [p,t] of Object.entries(F)){
+    if(p==='_schema.md')continue;
+    const m=/^entities\/(.+)\.md$/.exec(p),e=m?E[m[1]]:null;if(e&&e.moved)continue;
+    const l=t.toLowerCase(),key=(m?(m[1]+' '+(e.meta.aliases||[]).join(' ')+' '+e.meta.description):p).toLowerCase();
+    if(!terms.every(w=>l.includes(w)))continue;
+    const score=terms.reduce((a,w)=>a+(key.includes(w)?30:0)+Math.min(15,l.split(w).length-1),0)+(m?5:0);
+    const lines=t.split('\n').filter(x=>terms.some(w=>x.toLowerCase().includes(w))).slice(0,2).map(x=>x.replace(/\[source:[^\]]*\]/g,'').replace(/[#*`|>\[\]]/g,' ').replace(/\s+/g,' ').trim().slice(0,180));
+    let html=esc(lines.join(' … '));for(const w of terms)html=html.replace(new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),x=>`<mark>${x}</mark>`);
+    res.push({p,score,html});
+  }
+  res.sort((a,b)=>b.score-a.score);mark('');
+  $('#view').innerHTML=`<div class="wrap"><article><div class="crumb">검색</div><h1>“${esc(q)}”</h1><p class="meta">${res.length}개 파일${res.length>150?' (상위 150개 표시)':''}</p><div class="results">${res.slice(0,150).map(r=>`<a href="#f/${esc(r.p)}"><b>${esc(label(r.p))}</b><span>${r.html}</span></a>`).join('')||'<p>결과가 없습니다.</p>'}</div></article></div>`;
+}
+let tm;
+$('#q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>search(e.target.value),200)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){e.target.value='';route()}});
+$('#menu').addEventListener('click',()=>document.body.classList.toggle('menu'));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)route();if(a)$('#q').value=''});
+window.addEventListener('hashchange',route);
+boot();
+}
+</script>
+</body>
+</html>

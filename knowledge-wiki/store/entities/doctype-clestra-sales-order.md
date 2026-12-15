@@ -36,7 +36,7 @@ metadata:
 - SO의 finished_items 트리는 행의 `fg_reference_id`(부모 행 name)로 만들고, `indent_level`은 파생 값이다(Door 0, Leaf 1, 옵션(OSP) 1 또는 2) [source: session-sales-order | as-of: 2026-12-03]
 - 옵션(OSP) 유형은 Option, Sub Contract, Price Study 품목이며 [[doctype-project-billing-master]]는 OSP 행을 직속 부모의 hw_options·sub_contract·price_study CSV로 보낸다 [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-03 이전 방식: 문틀(Frame/Door)용 옵션은 Door 아래, 문짝용 옵션은 Leaf 아래에 사용자가 직접 넣었는데, 해외 디비전이 이해하지 못해 예전의 -P/-D/-L 별도 코드 방식으로 돌아갈 상황이었다 [source: session-sales-order | as-of: 2026-12-03]
-- 결정(2026-12-03, [[seyong]] 승인): 옵션은 Door 아래에 입력하고, 품목 [[doctype-item]]의 Product Section 값으로 자리를 자동으로 정한다. Product Section 정리는 sjin.lee에게 맡기고 이미 입력된 SO는 그대로 둔다 [source: session-sales-order | as-of: 2026-12-03]
+- 결정(2026-12-03, [[seyong]] 승인): 옵션은 Door 아래에 입력하고, 품목 [[doctype-item]]의 Product Section 값으로 자리를 자동으로 정한다. Product Section 정리는 설계팀 담당자 1에게 맡기고 이미 입력된 SO는 그대로 둔다 [source: session-sales-order | as-of: 2026-12-03]
 - 자동 배치 규칙(`_fi_place_osp_by_section`): Door 바로 아래에 넣은 OSP 행만 대상이며, Product Section이 Leaf면 Leaf로 옮기고(Pair Door면 Leaf 1/Leaf 2 선택), Door/Leaf면 "Where does {품목} go?" 창에서 Door / Leaf(Pair Door는 Door / Leaf 1 / Leaf 2) 중 고른다 [source: session-sales-order | as-of: 2026-12-03]
 - 선택 창의 첫 선택지 이름은 "Frame"이었다가(~2026-12-03) 사용자 요청으로 "Door"로 바뀌었다(커밋 6b6e728c) [source: session-sales-order | as-of: 2026-12-03]
 - Door/Leaf/Panel 값(2026-12-03 추가, 커밋 a460a77e): Door 아래에 넣으면 Door/Leaf와 같은 선택 창(Panel 선택지 없음), Panel 아래에 넣으면 묻지 않고 그대로 둔다 [source: session-sales-order | as-of: 2026-12-03]

@@ -16,7 +16,7 @@ metadata:
 - 2026-12-14 계정 신청 메일 발신자를 Clea로 되돌리고 서명만 "Seyong EOM"으로 두게 했다(Main 세션 작업) [source: session-photo-part2 | as-of: 2026-12-14]
 - 2026-12-15 비공개 지식 베이스를 System Manager에게만 보이게 하라고 Wiki 세션에 요청했다 [source: session-photo-part2 | as-of: 2026-12-15]
 ## Sales Order 관련 결정 (session-sales-order)
-- 2026-12-03 SO 옵션 자리 결정: "네 이 방식으로 할게요. Pair Door 일 때는 사용자가 Leaf 아래에 입력할거에요. Product Section 정리는 sjin.lee에게 요청할 예정입니다. 이미 입력된 건은 그대로 둘게요." 이어서 "Pair door 일 때 1, 2번 문짝 중 고르게 해주세요" [source: session-sales-order | as-of: 2026-12-03]
+- 2026-12-03 SO 옵션 자리 결정: "네 이 방식으로 할게요. Pair Door 일 때는 사용자가 Leaf 아래에 입력할거에요. Product Section 정리는 설계팀 담당자 1에게 요청할 예정입니다. 이미 입력된 건은 그대로 둘게요." 이어서 "Pair door 일 때 1, 2번 문짝 중 고르게 해주세요" [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-03 선택 창 "Frame"을 "Door"로 바꾸고, Product Section에 Door/Leaf/Panel을 추가하게 했다("Door 아래=Door/Leaf, Panel 아래=그대로") [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-03 FB-00357 수정을 승인했다("승인합니다") [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-07 Leaf 없는 Door의 문짝 옵션은 "Leaf 추가 시 자동 이동"을 골랐고, SO Scan 바로가기와 미리보기를 요청했다 [source: session-sales-order | as-of: 2026-12-07]

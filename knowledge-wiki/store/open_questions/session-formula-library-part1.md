@@ -9,7 +9,7 @@
 - 결정 대기: `COND(AL44T_INA_leaf_width)-55` 5번 행 결과식의 `-7`을 `-55`로 고칠 것인가 (2026-11-27 작성자에게 메일로 질문, 11-29까지 무응답) [source: session-formula-library-part1]
 - 결정 대기: 드리프트 2건(`COND(leaf_width)-7` 4번 행의 두께 목록, `COND(AL40T_INA_leaf_width)-80` 7번 행의 C26)을 베이스 기준으로 맞출 것인가 (작성자 확인 대기) [source: session-formula-library-part1]
 - 결정 대기: `COND (leaf_open_height)-40`(구 door_frame 코드셋 5행)을 새 베이스 기준 파생으로 다시 만들 것인가 (작성자 확인 대기) [source: session-formula-library-part1]
-- 결정 대기: `COND(leaf_width)-7`을 `{BASE} - 7`로 연결할 것인가 — 4행에서 10T를 일부러 뺐는지 hj.kim 확인 필요(2026-11-30 기준) [source: session-formula-library-part1]
+- 결정 대기: `COND(leaf_width)-7`을 `{BASE} - 7`로 연결할 것인가 — 4행에서 10T를 일부러 뺐는지 Hye Jin Kim([[hye-jin-kim]]) 확인 필요(2026-11-30 기준) [source: session-formula-library-part1]
 - 결정 대기: 2일 무응답인 작성자에게 독촉 메일을 보낼 것인가 (2026-11-29 기준 승인 없음) [source: session-formula-library-part1]
 - Feedback `Additional Details Required` 알림 메일 본문에 "Description을 고쳐서 답하라"는 안내 줄을 넣을 것인가 (선택 제안, 수신 경로 구현으로 일부 대체됨) [source: session-formula-library-part1]
 - `site_check`의 stale 폴더(`clestra_app/clestra_app/doctype/site_check/`, 76필드)를 `git rm`으로 정리했는가 (2026-11-26 권고, 이 자료에는 처리 기록 없음) [source: session-formula-library-part1]

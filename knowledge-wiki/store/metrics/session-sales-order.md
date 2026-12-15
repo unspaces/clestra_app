@@ -3,7 +3,7 @@ name: session-sales-order
 description: Sales Order 세션 자료(2026-12-03~12-15)에서 나온 수치
 ---
 올해 SO에서 Leaf 색이 Door 색과 같은 비율 | 97% | 2026년 SO Leaf 행 기준 | 2026-12-03 | [source: session-sales-order]
-KR 옵션 품목 Product Section 정리 건수 | 132개 | sjin.lee 정리분 | 2026-12-03 | [source: session-sales-order]
+KR 옵션 품목 Product Section 정리 건수 | 132개 | 설계팀 담당자 1 정리분 | 2026-12-03 | [source: session-sales-order]
 TC 옵션 품목 중 Product Section 빈 품목 | 740 / 814개 | Taicang 옵션 품목 | 2026-12-03 | [source: session-sales-order]
 SO-1V3-17837-001-001-42726-02의 TBC 행 | 11행(Leaf 10 + Price Study 1) | 승인된 -02 | 2026-12-03~2026-12-07 | [source: session-sales-order]
 SO Scan 파일 중 PDF 비율 | 98% | SO Scan 전체 파일 | 2026-12-07 | [source: session-sales-order]

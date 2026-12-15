@@ -36,7 +36,7 @@ metadata:
 - 힌지·키퍼 같은 비옵션 하드웨어 품목은 Product Section이 부모(Door 또는 Leaf)와 정확히 같아야 PBM BOM Items로 전개되고, Door/Leaf를 넣으면 BOM Items에서 빠진다(PBM 세션 확인) [source: session-sales-order | as-of: 2026-12-03]
 - [[doctype-clestra-sales-order]] 옵션 자동 배치는 이 값을 `get_effective_dim_rules` 응답의 product_section으로 읽는다(`_resolve_dim_rule`, `_DIM_RULE_CACHE`에 캐시) [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-03 시점 Door/Leaf로 지정된 품목은 없었고 KR-OPT-108의 Product Section은 비어 있었다 [source: session-sales-order | as-of: 2026-12-03]
-- sjin.lee가 2026-12-03경(보고 기준 "어제") KR 옵션 품목 132개의 Product Section을 정리했고, KR-OPT-108은 Panel로 지정됐다(사용자가 처음 말한 값은 Door/Leaf라 확인 필요) [source: session-sales-order | as-of: 2026-12-03]
+- 설계팀 담당자 1가 2026-12-03경(보고 기준 "어제") KR 옵션 품목 132개의 Product Section을 정리했고, KR-OPT-108은 Panel로 지정됐다(사용자가 처음 말한 값은 Door/Leaf라 확인 필요) [source: session-sales-order | as-of: 2026-12-03]
 - TC(Taicang) 옵션 품목 814개 중 740개는 2026-12-03 시점 Product Section이 비어 있었다 [source: session-sales-order | as-of: 2026-12-03]
 - 품목 코드 예: KR-OPT-108(한국 옵션), TC-OPT-019(태창 옵션), TC-P-AC-742(Price Study "extend WC for door"), KR-SC-256 [source: session-sales-order | as-of: 2026-12-03]
 ## 라벨·QR 관련 필드

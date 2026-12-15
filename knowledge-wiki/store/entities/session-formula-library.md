@@ -21,12 +21,12 @@ metadata:
 - 사용자 질문 "사용자에게 보낸 이메일의 회신은 어떻게 확인하나요?"에 Feedback 알림·메일 수신 구조와 수동 확인 경로를 답했다([[doctype-feedback]]) [source: session-formula-library-part1 | as-of: 2026-11-24]
 - 2026-11-27 승인에 따라 Formula Library에 `base_formula`/`derived_expression`을 구현·배포하고(DocField 13→15) 오프셋 29쌍 중 25건을 파생 수식으로 변환했다; 3중 검증(수치 동치, PBM 하니스 336회 비교, Quotation 세션 스냅샷 대조) 모두 차이 0 [source: session-formula-library-part1 | as-of: 2026-11-27]
 - 보류 4건 확인 메일을 작성자에게 보냈다(2026-11-27, 11-29까지 무응답) [source: session-formula-library-part1 | as-of: 2026-11-29]
-- 2026-11-30 사용자 지시("50 커밋 진행해주세요")로 base_formula 구현을 커밋하고, hj.kim 요청(“Conditions is required” 오류, 1차 수정 시 2차 업데이트 확인)에 대한 개선 3개 파일(`formula_library.py`, `.js`, `.json`)을 6개 세션 동의 후 배포해 `f434f5d5`로 커밋했다 [source: session-formula-library-part1 | as-of: 2026-11-30]
+- 2026-11-30 사용자 지시("50 커밋 진행해주세요")로 base_formula 구현을 커밋하고, Hye Jin Kim([[hye-jin-kim]]) 요청(“Conditions is required” 오류, 1차 수정 시 2차 업데이트 확인)에 대한 개선 3개 파일(`formula_library.py`, `.js`, `.json`)을 6개 세션 동의 후 배포해 `f434f5d5`로 커밋했다 [source: session-formula-library-part1 | as-of: 2026-11-30]
 - 2026-11-30 사용자 지시로 Wiki 세션에 Base Formula 위키 페이지(4개 언어)를 요청하고 영문 초안의 기능 설명을 시험으로 확인했다([[eclestra-wiki]]) [source: session-formula-library-part1 | as-of: 2026-11-30]
 - 동료 세션의 restart/reload/migrate 통보(2026-11-10~11-30 약 30건)를 게이트키핑하며 실제 위험(`site_check` 중복 폴더, MCP 자식 프로세스 미반영, 운영 DB에 쓰는 임시 스크립트, Patch Log 누락, SO Scan 권한 정본)을 잡았다([[server-operations]]) [source: session-formula-library-part1 | as-of: 2026-11-27]
 ## 기간·상태 (part1)
 - session-formula-library-part1은 2026-11-09 ~ 2026-11-30 02:34(UTC)의 기록이다(이전 기간은 SUMMARY로 요약) [source: session-formula-library-part1 | as-of: 2026-11-30]
-- part1 끝 시점 상태: base_formula 구현·개선분 모두 커밋되어 Formula Library 미커밋 변경 없음; `COND(leaf_width)-7` 연결만 hj.kim의 10T 확인 대기; 보류 문서 질문·FB-00341 질문 무응답; 마지막 사용자 질문은 Confirm 창 한글 표시가 자동 번역인지 여부 [source: session-formula-library-part1 | as-of: 2026-11-30]
+- part1 끝 시점 상태: base_formula 구현·개선분 모두 커밋되어 Formula Library 미커밋 변경 없음; `COND(leaf_width)-7` 연결만 Hye Jin Kim([[hye-jin-kim]])의 10T 확인 대기; 보류 문서 질문·FB-00341 질문 무응답; 마지막 사용자 질문은 Confirm 창 한글 표시가 자동 번역인지 여부 [source: session-formula-library-part1 | as-of: 2026-11-30]
 - 세션 보드 토픽(part1): 18·19 작성자 메일 회신 대기(19 "기준식과 어긋난 문서 3건 맞추기"), 20 FB-00341 요청자 답변 대기, 50 formula_library 커밋(2026-11-30 Done) [source: session-formula-library-part1 | as-of: 2026-11-30]
 - 매일 Session Board daily update를 받아 `session_topic.note()`로 토픽 상태·next_step을 갱신한다([[doctype-session-topic]]) [source: session-formula-library-part1 | as-of: 2026-11-29]
 ## 세션 규칙 (part1 시점)

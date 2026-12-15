@@ -54,7 +54,7 @@ metadata:
 ## Sales Order 카드 주제
 - 24 "오래된 미결 4건"(Waiting on Others): 12-03 보낸 확인 메일 세 건 회신 대기 — ② SO-3W0-21075-001-001-21077-02 ↔ DR-3W0-21075-001-01, ③ KR-SC-256 품목, ④ 42679-00 LH Leaf. 2026-12-15까지 변화 없음 [source: session-sales-order | as-of: 2026-12-15]
 - 49, 82(Waiting on Seyong): 2026-12-15까지 사용자 결정 대기(내용 상세는 이 자료에 없음) [source: session-sales-order | as-of: 2026-12-15]
-- 95 "SO 옵션 자리를 품목 Product Section 으로 결정(Door/Leaf)"(Waiting on Others): sjin.lee의 Product Section 정리 대기. KR 132개는 정리됐고 KR-OPT-108은 Panel로 남아 의도 확인 필요, TC 옵션 다수는 비어 있음 [source: session-sales-order | as-of: 2026-12-15]
+- 95 "SO 옵션 자리를 품목 Product Section 으로 결정(Door/Leaf)"(Waiting on Others): 설계팀 담당자 1의 Product Section 정리 대기. KR 132개는 정리됐고 KR-OPT-108은 Panel로 남아 의도 확인 필요, TC 옵션 다수는 비어 있음 [source: session-sales-order | as-of: 2026-12-15]
 - 99 FB-00357 승인된 42726-02의 Leaf 색 TBC(2026-12-03 신설, Waiting on Others): 요청자가 -04로 amend해 12-14 승인되며 Leaf 10행이 SPBS04454가 되어 2026-12-15 Done [source: session-sales-order | as-of: 2026-12-15]
 - 122 "선제작 엑셀 → SO 초안 가져오기 설계"(2026-12-14 신설, Waiting on Seyong): [[preproduction-request]] 설계 결정 대기 [source: session-sales-order | as-of: 2026-12-15]
 - 127 SO-32267 Pair 도어 옵션(2026-12-15 신설, Waiting on Seyong): SO 수정 방법(요청자 amend 또는 승인 후 직접 수정)과 "Leaf 1 / Leaf 2" 선택 창 개선 여부 [source: session-sales-order | as-of: 2026-12-15]

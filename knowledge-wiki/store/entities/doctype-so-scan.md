@@ -34,7 +34,8 @@ metadata:
 ## 생성 시점 (2026-11-27)
 - 2026-11-27 [[session-one-clestra]]가 새 doctype "SO Scan"을 reload_doc로 신규 생성했다: module=One Clestra, istable 아님, autoname=hash [source: session-formula-library-part1 | as-of: 2026-11-27]
 - 생성 직후에는 Custom DocPerm이 0건이라 JSON 표준 권한이 동작했다; permission-manager에서 한 번 손대면 Custom DocPerm이 정본이 되고 JSON `permissions`는 무효가 된다는 지적이 있었다 [source: session-formula-library-part1 | as-of: 2026-11-27]
-- 생성 시 `company` Link에 `ignore_user_permissions`가 없어 Company User Permission이 걸린 사용자는 자기 회사 행만 보였다(~2026-12-01 플래그 설정 전까지) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- CONFLICT: 생성 시 `company` Link에 `ignore_user_permissions`가 없어 Company User Permission이 걸린 사용자는 자기 회사 행만 보였다(~2026-12-01 플래그 설정 전까지) [source: session-formula-library-part1 | as-of: 2026-11-27]
+- CONFLICT: repo 기록상 `company`의 `ignore_user_permissions=1`은 2026-11-30 06:52 UTC 커밋 5280f33c(so_scan.json·so_scan.py·hooks.py)에 들어 있어, 자기 회사 행만 보이던 상태는 2026-12-01이 아니라 2026-11-30까지였다(커밋본 hooks.py 문법 오류는 같은 날 5d2e48fa로 바로잡음, 운영 파일은 처음부터 정상) [source: repo-git-log-part2 | as-of: 2026-11-30]
 ## 구조
 - `apps/clestra_app/clestra_app/one_clestra/doctype/so_scan/`에 있으며 `so_scan.json`은 18개 필드, `track_changes` 켜짐. [source: session-one-clestra | as-of: 2026-12-01]
 - 파일 구분(category): SO, BQ, Glass Order, Request Form. [source: session-one-clestra | as-of: 2026-12-01]

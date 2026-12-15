@@ -43,6 +43,7 @@ metadata:
 - fde3fee3: item_code를 선택 입력으로 바꿔 엑셀의 자유 품명 행(EXTRA FEE·Management fee·Acc'y 등)을 허용 — validate에서 item_code 또는 item_name 필수, item_name은 fetch_if_empty로 수기 입력 보존 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 2bdb3515: Quotation Master `quotation_title`(견적 표기명) — QM 선택 시 행 품명으로 자동 사용, 미지정 시 Item Name 폴백, 수기 수정 보존 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 2bdb3515: 행 체크 2종 — `on_hold`(금액 0 처리, 인쇄에 ON HOLD/보류 표기), `print_hide_rate`(인쇄에서 단가·금액 공란); KR 양식에도 반영 [source: repo-git-log-part2 | as-of: 2026-09-22]
+- 4fbd9ce6: 견적 그리드 칸 폭 조정 — 연필(행 편집) 칸 3%로 축소, Glass 5→7%·Amount 9→11%로 확대(`clestra_quotation.js`) [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 2bdb3515: 영문 Print Format 'Clestra Quotation EN' — APPLE ASEM PDF 디자인 재현: 커버(로고+QUOTATION 배너+PROJECT 바+히어로+ISO 푸터), SUMMARY(존별 소계+TOTAL/Adjustment/G-TOTAL 밴드+Terms 박스+서명), SCHEDULE OF RATES(존 칩+카테고리 teal 셀+불릿 서술); 같은 날 금액 통화기호 제거(2f1f2a4a), 기본 폰트 12→10px(ecff863f) [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 6ad8f20b→4aaecb36: 마스터가 유리 미계산(AC40=0)이면 행 유리 단가(glass_cost_a/+B, 1,000원 올림)를 rate에 더하는 규칙을 넣었다가 같은 날 원복 — 대신 도어 마스터(C26/C32 FSDU)에 AC40 행(Q-MP-AGD-S/DGAGD-S)을 추가해 유리 옵션이 마스터 엔진(면적×유리단가×glass_rate)으로 단가에 반영되도록 데이터 전환 [source: repo-git-log-part2 | as-of: 2026-09-28]
 - 202c2eeb: Refresh Rates 버튼 — 전체 행 Q-Master 단가 일괄 재계산: 치수(ch+width) 있는 행은 엔진 재계산, 없는 행은 Q-Master target 재적용, 자유 품명 행은 수동 단가 유지 [source: repo-git-log-part2 | as-of: 2026-09-28]

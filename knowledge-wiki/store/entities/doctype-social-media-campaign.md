@@ -23,6 +23,7 @@ metadata:
 - 필드 11개; 필수(*): `campaign_name`, `start_date` [source: repo-doctypes | as-of: 2026-12-14]
 - `frequency` 값: Once / Weekly / Monthly; `status` 값: Active / Paused / Ended [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: end_date:Date, showcase_posts:Int("Project Showcase Posts"), insight_posts:Int("Insight Posts"), last_run:Datetime("Last Set Made"), theme:Data("Theme / Concept"), direction:Text("Campaign Direction"), posts_html:HTML [source: repo-doctypes | as-of: 2026-12-14]
+- 이 repo head 정의의 게시물 수 칸은 showcase_posts·insight_posts 둘뿐이고 2026-12-10 3차 변경의 Product Focus Posts·Carousel 설정 칸은 없다 — 그 변경은 운영에만 반영되고 2026-12-15 시점 커밋되지 않았다(위 줄) [source: repo-doctypes | as-of: 2026-12-14]
 - [[doctype-marketing-post]]의 `campaign`이 이 DocType을 Link로 참조한다 [source: repo-doctypes | as-of: 2026-12-14]
 
 ## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)

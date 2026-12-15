@@ -17,6 +17,9 @@ metadata:
 - 다른 세션이 맡은 파일(hot file)을 고치기 전에는 조율하고, 사용자가 직접 고친 내용은 유지한다 [source: session-eclestra-main | as-of: 2026-12-03]
 - 2026-12-03부터 세션의 데이터 수정은 Administrator가 아니라 [[clea]] 계정으로 기록한다; Project Photo 작업은 [[session-photo]] 소관이다 [source: session-eclestra-main | as-of: 2026-12-03]
 - item_type 색상 변경은 2026-12-03 기준 미결정 상태였다 [source: session-eclestra-main | as-of: 2026-12-03]
+- 2026-12-14부터 출력 금지 비밀 목록에 NAS 자격 파일(NAS 비밀번호, 명령줄·채팅에도 금지)과 eClestra 읽기 전용 API 자격 파일이 더해졌다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 기준 세션 소관: Project doctype 필드·Project 생성은 [[session-project]], Marketing Post는 [[session-clea]] 소관이다 [source: session-eclestra-main | as-of: 2026-12-14]
+- NAS는 읽기 전용으로 쓰고, DSM 로그인이 실패하면 반복 시도하지 않는다(DSM이 접속 IP를 자동 차단) [source: session-eclestra-main | as-of: 2026-12-14]
 - 2026-12-04부터: 파일을 `open(p,"w").write(open(p).read()...)`로 다시 쓰지 않고, 백업 후 재시작 전에 `wc -c`와 py_compile로 확인한다 [source: session-eclestra-main | as-of: 2026-12-04]
 - 2026-12-09부터: 임시 파일은 /tmp가 아니라 scratchpad에 두고, Project doctype 필드와 Project 생성은 [[session-project]] 소관이라 eClestra Main은 Project 필드를 추가하지 않는다 [source: session-eclestra-main | as-of: 2026-12-09]
 

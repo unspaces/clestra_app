@@ -91,6 +91,7 @@ metadata:
 - `status` 값: Draft / Generating / Ready for Review / Approved / Scheduled / Publishing / Posted / Failed [source: repo-doctypes | as-of: 2026-12-14]
 - 내용 필드: topic, headline·subline(배너), caption, link(웹사이트), instagram_hashtags, linkedin_hashtags, image·source_image(Attach Image), crop_x, image_prompt, selection_note("Why This Photo"), ai_label, preview(HTML) [source: repo-doctypes | as-of: 2026-12-14]
 - 기록 필드: approved_on, generated_on("Made On"), scheduled_for("Posting Time"), posted_on, instagram_url, instagram_media_id, error_message [source: repo-doctypes | as-of: 2026-12-14]
+- 이 repo head 정의에는 2026-12-10 이후 운영 변경(Product Focus·Infographic·Announcement 종류, Carousel Slides 자식 표, `show_pointer` 등)에 해당하는 선택지·필드가 없다 — 그 변경은 운영에는 반영됐지만 2026-12-15 시점 커밋되지 않았으므로(위 개요 절), 운영 DocType은 이 27개 필드 정의와 다르다 [source: repo-doctypes | as-of: 2026-12-14]
 
 ## hooks.py 스케줄러 (2026-12-14 main 5e52238b 기준)
 - scheduler_events cron `"*/5 * * * *"`(5분마다)에 `marketing_post.publish_due`가 등록돼, 게시 시각(Marketing Settings의 Posting Time)이 된 승인 게시물을 Instagram에 올린다 [source: repo-hooks | as-of: 2026-12-14]

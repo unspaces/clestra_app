@@ -6,7 +6,7 @@ metadata:
   type: code_scheme
 ---
 ## Current picture
-- CSO 이름: `SO-{mpr}-{job}-{contract}-{sub}-{serial}-{rev}`; Project ID: `PROJ-{mpr}-{job}-{contract}-###` [source: session-project | as-of: 2026-12-14]
+- 이름 조각 순서: CSO `SO-{mpr}-{job}-{contract}-{sub}-{serial}-{rev}`, Project `PROJ-{mpr}-{job}-{contract}-###` [source: session-project | as-of: 2026-12-14]
 - Design Request 이름: `DR-{mpr}-{job}-{contract}-{NN}`; 빈 세그먼트는 X로 채운다 [source: repo-git-log-part1 | as-of: 2026-09-07]
 - 앞 조각의 뜻은 [[code-mpr]](3자리)와 [[code-job-id]](5자리)에 있다 [source: session-project | as-of: 2026-12-02]
 - 계약번호: 빈 contract_no는 같은 job_id 안에서 max+1(첫 건 001), 서버에서 3자리 zero-pad [source: repo-git-log-part1 | as-of: 2026-09-15]

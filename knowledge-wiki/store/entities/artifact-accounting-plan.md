@@ -1,10 +1,23 @@
 ---
 name: artifact-accounting-plan
-description: "eClestra 회계관리 구축 계획 (한국 · KC그린홀딩스 1차)" 아티팩트. 더존 ERP-iU 회계관리를 국가별 회계 모듈 Accounting KR로 옮기는 9단계 계획서
-aliases: ["eClestra 회계관리 구축 계획", "회계관리 구축 계획", "회계관리 구축 계획서", "Accounting plan"]
+description: eClestra 회계관리 구축 계획(한국 · KC그린홀딩스 1차) 아티팩트. 더존 ERP-iU 회계관리를 국가별 회계 모듈 Accounting KR로 옮기는 0~9단계 계획서로, 국가별 분리·KR 접두 doctype·승인 상태 필드 같은 설계 결정을 담는다
+aliases: ["eClestra 회계관리 구축 계획 (한국 · KC그린홀딩스 1차)", "eClestra 회계관리 구축 계획", "회계관리 구축 계획", "회계관리 구축 계획서", "Accounting plan"]
 metadata:
   type: document
 ---
+## Current picture
+- 2026-12-02 작성된 계획서로, [[douzone-erp-iu]] 회계관리 매뉴얼(493쪽, 메뉴 약 250개)을 한국 전용 회계 모듈 [[accounting-kr]]로 옮기며 0~9단계로 나눠 [[kc-green-holdings]]부터 적용한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 2026-12-02 확정: 전표·장부·보고서까지 국가별로 따로 만들고, KC그린홀딩스부터 시작하며, 코드보다 이 계획서를 먼저 확정한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 10절 결정 1~3번은 2026-12-02에 정해졌다: 제품은 ERP-iU, 개발은 eClestra 사이트에서 하고 실제 이관 때 서버를 새로 구축, 다른 계열사는 제외(자료 이관 범위는 개발 후 결정) [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 한국 모듈은 ERPNext([[frappe-erpnext]])의 Account·Journal Entry·GL Entry를 쓰지 않고, doctype은 `KR` 접두어로 만들며 다른 나라 모듈과 이름·필드·규칙을 공유하지 않는다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 공유하는 것은 회계 규칙이 없는 조직 정보(Company, Department·Employee, Project, User·Role·User Permission, Currency Exchange)뿐이고, 거래처는 `KR Partner`로 따로 둔다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 장부는 별도 테이블 없이 승인된 전표 라인을 그대로 쓰고, 승인 상태는 Frappe 제출(docstatus)이 아니라 상태 필드로 둔다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 1~3단계가 끝나면 전표 입력과 재무제표 조회가 되고, 4단계에서 더존 데이터를 옮겨 월별 시산표를 맞춘 뒤 세무·결산·자금·예산을 붙이며 9단계에 [[clestra-korea]]·[[gumi-factory]]([[ecount]] 이관)로 넓힌다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 진행 현황(2026-12-02): 1~3단계 뼈대(기준정보, 전표입력·승인·마감, 건별 반제, 장부 5종, 재무제표 양식과 재무제표, 메뉴 화면)가 eClestra 사이트 회계관리 워크스페이스에 있고 표본 데이터는 Clestra Korea 회사에 들어 있다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 미결(10절 4~7번): 전자세금계산서 발행 경로, 은행·법인카드 거래내역 수집 수단, 세무 대리인, KC그린홀딩스 화면 검토자 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 매뉴얼은 2019년 7월 기준이라 신고 서식과 세율은 현재 법령으로 다시 확인해야 한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 이 노드의 다른 절: 개요 / 확정된 방향 / 공유 코어와 비공유 원칙 / 핵심 doctype 설계 / 전표 동작 규칙 / 단계별 순서 / 화면 대응표(시스템관리·회계기준정보, 재무관리, 자산·자금·예산, 세무·은행연동) / 더존 데이터 이관 절차 / 다른 나라 확장 / 진행 현황 / 결정 필요 항목 [source: artifact-accounting-plan | as-of: 2026-12-02]
+
 ## 개요
 - 2026-12-02 작성, 작성자 표기 @Se yong([[seyong]]); 더존 ERP-iU 회계관리 매뉴얼(493쪽, 메뉴 약 250개)을 한국 전용 회계 모듈로 옮기며 9단계로 나눠 [[kc-green-holdings]]부터 적용하는 계획서다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 독자는 회계 모듈 구축 결정권자([[seyong]])와 [[kc-green-holdings]] 회계 담당자·세무 대리인이다 [source: artifact-accounting-plan | as-of: 2026-12-02]
@@ -21,26 +34,26 @@ metadata:
 - 10절 결정 1~3번이 2026-12-02에 정해졌다: 제품은 ERP-iU, 개발은 eClestra 사이트에서 하고 실제 이관 때 서버를 새로 구축, 다른 계열사는 제외; 자료 이관과 이관 범위는 개발 후에 정한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 공유 코어와 비공유 원칙
-- 국가 모듈이 함께 쓰는 것은 회계 규칙이 없는 조직 정보뿐이다: Company(회사정보 등록), Department·Employee(부서등록·사원관리), Project(프로젝트 기본정보), User·Role·User Permission(사용자·그룹·권한관리), Currency Exchange(환율정보등록) [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 국가 모듈이 함께 쓰는 것은 회계 규칙이 없는 조직 정보뿐이다: Company(회사정보 등록), Department·Employee(부서등록·사원관리), Project(프로젝트 기본정보), User·Role·User Permission(사용자·그룹·권한관리), Currency Exchange(환율정보등록, [[doctype-currency-exchange]]) [source: artifact-accounting-plan | as-of: 2026-12-02]
 - Company는 권한 분리 기준이고, KC그린홀딩스를 새 Company로 만든다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - KC그린홀딩스 프로젝트는 Clestra 프로젝트와 섞이지 않게 Company로 구분한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 더존의 회사/회계단위/부서/사원 권한 4단계는 Role과 User Permission으로 구현한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 거래처는 공유하지 않는다: 더존 거래처는 매출처·매입처·금융기관·카드사·개인을 한 마스터에 담아 Clestra의 Customer 6,415건과 성격이 달라 `KR Partner`를 따로 만들고 필요할 때만 Customer·Supplier에 연결한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 거래처는 공유하지 않는다: 더존 거래처는 매출처·매입처·금융기관·카드사·개인을 한 마스터에 담아 Clestra의 Customer([[doctype-customer]]) 6,415건과 성격이 달라 `KR Partner`를 따로 만들고 필요할 때만 Customer·Supplier에 연결한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 핵심 doctype 설계
 - 장부는 따로 테이블을 두지 않고 승인된 전표 라인을 그대로 장부로 쓴다(더존도 같은 방식이라 이관·대사가 1:1) [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Accounting Settings`(회계환경설정): 회사별 설정 1건, 전표·회계번호 채번 방식, 마감 단위, 이월이익잉여금 처리 방식, 부가세 신고 유형 등 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Accounting Settings`(회계환경설정, [[doctype-kr-accounting-settings]]): 회사별 설정 1건, 전표·회계번호 채번 방식, 마감 단위, 이월이익잉여금 처리 방식, 부가세 신고 유형 등 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - `KR Accounting Unit`(회계단위 관리): 본점·지점 단위, 본지점 계정 연결 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - `KR Business Place`(사업장정보 등록): 사업자등록번호 단위, 부가세 신고와 세금계산서 발행의 기준 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Partner`(거래처정보관리): 구분(주요·금융·개인·신용·기타), 사업자등록번호, 대표자, 업태·종목, 세금계산서 담당자, 계좌 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Account`(계정등록): 코드(기본 5자리, 최대 10자리), 레벨(과목·항목·세목), 차대구분, 기표여부, 계정구분, 외화 여부, 연동항목, 건별반제, 자금계획, 관리항목 표(최대 8개, 필수 A·D·C·X) [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Management Item`(관리항목등록): A·B·C·D 타입 코드, 형태(일반·날짜·금액·수량·율), 코드 여부 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Partner`(거래처정보관리, [[doctype-kr-partner]]): 구분(주요·금융·개인·신용·기타), 사업자등록번호, 대표자, 업태·종목, 세금계산서 담당자, 계좌 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Account`(계정등록, [[doctype-kr-account]]): 코드(기본 5자리, 최대 10자리), 레벨(과목·항목·세목), 차대구분, 기표여부, 계정구분, 외화 여부, 연동항목, 건별반제, 자금계획, 관리항목 표(최대 8개, 필수 A·D·C·X) [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Management Item`(관리항목등록, [[doctype-kr-management-item]]): A·B·C·D 타입 코드, 형태(일반·날짜·금액·수량·율), 코드 여부 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - `KR Management Value`(관리내역등록): 사용자 정의 관리항목(A21~A25, D 타입)의 내역 코드 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - `KR Account Remark`(계정별적요등록): 계정별 표준 적요 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Fiscal Period`(회계기수/차기이월): 기수와 회계기간, 이월 상태 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Voucher`(전표입력·승인): 회계단위, 작성부서·사원, 회계일자, 전표구분(대체·입금·출금), 전표유형, 상태(미결·승인), 회계번호, 승인자 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Fiscal Period`(회계기수/차기이월, [[doctype-kr-fiscal-period]]): 기수와 회계기간, 이월 상태 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Voucher`(전표입력·승인, [[doctype-kr-voucher]]): 회계단위, 작성부서·사원, 회계일자, 전표구분(대체·입금·출금), 전표유형, 상태(미결·승인), 회계번호, 승인자 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - `KR Voucher Line`(전표 분개 라인): 차대, 계정, 금액, 적요, 거래처, 관리항목 1~8(코드·내역), 외화·환율, 예산, 자금과목, 반제 원인 라인, 연동 문서 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- `KR Opening Balance`(초기이월입력, 차기이월): 기수 초 잔액(계정 × 관리항목) [source: artifact-accounting-plan | as-of: 2026-12-02]
+- `KR Opening Balance`(초기이월입력, 차기이월, [[doctype-kr-opening-balance]]): 기수 초 잔액(계정 × 관리항목) [source: artifact-accounting-plan | as-of: 2026-12-02]
 - `KR Voucher Closing`(전표마감): 일·월·년, 결의마감·승인마감, 회계단위·전표유형·작성부서별 마감 [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 전표 동작 규칙 (매뉴얼 그대로)
@@ -80,7 +93,7 @@ metadata:
 - 회사정보 등록 → Company; 회계단위 관리 → `KR Accounting Unit`; 사업장정보 등록 → `KR Business Place`; C/C 정보등록·그룹 → `KR Cost Center`(그룹 포함); 부서·사원 → Department, Employee; 프로젝트 → Project(Company로 구분) [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 예적금계좌등록 → `KR Deposit Account`; 신용카드등록 → `KR Credit Card`; 사업자등록번호 → `KR Partner` 번호 변경 이력 보고서; 휴일정보등록 → Holiday List(7단계) [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 계정등록 → `KR Account`(트리 화면); 관리항목·관리내역 → `KR Management Item`, `KR Management Value`; 계정별적요 → `KR Account Remark`; 관리항목일괄변경 → 일괄 변경 도구(기존 전표 소급, 3단계) [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 자금과목등록 → `KR Fund Item`(7단계); 작성부서·코스트센터-계정과목 연결 → `KR Account`의 연결 표; 재무제표양식·계정그룹·계정과목연결 → `KR Statement Format`(양식 × 행 × 계정 범위, 3단계); 현금흐름항목 → `KR Cash Flow Item`(6단계) [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 자금과목등록 → `KR Fund Item`(7단계); 작성부서·코스트센터-계정과목 연결 → `KR Account`의 연결 표; 재무제표양식·계정그룹·계정과목연결 → `KR Statement Format`([[doctype-kr-statement-format]], 양식 × 행 × 계정 범위, 3단계); 현금흐름항목 → `KR Cash Flow Item`(6단계) [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 회계기수/차기이월 → `KR Fiscal Period` + 이월·해제 버튼; 초기이월입력 → `KR Opening Balance`; 전표마감(일·월·년) → `KR Voucher Closing`(달력 화면), 모두 2단계 [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 화면 대응표: 재무관리 (매뉴얼 4절)
@@ -91,15 +104,15 @@ metadata:
 - 3단계 보고서: 분개장, 일계표·월계표, 총계정원장, 계정별원장, 현금출납장, 주요계정 증감현황, 거래처원장(잔액·상세 탭), 보조원장잔액 1개·보조부원장상세 1개(1~6을 관리항목 조합 옵션으로 통합), 반제 현황·계정잔액 명세서, 채권연령분석, 외화 장부 3개, 합계잔액 시산표, 기간별 손익계산서 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 재무상태표·손익계산서 → `KR Statement Format` 기반 재무제표(제출용·관리용, 과목·항목·세목, 국문·영문), 3단계 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 매입매출장(부가세 연동 자료 기준)은 5단계; 제조원가보고서·현금흐름표·이익잉여금처분계산서·자본변동표는 6단계 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 결산전표처리 → `KR Prepaid Expense`(선급비용 계산), 외화평가, 결산 전표 자동 생성; 결산대체(원가/손익) → 대체 전표 자동 생성 화면, 6단계 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 결산전표처리 → `KR Prepaid Expense`(선급비용 계산, [[doctype-kr-closing-data]]), 외화평가, 결산 전표 자동 생성; 결산대체(원가/손익) → 대체 전표 자동 생성 화면, 6단계 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 8단계: C/C·관리항목·월별 손익현황 1개(축 옵션), 프로젝트별 손익현황, 원가현황 1개, 배부 `KR Allocation Unit`·`KR Allocation Basis`, 배부계산 화면 + 보고서 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 7단계 지급: 채무계정 관리항목·지급조건 → `KR Payment Term`(상계 대상 계정 포함); 지급내역등록·전표처리 → `KR Payment`(채무 선택 → 지급 → 전표 생성) [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 7단계 지급: 채무계정 관리항목·지급조건 → `KR Payment Term`([[doctype-kr-payment]], 상계 대상 계정 포함); 지급내역등록·전표처리 → `KR Payment`(채무 선택 → 지급 → 전표 생성) [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 화면 대응표: 자산·자금·예산 (매뉴얼 5~7절)
 - 세 영역 모두 전표입력의 연동항목 보조창에서 자료가 시작되므로 입력 doctype은 2단계 전표 화면과 연결해 만든다 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 자산(6단계): `KR Asset`, `KR Asset Type`(내용연수·상각방법·업종), `KR Asset Change`(자본적 지출·매각·폐기·이동), 보험·담보 표, 고정자산 대장 1개, 감가상각비 보고서 1개, 자산변동현황, 일괄 처리 도구 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 자산(6단계): `KR Asset`([[doctype-kr-asset]]), `KR Asset Type`(내용연수·상각방법·업종), `KR Asset Change`(자본적 지출·매각·폐기·이동), 보험·담보 표, 고정자산 대장 1개, 감가상각비 보고서 1개, 자산변동현황, 일괄 처리 도구 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 자금(7단계): `KR Fund Plan`(일·월·년), 자금 계획·실적 보고서, 자금일보·계좌별 자금현황, 예적금 보고서 2개, `KR Note`(받을·지급·전자어음 구분), `KR Note Book`, 받을어음·지급어음 보고서, `KR Loan`, 차입금 보고서, `KR Security`, 유가증권 보고서 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 예산(8단계): `KR Budget Unit`, `KR Budget Account`(연결 표 포함), `KR Business Plan`(사용할 때만), `KR Budget`(신청 → 승인 → 배정, 마감 상태), `KR Budget Adjustment`, 예산 보고서 4개 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 예산(8단계): `KR Budget Unit`, `KR Budget Account`(연결 표 포함), `KR Business Plan`(사용할 때만), `KR Budget`([[doctype-kr-budget]], 신청 → 승인 → 배정, 마감 상태), `KR Budget Adjustment`, 예산 보고서 4개 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 감가상각은 정액법·정률법과 한국 세법의 내용연수·상각률 표를 따르고, 상각률 표와 월할 계산 규칙은 세무 대리인 확인 대상이다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 화면 대응표: 세무·은행연동 (매뉴얼 8~9절)
@@ -120,13 +133,17 @@ metadata:
 
 ## 다른 나라 확장
 - 나라마다 같은 절차를 처음부터 반복한다: 현지 프로그램 화면·데이터 기준으로 전용 모듈을 만들고 현지 회계 담당자와 세무 대리인이 확인한다 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 한국 `Accounting KR`: 이관 원본 더존·이카운트, 대상 KC그린홀딩스·Clestra Korea·Gumi Factory [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 일본 `Accounting JP`: 이관 원본 Xero, 대상 Clestra K.K., 먼저 정할 것은 회계연도·소비세 방식 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 홍콩 `Accounting HK`: 이관 원본 M18, 대상 Clestra Hong Kong, 먼저 정할 것은 회계연도 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 싱가포르 `Accounting SG`: 이관 원본 M18, 대상 Clestra Singapore, 먼저 정할 것은 기본 통화(현재 HKD)·GST [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 인도 `Accounting IN`: 이관 원본 Tally, 대상 Clestra India·Pune Factory, 먼저 정할 것은 기본 통화(현재 USD, 법정 장부는 INR)·회계연도 4~3월·GST [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 중국 `Accounting CN`: 이관 원본 Kingdee K3, 대상 Clestra China·Taicang Factory, 먼저 정할 것은 Taicang 기본 통화(현재 HKD, 장부는 RMB)·发票 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 한국 `Accounting KR`: 이관 원본 더존·이카운트([[ecount]]), 대상 KC그린홀딩스·Clestra Korea·Gumi Factory [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 일본 `Accounting JP`: 이관 원본 [[xero]], 대상 [[clestra-kk]], 먼저 정할 것은 회계연도·소비세 방식 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 홍콩 `Accounting HK`: 이관 원본 [[m18-erp]], 대상 [[clestra-hong-kong]], 먼저 정할 것은 회계연도 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 싱가포르 `Accounting SG`: 이관 원본 M18, 대상 [[clestra-singapore]], 먼저 정할 것은 기본 통화(현재 HKD)·GST [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 인도 `Accounting IN`: 이관 원본 [[tally]], 대상 [[clestra-india]]·[[pune-factory]], 먼저 정할 것은 기본 통화(현재 USD, 법정 장부는 INR)·회계연도 4~3월·GST [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 중국 `Accounting CN`: 이관 원본 [[kingdee-k3]], 대상 [[clestra-china]]·[[taicang-factory]], 먼저 정할 것은 Taicang 기본 통화(현재 HKD, 장부는 RMB)·发票 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 장부가 나라별로 나뉘므로 Clestra Asia 전체 연결 재무제표는 자동으로 나오지 않고, 필요하면 나라별 계정을 그룹 공통 계정에 대응시키는 연결 보고서를 별도 단계로 만든다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+
+## 진행 현황
+- 2026-12-02 기준 1~3단계 뼈대가 만들어졌다: 기준정보, 전표입력·승인·마감, 건별 반제, 장부 5종, 재무제표 양식과 재무제표, 메뉴 화면이 eClestra 사이트의 회계관리 워크스페이스에 있다 [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 확인용 표본 데이터는 Clestra Korea 회사에 들어 있다 [source: artifact-accounting-plan | as-of: 2026-12-02]
 
 ## 결정 필요 항목 (10절)
 - 1: KC그린홀딩스가 쓰는 더존 제품이 ERP-iU인지, DB 백업 또는 엑셀 내보내기를 받을 수 있는지(0단계 전) → 2026-12-02 ERP-iU로 정해짐 [source: artifact-accounting-plan | as-of: 2026-12-02]
@@ -136,7 +153,3 @@ metadata:
 - 5: 은행·법인카드 거래내역 수집 수단(더존 CMS 대체 조회 서비스 계약, 없으면 은행 엑셀 업로드), 7단계 전 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 6: 세무 서식·감가상각 규칙을 확인할 세무 대리인, 5단계 전 [source: artifact-accounting-plan | as-of: 2026-12-02]
 - 7: KC그린홀딩스 회계 담당자 중 화면 검토자, 1단계 전 [source: artifact-accounting-plan | as-of: 2026-12-02]
-
-## 진행 현황
-- 2026-12-02 기준 1~3단계 뼈대가 만들어졌다: 기준정보, 전표입력·승인·마감, 건별 반제, 장부 5종, 재무제표 양식과 재무제표, 메뉴 화면이 eClestra 사이트의 회계관리 워크스페이스에 있다 [source: artifact-accounting-plan | as-of: 2026-12-02]
-- 확인용 표본 데이터는 Clestra Korea 회사에 들어 있다 [source: artifact-accounting-plan | as-of: 2026-12-02]

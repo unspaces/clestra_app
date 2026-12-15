@@ -1,7 +1,7 @@
 ---
 name: doctype-formula-code-set
 description: Formula Code Set. 같은 수식 규칙을 따르는 도어 프레임 item code 묶음. Formula Library 조건 행이 프레임 목록 대신 세트 이름을 써서 조건 행 수를 크게 줄였다(기본은 이제 도어 속성 조건)
-aliases: ["Formula Code Set", "Formula Code Sets", "코드 세트", "code set", "{SET_NAME}"]
+aliases: ["Formula Code Set", "코드 세트", "code set", "{SET_NAME}"]
 metadata:
   type: doctype
 ---

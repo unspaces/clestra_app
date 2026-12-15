@@ -1,10 +1,19 @@
 ---
 name: session-quotation
 description: Claude Code 작업 세션 "Quotation"(2026-11-30~12-15). Clestra Quotation·Quotation Master·PCS 예산서를 소유하며, 결정 대기 견적·PCS 주제(보드 65~81, 126)와 세션 운영 규칙의 기록
-aliases: ["Quotation 세션", "Quotation", "견적 세션", "quotation"]
+aliases: ["Quotation 세션", "Quotation", "견적 세션"]
 metadata:
   type: workstream
 ---
+## Current picture
+- 소유: [[doctype-clestra-quotation]], [[doctype-quotation-master]], 2026-11-30부터 [[doctype-pcs]]·[[doctype-pcs-cost-code]] [source: session-quotation | as-of: 2026-11-30]
+- 직접 사용자 요청은 2026-11-30의 세 건(PCS 생성, A21:B66 시트, 권한)뿐이고 나머지는 세션 간 통보와 일일 점검이었다 [source: session-quotation | as-of: 2026-12-15]
+- 가장 먼저 답이 필요한 결정: 71(PCS 승인자)과 79(회사 제한 없는 5개 계정의 PCS 열람; 2026-12-03까지는 3개 계정) [source: session-quotation | as-of: 2026-12-15]
+- 새 결정 대기 126: 2026-12-14 만들어진 읽기 전용 API 계정이 PCS까지 읽어야 하는지 [source: session-quotation | as-of: 2026-12-14]
+- 2026-12-13 기준 수치: PCS 0, Quotation Master 181, 견적 3, PCS Cost Code 47, PCS 권한 행 11(12-14에 12) [source: session-quotation | as-of: 2026-12-14]
+- 2026-12-07부터 저장소 브랜치는 `main`이다(옛 `zone-child-table-migration`에는 커밋하지 않음) [source: session-quotation | as-of: 2026-12-07]
+- 다른 절: 범위 · 작업 원칙 · 주요 산출물 · 세션 보드 주제 · 운영 활동 · 상태 [source: session-quotation | as-of: 2026-12-15]
+
 ## 범위
 - Quotation 세션은 [[doctype-clestra-quotation]], [[doctype-quotation-master]], 그리고 2026-11-30부터 [[doctype-pcs]](예산서)와 [[doctype-pcs-cost-code]]를 소유한다. tmux와 Feedback([[doctype-feedback]]) inbox 이름은 `quotation`이다. [source: session-quotation | as-of: 2026-11-30]
 - 이 자료는 2026-11-30부터 2026-12-15까지를 다룬다. 요청자는 [[seyong]]이다. [source: session-quotation | as-of: 2026-12-15]

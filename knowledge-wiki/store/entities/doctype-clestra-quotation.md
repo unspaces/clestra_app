@@ -1,7 +1,7 @@
 ---
 name: doctype-clestra-quotation
-description: Clestra Quotation(CQ). eClestra 견적 문서(QTN-YY-MM-DD-N): Zone·Wall LM·도어 세트 행과 Quotation Master 단가 엔진으로 금액·관리비·원가 코드별 결과를 계산하고 PCS 예산서의 원천이 된다. 실제 견적은 아직 엑셀로도 쓴다
-aliases: ["Clestra Quotation", "견적", "Quotation", "CQ", "견적서", "QTN", "clestra_quotation", "Zone Set"]
+description: Clestra Quotation(CQ). eClestra 견적 문서(QTN-YY-MM-DD-N). Zone·Wall LM·도어 세트 행과 Quotation Master 단가 엔진으로 금액·관리비·원가 코드별 결과를 계산하고 PCS 예산서의 원천이 된다. 실제 견적은 아직 엑셀로도 쓴다
+aliases: ["Clestra Quotation", "견적", "CQ", "견적서", "QTN", "clestra_quotation", "Zone Set"]
 metadata:
   type: doctype
 ---

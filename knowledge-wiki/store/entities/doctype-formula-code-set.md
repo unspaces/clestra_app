@@ -18,7 +18,7 @@ metadata:
 ## 도입 규모(2026-09-10)
 - 코드 세트 82개가 만들어졌고, 조건 행이 2,242 → 561로 줄었으며 74개 수식(KR 50, TC 24)이 세트를 쓰도록 다시 쓰였다 [source: artifact-formula-code-sets | as-of: 2026-09-10]
 - 2026-09-09 `621b61ab` 커밋으로 Formula Code Set / Formula Code Set Item doctype이 들어갔다(formula_helper.py 등 함께): 이름은 파이썬 식별자여야 하고(조건식 토큰으로 쓰임) [[doctype-item-bom-alias]] 이름은 거부한다(door_frame이 비교 전에 알리아스 소스로 정규화되기 때문); 계기는 COND (leaf_height) = 43코드 × 2분기 = 86행처럼 프레임 코드마다 조건 행이 늘어나는 구조와, 자식표 안 Table MultiSelect를 Frappe가 렌더링하지 않는 제약 [source: repo-git-log-part1 | as-of: 2026-09-09]
-- 2026-09-15부터 [[clestra-korea]] 도어 폭 수식 일부는 세트 대신 도어 프레임 Item 속성 조건으로 다시 바뀌었다 ([[artifact-door-attribute-conditions]]) [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
+- 2026-09-15부터 [[clestra-korea]] 도어 리프 폭 수식 5개(COND (leaf_width), COND (AL40T/AL44T_AC/INA_leaf_width))는 프레임 item code 나열 대신 도어 프레임 Item 속성 조건으로 바뀌었다(예: COND (AL40T_AC_leaf_width) 66행 → 11행); item code와 세트는 계속 쓸 수 있다 ([[artifact-door-attribute-conditions]]) [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 ## part2 (2026-11-30~12-11)
 - 위키 안내 기준 Formula Code Set은 Item 코드 목록이 꼭 필요할 때 조건에 `{SET_NAME}`으로 쓰고, 기본은 도어 속성 조건을 쓴다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - Formula Code Set 저장이 수식 문서를 다시 저장하므로, 파생 수식을 매 저장마다 베이스에서 다시 복사하면 사용자가 거절한 업데이트가 이 경로로 조용히 덮인다(그래서 Base Formula는 동의 모델을 쓴다) [source: session-formula-library-part2 | as-of: 2026-11-30]

@@ -49,4 +49,3 @@ description: eClestra main 커밋 기록 전반부(2026-02~2026-09-17)에서 찾
 [[doctype-billing-master-preview]] | notifies_only_for | [[gumi-factory]] | valid_from=2026-08-24 | valid_to=open | [source: repo-git-log-part1]
 [[doctype-design-request]] | links_to | [[doctype-address]] | valid_from=2026-09-08 | valid_to=open | [source: repo-git-log-part1]
 [[one-clestra-migration]] | creates | [[doctype-contact]] | valid_from=2026-08-17 | valid_to=open | [source: repo-git-log-part1]
-[[doctype-item-qr]] | prints_via | [[doctype-label-print-settings]] | valid_from=2026-07-09 | valid_to=open | [source: repo-git-log-part1]

@@ -45,15 +45,21 @@ metadata:
 - 매출 세금계산서는 회계반영 후 회계 I > 전자(세금)계산서 > 세금계산서진행단계에서 인증서 첨부로 국세청에 발행한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 외주비는 재고 I > 생산/외주 > 생산입고 II 입력화면설정에 단가·공급가액·부가세 항목을 추가해야 입력할 수 있고, 외주비일괄회계반영(전표별/거래처별)으로 매입전표를 만든다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 외주비 단가가 항상 같으면 품목등록 단가/원가 탭에 넣어 두면 생산입고 때 자동으로 불러온다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 구매 회계반영 결과는 회계 I > 출력물 > 손익계산서에서 제품매출원가 또는 상품매출원가로 자동 반영된 것을 확인한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 외주비일괄회계반영 메뉴 경로는 재고 I > 생산/외주 > 외주비회계반영 > 외주비일괄회계반영이며, 반영 후 손익계산서에서 제품매출원가 금액을 확인한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 
 ## 08 카드매출 회계처리
 - 순서: 카드사 등록(계정 미수금) → 매출전표 I(부가세 유형 카드매출, 입금계좌 카드사) → 카드사 입금(카드매출대금회수 또는 입금보고서 미수금/카드사) → 월 마감 시 수수료 정리 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 반드시 지킬 규칙: 부가세 유형은 카드매출, 입금계좌는 카드사로 해야 매출은 매출처로, 미수금은 카드사로 잡히고 매출처 외상매출금이 남지 않는다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 수수료 정리 분개: 월 마감 일자로 일반전표에 차변 지급수수료 / 대변 미수금(카드사); 예시 매출 100,000원, 입금 97,000원, 잔액 3,000원이 수수료 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 카드사별 관리가 필요 없으면 "통합카드" 하나로 등록하고 수수료율은 넣지 않는다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 카드사별 등록 + 수수료율 입력한 경우 입금은 회계 I > 현금거래 > 카드매출대금회수에서 카드사·입금계좌·실제 통장 입금액을 넣어 저장한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 카드사 미수금 잔액은 회계 I > 출력물 > 계정별 거래처별 원장(계정 미수금, 거래처 카드사)에서 확인하며, 수수료 정리 후 다시 보면 잔액이 0이 된다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 
 ## 09 건별 채권채무 관리
 - 이카운트는 기본적으로 거래처별 채권·채무를 전체 금액으로 관리하며, 건별 수금 관리는 채권번호(채무번호)를 부여해야 한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 예: 같은 업체에 100만·200만·300만 원 매출이 있으면 거래처관리대장·채권채무잔액분석표에는 600만 원으로만 보인다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
+- 입금 전표가 필요 없으면 "채권만 감소" 버튼으로 채권만 줄일 수 있다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 켜기: Self-Customizing > 환경설정 > 기능설정 > 회계 탭 > 채권채무관리에서 채권번호·채무번호 관리를 필수입력 또는 선택입력으로 설정 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 채권번호는 직접 입력, Fn > 번호생성(연월일 + 일련번호), 또는 기능설정 자동 코드번호 생성(메뉴 오픈 시)으로 부여한다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]
 - 수금 시 회계 II > 채권관리 > 채권감소등록 또는 입금보고서 추가정보의 금액배분으로 건별 채권을 줄이고, 매입은 채무감소등록·지출결의서로 같은 방식이다 [source: artifact-ecount-accounting-guide | as-of: 2026-12-02]

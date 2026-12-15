@@ -19,7 +19,7 @@ metadata:
 - naming: 원래 `format:AIIMG-{YYYY}-{#####}`였다(~2026-12-07 설치 중까지). `format:` 방식은 다른 doctype과 공용 카운터를 써서 첫 문서가 AIIMG-2026-00107로 나와 `AIIMG-.YYYY.-.#####`(naming_rule "Expression (old style)")로 바꿨다 [source: session-photo-part2 | as-of: 2026-12-07]
 - `resolution` 옵션 `\n1K\n2K\n4K`, `aspect_ratio` 옵션 `\n16:9\n3:2\n4:3\n1:1\n3:4\n9:16`: 빈 첫 옵션을 둬서 Settings 기본값(2K)이 적용되게 했다 [source: session-photo-part2 | as-of: 2026-12-07]
 ## 권한
-- AI Image Generation: System Manager/Design Manager rwcd, Design User rwc [source: session-photo-part2 | as-of: 2026-12-07]
+- AI Image Generation 권한은 System Manager/Design Manager rwcd, Design User rwc였다(~2026-12-10까지: b71fca07 "Marketing Manager 전용" 커밋이 ai_image_generation.json을 바꿨고, 2026-12-14 repo JSON 역할은 Marketing Manager·System Manager — 아래 repo 기준 절) [source: session-photo-part2 | as-of: 2026-12-07]
 ## 설치·담당 변화
 - 2026-12-07 Photo 세션이 migrate·build·restart 없이 `reload-doc`으로 5개 doctype만 등록해 설치·시험하고 커밋 `13de1041`로 `main`에 푸시했다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 시험: 폼·설정·제품·목록 화면 JS 오류 없음, GLB 뷰어("Model 6.00 × 2.70 m"), Capture View, Build Prompt(2,080자), Input View 없는 Generate 차단 확인. 실제 Gemini 호출은 API 키가 없어 미시험 [source: session-photo-part2 | as-of: 2026-12-07]

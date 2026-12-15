@@ -7,7 +7,7 @@ metadata:
 ---
 ## 내용
 - Gemini API 키, 모델 id(기본값 `gemini-nano-banana-2.1`, 미검증), 2K·4K 단가, 기본 해상도(2K)를 둔다 [source: session-photo-part2 | as-of: 2026-12-07]
-- 권한: System Manager만 [source: session-photo-part2 | as-of: 2026-12-07]
+- 권한은 System Manager만이었다(~2026-12-10까지: b71fca07 "Marketing Manager 전용" 커밋이 ai_image_settings.json을 바꿨고, 2026-12-14 repo JSON 역할은 Marketing Manager·System Manager — 아래 repo 기준 절) [source: session-photo-part2 | as-of: 2026-12-07]
 - API 키 입력·모델 id 확인·단가 입력은 보드 105번 주제로 [[seyong]] 대기 [source: session-photo-part2 | as-of: 2026-12-07]
 - [[doctype-ai-image-generation]]에서 쓰인다 [source: session-photo-part2 | as-of: 2026-12-07]
 ## DocType 정의 (repo 기준)

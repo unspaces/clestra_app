@@ -51,6 +51,7 @@ metadata:
 - SO 작성 "3. Items"에 Door 색을 바꾸면 Leaf도 따라 바뀐다는 내용, "6. Print Settings"의 6-5에 Summary에는 Panel/Door/Leaf 색만 나온다는 내용을 넣도록 2026-12-03 Wiki 세션에 요청했다 [source: session-sales-order | as-of: 2026-12-03]
 - 3-8의 "문짝(Leaf)을 먼저 넣은 뒤 옵션을 넣으세요" 문장은 2026-12-07 Leaf 추가 시 자동 이동 기능(7e10f1d7)으로 낡아 4개 언어 수정을 Wiki 세션에 요청했다 [source: session-sales-order | as-of: 2026-12-07]
 - Revision No 페이지(wiki-en/kr/cn/jp/revision-no)의 Duplicate 절은 2026-12-11 "Duplicate — copying a Sales Order" 제목, 같은 프로젝트(기본)/다른 프로젝트 두 열 표(Serial No, Sub No, Revision No, Items·Zones, Door Hardware Specs)로 고쳐졌다. 그 전 내용은 "다른 프로젝트로 복제"와 "Sub No는 항상 새로 받음"을 전제로 했다 [source: session-sales-order | as-of: 2026-12-11]
+- 고친 Revision No 페이지: 같은 프로젝트면 Sub No는 원본 그대로이며 필요하면 직접 고치라고 적고, Serial No는 어느 쪽이든 새로 받으며, 미리보기 문장은 다른 프로젝트를 고를 때로 한정했다(SO 세션은 한국어 페이지만 열어 확인) [source: session-sales-order | as-of: 2026-12-11]
 - Feedback 해결 시 What's New 항목을 4개 언어로 올리고 위키 페이지(예: FB-00359 → Revision No 페이지)로 연결한다 [source: session-sales-order | as-of: 2026-12-11]
 - 2026-12-15 Wiki 세션이 `hooks.py` 한 줄과 `utils/kb_wiki.py`를 더해 비공개 지식 베이스를 System Manager에게만 보이게 했다(웹 워커 무중단 재시작) [source: session-sales-order | as-of: 2026-12-15]
 - What's New 항목은 4개 언어로 만든다(예: FB-00357 항목) [source: session-sales-order | as-of: 2026-12-03]

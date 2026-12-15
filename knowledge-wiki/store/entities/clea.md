@@ -124,7 +124,7 @@ metadata:
 - bfd22774/5354b444: Settings의 model을 Data→Select(Anthropic 가격표 모델 15개, Mythos·퇴역 모델 제외)로 바꾸고 모델 변경 시 토큰 단가 4칸 자동 입력 — 단가표 MODEL_PRICES(2026-11-20 기준, 캐시 쓰기는 봇이 쓰는 5분 TTL 가격)는 Settings 폼 JS 한 곳 [source: repo-git-log-part2 | as-of: 2026-11-20]
 - dc3b04b8: Clestra Bot User 역할이 있는 사용자도 Clea를 쓸 수 있다(패치 add_clestra_bot_user_role) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 7b2ed18a/a66f89ec: Feedback 댓글란 대화에서 Clea가 댓글 작성자·알림 발신자가 된다(owner를 비활성 Website User Clea로 바꿈 — 타임라인이 owner를 표시해 Administrator로 보였다) [source: repo-git-log-part2 | as-of: 2026-11-24]
-- 53090a2b/4c90066b: Clea 로고를 화면 제목·답변 아바타·Feedback 메일 서명에 사용 [source: repo-git-log-part2 | as-of: 2026-11-24]
+- 53090a2b/4c90066b: Clea 로고를 화면 제목·답변 아바타·Feedback 메일 서명에 사용; 같은 날 8a62fb16으로 빈 채팅 창 가운데의 로고는 뺐다(제목에 로고가 있음) [source: repo-git-log-part2 | as-of: 2026-11-24]
 - 77fa00e8: 📎 엑셀 첨부 → 문서 생성 요청(Feedback Document Request) → eClestra Main 세션 검토 → 세용님 승인 후 생성 흐름 추가 [source: repo-git-log-part2 | as-of: 2026-12-08]
 - 6f947b09: 읽기 도구 `project_specs` — 프로젝트별 제품·색상·HW 요약(CSO 최신 리비전, Leaf는 fg_reference_id, DHS는 hw_spec_code, sub item 수량 제외; One Clestra 데이터는 허용 목록에 있을 때만); a4a75b82로 LM·qty 합계를 끝에서 한 번만 반올림(행마다 반올림해 0.03 차이) [source: repo-git-log-part2 | as-of: 2026-12-08]
 

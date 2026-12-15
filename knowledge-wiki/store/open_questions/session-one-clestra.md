@@ -10,7 +10,7 @@
 결정 대기: KC 감사인에게 Korea Company User Permission을 줘서 SO Scan을 보게 할지. [source: session-one-clestra | as-of: 2026-12-03]
 결정 대기: 필요해질 때 Clea를 SO Scan `_is_korea` 예외에 넣을지(승인 필요). [source: session-one-clestra | as-of: 2026-12-03]
 결정 대기: 모든 회사가 OC Hardware Spec을 서로 볼 수 있게 할지(현재 회사별 구분). [source: session-one-clestra | as-of: 2026-12-07]
-결정 대기: 2026-12-02 일괄 저장된 워크스페이스 JSON(36개 또는 40개)을 커밋할지. [source: session-one-clestra | as-of: 2026-12-07]
+결정 대기: 2026-12-02 일괄 저장된 워크스페이스 JSON(36개 또는 40개)을 커밋할지. [source: session-one-clestra | as-of: 2026-12-07] → 답: 2026-12-07 03:25 UTC 커밋 5f810791("사이드바 순서 — 12-02 화면에서 저장한 워크스페이스 35개")로 커밋됐다(sequence_id와 함께 드러난 운영 화면 상태 포함, Selling·Manufacturing·Site Operation은 순서 값만; One Clestra·CRM 워크스페이스 파일은 처음 내보냄) [source: repo-git-log-part2 | as-of: 2026-12-07]
 결정 대기: 쌍둥이 Project 99쌍(기본 + "-001")을 병합할지(Project 세션 또는 세용님). [source: session-one-clestra | as-of: 2026-12-14]
 결정 대기: 오래된 backlog — REPORT 5.1~5.3 질문, WinForms 소스 권한, gumi PHP 점검, 터미널 전용 `sudo apt remove nodejs`. [source: session-one-clestra | as-of: 2026-12-01]
 NAS가 11월 말(금요일 저녁~월요일 0시) 꺼진 원인이 확인되지 않았다(DSM 전원 스케줄 확인 요청 상태). [source: session-one-clestra | as-of: 2026-12-07]

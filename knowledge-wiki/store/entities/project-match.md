@@ -50,4 +50,5 @@ metadata:
 
 ## 변경 이력 (repo-git-log-part2)
 - eb274c01: /app/project-match 페이지 — 사용자 회사의 division 기본, 사진 많은 순 20건씩, 대표 썸네일; 후보 = 앞부분 일치 + 현지어 이름·고객명 + difflib 유사 이름, 연도 ±1 가산, 5개; 후보가 없으면 Project 직접 선택 또는 No project(no_project 체크 → 목록에서 빠짐); Find Project 대화상자도 같은 순위 함수(15개) [source: repo-git-log-part2 | as-of: 2026-11-23]
+- 841c0005: Project Link 칸의 fieldname을 지정해 툴팁이 "undefined"로 나오던 것을 고치고, 페이지에 Projects 브레드크럼을 달았다(`project_match.js`) [source: repo-git-log-part2 | as-of: 2026-11-23]
 - e813390d: 후보에 계약번호·연도 표시, 같은 job의 계약이 여럿이면 앨범 연도에 가까운 쪽 우선 [source: repo-git-log-part2 | as-of: 2026-11-27]

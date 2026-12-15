@@ -4,7 +4,7 @@
 결정 대기: 보드 92번 — KC Auditor 미리보기 크기를 1920px로 둘지 480px로 줄일지(Photo 세션은 480px 권고)
 결정 대기: 보드 9번(On Hold) — AI 사진 태그 권한
 결정 대기: 보드 105번 — AI Image Settings에 Gemini API 키·모델 id(`gemini-nano-banana-2.1` 미검증)·2K/4K 단가 입력, ALTO 상세 렌더 3장 첨부, 첫 실제 생성
-결정 대기: 66MB 벽 GLB 업로드를 위해 가벼운 문 모델을 쓸지 업로드 한도(50MB, nginx)를 올릴지
+결정 대기: 66MB 벽 GLB 업로드를 위해 가벼운 문 모델을 쓸지 업로드 한도(50MB, nginx)를 올릴지 → 답: 한도를 올렸다 — 2026-12-07 06:53 UTC 커밋 f22c9320이 업로드 한도를 150MB로 정했다(nginx `client_max_body_size`, 적용은 nginx reload 뒤) [source: repo-git-log-part2 | as-of: 2026-12-07]
 결정 대기: Marketing Post 사진 선택에 공개 여부가 빈 앨범(656개)도 쓸 수 있는지 → 답: 쓸 수 있되 NC(공개 미확인)로만 쓴다 — Disclosure가 빈 앨범은 AI 편집(배경·색·로고 변경) 뒤에만 쓰고 고객명을 밝히지 않으며 "AI-edited image" 표시를 단다(세용님 초안 기반 2026-12-11 소개 메일 규칙; 예: Disclosure 빈 일본 Palantir 앨범으로 만든 MKT-2026-0009). [source: session-clea | as-of: 2026-12-11]
 결정 대기: Project Match MPR 후보·연도 필터·Projects 경로 표시 변경(미커밋 Photo 파일 6개)을 커밋할지
 결정 대기: Project References(앨범) 화면 경로 표시도 Projects로 바꿀지

@@ -100,6 +100,7 @@ metadata:
 - c9cd4dae: Taicang 신규 문서는 Bottom-up으로 시딩, 자재 행 삭제 차단; 'Open Packing App' 버튼은 Bottom-up일 때만 뜬다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ed88ec32: PBM 표에 취소된 PBM이 남아 빌링 집계가 두 배가 되던 문제 — `check_packed_vs_billing`·`package_api._pbm_names`가 `_live_pbms()`(docstatus<2)를 쓰고 Add PBM 다이얼로그 자동 적재도 취소본 제외 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - 529880e8/0e926c0e: Packages 다이얼로그에서 Package 이름(✎ → `package_label`)을 바로 수정(Taicang 요청), Rename 프롬프트 z-index 2001로 목록 앞에 표시 [source: repo-git-log-part2 | as-of: 2026-11-09]
+- 16cb7df7: Package Rename 뒤 화면이 멈추던 문제 — msgprint 목록을 닫으면서 바로 다시 열어 bootstrap 모달 전환이 겹쳐 투명한 `.modal-backdrop`이 남아 클릭을 모두 흡수했다; 다이얼로그를 다시 띄우지 않고 해당 행만 갱신한다(set_value 응답의 `label_version`/`label_stale`로 Label 칸까지) [source: repo-git-log-part2 | as-of: 2026-11-10]
 - 407a8d12: 팔레트 QR(URL)은 그대로 두고 착지점만 모드에 맞게 가른다 — /pallet은 하향식(구미) 아이템 뷰라 상향식 문서면 `/pack?ppl=..&pallet=N`으로 넘긴다; `load_onto_pallet(packing_qr=)` 가드로 다른 출하 건의 박스를 찍으면 거부 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - e711582d: 폼에 "Add Billing Line"(승인된 PBM에 수기 청구 자재 한 줄 추가, PBM Approver 전용) — 적재는 기존 `load_items_from_pbms` 재사용(이미 적재된 행은 건너뜀) [source: repo-git-log-part2 | as-of: 2026-11-10]
 - f3009fd2: 상향식 포장 실적을 인쇄·검증에 반영(Freddy) — 수량 점검에서 자식이 있는 door_cover/panel_cover 조립 헤더(문틀·리프)를 빌링 목표에서 제외(실물은 sub_items 자재로 쪼개 포장돼 영원히 '미포장'으로 남았다), 미적재 Package Qty를 실제 담긴 수량으로, Print by Shipment 팝업을 클릭과 같은 tick에 연다 [source: repo-git-log-part2 | as-of: 2026-11-11]

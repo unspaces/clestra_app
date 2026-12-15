@@ -7,7 +7,7 @@ description: session-account 자료를 읽다 생긴 빈틈과 결정 대기 항
 - 결정 대기: 결의서관리를 eClestra 기존 승인 흐름에 붙일지 따로 만들지. [source: session-account | as-of: 2026-12-02]
 - 결정 대기: KR Accounting Manager(승인) 역할을 어느 사용자에게 줄지 — 사용자가 추후 직접 부여하기로 함. [source: session-account | as-of: 2026-12-02]
 - 결정 대기: 감가상각 계산법(취득월·처분월 1개월, 정률 기준 금액 갱신 시점 등) 설정 변경 — 사용자가 추후 변경하겠다고 함. [source: session-account | as-of: 2026-12-02]
-- 결정 대기: 사이드바 변경으로 생긴 frappe·erpnext·hrms·clestra 워크스페이스 JSON(30여~36개) 커밋 여부. [source: session-account | as-of: 2026-12-03]
+- 결정 대기: 사이드바 변경으로 생긴 frappe·erpnext·hrms·clestra 워크스페이스 JSON(30여~36개) 커밋 여부. [source: session-account | as-of: 2026-12-03] → 답: 커밋으로 처리됐다 — 2026-12-07 커밋 5f810791이 12-02 11:24 Administrator가 사이드바 순서를 바꿔 저장한 워크스페이스 35개를 sequence_id와 함께 남겼고(Selling·Manufacturing·Site Operation은 순서 값만), Quotations 워크스페이스는 그 전 12-03 dc70e948로 따로 커밋됐다; 커밋 기록의 파일 목록이 잘려 있어 frappe·erpnext·hrms 코어 파일이 모두 들어갔는지는 이 기록으로 확인되지 않는다 [source: repo-git-log-part2 | as-of: 2026-12-07]
 - 결정 대기: 전자세금계산서 발행 경로, 은행 연동 수단(펌뱅킹 또는 조회 서비스), 세무 대리인 — 해당 단계(5·7단계) 전에 정하기로 함. [source: session-account | as-of: 2026-12-02]
 - 결정 대기: Clestra Asia 전체 연결 재무제표를 별도 단계로 만들지. [source: session-account | as-of: 2026-12-02]
 - 실제 이관 때 새로 구축할 서버의 일정·구성은 이 자료에는 없음. [source: session-account | as-of: 2026-12-02]

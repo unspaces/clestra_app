@@ -44,3 +44,7 @@
 [[session-eclestra-main]] | received_restart_notice_from | [[session-wiki]] | valid_from=2026-12-15 | valid_to=open | [source: session-eclestra-main]
 [[clea]] | sends_mail_for | [[doctype-m365-account-request]] | valid_from=2026-12-14 | valid_to=open | [source: session-eclestra-main]
 [[accounting-kr]] | listed_next_to | [[business-review-kr]] | valid_from=2026-12-03 | valid_to=open | [source: session-eclestra-main]
+[[doctype-fabrication-schedule]] | feeds | [[doctype-team-monthly-report]] | valid_from=2026-12-04 | valid_to=open | [source: session-eclestra-main]
+[[doctype-production-schedule]] | feeds | [[doctype-team-monthly-report]] | valid_from=2026-12-04 | valid_to=open | [source: session-eclestra-main]
+[[session-eclestra-main]] | handed_off_to | [[session-project]] | valid_from=2026-12-09 | valid_to=open | [source: session-eclestra-main]
+[[session-netflix-seoul-check]] | handed_off_to | [[session-eclestra-main]] | valid_from=2026-12-14 | valid_to=2026-12-14 | [source: session-eclestra-main]

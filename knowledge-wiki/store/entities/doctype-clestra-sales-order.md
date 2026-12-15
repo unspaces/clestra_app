@@ -151,6 +151,7 @@ metadata:
 - 5ae83ff0: 단 화면은 최상위 외주만 컨테이너로 본다 — Door/Panel 직속 외주(1,700여 행)까지 컨테이너로 보면 드래그 스냅이 바로 아래 Option을 외주 밑에 붙인다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - a6cbcbfc: Door 아래 옵션은 품목 Product Section으로 문틀/문짝 자리를 정한다 — Leaf 품목: 문짝이 1장이면 자동으로 그 밑, Pair Door는 Leaf 1 / Leaf 2 선택; Door/Leaf 품목(Item·BOM·BOM Creator Product Section에 값 추가): 자리 선택; 저장 구조(문짝 옵션 = Leaf의 자식)는 그대로라 PBM·QR·인쇄 변경 없음; 이유: 해외 디비전이 위치로 문틀·문짝을 가르는 규칙을 따라오지 못해서(12-03 세용님) [source: repo-git-log-part2 | as-of: 2026-12-03]
 - 6b6e728c/a460a77e: 옵션 자리 선택지를 Frame → Door로(세용님), Product Section Door/Leaf/Panel — Door 아래에서는 Door/Leaf와 같게 선택, Panel 아래는 그대로 [source: repo-git-log-part2 | as-of: 2026-12-03]
+- c34a2385: finished_items 그리드의 Height 머리글만 5px 위에 있던 문제 — TRH 두 줄 표시용 여백·줄 높이 규칙이 머리글 행(`.grid-row`)에도 걸렸다; 규칙을 본문 행(`.grid-body`)으로 한정 [source: repo-git-log-part2 | as-of: 2026-12-01]
 - 7e10f1d7: Leaf 없는 Door에 넣은 문짝 옵션은 안내 후 첫 Leaf를 추가할 때 그 밑으로 이동 [source: repo-git-log-part2 | as-of: 2026-12-07]
 
 ## 변경 이력: 표시 높이·상속 치수

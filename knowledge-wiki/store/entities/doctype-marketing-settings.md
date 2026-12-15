@@ -16,6 +16,7 @@ metadata:
 - 필드 10개: strategy:Text, default_link:Data, banner_template:Attach Image, text_color:Color("Banner Text Colour"), approval_mode, approvers, publish_timing, posting_time:Time, report_frequency, report_recipients [source: repo-doctypes | as-of: 2026-12-14]
 - `approval_mode` 값: Manual / Automatic; `publish_timing` 값: At the posting time / Right after approval; `report_frequency` 값: Monthly / Weekly / None [source: repo-doctypes | as-of: 2026-12-14]
 - Table MultiSelect `approvers` ("Approvers")와 `report_recipients` ("Report Recipients") → [[doctype-marketing-user]] (자식 표 필드 1개: user → [[doctype-user]]) [source: repo-doctypes | as-of: 2026-12-14]
+- 이 repo head 정의 10개 필드에는 Instagram 칸이 없어(별도 Single [[doctype-instagram-settings]]에 있음) 2026-12-10 분리와 맞지만, 운영 기록의 Photos(사진 연도 제한·자동 보정)·Caption(본문 길이·이모지)·Bar Colours 설정 칸도 없다 — 그 칸들은 2026-12-15 시점 커밋되지 않은 `marketing_settings.json` 변경(위 상태 절)에 있는 것으로 보인다 [source: repo-doctypes | as-of: 2026-12-14]
 
 ## 항목 (Clea 세션, 2026-12-11)
 - 전략, 승인, 게시 시각, 월간 보고, 사진 기간, 캡션 길이를 설정한다; 게시 시각은 18:00이다. [source: session-clea | as-of: 2026-12-11]

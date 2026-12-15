@@ -108,7 +108,7 @@ metadata:
 
 ## MPR 변경 시 이름 연동 (보드 48, FB-00349 후속, 2026-12-03)
 - [[session-design-request]]가 "Project의 mpr을 바꿔도 Project 이름이 따라가지 않는 문제"(보드 48)를 넘겼고, 사용자가 주제 48에 "진행해주세요"라고 남겼다 [source: session-project | as-of: 2026-12-03]
-- 구현: MPR을 바꿔 저장하면 Project, Design Request(제출본 포함), 미제출 Sales Order 이름의 MPR 자리가 따라 바뀐다(계약번호 변경과 같은 코드). MPR 칸은 잠그지 않고 저장 시 자동으로 따라가게 했다 [source: session-project | as-of: 2026-12-03]
+- 구현: MPR을 바꿔 저장하면 Project, Design Request(제출본 포함), 미제출 Sales Order 이름의 MPR 자리가 따라 바뀐다(계약번호 변경과 같은 코드). MPR 칸은 잠그지 않고 저장 시 자동으로 따라가게 했다(MPR 칸을 잠그지 않은 것은 ~2026-12-03 같은 날 화면 잠금 요청 전까지였다; 아래 "MPR 칸 잠금") [source: session-project | as-of: 2026-12-03]
 - 제출된 Sales Order가 있으면 MPR 변경을 막는다 [source: session-project | as-of: 2026-12-03]
 - 같이 고친 빈틈: 미제출 SO 이름을 바꿀 때 SO 번호 대장의 MPR·계약번호가 옛 값으로 남아 나중에 개정본이 새 일련번호를 받을 수 있었다(12-02 배포 이후 실제로 이 경로를 탄 건 없음) [source: session-project | as-of: 2026-12-03]
 - 이름의 MPR 자리와 MPR 칸이 다른 Project는 19건이었다(DR 세션 집계는 21건). 18건(대부분 이관 때 이름에 `X`가 남은 13건, 그 외 `PROJ--02340--001`, `PROJ-1KO-02047-000-002`(영문 O), `PROJ-1K0-02266-000`, `PROJ-1K0-02387-001-426`, `PROJ-1V1-17421-000-001`)을 이름만 MPR 칸에 맞추려 했으나 권한 확인에서 막혀 사용자 확인을 기다렸다 [source: session-project | as-of: 2026-12-03]
@@ -164,7 +164,8 @@ metadata:
 - 팝오버: 공사 스케줄은 제목(문서 링크), Installation 시작일~종료일, PM 담당자(실측일 칸은 Site Measurement 날짜), 디자인팀은 주차·물량·상태, 구미공장은 SO 번호·계획/실적 LM·Ex-work 날짜만 보여 준다(사용자: "Installation Start ~ Installation End, PM담당자 는 공사 스케줄에서만 표시해주세요") [source: session-project | as-of: 2026-12-04]
 - 사용자 "숫자 말풍선을 팝오버로 대체할게요 클릭 후 동작은 없애주세요"에 따라 기본 숫자 말풍선을 없애고 색칠된 칸에 마우스를 올리면 팝오버가 뜨게 했다(클릭 동작 없음, 안내 문구 "Hover over a coloured day to see the schedule") [source: session-project | as-of: 2026-12-04]
 - 2026-12-04 시점 Fabrication Schedule 36건은 모두 Project 칸이 비어 있어 주황 칸이 나오지 않았고(Main 세션 담당), Production Schedule은 56행 중 SO가 적힌 25행만 그 SO의 Project에 나온다 [source: session-project | as-of: 2026-12-04]
-- 변경 파일은 `utils/project_dashboard.py`, `project.js`, hooks.py 한 줄이며, 웹 워커만 다시 읽혀 반영했고 커밋은 하지 않았다(2026-12-04) [source: session-project | as-of: 2026-12-04]
+- 변경 파일은 `utils/project_dashboard.py`, `project.js`, hooks.py 한 줄이며, 웹 워커만 다시 읽혀 반영했고 커밋은 하지 않았다(2026-12-04; 미커밋은 ~2026-12-07까지였다) [source: session-project | as-of: 2026-12-04]
+- Activity 히트맵·기록 목록 일정 줄(`additional_timeline_content`)은 2026-12-07 커밋 60ba6331에 Work Schedule·OC Hardware Spec·MPR 잠금과 함께 들어갔다 [source: repo-git-log-part2 | as-of: 2026-12-07]
 - Project Connections에 "Site" 묶음으로 [[doctype-work-schedule]]가 추가됐다 [source: session-project | as-of: 2026-12-04]
 
 ## Connections Specs 칸 (2026-12-07)

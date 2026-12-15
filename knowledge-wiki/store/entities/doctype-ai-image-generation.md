@@ -23,7 +23,8 @@ metadata:
 ## 설치·담당 변화
 - 2026-12-07 Photo 세션이 migrate·build·restart 없이 `reload-doc`으로 5개 doctype만 등록해 설치·시험하고 커밋 `13de1041`로 `main`에 푸시했다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 시험: 폼·설정·제품·목록 화면 JS 오류 없음, GLB 뷰어("Model 6.00 × 2.70 m"), Capture View, Build Prompt(2,080자), Input View 없는 Generate 차단 확인. 실제 Gemini 호출은 API 키가 없어 미시험 [source: session-photo-part2 | as-of: 2026-12-07]
-- 업로드 한도 50MB(System Settings `max_file_size` 50, nginx `client_max_body_size 50m`) 때문에 문까지 넣은 66MB 벽 GLB는 올라가지 않는다; 가벼운 문 모델이냐 한도 상향(nginx, sudo 필요)이냐는 세용님 결정 대기 [source: session-photo-part2 | as-of: 2026-12-07]
+- 업로드 한도 50MB(System Settings `max_file_size` 50, nginx `client_max_body_size 50m`) 때문에 문까지 넣은 66MB 벽 GLB는 올라가지 않는다; 가벼운 문 모델이냐 한도 상향(nginx, sudo 필요)이냐는 세용님 결정 대기였다(~2026-12-07까지) [source: session-photo-part2 | as-of: 2026-12-07]
+- 같은 날 커밋 f22c9320(2026-12-07 06:53 UTC)에서 업로드 한도를 150MB로 올렸다(nginx `client_max_body_size`, 적용은 nginx reload 뒤) [source: repo-git-log-part2 | as-of: 2026-12-07]
 - 담당은 Photo 세션이었다(~2026-12-07 05:55까지). 이후 [[session-clea]]가 맡고 보드 105번 주제도 Clea 카드로 옮겼다 [source: session-photo-part2 | as-of: 2026-12-07]
 - Clea 세션은 화면 옵션 이름을 [[photo-ai-labeling]]의 v4 라벨에 맞췄다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 2026-12-07 Clea 세션의 reload-doc으로 DB에만 있던 칸 9개(`room_type`, `panel_finish`, `outside_view` 등)가 지워지고 새 칸 `config` 하나가 생겼다; 문서가 0건이라 잃은 데이터는 없었다. AI Image Settings·Product·Reference·Result는 DB와 JSON 칸이 같았고 문서는 Product 1건뿐이었다. [source: session-qr | as-of: 2026-12-07]

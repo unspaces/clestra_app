@@ -17,7 +17,8 @@ metadata:
 - 작업 기록은 메모리 `project_job_id_division_rule.md`에 이어 붙였다. [source: session-wiki-old | as-of: 2026-11-26]
 
 ## 끝 상태(2026-11-26)
-- Item QR 버그 수정 3개 파일(`item_qr.js`, `zebra_print.py`, `www/qr_item.html`)은 미커밋. [source: session-wiki-old | as-of: 2026-11-26]
+- Item QR 버그 수정 3개 파일(`item_qr.js`, `zebra_print.py`, `www/qr_item.html`)은 미커밋이었다(~2026-12-03까지). [source: session-wiki-old | as-of: 2026-11-26]
+- 세 파일은 2026-12-03 00:21 UTC 커밋 d176754e로 커밋됐다(Remark `<br>` 줄바꿈 표시, 라벨 한 줄에서는 " / ", /qr-item Zone 수량 `[object Object]` 수정) [source: repo-git-log-part2 | as-of: 2026-12-03]
 - Packing QR 위키 스크린샷은 QR 세션 작업이 끝날 때까지 보류 제안, 사용자 답 대기. [source: session-wiki-old | as-of: 2026-11-26]
 - Clestra Crissier·Clestra UK를 `COMPANY_COUNTRY`에 넣을지 사용자 미답. [source: session-wiki-old | as-of: 2026-11-26]
 - 세션은 앞서 "플래그가 코드 어디에도 없다"고 잘못 보고했다가(`apps/`만 검색) `analysis_scripts/`에서 확인해 바로잡았다. [source: session-wiki-old | as-of: 2026-11-26]

@@ -12,7 +12,7 @@ metadata:
 - `bench setup supervisor`는 실행하지 않는다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 웹 반영은 gunicorn에 HUP(무중단 graceful reload)를 보내 한다; `--preload`라도 doctype 컨트롤러는 워커에서 지연 import되므로 HUP로 바뀐 컨트롤러가 반영되고, 새 doctype 폴더는 재시작 없이 import된다 [source: session-photo-part2 | as-of: 2026-12-07]
 - `long` 큐 워커가 있다(`config/supervisor.conf` 48행) [source: session-photo-part2 | as-of: 2026-12-07]
-- 업로드 한도 50MB: System Settings `max_file_size` 50, nginx `client_max_body_size 50m`; nginx 변경은 sudo 필요 [source: session-photo-part2 | as-of: 2026-12-07]
+- 업로드 한도 50MB: System Settings `max_file_size` 50, nginx `client_max_body_size 50m`(nginx 값은 ~2026-12-07까지였다 — 같은 날 커밋 f22c9320에서 150m); nginx 변경은 sudo 필요 [source: session-photo-part2 | as-of: 2026-12-07]
 - HUP 절차(Photo 세션 기준): 로컬 대화형 세션 14개(#2 One Clestra, Drawings management, Formula Library, Sales Order, eCount, Project & Project Group, PBM, frappe-bench-f6(Wiki), eClestra Main, Design Request, Quotation, QR, Account, Clea)에 알리고 약 2분 기다린 뒤 gunicorn master pid에 직접 `kill -HUP`을 보낸다; 새 워커와 ping 200으로 확인 [source: session-photo-part2 | as-of: 2026-12-11]
 - ps 인자를 grep해 master를 찾으면 자기 bash 명령줄까지 맞아 bash에도 HUP가 간 사고가 있었다(2026-12-11); pid를 확인한 뒤 직접 보낸다 [source: session-photo-part2 | as-of: 2026-12-11]
 - 다른 세션의 HUP 통보를 받으면 각 세션은 `hooks.py` 컴파일·자기 훅 존재·자기 미커밋 파일을 확인하고 막을 일이 있을 때만 답한다(Photo는 Project Photo 훅 3곳 확인) [source: session-photo-part2 | as-of: 2026-12-08]

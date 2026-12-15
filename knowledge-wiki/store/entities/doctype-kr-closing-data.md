@@ -1,6 +1,6 @@
 ---
 name: doctype-kr-closing-data
-description: accounting_kr 결산자료입력(KR Closing Data)과 기간비용(KR Prepaid Expense). 월말·기말 결산전표를 자동 생성하는 입력 문서
+description: accounting_kr 결산자료입력(KR Closing Data)과 기간비용(KR Prepaid Expense). 결산전표(결산자료·기간비용)를 자동 생성하는 입력 문서
 aliases: ["KR Closing Data", "결산자료입력", "KR Prepaid Expense", "기간비용", "선급비용"]
 metadata:
   type: doctype

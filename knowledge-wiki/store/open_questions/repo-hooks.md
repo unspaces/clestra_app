@@ -1,0 +1,5 @@
+app_include_js 17개 중 주석 설명이 없는 7개(quick_entry_custom_v6, list_filter_patch_v1, draggable_dialog_v1, link_field_autoopen_v7, copy_doc_autoname_v1, formatters_qty_uom_v1, remove_grid_filter_row_v4)의 역할은 이 자료에는 없음 [source: repo-hooks]
+결정 대기: Asset Maintenance를 쓰는지 — 쓰지 않으면 scheduler daily의 ERPNext v15.29.0 asset_maintenance_log 우회 줄을 지워도 된다고 hooks.py 주석에 적혀 있음 [source: repo-hooks]
+boot_session이 Address용 API 키를 site_config에서 frappe.boot으로 클라이언트에 노출하는데, 이 키의 사용 범위 제한(도메인·권한) 여부는 이 자료에는 없음 [source: repo-hooks]
+override_whitelisted_methods로 돌린 BOM Creator RPC 11개가 upstream ERPNext 업데이트 때 이름이 바뀌면 어떻게 확인하는지 이 자료에는 없음 [source: repo-hooks]
+patches.txt 120개 중 각 패치의 실행 날짜·적용 여부는 이 자료에는 없음 [source: repo-hooks]

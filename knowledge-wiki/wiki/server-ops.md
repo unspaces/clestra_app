@@ -292,7 +292,7 @@ bench --site eclestra execute clestra_app.utils.clea.run --kwargs '{"method": "<
 - 2026-12-07(세용님 요청): 모든 세션이 자기 경로를 커밋한 뒤 서버 브랜치를 `main`(같은 커밋 `7e10f1d7`, 파일 변경 없음)으로 바꾸고 GitHub main에 push했다. 이후 모든 커밋은 `main`. 규칙은 [멀티 세션 운영 규칙](#session-protocol).
 
 **이 위키의 근거로 쓴 저장소 스냅샷**(GitHub `unspaces/clestra_app`의 `main`, 최신 커밋 `9d1ae84`)
-- 2026-02-06 `133d50a` "Complete Snapshot: Core modifications included" → 2026-05-15 `9d1ae84`(Wave 14). 이 저장소에는 12-07 이후 서버 `main` 커밋이 보이지 않는다. 서버가 push하는 원격이 다른 저장소인지 (확인 필요).
+- 2026-02-06 `133d50a` "Complete Snapshot: Core modifications included" → 2026-05-15 `9d1ae84`(Wave 14). 운영 서버가 push하는 저장소는 `unspaces/eClestra`(`main`)이다(2026-12-15 Wiki 세션 정보로 확인). `unspaces/clestra_app`은 옛 스냅샷이라 12-07 이후 커밋이 없다.
 - live bench보다 오래돼 Feedback, Session Topic, SO Scan, Billing Master Preview, `clestra_bot` 등이 없다.
 
 **운영상 중요한 커밋**

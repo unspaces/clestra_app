@@ -69,7 +69,8 @@
 ## 코드
 
 - 저장소: GitHub `unspaces/clestra_app`, `main` 브랜치(최신 커밋 `9d1ae84`, Frappe/ERPNext upstream 복원 Wave 14까지).
-- 운영 서버에는 이 저장소보다 새 코드가 있습니다. 운영 서버에만 있는 예: Feedback, Session Topic, Work Schedule, OC Hardware Spec, SO Archive Index, `codification.py`. 자세한 내용은 [전체 데이터 모델](#data-model)에 있습니다.
+- 운영 서버의 실제 저장소는 GitHub `unspaces/eClestra`(`main`)입니다. `unspaces/clestra_app`은 2026-05-15 스냅샷이라 운영 서버보다 오래됐습니다.
+- 운영 서버에는 이 스냅샷보다 새 코드가 있습니다. 운영 서버에만 있는 예: Feedback, Session Topic, Work Schedule, OC Hardware Spec, SO Archive Index, `codification.py`. 자세한 내용은 [전체 데이터 모델](#data-model)에 있습니다.
 
 ## 이 위키를 고치는 방법
 

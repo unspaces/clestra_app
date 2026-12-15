@@ -133,7 +133,7 @@ GitHub `unspaces/clestra_app` `main`(코드 기준 `9d1ae84`, 2026-05-15) 기준
 | Clea 채팅 | 질문·마케팅 요청·Excel 문서 요청 | `eclestra.com/app/clea` |
 | 현장 화면 | 작업자 포장, QR 조회 | `/pack`, `/qr_item`, `/pkg`, `/pallet` |
 | Synology NAS | 프로젝트 사진(공유 `photo`·`pictures`), SO 스캔 PDF, 디자인팀 자료(DWG 약 7.9만 개), 영업 견적 도면 | 공유 "Clestra Korea" 아래 `SO Scan/디자인팀 자료/…`, `Quotation/# Project (영업_견적)/…` |
-| GitHub | 앱 저장소 `unspaces/clestra_app`(2026-12-07부터 `main` 브랜치). 도면 자동화 분석은 `unspaces/eClestra`도 언급(관계 확인 필요) | PR 예: 상세도면 PR #1 |
+| GitHub | 운영 서버의 앱 저장소는 `unspaces/eClestra`(2026-12-07부터 `main` 브랜치). `unspaces/clestra_app`은 2026-05-15에서 멈춘 옛 스냅샷이고 이 Knowledge Wiki 원본(`knowledge-wiki/`)이 있다 | PR 예: 상세도면 PR #1 |
 | 서버 로컬 | Claude 세션 공용 메모리(운영 규칙 메모, 색인 `MEMORY.md`), 로컬 백업(`backup-local`) | [서버·배포 운영](#server-ops) |
 | 원격 분석 서버 | GPU·분석용 서버. DWG 전수 분석 도구와 데이터 | [도면 자동화](#drawing-automation) |
 | 레거시 | One Clestra Oracle(구미 Windows 서버, 접속 금지·보존), S3 콜드 아카이브(생성 대기) | [One Clestra](#one-clestra) |

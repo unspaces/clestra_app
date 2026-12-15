@@ -1,6 +1,6 @@
 ---
 name: doctype-estimate-direct-cost
-description: Estimate Direct Cost(EDC). 견적 직접비(설치 인건비·물류·장비 운반·현장 자재·폐기물) 단가 마스터
+description: Estimate Direct Cost(EDC). 견적 직접비(설치 인건비·물류·장비 운반·현장 자재·폐기물) 항목별 회사 단가(기본·지역) 마스터
 aliases: ["Estimate Direct Cost", "EDC"]
 metadata:
   type: doctype

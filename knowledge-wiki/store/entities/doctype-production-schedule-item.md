@@ -1,6 +1,6 @@
 ---
 name: doctype-production-schedule-item
-description: Production Schedule Item. 주간 생산 일정의 주문(SO) 행: 계획·실적 L/M·SQM·SQE와 납기
+description: Production Schedule Item. 주간 생산 일정(Production Schedule)의 주문(SO) 행 — 계획·실적 L/M·SQM·SQE와 납기·Ex Work
 aliases: ["Production Schedule Item"]
 metadata:
   type: doctype

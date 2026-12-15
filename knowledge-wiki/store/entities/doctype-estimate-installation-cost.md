@@ -1,6 +1,6 @@
 ---
 name: doctype-estimate-installation-cost
-description: Estimate Installation Cost. 설치 그룹별 설치·해체·재설치 단가(수도권 Metro / 지방 Regional)
+description: Estimate Installation Cost. 견적용 설치 그룹별 설치·해체·재설치 단가(수도권 Metro / 지방 Regional) 마스터; 대상 완제품 Item을 다중 선택해 견적에서 단가를 찾는다
 aliases: ["Estimate Installation Cost"]
 metadata:
   type: doctype
@@ -15,7 +15,7 @@ metadata:
 - 기타 필드: install_group:Data, item_code:Data, metro_new_inst:Currency, metro_dismantle:Currency, metro_reinst:Currency, reg_new_inst:Currency, reg_dismantle:Currency, reg_reinst:Currency, remark:Small Text [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 쓰임
 - 단가 칸: Metro New Inst. / Metro Dismantle / Metro Reinstall / Regional New Inst. / Regional Dismantle / Regional Reinstall [source: repo-doctypes | as-of: 2026-12-14]
-- 대상 품목은 Estimate Installation Cost Item Table MultiSelect이고, 매칭 안 된 옛 코드는 `item_code`("Unmatched Legacy Codes")에 텍스트로 둔다 [source: repo-doctypes | as-of: 2026-12-14]
+- 대상 품목은 Estimate Installation Cost Item([[doctype-estimate-installation-cost-item]]) Table MultiSelect이고, 매칭 안 된 옛 코드는 `item_code`("Unmatched Legacy Codes")에 텍스트로 둔다 [source: repo-doctypes | as-of: 2026-12-14]
 
 ## 변경 이력
 - 1ce244cc: item_code 텍스트를 Items(Item Link 다중선택, 자식 doctype Estimate Installation Cost Item + 부모 Table MultiSelect)로 바꿨다 — 140자 Data 한도로 코드가 잘리던 문제 제거, 품목 rename 자동 추종 [source: repo-git-log-part2 | as-of: 2026-10-01]

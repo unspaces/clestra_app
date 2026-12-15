@@ -1,6 +1,6 @@
 ---
 name: doctype-door-combi
-description: Door Combi. 도어 조합 값 마스터(Project References의 Door 태그 값)
+description: Door Combi. 도어 조합 값 마스터; Project References(사진 앨범)의 Door 태그 값으로 골라 앨범을 도어 구성별로 찾게 한다
 aliases: ["Door Combi"]
 metadata:
   type: doctype

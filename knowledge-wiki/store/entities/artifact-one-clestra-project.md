@@ -15,7 +15,7 @@ metadata:
 - 목록의 Product, 수량(LM·SQM), Amount, Currency, Margin 열은 표시된 행 모두 비어 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 상세의 고객 슬롯은 Main + Sub 1~6이고, 슬롯마다 "Sales Order / 설계요청 / Pre Sales Order" 중 어느 문서에 쓸지 고른다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 콤보 칸에는 이름형 코드(`CONTRACT`)와 무작위형 10자 코드가 섞여 있고, 고르지 않은 칸은 `NONE`, 빈 날짜는 `00010101`이다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
-- 같은 시기 Sales Order 화면 캡처는 [[artifact-one-clestra-sales-order]], 브라우저용 읽기 전용 화면은 [[oc-mirror]]다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- 같은 시기 Sales Order 화면 캡처는 [[artifact-one-clestra-sales-order]], 브라우저용 읽기 전용 화면은 [[oc-mirror]]다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31] [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 다른 절: 문서 정보, 메뉴 구조, Project List (목록), Project 상세 (PROJECT / PROJ INFO), 팝업 화면 코드 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 
 ## 문서 정보

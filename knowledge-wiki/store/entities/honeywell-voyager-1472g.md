@@ -16,4 +16,4 @@ metadata:
 - 스캐너의 코드 종류 설정은 폰의 블루투스 설정이 아니라 스캐너 안에 저장되며, 설명서의 설정 바코드를 스캐너로 찍거나 Windows용 EZConfig-Scanning(USB 연결)으로 바꾼다. [source: session-qr | as-of: 2026-12-10]
 - QR 켜기 바코드는 전체 사용자 설명서(Voyager 147X Series User Guide, VG147X-UG)의 Symbologies → QR Code 쪽에 있을 것으로 보이나 직접 확인하지 못했다. [source: session-qr | as-of: 2026-12-10]
 - "Default"·"Reset" 설정 바코드를 찍으면 블루투스 연결과 Enter 자동 입력 설정까지 사라질 수 있어 피한다. [source: session-qr | as-of: 2026-12-10]
-- 현장 확인 방법: 메모장에 커서를 두고 팔레트 QR을 찍어 `https://eclestra.com/pallet?id=...&pallet=1` 같은 주소가 찍히는지 본다. [source: session-qr | as-of: 2026-12-10]
+- 현장 확인 방법: 메모장에 커서를 두고 팔레트 QR([[doctype-packing-qr]])을 찍어 `https://eclestra.com/pallet?id=...&pallet=1` 같은 주소가 찍히는지 본다. [source: session-qr | as-of: 2026-12-10]

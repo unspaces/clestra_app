@@ -5,6 +5,19 @@ aliases: ["Clestra AI Adoption Plan", "AI Adoption at Clestra", "AI 도입 계�
 metadata:
   type: document
 ---
+## Current picture
+- 16장짜리 EXCOM([[excom]]) 발표 슬라이드로 마지막 수정일은 2026-11-16이며, 발표자는 IT의 Seyong Eom([[seyong]])이다 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 핵심 주장은 "Standardize our data first, then put AI to work on it."이고, 계획은 Select → Standardize → Pilot → Expand 4단계다 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 도구 역할 원칙: "Company data: eClestra bot. M365: Copilot. General tasks and agents: approved Claude or ChatGPT." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 호스팅안: 개발 PC [[nvidia-dgx-spark]] 2대 ₩24M, AWS 서울 GPU 서버 클라우드 파일럿 6~8주 약 ₩1.6M, 오픈 모델은 [[ollama]]로 자체 서버에서 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 대체된 값: 파일럿 기간·비용 6~8주 약 ₩1.6M은 다음 날 덱에서 AWS g6e.xlarge 8주 ₩1,883천으로 바뀌었다(~2026-11-17까지) [source: artifact-ai-adoption-plan | as-of: 2026-11-16] [source: artifact-ai-excom | as-of: 2026-11-17]
+- 결정 요청 4개: AI 사용 가이드라인(Q4 2026), 데이터 표준화 디비전 KPI(Q1 2027부터), 로컬 LLM 개발·파일럿 예산(Q1 2027), 직원용 상용 AI는 견적·중국 대안을 갖고 다음 EXCOM에 — 1~3은 당일 승인 요청 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 파일럿 성공 기준: 주문 PDF 추출 정확도 90%, 데이터 질문 정답률 85%, 주간 활성 사용자 15명 이상, 접근 권한 위반 0건; 미달 시 클라우드 파일럿을 멈춘다 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- CONFLICT: Defender 보안 운영 시작을 이 덱은 11월로, 다음 날 [[artifact-ai-excom]] 메모는 10월로 적었다 [source: artifact-ai-adoption-plan | as-of: 2026-11-16] [source: artifact-ai-excom | as-of: 2026-11-17]
+- EXCOM의 실제 결정 결과는 이 자료에는 없음 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 다음 날 수정 덱은 [[artifact-ai-excom]](23장)이고, 전체 도입 흐름은 [[ai-adoption]]에 모은다 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 이 노드의 다른 절: 문서 개요 / 왜 지금인가 / AI가 할 수 있는 것과 없는 것 / 목표: eClestra 봇 / 도구 역할 분담 / 장애 요인 / 선택지 비교 / 계획 4단계 / 호스팅안 / 로드맵 / 파일럿 성공 기준 / 성공 조건 / EXCOM 요청 결정 / 부록 FAQ 요지 [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+
 ## 문서 개요
 - claude.ai 아티팩트 "Clestra AI Adoption Plan"은 16장짜리 EXCOM 발표 슬라이드이고 마지막 수정일은 2026-11-16이다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 발표자는 Seyong Eom(IT, Clestra Hauserman Asia)([[seyong]])이고 청중은 [[excom]]이며, 표지 날짜는 "[Date]" 자리표시로 남아 있다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
@@ -15,7 +28,7 @@ metadata:
 - 전체 도입 흐름은 [[ai-adoption]] 노드에 모은다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## 왜 지금인가
-- 몇 달 전 Copilot은 PDF도 잘 읽지 못했지만 이제 AI가 일상 업무를 분명히 개선할 수준이 되었다고 본다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 몇 달 전 Copilot([[microsoft-copilot]])은 PDF도 잘 읽지 못했지만 이제 AI가 일상 업무를 분명히 개선할 수준이 되었다고 본다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 직원들은 이미 개인 AI를 업무에 쓰고 있고, 일부는 회사 메일함을 개인 AI에 연결해 달라고 요청했다; 회사 선택지가 없으면 회사 데이터가 개인 계정으로 간다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 구독형은 사용자마다 비용이 늘고, 데이터가 외부에서 처리되며, 글로벌 서비스가 중국에서 제한된다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 제안: 사용량과 지출이 커지기 전에 지금 자체 로컬 LLM을 도입해 데이터를 지키고 비용을 통제한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
@@ -36,7 +49,7 @@ metadata:
 
 ## 도구 역할 분담 (문서 원칙)
 - "Company data: eClestra bot. M365: Copilot. General tasks and agents: approved Claude or ChatGPT." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
-- 일반 작업용 Claude·ChatGPT는 우리 데이터로 학습하지 않는 회사 승인 비즈니스 플랜으로 쓰고, 개인 계정은 회사 데이터에 쓰지 않는다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 일반 작업용 Claude([[claude-api]])·ChatGPT([[chatgpt-business]])는 우리 데이터로 학습하지 않는 회사 승인 비즈니스 플랜으로 쓰고, 개인 계정은 회사 데이터에 쓰지 않는다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - eClestra 봇은 다른 AI를 대체하지 않으며, 어떤 데이터가 어디로 갈 수 있는지는 사용 가이드라인이 정한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## 장애 요인
@@ -57,7 +70,7 @@ metadata:
 - Standardize: "Move them into eClestra with one form and one approval flow, as a division KPI." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - Pilot: 그 데이터로 로컬 LLM을 6~8주 돌려 결과를 측정한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - Expand: 요약·인사이트를 더하고 결과를 보고 자체 서버를 결정한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
-- Sales Order는 이미 eClestra에 있어 표준화된 데이터로 무엇이 가능한지 보여주는 예로 제시됐다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- Sales Order([[doctype-clestra-sales-order]])는 이미 [[eclestra]]에 있어 표준화된 데이터로 무엇이 가능한지 보여주는 예로 제시됐다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 표준화는 AI 없이도 이득이라고 적었다: "one history of work, and one way to compare divisions." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## 호스팅안 (슬라이드 11)

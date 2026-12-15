@@ -1,6 +1,6 @@
 ---
 name: doctype-glass-blind-purchase-order
-description: Glass Blind Purchase Order. 유리·블라인드 발주서(프로젝트·SO·공급사·유리 사양·치수 표)
+description: Glass Blind Purchase Order. 설계팀이 프로젝트·SO별로 유리·블라인드를 공급사에 발주하는 문서(유리 사양·치수 표·리비전·현장 도착일)
 aliases: ["Glass Blind Purchase Order", "유리 발주", "Glass PO"]
 metadata:
   type: doctype

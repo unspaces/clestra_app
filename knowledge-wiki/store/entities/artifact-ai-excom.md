@@ -5,12 +5,27 @@ aliases: ["AI at Clestra — EXCOM", "AI at Clestra", "EXCOM AI 발표", "AI EXC
 metadata:
   type: document
 ---
+## Current picture
+- 23장짜리 EXCOM([[excom]]) 발표 슬라이드 "AI at Clestra — EXCOM"으로 마지막 수정일은 2026-11-17이며, 발표자는 IT의 Seyong Eom([[seyong]])이다 [source: artifact-ai-excom | as-of: 2026-11-17]
+- 권고 경로는 "Clea first": 구독형 [[chatgpt-business]] 대신 로컬 LLM + eClestra인 [[clea]]를 먼저 하고, AI 친숙도는 지금 [[microsoft-copilot]] Copilot Chat으로 높인다 [source: artifact-ai-excom | as-of: 2026-11-17]
+- 2027 로컬 AI 예산 ₩76,945천(약 ₩76.9M) = 개발 PC([[nvidia-dgx-spark]] 2대) ₩24,000천 + AWS 파일럿 ₩1,883천 + 로컬 AI 서버 ₩51,061천(파일럿 성공 시에만, Q2 2027 이후) [source: artifact-ai-excom | as-of: 2026-11-17]
+- 파일럿은 AWS 서울 g6e.xlarge에서 업무 시간만 8주 ₩1,883천이며, 하루 앞선 [[artifact-ai-adoption-plan]]의 6~8주 약 ₩1.6M을 대체한다 [source: artifact-ai-excom | as-of: 2026-11-17] [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 3년 비용(80명, $20/좌석, $1=₩1,400): ChatGPT Business만 ₩80.6M, ChatGPT 먼저 후 Clea ₩177M, Clea 먼저 ₩79.4M [source: artifact-ai-excom | as-of: 2026-11-17]
+- 파일럿 성공 기준: 주문 라인 추출 정확도 90%, 데이터 질문 답 정확도 85%, 주간 활성 사용자 15명 이상, 권한 위반 0건 — 미달이면 로컬 서버 예산을 쓰지 않는다 [source: artifact-ai-excom | as-of: 2026-11-17]
+- 결정 요청 5개: 경로 선택(Clea first), ₩76.9M 예산 승인, Excel 이전을 전 디비전 KPI로(법인별 데이터 오너), Q4 2026 AI 사용 가이드라인 승인, IT 인력 검토 [source: artifact-ai-excom | as-of: 2026-11-17]
+- 선택 권고: 파워 유저 최대 15명에게 ChatGPT Business 6개월(회사 데이터 금지, 종료일 고정) [source: artifact-ai-excom | as-of: 2026-11-17]
+- CONFLICT: Defender 보안 운영 시작을 이 덱 메모는 10월로, 하루 앞선 덱은 11월로 적었다 [source: artifact-ai-excom | as-of: 2026-11-17] [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- EXCOM의 실제 결정 결과는 이 자료에는 없음 [source: artifact-ai-excom | as-of: 2026-11-17]
+- 사용 근거(2026-09-29까지 운영 DB): 30일 활성 사용자 51명(그중 중국 17명), 편집의 51%가 Sales Order [source: artifact-ai-excom | as-of: 2026-11-17]
+- 전체 도입 흐름은 [[ai-adoption]]에 모은다 [source: artifact-ai-excom | as-of: 2026-11-17]
+- 이 노드의 다른 절: 문서 개요 / 2027년에 해야 할 네 가지 이유 / 두 가지 도입 방식 / 목표: Clea / Teams 목업 / 실제 예: KDV 원가표 / 팀별 쓰임 / ChatGPT Business 대 Clea / 3년 비용 비교 / ChatGPT 먼저의 숨은 비용 / 2027 로컬 AI 예산 / 파일럿 / 권고 / EXCOM 요청 결정 / 예상 질문 답 / 부록(로드맵, eClestra 사용 근거, 호스팅 선택지, 모델별 역할) [source: artifact-ai-excom | as-of: 2026-11-17]
+
 ## 문서 개요
 - claude.ai 아티팩트 "AI at Clestra — EXCOM"은 23장짜리 발표 슬라이드이고 마지막 수정일은 2026-11-17이며, 표지는 "EXCOM · November 2026"이다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 발표자는 Seyong Eom(IT, Clestra Asia Division)([[seyong]], [[clestra-asia-division]])이고 청중은 [[excom]]이다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 부제: "Clea, the eClestra assistant: one AI for every Asia entity." [source: artifact-ai-excom | as-of: 2026-11-17]
 - 배경: 9월에 회장(Chairman)이 IT에 Clestra가 AI를 어떻게 도입할지 발표하라고 요청했다. [source: artifact-ai-excom | as-of: 2026-11-17]
-- 핵심 주장: AI는 편의 도구만이 아니라 eClestra를 쓰기 쉽게 만드는 입구이고, 업무가 eClestra에 들어오면 실제 효율이 따라온다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 핵심 주장: AI는 편의 도구만이 아니라 [[eclestra]]를 쓰기 쉽게 만드는 입구이고, 업무가 eClestra에 들어오면 실제 효율이 따라온다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 구성: 왜 지금·두 가지 도입 방식 → 목표 Clea와 예시 → ChatGPT Business 대 Clea 비교 → 비용·예산·위험 통제 → 권고·결정 요청 → 부록(로드맵, 사용 데이터, 호스팅 선택지, 모델). [source: artifact-ai-excom | as-of: 2026-11-17]
 - 하루 앞선 [[artifact-ai-adoption-plan]](16장, 2026-11-16)과 같은 주제지만, 이 덱은 Clea 이름과 ChatGPT Business 비교·3년 비용·₩76.9M 예산·5개 결정 요청을 담는다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 전체 도입 흐름은 [[ai-adoption]] 노드에 모은다. [source: artifact-ai-excom | as-of: 2026-11-17]
@@ -35,7 +50,7 @@ metadata:
 - 흐름: 오늘(개인 Excel·메일) → Clea(채팅으로 묻고·올리고·갱신, 새 화면 학습 없음) → eClestra(Item·주문·새 eClestra 문서로 연결 저장) → 결과(완전하고 최신인 데이터로 분석·자동화·점검). [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## Teams 목업 (표본 데이터)
-- 예시 질문은 고객 A의 이번 분기 미결 주문과 청구 예정이며, Clea는 Sales Order와 Project Billing Master에서 답하고 출처를 보인다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 예시 질문은 고객 A의 이번 분기 미결 주문과 청구 예정이며, Clea는 Sales Order([[doctype-clestra-sales-order]])와 Project Billing Master([[doctype-project-billing-master]])에서 답하고 출처를 보인다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 예시 변경은 프로젝트 설치일 변경과 PM 통보이며, Clea는 Site Info 변경을 준비하되 사용자가 Confirm을 누르기 전에는 저장하지 않고, 확인 뒤 Teams로 PM에게 알린다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 내장 규칙 4개: 사용자가 이미 볼 수 있는 데이터만, 모든 답의 출처 표시, 확인 없이는 변경 없음, 중국 사용자에게도 eClestra 안의 같은 도우미. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 목업의 주문 번호·날짜는 실제가 아닌 표본 데이터다. [source: artifact-ai-excom | as-of: 2026-11-17]
@@ -49,10 +64,10 @@ metadata:
 - 슬라이드 8 한계 표(ChatGPT Business / Clea): 규모(올린 시트 1장 / VP Management의 VP 문서 전체), 부서 간(답이 한 사람 채팅에 남음 / 영업·설계·생산·청구가 승인·리비전 이력이 있는 같은 VP 문서를 씀), 데이터 연결(Item 코드·SO·Billing Master를 못 봐 2012년 단가 그대로 / 라인마다 Item 코드·현재 단가에 연결되고 SO·Billing Master로 흐름), 저장·기억(사람별·한도 있음, 두 사용자가 다른 결과를 얻을 수 있음 / 권한에 따른 전 법인 공유 최신 기록). [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 팀별 쓰임 (슬라이드 9)
-- Sales: CRM 봇(고객 이력, 미결 주문, 후속 조치) — Customer, Project, Sales Order. [source: artifact-ai-excom | as-of: 2026-11-17]
+- Sales: CRM 봇(고객 이력, 미결 주문, 후속 조치) — Customer([[doctype-customer]]), Project([[doctype-project]]), Sales Order. [source: artifact-ai-excom | as-of: 2026-11-17]
 - PM: 현장 정보 갱신과 팀 통보 — Project, 현장 정보. [source: artifact-ai-excom | as-of: 2026-11-17]
-- Design: 과거 도면 찾기, 자동화할 반복 CAD 단계 기록 — Drawings, Design Request, BOM; 설계자 PC에는 이미 RTX 5060 그래픽카드가 있다. [source: artifact-ai-excom | as-of: 2026-11-17]
-- Order entry: 고객 PDF에서 주문 라인 초안, 오류 표시 — Sales Order, Item. [source: artifact-ai-excom | as-of: 2026-11-17]
+- Design: 과거 도면 찾기, 자동화할 반복 CAD 단계 기록 — Drawings, Design Request([[doctype-design-request]]), BOM; 설계자 PC에는 이미 RTX 5060 그래픽카드가 있다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- Order entry: 고객 PDF에서 주문 라인 초안, 오류 표시 — Sales Order, Item([[doctype-item]]). [source: artifact-ai-excom | as-of: 2026-11-17]
 - Finance: 청구 마일스톤과 Billing Master 요약 — Project Billing Master. [source: artifact-ai-excom | as-of: 2026-11-17]
 - Management: 법인 간 영업·프로젝트 분석 보고서 — 권한에 따라 전체. [source: artifact-ai-excom | as-of: 2026-11-17]
 - Everyone: 자기 언어로 사용법 답변 — [[eclestra-wiki]](4개 언어). [source: artifact-ai-excom | as-of: 2026-11-17]

@@ -1,7 +1,7 @@
 ---
 name: ai-adoption
 description: Clestra 아시아의 AI 도입 추진(데이터 표준화, 로컬 LLM 파일럿, Clea, 사용 가이드라인, 예산). IT가 2026-11 EXCOM에 제안한 전사 계획
-aliases: ["AI 도입", "AI adoption", "AI Adoption at Clestra", "로컬 LLM", "local LLM", "Local AI", "로컬 AI 서버", "Local AI server", "AI usage guideline", "AI 사용 가이드라인"]
+aliases: ["AI 도입", "AI adoption", "AI 도입 추진", "Clea first", "로컬 LLM", "local LLM", "Local AI", "로컬 AI 서버", "Local AI server", "AI usage guideline", "AI 사용 가이드라인"]
 metadata:
   type: process
 ---
@@ -14,7 +14,7 @@ metadata:
 ## 기본 방향
 - 2026-11-16 덱의 방향은 "Standardize our data first, then put AI to work on it."이었다: Select → Standardize → Pilot → Expand. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 2026-11-17 덱의 방향은 "Clea first"였다: 구독형 [[chatgpt-business]] 대신 로컬 LLM + eClestra인 [[clea]]를 먼저 하고, AI 친숙도는 [[microsoft-copilot]] Copilot Chat으로 지금 높인다. [source: artifact-ai-excom | as-of: 2026-11-17]
-- 두 덱 모두 AI가 eClestra에 있는 데이터로 일해야 하며 Excel 업무를 eClestra로 옮기는 것을 디비전 KPI로 삼자고 했다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 두 덱 모두 AI가 [[eclestra]]에 있는 데이터로 일해야 하며 Excel 업무를 eClestra로 옮기는 것을 디비전 KPI로 삼자고 했다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 도구 역할 원칙: "Company data: eClestra bot. M365: Copilot. General tasks and agents: approved Claude or ChatGPT." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 중국은 주요 상용 AI(ChatGPT·Claude·Gemini)가 제한되어 로컬 LLM이 같은 서비스를 주는 수단으로 제시됐다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 

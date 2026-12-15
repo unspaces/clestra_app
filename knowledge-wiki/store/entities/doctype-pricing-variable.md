@@ -12,5 +12,5 @@ metadata:
 - 필드 5개; 필수(*): `variable_name`, `variable_value` [source: repo-doctypes | as-of: 2026-12-14]
 - 기타 필드: variable_name:Data, variable_label:Data, variable_value:Float, description:Small Text [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 쓰임
-- `variable_source` 값: Manual / VP Management / Estimate Direct Cost / Estimate Glass Costing / Calculated [source: repo-doctypes | as-of: 2026-12-14]
+- `variable_source` 값: Manual / VP Management([[doctype-vp-management]]) / Estimate Direct Cost([[doctype-estimate-direct-cost]]) / Estimate Glass Costing([[doctype-estimate-glass-costing]]) / Calculated [source: repo-doctypes | as-of: 2026-12-14]
 - 이 자료(커스텀 DocType 정의)에는 이 표를 Table로 쓰는 부모 DocType이 없다 [source: repo-doctypes | as-of: 2026-12-14]

@@ -1,6 +1,6 @@
 ---
 name: doctype-panel-cover
-description: Panel Cover. 패널 커버(표지) 행: 제품 타입·치수·베이스 타입·설치 방식
+description: Panel Cover. 패널 커버(표지) 행 — 제품 타입·치수·베이스 타입·설치 방식·색을 담는 자식 표
 aliases: ["Panel Cover"]
 metadata:
   type: doctype

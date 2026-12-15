@@ -1,10 +1,24 @@
 ---
 name: clestra-app
-description: eClestra의 주 커스텀 Frappe 앱 clestra_app
+description: eClestra의 주 커스텀 Frappe 앱 clestra_app. hooks.py·커스텀 DocType 194개·스케줄 작업·인쇄 Jinja 메서드·패치가 모두 여기 있어 eClestra 동작 대부분을 정한다
 aliases: ["clestra_app", "Clestra App", "clestra_app hooks.py", "hooks.py"]
 metadata:
   type: module
 ---
+## Current picture
+- clestra_app은 [[eclestra]]의 주 커스텀 Frappe 앱이며(app_title "Clestra App", publisher Se Yong EOM, MIT), 이 노드의 hooks.py 기준은 main `5e52238b`(2026-12-14)다 [source: repo-hooks | as-of: 2026-12-14]
+- custom DocType 정의는 196개 섹션(이름 기준 194개), 11개 모듈이다: Clestra App 74, Clestra Manufacturing 41, Clestra Selling 37, Clestra Quotation 12, Clestra Bot·One Clestra·Site Operations 각 7, 그 밖 [source: repo-doctypes | as-of: 2026-12-14]
+- Inspection Items와 Inspection List Builder는 `clestra_app`·`site_operations` 두 폴더에 두 번 정의돼 있다 [source: repo-doctypes | as-of: 2026-12-14]
+- 데스크 CSS 5개·JS 17개를 app_include로 등록하고 파일명에 버전 접미사를 붙이며, CSS를 고치면 캐시 때문에 파일명(곧 hooks.py)을 바꿔야 한다 [source: repo-hooks | as-of: 2026-12-14] [source: repo-git-log-part1 | as-of: 2026-08-31]
+- 인쇄 Jinja 메서드는 hooks.py 등록에 의존한다: 2026-12-03 hooks.py가 약 30초 비었을 때 BMP 메일 11통의 PDF 렌더가 실패했다([[print-attachments]]) [source: session-pbm | as-of: 2026-12-03]
+- `after_migrate`가 migrate마다 커스텀 DocPerm·워크스페이스 override·Property Setter를 다시 적용한다 [source: repo-hooks | as-of: 2026-12-14]
+- 스케줄: 매일 10:01 환율, 0시 Session Topic 점검 요청, 3시 NAS 사진 동기화, 4시 SO Scan 동기화, 9시 MBR 알림·캠페인·마케팅 리포트, 5분마다 Instagram 게시, daily CSO↔Serial 정합성 점검 [source: repo-hooks | as-of: 2026-12-14]
+- patches.txt는 120개(`[pre_model_sync]` 2, `[post_model_sync]` 118)이고 Item 관련 패치가 가장 많다 [source: repo-hooks | as-of: 2026-12-14]
+- 2026-11-30 18:00 KST부터 블루그레이 테마 `clestra_theme_v2.css`가 전체 사용자(라이트 화면)에 적용됐다 [source: session-pbm | as-of: 2026-11-30]
+- 주의: 커밋 5280f33c·d6e16935의 hooks.py는 195행 문법 오류였다(5d2e48fa에서 수정) — 두 커밋으로 되돌리거나 checkout하지 않는다 [source: session-pbm | as-of: 2026-11-30]
+- Item Price pure-code 보정 override는 2026-08-13 Item 역전([[artifact-item-reversal-plan]])으로 제거됐다 [source: repo-hooks | as-of: 2026-12-14]
+- 다른 절: 앱 기본 정보, custom DocType 구성, 데스크 CSS·JS, 웹 CSS·JS, 페이지·DocType별 JS/CSS, Jinja 메서드, after_migrate·부팅·기타 훅, doc_events 요약, scheduler_events, patches.txt, 운영 중 hooks.py 사고·변경 [source: repo-hooks | as-of: 2026-12-14]
+
 ## 앱 기본 정보 (hooks.py, main 5e52238b)
 - hooks.py 기준 커밋은 main `5e52238b`(2026-12-14)다 [source: repo-hooks | as-of: 2026-12-14]
 - `app_name = "clestra_app"`, `app_title = "Clestra App"`, `app_publisher = "Se Yong EOM"`([[seyong]]), `app_description = "Applications for Clestra"`, `app_license = "MIT"` [source: repo-hooks | as-of: 2026-12-14]
@@ -26,7 +40,7 @@ metadata:
 ## 데스크 CSS·JS (app_include)
 - `app_include_css` 5개: `clestra_app_v3.css`, `clestra_sales_order_v47.css`, `frappe_overrides_v4.css`, `grid_overrides_v15.css`, `clestra_theme_v2.css`(블루그레이 상단바·표 머리글, 라이트 화면만; 다른 CSS를 덮으므로 맨 뒤) [source: repo-hooks | as-of: 2026-12-14]
 - `app_include_js` 17개 중 설명이 붙은 것: `clestra_kr_text_v1.js`(현장 화면 문구를 Korea 회사만 한글, 그 외 영어 — `clestra.t`), `no_filter_persistence_v1.js`(리스트뷰 필터를 세션 넘어 유지 안 함, Sort Selector 정렬은 유지), `grid_touch_check_v4.js`(태블릿 그리드 체크박스 탭 영역 14x14→64x54, 손가락 떨림을 행 끌기로 안 봄), `breadcrumb_preferred_v2.js`(Formula Library 브레드크럼을 Manufacturing 워크스페이스로) [source: repo-hooks | as-of: 2026-12-14]
-- `app_include_js` 계속: `image_annotator_v1.js`·`attach_control_annotate_v1.js`(TUI Image Editor 이미지 주석, CDN lazy-load, Attach 컨트롤에 붙임), `pbm_print_default_v3.js`(Taicang Factory는 PBM 인쇄 기본 포맷 Clestra PBM EN), `lock_listview_customize_v1.js`(System Manager 아닌 사용자에게 List Settings/Customize 제거), `feedback_link_newtab_v1.js`(Help 드롭다운 "eClestra Feedback" 링크 새 탭), `clestra_tree_lines_v1.js`(CSO finished_items·PBM po_items 공용 트리 연결선) [source: repo-hooks | as-of: 2026-12-14]
+- `app_include_js` 계속: `image_annotator_v1.js`·`attach_control_annotate_v1.js`(TUI Image Editor 이미지 주석, CDN lazy-load, Attach 컨트롤에 붙임), `pbm_print_default_v3.js`(Taicang Factory([[taicang-factory]])는 PBM 인쇄 기본 포맷 Clestra PBM EN), `lock_listview_customize_v1.js`(System Manager 아닌 사용자에게 List Settings/Customize 제거), `feedback_link_newtab_v1.js`(Help 드롭다운 "eClestra Feedback" 링크 새 탭), `clestra_tree_lines_v1.js`(CSO finished_items·PBM po_items 공용 트리 연결선) [source: repo-hooks | as-of: 2026-12-14]
 - 설명 없는 `app_include_js`: `quick_entry_custom_v6.js`, `list_filter_patch_v1.js`, `draggable_dialog_v1.js`, `link_field_autoopen_v7.js`, `copy_doc_autoname_v1.js`, `formatters_qty_uom_v1.js`, `remove_grid_filter_row_v4.js` [source: repo-hooks | as-of: 2026-12-14]
 - 정적 파일 이름에 버전 접미사(`_v3`, `_v47` 등)를 붙여 hooks.py에 등록한다 [source: repo-hooks | as-of: 2026-12-14]
 - 2026-04-15 `91a94504` Quick Entry 커스텀 JS v3/v4/v5와 List Filter Patch v1을 추가했다; 버전 번호를 올린 것은 브라우저 캐시를 우회하려는 버전업이다 [source: repo-git-log-part1 | as-of: 2026-04-15]
@@ -41,7 +55,7 @@ metadata:
 
 ## 페이지·DocType별 JS/CSS
 - `page_js`: "organizational-chart" → `organizational_chart_redirect.js` — Frappe HR Organizational Chart(Employee 기반, 0건) 대신 Department 조직도 `/app/org-chart`로 보낸다 [source: repo-hooks | as-of: 2026-12-14]
-- `doctype_list_js`: Currency Exchange, Project, Item, Item Price, Selection Library [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_list_js`: Currency Exchange([[doctype-currency-exchange]]), Project, Item, Item Price([[doctype-item-price]]), Selection Library [source: repo-hooks | as-of: 2026-12-14]
 - `doctype_js`: Project(`project.js`, `project_merge.js`), Customer, Item, BOM Creator, Address, File, Project Billing Master·Clestra Sales Order(`drawing_annotation_forms_v7.js` 주석 도면 공용 다이얼로그) [source: repo-hooks | as-of: 2026-12-14]
 - `doctype_css`: Project Billing Master → `project_billing_master.css`, Item QR → `item_qr.css` [source: repo-hooks | as-of: 2026-12-14]
 
@@ -55,8 +69,8 @@ metadata:
 - `boot_session = "clestra_app.utils.boot.boot_session"`: Address용 API 키를 site_config.json에서 `frappe.boot`으로 클라이언트에 노출하고 JS hook이 읽는다(값은 기록하지 않음) [source: repo-hooks | as-of: 2026-12-14]
 - 같은 `utils/boot.py`가 User.company → Company.country로 `frappe.boot.clestra_is_korea`를 정하고 `clestra.t(en, ko)`(`clestra_kr_text_v1.js`)가 이 값을 쓴다 [source: session-pbm | as-of: 2026-12-09]
 - `extend_bootinfo = ["...whats_new.whats_new.boot_feed"]`: Notifications의 What's New 탭을 frappe.io 소식 대신 eClestra What's New로(12-03 세용님 결정) — [[doctype-whats-new]] [source: repo-hooks | as-of: 2026-12-14]
-- `override_doctype_dashboards`: Customer → `customer_dashboard.get_dashboard_data`(erpnext customer_dashboard.py 대체), Project → `project_dashboard.get_dashboard_data` [source: repo-hooks | as-of: 2026-12-14]
-- `additional_timeline_content`: Project Activity에 공사·디자인·구미공장 일정을 보인다(2026-12-04 세용님 요청) [source: repo-hooks | as-of: 2026-12-14]
+- `override_doctype_dashboards`: Customer([[doctype-customer]]) → `customer_dashboard.get_dashboard_data`(erpnext customer_dashboard.py 대체), Project → `project_dashboard.get_dashboard_data` [source: repo-hooks | as-of: 2026-12-14]
+- `additional_timeline_content`: Project Activity에 공사·디자인·구미공장([[gumi-factory]]) 일정을 보인다(2026-12-04 세용님 요청) [source: repo-hooks | as-of: 2026-12-14]
 - `override_doctype_class`: BOM Creator·BOM Creator Item → Clestra 포크([[doctype-bom-creator]]), Website Theme → `clestra_app.overrides.website_theme.CustomWebsiteTheme`(컴파일된 테마 CSS를 고정 파일명으로 둬 theme_url이 S3 mount의 지워진 랜덤 해시 파일로 바뀌어 404·사이트 CSS 소실되는 것 방지) [source: repo-hooks | as-of: 2026-12-14]
 - Item Price pure-code 보정 override는 2026-08-13 제거됐다(역전) — item_code == name이라 불필요(inert) [source: repo-hooks | as-of: 2026-12-14]
 - `override_whitelisted_methods`: erpnext bom_creator RPC 11개를 Clestra 구현으로 [source: repo-hooks | as-of: 2026-12-14]
@@ -90,10 +104,10 @@ metadata:
 - 사용자·권한 패치: `bulk_register_user_company_permissions`(User.company 기준 User Permission 일괄 등록), `item_company_ignore_user_permissions`, `add_user_multi_company_field`, `add_ftst_item_price_perms` [source: repo-hooks | as-of: 2026-12-14]
 - CSO·Design Request 패치: `create_clestra_so_workflow`, `hide_sales_order_from_users`, `rename_amend_to_revise`, `add_drawing_annotation_fields`, `remove_annotation_placer_page`, `rename_annotation_source_sales_order`, `derive_finished_items_indent`, `share_approved_design_requests`, `adopt_design_request_orphan_files` [source: repo-hooks | as-of: 2026-12-14]
 
-## 운영 중 hooks.py 사고·변경 (PBM 세션 관찰)
+## 운영 중 hooks.py 사고·변경 (PBM 세션 관찰, [[session-pbm]])
 - 커밋 5280f33c·d6e16935의 hooks.py는 195행 문법 오류였고 5d2e48fa에서 고쳐졌다(셋 다 push 전); 앞의 두 커밋으로 되돌리거나 checkout하지 말라는 공지가 있었다 [source: session-pbm | as-of: 2026-11-30]
-- 2026-11-30 블루그레이 테마: 시험판(`clestra_theme_v1.css` + `clestra_theme_trial_v1.js`, Administrator와 세용님 계정에만)을 거쳐 18:00 KST에 `clestra_theme_v2.css`로 전체 사용자(라이트 화면) 적용, 커밋 b2c0c2cf; 테마를 고칠 일이 있으면 eClestra Main에 먼저 알린다 [source: session-pbm | as-of: 2026-11-30]
-- 2026-11-30 Quotation 세션이 CSO·Clestra Quotation `on_change`에 PCS 훅을 추가했다(CSO on_change에서는 BMP 훅 뒤 목록 끝) [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 블루그레이 테마: 시험판(`clestra_theme_v1.css` + `clestra_theme_trial_v1.js`, Administrator와 세용님 계정에만)을 거쳐 18:00 KST에 `clestra_theme_v2.css`로 전체 사용자(라이트 화면) 적용, 커밋 b2c0c2cf; 테마를 고칠 일이 있으면 eClestra Main([[session-eclestra-main]])에 먼저 알린다 [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-30 Quotation 세션([[session-quotation]])이 CSO·Clestra Quotation `on_change`에 PCS([[doctype-pcs]]) 훅을 추가했다(CSO on_change에서는 BMP 훅 뒤 목록 끝) [source: session-pbm | as-of: 2026-11-30]
 - 2026-11-30~12-01 SO Scan 권한 훅 두 줄(permission_query_conditions·has_permission)이 hooks.py에 들어갔다 [source: session-pbm | as-of: 2026-12-01]
 - 2026-12-03 eClestra Main이 hooks.py를 약 30초 비운 동안 Jinja 메서드(`get_print_image`)가 없어 BMP 메일 11통의 PDF 렌더가 실패했다 [source: session-pbm | as-of: 2026-12-03]
-- 2026-12-15 Wiki 세션이 hooks.py 한 줄과 새 파일 하나로 비공개 지식 베이스를 System Manager에게만 보이게 하는 변경을 웹 무중단 재시작으로 올렸다 [source: session-pbm | as-of: 2026-12-15]
+- 2026-12-15 Wiki 세션([[session-wiki]])이 hooks.py 한 줄과 새 파일 하나로 비공개 지식 베이스를 System Manager에게만 보이게 하는 변경을 웹 무중단 재시작으로 올렸다 [source: session-pbm | as-of: 2026-12-15]

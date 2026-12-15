@@ -1,6 +1,6 @@
 ---
 name: doctype-product-cover
-description: Product Cover. PBM 제품 요약(표지) 행: 제품·LM·높이·설치 방식·베이스·CL/CH
+description: Product Cover. PBM 제품 요약(표지, prod_summary) 행 — 제품·LM·높이·설치 방식·베이스·CL/CH를 담는 자식 표
 aliases: ["Product Cover"]
 metadata:
   type: doctype

@@ -30,6 +30,8 @@ metadata:
 - 병합은 `frappe.rename_doc(dt, old, new, merge=True, force=True)`로 Link·Dynamic Link·첨부를 옮긴 뒤 `frappe.delete_doc(old)`한다. 원본의 필드 값과 child table은 버려지므로 사전 diff(preflight)가 필요하다 [source: session-project | as-of: 2026-11-27]
 - Project 이름 복사본(CSO 등의 project_name fetch 복사)은 병합 전에 동기 상태였던 행만 맞춘다. One Clestra 세션의 baseline(기존 불일치 47건)은 제외한다 [source: session-project | as-of: 2026-11-27]
 - 승인(submitted)된 CSO의 project_name을 바꾸는 것은 결정되지 않아, APPLE 054 병합 때 바뀐 `SO-3K0-01693-054-076-01123-00`의 project_name을 'APPLE KOREA 아셈타워 39F'로 되돌렸다 [source: session-project | as-of: 2026-11-27]
+- 2026-11-27 사용자 결정(모두 권장안 선택): APPLE 054는 병합하고 이름 'APPLE ASEM L39'를 유지, APPLE 047과 cluster 246은 따로 둔다, One Clestra SO의 이름 복사본은 새 이름으로 맞춘다, 커밋은 이 세션 변경분만 한다 [source: session-project | as-of: 2026-11-27]
+- SO 이름 변경에 따라 SO Archive Index의 2026-12067 행 계약번호도 121로 바뀌었다(00149 Project `PROJ-3J0-00149-122-001` → `PROJ-3J0-00149-121-001`, Draft SO `SO-3J0-00149-121-001-12067-01`) [source: session-project | as-of: 2026-12-03]
 
 ## 건수 변화
 - Project 병합으로 4,400건→4,352건이 됐고(새 생성 전), 이어 SO Scan job용 590건을 새로 만들었다 [source: session-project | as-of: 2026-11-27]

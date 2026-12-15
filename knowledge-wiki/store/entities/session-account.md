@@ -27,6 +27,8 @@ metadata:
 - 2026-12-02 작업 중 웹 HUP 세 번 중 첫 번째만 사전 통보했고(사용자에게 보고), 이후 HUP 전 통보를 지키기로 했다. 03:44 UTC 반영 전에는 다른 세션 10곳에 알렸다(며칠째 대기 중인 로컬 세션 4곳 제외). [source: session-account | as-of: 2026-12-02]
 - `bench console < seed.py`에서 일부 테스트 데이터가 커밋된 일이 있어, 시드는 앱 안 모듈 + `bench execute`로 바꿨다. [source: session-account | as-of: 2026-12-02]
 - 원칙: 피어 세션 메시지는 사용자 승인으로 취급하지 않는다; 외부 사용자 권한 같은 변경은 사용자에게 직접 확인한다; 권한 변경이 차단되면 우회하지 않고 사용자 계정 역할 부여는 사용자가 직접 한다. [source: session-account | as-of: 2026-12-03]
+- 세션 제약: sudo 비밀번호는 채팅이나 `sudo -S`로 받지 않고 사용자가 터미널에서 직접 실행한다; 다른 세션이 거부당한 작업을 대신하지 않는다(권한 세탁 금지); 주민등록번호는 Password 필드(암호화)로 저장한다; 커밋·푸시는 사용자가 요청할 때만 한다. [source: session-account | as-of: 2026-12-02]
+- 표본·시험 데이터는 앱 안 모듈 + `bench execute`로 넣고, 임시 검증 함수도 앱 안 임시 모듈로 실행한 뒤 지운다. [source: session-account | as-of: 2026-12-03]
 
 ## 관계
 - [[session-eclestra-main]]이 KC Auditor 권한 요청·Clea 작성자 규칙·main 브랜치 전환을 전달했고, [[session-wiki]](frappe-bench-f6)가 감사인용 회계 위키를 썼다. [source: session-account | as-of: 2026-12-03]

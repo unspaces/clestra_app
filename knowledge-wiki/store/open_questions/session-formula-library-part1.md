@@ -14,7 +14,7 @@
 - Feedback `Additional Details Required` 알림 메일 본문에 "Description을 고쳐서 답하라"는 안내 줄을 넣을 것인가 (선택 제안, 수신 경로 구현으로 일부 대체됨) [source: session-formula-library-part1]
 - `site_check`의 stale 폴더(`clestra_app/clestra_app/doctype/site_check/`, 76필드)를 `git rm`으로 정리했는가 (2026-11-26 권고, 이 자료에는 처리 기록 없음) [source: session-formula-library-part1] → 답: 정리됐다 — 2026-11-26 01:50 UTC 커밋 `b2315b9a`가 "쓰지 않는 clestra_app/doctype/site_check 중복 폴더 삭제"로 그 폴더의 4개 파일을 지웠고, repo head(2026-12-14)에는 site_operations 쪽만 있다 [source: repo-git-log-part2 | as-of: 2026-11-26]
 - `/app/org-chart`의 `roles: []`(Desk 사용자 전원 열람)가 의도된 설정인가, 그리고 `_tmp_oc_test.py`가 운영 DB에 쓴 Department 시험 데이터를 `cleanup()`으로 지웠는가 (이 자료에는 결론 없음) [source: session-formula-library-part1]
-- SO Scan `company` Link에 `ignore_user_permissions`가 없어 회사별로만 보이는 것이 의도인가 (2026-11-27 지적 시점 기준) [source: session-formula-library-part1]
+- SO Scan `company` Link에 `ignore_user_permissions`가 없어 회사별로만 보이는 것이 의도인가 (2026-11-27 지적 시점 기준) [source: session-formula-library-part1] → 답: 의도가 아니었다 — 세용님 결정으로 SO Scan은 Clestra Korea 직원만 전부 보고, `company`는 `ignore_user_permissions=1`로 바꾸고 회사 제한은 권한 훅(`_is_korea`, 커밋 abac1dda)이 건다 [source: session-one-clestra | as-of: 2026-12-01]
 - 오프셋 문서(`-7`, `-80`, `-110`, `-182`, `…/1000*1.1*qty`)에 속성 규칙 표를 확장할 것인가 (이전부터 열린 제안) [source: session-formula-library-part1]
 - 미변환 cycle 문서 `COND (leaf_width)-7` / `COND (AL40T_AC_leaf_width)` 처리 여부 [source: session-formula-library-part1]
 - `COND ((leaf_height)/1000*1.1)*qty`의 `qtyeight` 오타 수정 여부 [source: session-formula-library-part1]

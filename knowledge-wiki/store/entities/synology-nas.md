@@ -79,7 +79,7 @@ metadata:
 
 ## DSM 버전 확인과 점검 종료 (Photo 세션, 2026-11-30 ~ 12-03)
 - NAS 모델은 DS918+, DSM 버전은 7.3.2-86009 Update 6이다(2026-11-30 12:57 KST에 NAS에서 직접 읽음, 12-03 재확인) [source: session-photo-part1 | as-of: 2026-12-03]
-- 이 버전은 SA-26:20(CVE-2026-123007, -6 필요), SA-26:21(CVE-2026-120382, -6), SA-26:19(-5), SA-26:18(-5), SA-26:13(9월 8건, -4)의 DSM 7.3 수정 버전을 모두 충족해 DSM 본체 취약점은 패치돼 있었다; SA-26:20 공지가 Ongoing인 것은 DSM Enterprise 등 다른 제품 수정이 남아서다 [source: session-photo-part1 | as-of: 2026-11-30]
+- 이 버전은 SA-26:20(CVE-2026-123007, -6 필요), SA-26:21(CVE-2026-120382, -6), SA-26:19(-5), SA-26:18(11-30 표 기준 그 밖의 24건, -5), SA-26:13(9월 8건, -4)의 DSM 7.3 수정 버전을 모두 충족해 DSM 본체 취약점은 패치돼 있었다; SA-26:20 공지가 Ongoing인 것은 DSM Enterprise 등 다른 제품 수정이 남아서다 [source: session-photo-part1 | as-of: 2026-11-30]
 - 패치가 적용돼 있으므로 HTTP/2를 끌 필요는 없다고 안내됐다 [source: session-photo-part1 | as-of: 2026-11-30]
 - 패키지 공지 SA-26:22(PHP 8.2~8.4, 11-24), SA-26:15(Node.js), SA-26:17(Plex)는 사진용 계정에 패키지 목록이 일부만 보여 확인하지 못했다 [source: session-photo-part1 | as-of: 2026-11-30]
 - 2026-12-03 사용자(보드 54번 댓글): "PHP 8.2, Node.js 모두 삭제했습니다." → 두 패키지 공지는 해당 없음이 됐고, Plex는 말이 없어 설치되지 않은 것으로 보았으며 보드 54번은 Done으로 닫혔다 [source: session-photo-part1 | as-of: 2026-12-03]

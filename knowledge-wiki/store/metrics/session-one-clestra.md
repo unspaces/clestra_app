@@ -48,3 +48,5 @@ hooks.py 줄 수 | 555 (12-03) → 565 (12-14 점검, 수정 2026-12-10 15:14:31
 2026-12-03 hooks 없이 돈 시간 | 약 33초 | 14:40:02~14:40:35 KST HUP 사이, SO Scan 접근 0 | 2026-12-03 | [source: session-one-clestra]
 12-02 일괄 저장 워크스페이스 JSON | 36 (12-03 보고) / 40 (12-07 보고) | 두 보고의 기준이 다름 | 2026-12-07 | [source: session-one-clestra]
 NAS 생존 점검 소요 | 10.8초 | 폴더 5개 + PDF 머리 읽기 | 2026-12-06 | [source: session-one-clestra]
+첨부 기록(서로 다른 파일)과 E:\CRM_File 파일 수 차이 | 6 | 6,981(DB, 중복 이름 1 제외) 대 6,975(사용자 보고); 어떤 폴더 묶음도 6,975가 되지 않음 | 2026-12-01 | [source: session-one-clestra]
+KC 감사인 중 SO Scan 0건이 보이는 사람 | 2 | 회사 Clestra Korea, Korea Company User Permission 없음 | 2026-12-03 | [source: session-one-clestra]

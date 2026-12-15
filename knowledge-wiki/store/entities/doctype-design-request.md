@@ -35,12 +35,15 @@ metadata:
 - `frappe.model.rename_doc.rename_doc(..., force=True)`는 커밋하지 않고 File/DocShare/Comment 참조를 옮기므로 롤백으로 시험 실행할 수 있다 [source: session-design-request | as-of: 2026-12-02]
 
 ## FB-00349 이름 불일치 정리 (2026-11~12)
-- 원인: 2026-11-04 사용자 ej.cho가 Project.mpr를 3K0→1K0(계약번호 1000→000)로 바꿨는데 이름 연쇄 변경이 없었다 [source: session-design-request | as-of: 2026-12-02]
+- 원인: 2026-11-04 한 영업 사용자가 Project.mpr를 3K0→1K0(계약번호 1000→000)로 바꿨는데 이름 연쇄 변경이 없었다 [source: session-design-request | as-of: 2026-12-02]
 - 조치: `DR-3K0-99999-1000-01` → `DR-1K0-99999-1000-01`로 바꾸고 DR.mpr=1K0, Info Comment, 파일 1·공유 1·댓글을 옮겨 Resolved [source: session-design-request | as-of: 2026-12-02]
 - 남은 불일치(2026-12-02): 계약번호 자리 1000 vs Project 000, Project 이름 PROJ-3K0-99999-1000-001, 이름의 MPR이 어긋난 Project 21건과 DR 5건. 인계 문서로 Project 세션에 넘겼다(보드 48) [source: session-design-request | as-of: 2026-12-02]
 - 2026-12-03 Project 세션이 계약번호가 어긋난 Project 10건과 MPR이 어긋난 Project 18건(사용자 승인) 이름을 정리했고, 99999 그룹은 사용자 결정으로 그대로 둔다 [source: session-design-request | as-of: 2026-12-03]
 - 제출된 CSO가 있는 Project 3건(02266, 00539, 01800)은 사용자 결정이 필요한 건으로 분류됐다 [source: session-design-request | as-of: 2026-12-03]
 - 2026-12-03 DR 5건 이름 변경: DR-X-02386-X-01 → DR-1K0-02386-000-01(9-23 작성), DR-1K0-02387-001-01 → DR-7K0-02387-001-02(9-28), DR-1K0-02389-000-01 → DR-1K0-02389-001-01(9-30), DR-1K0-02389-001-01 → DR-1K0-02389-001-02(10-16), DR-1W0-11277-001-01 → DR-1W0-11277-000-02(10-22). 첨부·공유·댓글·연결 SO가 새 이름으로 옮겨졌고 MPR·계약번호 칸도 맞췄다 [source: session-design-request | as-of: 2026-12-03]
+- 이름을 바꾼 DR의 변경 전 상태: DR-X-02386-X-01 Approved, DR-1K0-02387-001-01 Completed, DR-1K0-02389-000-01 Completed, DR-1W0-11277-001-01 Submitted — 제출·완료된 DR도 rename 대상이었다 [source: session-design-request | as-of: 2026-12-03]
+- 처음(04:58 UTC)에는 4건만 바꿀 계획이었고 뒤 3건은 이름이 겹쳐 -02가 되므로 승인을 구했다; 번호가 바뀌는 것이 곤란하면 DR-X-02386-X-01 한 건만 바꾸는 대안도 냈다. 사용자의 작성 순 재번호 지시로 02389의 기존 -01(10-16 작성)도 -02로 옮겨 5건이 됐다 [source: session-design-request | as-of: 2026-12-03]
+- Project 세션 통보(2026-12-03): Project rename으로 DR의 project 링크는 모두 새 이름을 가리키고, PROJ-1K0-02266-000 → PROJ-3K0-02266-001-001의 DR(DR-3K0-02266-001-01/-02)은 이미 맞았으며, DR-X-02387-X-02는 취소본이다 [source: session-design-request | as-of: 2026-12-03]
 - 02387은 사용자 지시대로 -02로 했지만, 이 문서(9-28)가 기존 DR-7K0-02387-001-01(9-29)보다 먼저 작성돼 번호가 작성 순서와 반대다 [source: session-design-request | as-of: 2026-12-03]
 - 그대로 둔 것: 99999 그룹 DR 5건(사용자 결정), 취소본 2건, 계약번호가 비어 이름에 `--`로 들어간 Draft 3건 [source: session-design-request | as-of: 2026-12-03]
 

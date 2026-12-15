@@ -3,7 +3,7 @@
 결정 대기: Drawings management — DXF 파일 3개 main 커밋·푸시 여부, 상세도면 목록 작업 계속 여부 [source: artifact-session-board-topics]
 결정 대기: Clea — 커밋 승인, 인스타그램 새 토큰, Chris 의견 중 반영할 항목 [source: artifact-session-board-topics]
 결정 대기: Photo — 지금 커밋해도 되는지 [source: artifact-session-board-topics]
-결정 대기: One Clestra — 미러 정리 허용 여부 [source: artifact-session-board-topics]
+결정 대기: One Clestra — 미러 정리 허용 여부 [source: artifact-session-board-topics] → 답: 2026-12-14 세용님이 "미러 정리해주세요"로 허용했고 같은 날 폴더 삭제·nginx 경로 제거(5e52238b)까지 끝났다; 서비스 파일 삭제·nginx reload용 sudo 두 줄은 12-15까지 미실행 [source: session-one-clestra | as-of: 2026-12-14]
 결정 대기: PBM — 100번 주제의 다음 단계(관련 메일 미발송) [source: artifact-session-board-topics]
 QR 116번 주제는 다른 사람 회신 대기, 4번은 보류 상태 — 누구의 회신인지 이 자료에는 없음 [source: artifact-session-board-topics]
 Design Request 36번(보류, 제안 7건)의 내용이 이 자료에는 없음 [source: artifact-session-board-topics]

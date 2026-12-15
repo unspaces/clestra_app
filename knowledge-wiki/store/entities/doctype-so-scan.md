@@ -138,6 +138,8 @@ metadata:
 - NAS 연결은 Photo 세션의 `nas.py`(`open_original`, `_login`, `_SSL`)를 그대로 재사용하고 목록은 스레드 8개로 읽는다 [source: session-photo-part1 | as-of: 2026-11-27]
 - 같은 날 Sales Order 세션이 CSO Connections에도 SO Scan을 넣었다(`clestra_sales_order_dashboard.py`, 커밋 1de9404d) [source: session-photo-part1 | as-of: 2026-11-27]
 - Photo 세션 주의: 두 기능이 NAS 로그인 하나를 같이 써 만료 때 동시 재로그인이 생길 수 있으니 문제가 보이면 동시 읽기 수를 줄이고, SO Scan 정기 작업은 03:00 사진 동기화와 시간을 비키며, `nas.py`를 바꾸면 Photo 세션이 먼저 알린다 [source: session-photo-part1 | as-of: 2026-11-27]
+- 11-28 04:00 KST SO Scan 동기화는 NAS가 Tailscale에서 꺼져 "NAS unreachable: timed out"로 실패했고, NAS 복귀 뒤 11-30 04:00 KST 동기화는 19,195 파일을 모두 읽었다(complete True, 새 파일 2, 삭제 0) [source: session-photo-part1 | as-of: 2026-11-30]
+- 2026-11-30 13:00 KST 무렵 eClestra Main이 `hooks.py`의 permission_query_conditions·has_permission에 SO Scan 줄을 하나씩 더하고(Project Photo 줄은 그대로) bench restart 뒤 SO Scan만 reload-doc했다(migrate 아님); SO Scan 권한 변경은 세용님이 Main 세션에 직접 요청한 작업이다 [source: session-photo-part1 | as-of: 2026-11-30]
 - 2026-12-10 commit af96d765 이전에는 SO Scan이 발주서·BQ 파일을 같은 이름의 Project 쌍 사이에서 밤마다 바꿔 연결했고, 수정 뒤에는 이름이 앞서는 Project 하나에 계속 연결된다 [source: session-project | as-of: 2026-12-10]
 
 ## hooks.py 연결 (repo, 2026-12-14)

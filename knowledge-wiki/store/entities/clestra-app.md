@@ -29,6 +29,11 @@ metadata:
 - `app_include_js` 계속: `image_annotator_v1.js`·`attach_control_annotate_v1.js`(TUI Image Editor 이미지 주석, CDN lazy-load, Attach 컨트롤에 붙임), `pbm_print_default_v3.js`(Taicang Factory는 PBM 인쇄 기본 포맷 Clestra PBM EN), `lock_listview_customize_v1.js`(System Manager 아닌 사용자에게 List Settings/Customize 제거), `feedback_link_newtab_v1.js`(Help 드롭다운 "eClestra Feedback" 링크 새 탭), `clestra_tree_lines_v1.js`(CSO finished_items·PBM po_items 공용 트리 연결선) [source: repo-hooks | as-of: 2026-12-14]
 - 설명 없는 `app_include_js`: `quick_entry_custom_v6.js`, `list_filter_patch_v1.js`, `draggable_dialog_v1.js`, `link_field_autoopen_v7.js`, `copy_doc_autoname_v1.js`, `formatters_qty_uom_v1.js`, `remove_grid_filter_row_v4.js` [source: repo-hooks | as-of: 2026-12-14]
 - 정적 파일 이름에 버전 접미사(`_v3`, `_v47` 등)를 붙여 hooks.py에 등록한다 [source: repo-hooks | as-of: 2026-12-14]
+- 2026-04-15 `91a94504` Quick Entry 커스텀 JS v3/v4/v5와 List Filter Patch v1을 추가했다; 버전 번호를 올린 것은 브라우저 캐시를 우회하려는 버전업이다 [source: repo-git-log-part1 | as-of: 2026-04-15]
+- 2026-04-23 `6e062427` `clestra_app_v3.css`([[doctype-project-billing-master]]용 가로 스크롤·동적 헤더·드롭다운), `clestra_sales_order_v10.css`·`v14.css`([[doctype-clestra-sales-order]]용), `draggable_dialog_v1.js`(다이얼로그를 끌어 옮김)를 추가했다 [source: repo-git-log-part1 | as-of: 2026-04-23]
+- 2026-05-14 upstream restoration Wave 12·13부터 Frappe form 코어 JS의 Clestra 수정은 clestra_app/public/js monkey-patch(app_include_js)로, 코어 CSS 커스텀은 app_include_css 파일(예: `frappe_overrides_v3.css`)로 적용한다([[frappe-erpnext]]) [source: repo-git-log-part1 | as-of: 2026-05-14]
+- 2026-07-13 `b8cf0090` `remove_grid_filter_row` v3→v4: 전역 그리드 filter-row 제거에서 `.ppl-filter-allowed` 마커가 있는 그리드([[doctype-packing-qr]] items)를 예외로 했다; detail_bom_items는 v3 때부터 예외였다 [source: repo-git-log-part1 | as-of: 2026-07-13]
+- 2026-08-31 `28243960` 운용 메모: app_include_css 파일을 고치면 캐시 무효화를 위해 파일명을 바꿔야 하고 그것은 hooks.py 수정이라, 작은 스타일은 `frappe.dom.set_style`로 JS에서 주입하기도 한다 [source: repo-git-log-part1 | as-of: 2026-08-31]
 
 ## 웹(위키·포털) CSS·JS
 - `web_include_css`: `clestra_wiki_v1.css`(넓은 콘텐츠 이미지를 칼럼 안으로, 잘림 없음) [source: repo-hooks | as-of: 2026-12-14]

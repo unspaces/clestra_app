@@ -83,6 +83,7 @@ metadata:
 - SO 리비전 -00과 -01이 동시에 살아 있을 수 있어, PCS는 (sub_no, serial_no)마다 최신 리비전만 쓴다. [source: session-quotation | as-of: 2026-11-30]
 - 초안 SO는 편집 중 약 1.5초마다 자동 저장되므로 업데이트 작업을 병합한다: 커밋 뒤 Redis 키를 SET NX(`ex=600`)로 잡고, 작업이 키를 지운 뒤 `frappe.db.rollback()`으로 새 스냅숏을 보고 갱신한다. `enqueue(deduplicate=True)`는 작업 중 마지막 저장을 놓치므로 쓰지 않았다. 저장 6번에 작업 1개가 쌓였다. [source: session-quotation | as-of: 2026-11-30]
 - Formula Library의 파생(2차) 수식은 베이스를 저장해도 사용자가 "예"를 눌러야 바뀌므로, 견적 수식 변경이 예산에 반영되는 시점도 그 뒤다. [source: session-quotation | as-of: 2026-11-30]
+- Sales Order 세션 측정: SO 저장 안에서 PCS가 하는 일은 PCS 조회 한 번뿐이다(0.6ms, 당시 PCS 0건); 실제 갱신은 커밋 뒤 백그라운드 작업(`refresh_sources` + `get_computation_data`)이 한다. [source: session-quotation | as-of: 2026-11-30]
 
 ## 엑셀형 시트 화면 (2026-11-30 0173cb82)
 - 사용자 요청: 새 PCS를 처음 만들 때부터 엑셀 A21~B66 목록이 보이고(Inspection List Builder→Inspection처럼), 사용자는 정해진 목록에서 C·D·E열만 셀을 클릭해 업데이트하는 방식이 익숙하다. [source: session-quotation | as-of: 2026-11-30]
@@ -93,6 +94,7 @@ metadata:
 - 엑셀 붙여넣기: 여러 칸을 한 번에 붙여넣으며 엑셀 행 순서(46행 → TOTAL → SV70)를 따른다. `-`는 0, `(1,000)`은 음수, 빈칸은 자동 값이고, TOTAL·글자처럼 넣을 수 없는 값은 건너뛰고 개수를 알려 준다. [source: session-quotation | as-of: 2026-11-30]
 - 시트는 첫 탭이고 고객 정보·물량·일정·환율은 Details 탭에 있다. 머리글과 왼쪽 열이 고정되고, 열 때 활성 단계로 가로 스크롤한다. [source: session-quotation | as-of: 2026-11-30]
 - `paint()`는 구조가 같으면 바뀐 `data-key` 노드만 고친다(전체 재렌더는 입력 중 숫자를 지움). 입력은 focusout에서 `dataset.orig`와 비교해 확정한다. [source: session-quotation | as-of: 2026-11-30]
+- 시험: 서버 응답을 0.8초 늦춘 상태에서 빠르게 넣은 값 4개가 모두 남았다. Tab 뒤 포커스가 출처 버튼으로 가던 문제는 출처 조작을 표 위 막대(Source 버튼, `Alt+↓`)로 옮겨 고쳤고, 칸을 선택하면 표 위에 항목 설명이 나온다. [source: session-quotation | as-of: 2026-11-30]
 - 이미 PCS가 있는 프로젝트를 고르면 저장 전에 알려 준다. Project와 Quotation을 고르면 저장 전에도(`prepare_new`) Initial 금액이 채워진다. [source: session-quotation | as-of: 2026-11-30]
 - 인쇄 서식 `print_format/pcs`는 `doc.matrix()`를 써서 46줄을 모두 찍고, 금액 열이 4개를 넘으면 가로 방향이 된다. [source: session-quotation | as-of: 2026-11-30]
 - 블루그레이 테마 v2는 pcs-sheet thead 머리글에도 적용된다(세용님 지정). [source: session-quotation | as-of: 2026-11-30]
@@ -112,6 +114,7 @@ metadata:
 - 한국 PCS를 볼 수 있는 한국 외 사용자는 9명이다: Korea가 허용된 6명(India 4, Taicang 2)과 회사 제한(Company User Permission)이 없어 모든 회사 PCS를 보는 3명. 사용자 계정 설정이라 바꾸지 않았다. [source: session-quotation | as-of: 2026-11-30]
 - 86명 중 58명은 한국 소속이 아니다. 계정 3개는 Customer 권한이 없어 고객을 직접 고를 수 없고, Project에 고객이 있으면 자동 입력된다. [source: session-quotation | as-of: 2026-11-30]
 - 한국 PM 프로필에도 Sales User가 있고 영업 프로필에도 Projects User가 있어 역할이 겹친다. Sales Manager와 Estimate Manager는 Project Manager/User 프로필에 없어 영업·공사를 나누는 유일한 기준이다. [source: session-quotation | as-of: 2026-11-30]
+- 역할 겹침 때문에 단계별 담당(`STAGE_TEAM`)이 완전히 지켜지지 않는다: Initial 수정은 세 역할(Sales Manager·Estimate Manager·System Manager)로 제한되지만 Agreed와 Final은 영업도 수정할 수 있다. [source: session-quotation | as-of: 2026-11-30]
 
 ## 검증과 한계 (2026-11-30)
 - QTN-26-09-28-1 견적 출처: 복층유리 76.7 LM, 솔리드 4.0 LM, 도어 13, 합계 94.8 LM이며 손계산과 같았다. [source: session-quotation | as-of: 2026-11-30]

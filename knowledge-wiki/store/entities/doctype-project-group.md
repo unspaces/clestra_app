@@ -37,6 +37,7 @@ metadata:
 - 전각 공백 등 정리로 Project Group 46건(ID rename 포함)과 지역 이름 15건을 고쳤다 [source: session-project | as-of: 2026-11-27]
 - SO Scan job용으로 새 Project Group 590건을 만들었다(`from_oracle_migration` 경로, 고객 UNKNOWN MIGRATED) [source: session-project | as-of: 2026-11-27]
 - 590건 생성 뒤 job 재키잉 부작용은 없었다(Administrator가 수정한 외부 그룹 2개는 01693/02337 병합 대상이었다) [source: session-project | as-of: 2026-11-27]
+- commit bc467622에서 `utils/test_project_group_merge.py`가 새로 생겼다: frappe를 흉내 낸(stub) 순수 python3 assert 테스트이며, bench 안에서 실행하면 멈춘다(`if "frappe" in sys.modules: raise SystemExit`) [source: session-project | as-of: 2026-11-27]
 
 ## 변경 이력
 - 2026-08-21 `83ead185` (Part A): KR-PSG Taicang-02381 그룹을 Clestra China / job 11993으로 고쳤다 — Oracle 원본(PRJ202608-0006)은 DIVISION_ID=CHSH, COUNTRY_CD=CN, MPR=1V3(Taicang)인데 company가 Clestra Korea였고, 원본이 2026-08-10 05:10 UTC에 JOB_ID 02381→11993으로 고쳐지기 전(02:00)에 eClestra 그룹이 만들어져 옛 값으로 굳었다 [source: repo-git-log-part1 | as-of: 2026-08-21]

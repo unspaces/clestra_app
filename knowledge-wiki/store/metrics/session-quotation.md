@@ -43,7 +43,7 @@ accounting_kr 반영 때 웹 시작 뒤 바뀐 .py | 123개 | 2026-12-02 11:00 K
 hooks.py 복구 뒤 doc_events 훅 | 33개 | 2026-12-03 빈 파일 사고 뒤 | 2026-12-03 | [source: session-quotation]
 다른 세션 재시작·HUP 통보 점검 | Project 7, Main 9, Sales Order 2, PBM 4, Formula Library 2, QR 1, Clea 9회 | 막은 것 0 | 2026-12-01 ~ 2026-12-09 | [source: session-quotation]
 반드시 있어야 할 훅 | 9개 | hooks.py grep 기준 | 2026-12-09 ~ 2026-12-15 | [source: session-quotation]
-What's New dry-run | 4개 언어 각 20건 | 문서 수정 없이 실행 | 2026-12-04 | [source: session-quotation]
+What's New dry-run | 4개 언어 각 20건 | 문서 수정 없이 실행 | 2026-12-03 (12-09 재확인) | [source: session-quotation]
 Project 일정 timeline dry-run | 최근 Project 5건 | 문서 수정 없이 실행 | 2026-12-09 | [source: session-quotation]
 `page_renderer` 훅 dry-run 경로 | 6곳 | 손님·관리자 모두 오류 없음 | 2026-12-15 | [source: session-quotation]
 Read Only API 계정 읽기 가능 doctype | 6종 | PCS, 견적, Quotation Master, SO, Design Request, Door Hardware Spec | 2026-12-14 | [source: session-quotation]

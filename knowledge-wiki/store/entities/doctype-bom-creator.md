@@ -38,6 +38,16 @@ metadata:
 ## 담당과 후속 변경 (session-pbm 노드에서 옮김)
 - [[session-pbm]]이 BOM Creator 영역을 맡는다 [source: session-pbm | as-of: 2026-12-14]
 - `55b9f765`·`9c1a24ec` (2026-12-09): 취소된 BOM Creator 문서에 "Back to Draft / Draft로 되돌리기" 버튼과 회사별 언어 표시를 넣었다 [source: session-pbm | as-of: 2026-12-09]
+- 버튼 이전 2026-12-09 사용자 요청 3건으로 PBM 세션이 취소된 BOM Creator 7건(KR-M1-SKAB-W, KR-M1-SKAB-D, KR-ALIGN-KDV3030, KR-ALIGN-KMEDV, KR-ALIGN-KABDV, KR-ALIGN-DV-CAP, KR-ALIGN-WC-A)을 Clea 이름으로 Draft로 되돌렸다 [source: session-pbm | as-of: 2026-12-09]
+- `back_to_draft`(overrides/bom_creator/bom_creator.py, whitelist) 막는 문구: 취소 문서가 아니면 "Only a cancelled BOM Creator can go back to Draft.", 이 문서로 만든 BOM이 있으면 "BOMs were created from this BOM Creator, so it cannot go back to Draft."(영어로만 나옴); 권한은 `check_permission("amend")` [source: session-pbm | as-of: 2026-12-09]
+- 버튼은 Manufacturing User·Manufacturing Manager에게 보이고 KC Auditor에게는 안 보인다; 시험: 취소·BOM 없음 → Draft, 취소·BOM 있음(예: AT-ALAGDA40T) → 막힘, 제출 문서 → 막힘, Amend 권한 없는 사용자 → 막힘(KC Auditor는 PermissionError) [source: session-pbm | as-of: 2026-12-09]
+- 9c1a24ec는 화면 코드만 바뀌어 웹 재시작 없이 BOM Creator 캐시만 비웠고, 이미 열어 둔 BOM Creator 화면은 새로고침해야 버튼이 보인다 [source: session-pbm | as-of: 2026-12-09]
+- FB-00358 조사에서 `fg_reference_id`가 임시 값으로 남은 최근 문서는 KR-M1-KSVO1850 하나였고, 2025년의 취소 문서 "Sample of MP-FSDU-C26-B"도 같은 상태였지만 그대로 두었다 [source: session-pbm | as-of: 2026-12-09]
+
+## hooks.py 연결 (repo-hooks, main 5e52238b)
+- 2026-12-14 hooks.py에도 `override_doctype_class`로 BOM Creator → `clestra_app.overrides.bom_creator.bom_creator.BOMCreator`, BOM Creator Item → `...bom_creator_item.BOMCreatorItem`이 등록돼 있다(주석: 도어·리프·패널 도메인 로직 전체를 clestra_app으로 옮겨 ERPNext 소스를 upstream 원본으로 되돌릴 수 있게 함) [source: repo-hooks | as-of: 2026-12-14]
+- `override_whitelisted_methods` 11개: get_children, add_item, add_sub_assembly, duplicate, delete_node, delete_node_origin, edit_qty, edit_conditions, edit_values, get_item_details, get_bom_details — upstream 함수는 Clestra 추가 인자(idx, qty_custom, qty_prefix/suffix, exclude_fields)를 모른다 [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_js` BOM Creator → `public/js/bom_creator.js`; doc_events BOM Creator `on_update` → `sales_order_formula.on_bom_creator_update`; 관련 패치 `add_bom_creator_custom_fields`, `add_bom_creator_property_setters`, `add_bom_custom_fields_mirror` [source: repo-hooks | as-of: 2026-12-14]
 
 ## Override 구조 (BOM_CREATOR_POST_UPDATE_NOTES.md, 작성 2026-06-09, 최종 커밋 2026-07-05)
 - BOM Creator 본체는 Clestra override(`apps/clestra_app/clestra_app/overrides/bom_creator/bom_creator.py`, 약 54KB, `bom_creator_item.py`)이고, upstream `erpnext/manufacturing/doctype/bom_creator/`는 순정(pristine)으로 둔다. [source: repo-docs | as-of: 2026-07-05]

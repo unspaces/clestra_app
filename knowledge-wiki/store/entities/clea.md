@@ -53,6 +53,7 @@ metadata:
 ## 메일 (Clea 세션, 2026-12-15)
 - eClestra 메일 서버는 mail.eclestra.com(mailcow)이며 eClestra 서버와 별도 서버이고, eClestra 서버를 거쳐서만 SSH로 들어갈 수 있다. [source: session-clea | as-of: 2026-12-15]
 - Clea 메일 주소는 별도 메일함이 아니라 관리자 메일함으로 들어오는 별칭이며, eClestra의 Email Account "Clea Inbox"가 그 메일함을 읽어 회신을 Feedback으로 가져온다. 메일함 비밀번호를 바꾸면 Clea Inbox 비밀번호도 같이 바꿔야 회신이 계속 들어온다. [source: session-clea | as-of: 2026-12-15]
+- 그 관리자 메일함은 2026-11-23에 만들어졌고, 비밀번호를 찾을 수 없으면 mailcow 관리 화면에서 새로 정할 수 있다(그때 Clea Inbox도 함께 변경); 세션은 비밀번호를 꺼내 주지 않고 사용자가 로그인 화면에 직접 넣게 했다. [source: session-clea | as-of: 2026-12-15]
 - 기본 발신 Email Account는 Clea다. 2026-12-14 M365 계정 신청 메일 발신자를 "Seyong EOM"(SES 발신 전용 Email Account 추가)으로 바꿨다가, 세용님 요청으로 발신자는 Clea로 되돌리고 서명만 "Seyong EOM"으로 두었으며 그 Email Account는 지웠다. [source: session-clea | as-of: 2026-12-14]
 
 ## Drawings management 관련

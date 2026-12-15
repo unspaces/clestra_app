@@ -227,6 +227,8 @@ metadata:
 - 매 페이지 로딩마다 도는 훅(extend_bootinfo: desk 로딩마다, additional_timeline_content: Project 폼마다)은 예외가 나면 화면이 깨지므로 HUP 전에 읽기 전용으로 dry-run한다(12-09 `whats_new.boot_feed` 4개 언어, `project_dashboard.get_timeline` 최근 프로젝트 5건 OK). [source: session-quotation | as-of: 2026-12-09]
 - 2026-12-15 Wiki 세션이 웹 페이지 요청마다 도는 `page_renderer` 훅 한 줄(비공개 지식 베이스 `wiki-kb/sources`, 관리자 전용)을 더하기 전, Quotation 세션이 홈·로그인·포장 화면·공개 위키·`app/pcs` 등 6곳을 손님과 관리자로 dry-run해 오류 없음을 확인했다(ping 200, 필수 훅 9개 유지). [source: session-quotation | as-of: 2026-12-15]
 - 재시작 통보는 사용자 규칙이라 동료 세션끼리 합의로 완화하지 않는다. [source: session-quotation | as-of: 2026-12-09]
+- hooks.py가 빈 동안 뜬 워커는 빈 모듈을 캐시하므로, 빈 파일 사고 뒤에는 프로세스 시작 시각을 사고 시간대와 대조하고 새 프로세스에서 `get_hooks`로 실제 설정을 확인한다(2026-12-03 사고: 워커는 복구 뒤 시작, 새 프로세스 캐시 정상). [source: session-quotation | as-of: 2026-12-09]
+- 점검 명령 주의: ping은 `X-Frappe-Site-Name: eclestra` 헤더가 없으면 404가 난다; `find -newermt "... UTC"`는 UTC 접미사를 잘못 읽어 아무것도 안 나오므로 `-mmin`이나 접미사 없는 시각을 쓴다(서버는 UTC); User Permission 조회는 `parent`가 아니라 `user` 열을 쓴다. [source: session-quotation | as-of: 2026-12-09]
 
 ## 변경 이력 (repo-git-log-part2)
 - 8df10673: supervisor의 socketio만 Node 22.23.4로 바꿨다 — CVE-2026-111497(Brotli) 보완, Node 18은 지원이 끝나 수정판이 없다; nvm 기본(18)은 그대로(bench build·yarn·claude용), v14.21.3 삭제로 끊긴 Procfile·systemd의 socketio 경로도 맞췄다 [source: repo-git-log-part2 | as-of: 2026-10-25]
@@ -294,6 +296,8 @@ metadata:
 - 2026-12-03 eClestra Main이 hooks.py를 약 30초간 비운 사이 BMP 메일 11통이 PDF 렌더에 실패했다([[print-attachments]]) [source: session-pbm | as-of: 2026-12-03]
 - 2026-12-09 eClestra Main은 `erpnext/hooks.py` add_to_apps_screen 로고 변경을 위해 캐시 키 "app_hooks"를 지우고 웹만 graceful HUP했다(migrate·reload-doc 없음) [source: session-pbm | as-of: 2026-12-09]
 - 2026-12-15 Wiki 세션이 hooks.py 한 줄과 새 파일 하나로 비공개 지식 베이스를 System Manager에게만 보이게 하는 웹 무중단 재적재를 통보했다 [source: session-pbm | as-of: 2026-12-15]
+- 스크래치 스크립트 이름을 앱·패키지 이름(예: `wiki.py`)으로 짓지 않는다 — 2026-12-01 `wiki.py`가 Wiki 앱을 가려 "No module named 'wiki.hooks'"로 실패했다(이름을 바꿔 해결, Redis `app_modules`·`installed_app_modules`에는 `wiki`가 그대로 있었음) [source: session-pbm | as-of: 2026-12-01]
+- PBM 세션의 임시 스크립트 방식(2026-12-14 기록): `apps/clestra_app/clestra_app/_tmp_*.py`에 두고 `bench --site eclestra execute clestra_app._tmp_x.run`으로 돌린 뒤 지운다 [source: session-pbm | as-of: 2026-12-14]
 
 ## hooks.py 기준 반영 경로 (2026-12-14 main 5e52238b)
 - `after_migrate`에 `custom_permissions.ensure_custom_permissions`, `workspace_overrides.apply_workspace_overrides`, `custom_property_setters.ensure_property_setters` 3개가 있다; DocType 재적재가 DocPerm 행을 지우고 JSON에 선언된 것만 다시 넣기 때문에 migrate 뒤마다 커스텀 DocPerm 규칙을 다시 적용한다 [source: repo-hooks | as-of: 2026-12-14]

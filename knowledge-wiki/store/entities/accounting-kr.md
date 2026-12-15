@@ -34,6 +34,7 @@ metadata:
 
 ## 설치 사이트
 - 별도 사이트(`kc.eclestra.com` 제안, DB·로그인 분리로 Clestra 계정이 뚫려도 모회사 장부에 닿지 않게)로 하기로 했었다(~2026-12-02 02:04 UTC까지). [source: session-account | as-of: 2026-12-02]
+- 별도 사이트 안의 절차(실행 전 번복됨): 주소 확정, DNS를 기존 ALB에 연결하고 ALB 인증서가 그 주소를 포함하는지 확인, MariaDB root 비밀번호와 sudo가 필요해 사용자가 `bench new-site kc.eclestra.com --install-app erpnext --install-app accounting_kr`을 직접 실행, 세션이 nginx 설정에 주소를 넣고 사용자가 nginx를 reload. [source: session-account | as-of: 2026-12-02]
 - 결정 번복: eClestra 사이트에 함께 둔다. "실제 이관시에는 서버부터 새로 구축할테니 지금은 이관 가능 여부, 가능 범위를 먼저 확인하겠습니다." [source: session-account | as-of: 2026-12-02]
 - `accounting_kr`을 eclestra 사이트에 설치했고(설치 전 14개 세션 통보, Quotation 세션 권고대로 캐시 비우기), 새 앱 doctype만 동기화했다. `sites/apps.txt` 끝에 accounting_kr 추가. [source: session-account | as-of: 2026-12-02]
 - KC그린홀딩스 Company는 만들면 ERPNext가 기본 계정·코스트센터를 자동 생성하고 Company 목록에 노출되므로, 더존 자료를 넣어 볼 시점에 만들기로 했다. [source: session-account | as-of: 2026-12-02]

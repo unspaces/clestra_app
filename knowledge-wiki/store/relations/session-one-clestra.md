@@ -35,3 +35,5 @@
 [[doctype-so-scan]] | modified_by | [[session-sales-order]] | valid_from=2026-12-01 | valid_to=open | [source: session-one-clestra]
 [[doctype-project]] | part_of | [[doctype-project-group]] | valid_from=2026-11-27 | valid_to=open | [source: session-one-clestra]
 [[doctype-so-scan]] | uses | [[frappe-erpnext]] | valid_from=unknown | valid_to=open | [source: session-one-clestra]
+[[one-clestra-migration]] | uses | [[doctype-so-scan]] | valid_from=2026-11-27 | valid_to=open | [source: session-one-clestra]
+[[doctype-oc-hardware-spec]] | replaces | [[one-clestra-hardware-report]] | valid_from=2026-12-07 | valid_to=open | [source: session-one-clestra]

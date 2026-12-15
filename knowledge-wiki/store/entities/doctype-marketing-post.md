@@ -14,6 +14,7 @@ metadata:
 
 ## 사진 출처
 - NAS 사진은 [[session-photo]] 소유 `project_photo/nas.py`를 통해서만 가져온다: 후보 20장을 Claude에게 보여 줄 때 480px 캐시 썸네일(`nas.cached_thumb`), 고른 사진·캐러셀에는 1920px(`nas.get_thumb(..., "large")`), 원본(`nas.open_original`)은 쓰지 않는다([[synology-nas]]). [source: session-marketing | as-of: 2026-12-15]
+- NAS가 꺼져 있으면 그 사진은 건너뛴다; `nas.py`는 Photo 세션 소유라 Marketing 세션은 고치지 않고 변경을 Photo 세션에 부탁하며, Photo 세션은 `nas.py` 함수를 바꿀 때 Marketing 세션에 먼저 알린다(2026-12-15 인계 보충). [source: session-clea | as-of: 2026-12-15]
 
 ## 게시(Instagram)
 - 게시 대상은 [[instagram]] 계정(clestra_asia 등)이며, 2026-12-15 시점 Meta가 저장 토큰의 모든 요청을 "API access blocked"로 막아 승인해도 게시가 실패하는 상태다. [source: session-marketing | as-of: 2026-12-15]

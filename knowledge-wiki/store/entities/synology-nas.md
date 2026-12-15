@@ -87,3 +87,7 @@ metadata:
 - eClestra 사진 기능(폴더 목록·썸네일)은 삭제 뒤에도 정상이었다; Synology Photos가 빠지면 `/photo`에 새로 올린 사진은 NAS가 썸네일을 미리 만들지 않을 수 있지만 eClestra가 직접 줄여 보여 준다 [source: session-photo-part1 | as-of: 2026-12-03]
 - NAS가 2026-11-30 00:00 KST에 다시 켜졌는데, 가동 시간으로 계산한 값이라 Tailscale만 멈춘 것이 아니라 NAS 자체가 재시작된 것이다; 11-27 저녁부터 꺼져 있던 원인과 Update 6 설치 시점은 이 자료에는 없음 [source: session-photo-part1 | as-of: 2026-11-30]
 - 사진용 NAS 계정은 관리자가 아니다: `SYNO.DSM.Info` v2 `getinfo`(버전·가동 시간·모델)는 되지만, 업그레이드·웹 설정 API는 105, 시스템 API는 1006 오류를 주고 패키지 목록은 일부만 보인다 [source: session-photo-part1 | as-of: 2026-12-03]
+
+## hooks.py 스케줄러의 NAS 동기화 (2026-12-14 main 5e52238b 기준)
+- cron `"0 3 * * *"`(매일 03:00): `project_photo.nas.enqueue_sync`가 서울 NAS 사진 폴더 → [[doctype-project-photo]] 동기화를 long 큐에 넣기만 한다([[nas-photo-sync]]) [source: repo-hooks | as-of: 2026-12-14]
+- cron `"0 4 * * *"`(매일 04:00 KST): `so_scan.enqueue_sync`가 NAS SO 폴더 → [[doctype-so-scan]] 동기화와 새 PDF 발행 시각 읽기를 한다; 03:00 사진 동기화와 겹치지 않게 04:00에 둔다 [source: repo-hooks | as-of: 2026-12-14]

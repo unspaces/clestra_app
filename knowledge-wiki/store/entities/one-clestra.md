@@ -11,6 +11,20 @@ metadata:
 - 클라이언트는 WinForms 프로그램이며 서버 측 WCF 프로그램이 gumi에만 있을 수 있다; 디컴파일한 폼 소스는 eClestra 서버 frappe-bench의 `oc_forms/src`에 있다. [source: session-one-clestra | as-of: 2026-12-01]
 - 브라우저용 읽기 전용 화면 [[oc-mirror]]가 2026-07-31부터 `eclestra.com/oneclestra/`에서 돌았다(2026-12-01 정지). [source: session-one-clestra | as-of: 2026-12-02]
 
+## Project 화면 (화면 캡처 아티팩트 기준)
+- One Clestra 메뉴는 Master Data, Project, NCR, Quotation, PCS, Design Request, Sales Order, Libary로 되어 있다. 화면 상세는 [[artifact-one-clestra-project]] [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- One Clestra Project의 등록 번호(Reg Number)는 `PRJ<YYYYMM>-<NNNN>`이고, Job ID는 MPR+job+계약번호를 붙인 11자리(예: 3K001985003)다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- Project 상태는 Sales Lead → Running(Meeting/Quotation/Proposal) → Win(Contract) 단계 표기를 쓴다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- Project마다 Expected/Quotation/Contract 수량을 Main·Sub 1~6으로, 고객을 Main·Sub 1~6 슬롯으로 두고, 고객 슬롯마다 Sales Order/설계요청/Pre Sales Order 사용 여부를 고른다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- Project에 Shipping Information(Consignee, Incoterms, Requested EXW Date, Shipping Type, Global Flag)과 CH Information(Sales, Main/Sub PM, Main/Sub Design, Main/Sub ID)이 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- 2026-07-30 시점에도 One Clestra에 새 Project(PRJ202607-0055 등)가 접수되고 있었다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+
+## SO 데이터 범위 (Sales Order 세션)
+- One Clestra SO 데이터는 2022년 4월부터 있고, 그 이전 주문은 스캔 이미지만 있다([[doctype-so-scan]]) [source: session-sales-order | as-of: 2026-12-08]
+- Clestra Korea 발주 One Clestra SO는 2020년~2026년 6월 2,648건(주문마다 마지막 리비전 기준)이다 [source: session-sales-order | as-of: 2026-12-08]
+- One Clestra SO 표는 items_main(code, wording, height, width, qty, keeper_code, hinge_code 등)과 zones를 가진다 [source: session-sales-order | as-of: 2026-12-14]
+- 2026-12-07 One Clestra SO의 하드웨어 행을 문서로 만든 읽기 전용 [[doctype-oc-hardware-spec]]이 생겼다 [source: session-sales-order | as-of: 2026-12-07]
+
 ## 사용 중단 경과
 - 2026-08-14 사용자는 8/16부터 One Clestra 사용자 접근을 막기로 하고 gumi 포트 설정 변경으로 차단을 요청했다. [source: session-one-clestra | as-of: 2026-08-14]
 - 2026-08-17 사용자는 매일 gumi Oracle DB에서 eClestra로 데이터를 옮기던 cron job의 중단을 요청했다. [source: session-one-clestra | as-of: 2026-08-17]

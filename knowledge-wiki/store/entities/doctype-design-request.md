@@ -35,3 +35,6 @@ metadata:
 - 4cd64a93: SO Status 계산 규칙 `so_status_from_orders` — 기준은 CSO.`source_design_request` 링크 하나(번호·Project로 추정하지 않음); docstatus 2(Rejected·Cancelled) 제외 후 없으면 Awaiting / docstatus 1이 하나라도 있으면 Completed / Draft만이면 In Progress [source: repo-git-log-part2 | as-of: 2026-09-29]
 - 4cd64a93: `refresh_so_status`는 값이 바뀔 때만 `frappe.db.set_value(update_modified=False)`로 쓴다(DR은 submittable이라 save가 제출본에서 막힘), 연결된 CSO의 생성·제출·취소·삭제 때 갱신 [source: repo-git-log-part2 | as-of: 2026-09-29]
 - ff410edd: so_status 75건 백필과 연결 누락 7건의 CSO 14건 링크 보정을 마쳤다 [source: repo-git-log-part2 | as-of: 2026-09-29]
+- 3c74992c: 주문이 없는 요청(request_type이 Design · B/Q 등 "Sales Order"가 아님)은 CSO가 생기지 않아 so_status가 영원히 Awaiting이었다(Approved Design 7건) — 워크플로 Design Request Approval에 Completed 상태와 전이 Approved → Complete → Completed(Sales Order Approver, 조건 request_type != "Sales Order"), Completed → Reopen → Approved(Sales Manager)를 추가 [source: repo-git-log-part2 | as-of: 2026-10-01]
+- 3c74992c: `so_status_from_orders(completed=)` — 워크플로 상태가 Completed면 so_status도 Completed; 누가·언제는 워크플로 Comment가 남긴다 [source: repo-git-log-part2 | as-of: 2026-10-01]
+- 66bc53fd: Submit 버튼을 누르면 frappe.confirm으로 한 번 되묻는다(DR·CSO 공용 clestra.workflow 블록), Approve는 그대로 [source: repo-git-log-part2 | as-of: 2026-10-02]

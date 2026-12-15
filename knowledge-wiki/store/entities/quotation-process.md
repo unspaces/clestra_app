@@ -17,3 +17,8 @@ metadata:
 - 견적은 Sales Order·PBM처럼 BOM 행의 수식이 아니라, 견적 항목에서 고른 [[doctype-formula-library]] 수식으로 계산한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 견적 엔진이 계산한 Formula Library 결과(Cost Code별)는 [[doctype-pcs]] 예산 원가로 쓰여, 견적 수식이 바뀌면 승인 전 예산 금액이 다음 업데이트 때 바뀐다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 2026-12-04 추가된 수식 함수 `has_any`는 견적 수식에서는 쓸 수 없고 견적용 빌더에도 나오지 않는다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+
+## 변경 이력
+- 2026-10-01 견적 도크타입 6종(Clestra Quotation, Quotation Master, Quotation Value Settings, Estimate Installation Cost, Estimate Glass Costing, Estimate Direct Cost)이 Clestra Quotation 모듈로 통일됐다(69508a2f) [source: repo-git-log-part2 | as-of: 2026-10-01]
+- 견적 단가 엔진(quotation_engine)은 계산 시점에 유리 단가(Estimate Glass Costing, `fill_glass_costs`), 설치 단가(Estimate Installation Cost, `fill_install_cost`), item_vp(VP Management → Item Price 폴백, `fill_item_vp`)를 조회한다(2026-09-29~10-08 도입) [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 2026-10-13 견적 입력 방식이 Zone Set 위저드에서 그리드 + `normalize_items` 자동 구조화로 바뀌었고, 견적 행은 ID Code(Quotation Master)로 품목을 고른다 [source: repo-git-log-part2 | as-of: 2026-10-13]

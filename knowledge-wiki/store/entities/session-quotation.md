@@ -43,3 +43,13 @@ metadata:
 - 81: 해외 법인에서 PCS를 쓸 때의 나라별 기준(부가세 10%, 3억 기준, 할증은 한국 기준). [source: session-quotation | as-of: 2026-11-30]
 - 이미 해결돼 보드에서 뺀 것: QTN-26-09-28-1 A 도어 문짝(`AL DGAGD A`로 변경됨), 문짝 마스터 폭 3000(활성 45개 모두 1000), 설치비 0이던 양개 도어 마스터(모두 195,500원). [source: session-quotation | as-of: 2026-11-30]
 - PCS를 쓰기 시작하기 전에 71번(승인자)과 79번(3개 계정)을 먼저 정해 달라고 요청했다. 2026-12-02까지 PCS 문서는 0건이다. [source: session-quotation | as-of: 2026-12-02]
+- 79번은 "회사 제한이 없는 3개 계정"이었다가(~2026-12-03까지) KC 감사 계정 2개가 더해져 "회사 제한이 없는 5개 계정의 PCS 열람"이 됐다. [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-03~12-09 일일 점검에서 견적·PCS 주제 13건은 모두 Waiting on Seyong 그대로였고 새 댓글이 없었다. [source: session-quotation | as-of: 2026-12-09]
+
+## 운영 활동 (2026-12-01 ~ 12-09)
+- 2026-12-03 eClestra Main 요청으로 견적 워크스페이스 순서 파일 하나만 커밋하고 `zone-child-table-migration` 브랜치를 원격에 올렸다(원격 `dc70e948`). 같은 순서 변경으로 생긴 다른 워크스페이스 파일 35개, `site_check.json`, 구매 PO 인쇄 서식 폴더, DB 덤프는 남의 작업이라 손대지 않았다. [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-03부터 이 세션이 문서를 만들거나 고칠 때는 Administrator 대신 [[clea]] 이름으로 남긴다(eClestra Main 전달 규칙). 견적·PCS 코드에는 Administrator 전용 분기가 없어 바꿀 것이 없었다. [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-03 Operation Meeting→Monthly Business Review 이름 변경 때 hooks.py 388행(매일 9시 알림 메일)과 `team_monthly_report.py` 41행이 옛 경로를 가리키는 것을 찾아 Main 세션에 알렸고, 고쳐졌다. [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-03 hooks.py 빈 파일 사고(14:39:33 KST부터 약 1분) 뒤 독립 확인: 새 웹 프로세스는 복구 뒤 시작했고, 워커·스케줄러는 14:42 재시작, doc_events 훅 33개 정상, 그 사이 견적·견적 마스터·PCS·SO 저장 0건, SO Scan 요청 0건이었다. [source: session-quotation | as-of: 2026-12-03]
+- 다른 세션의 매 화면 실행 함수(What's New, Project 일정)는 문서를 고치지 않고 미리 실행해 오류가 없는지 확인했다(What's New는 영·한·중·일 4개 언어 각 20건, Project 일정은 최근 Project 5건). [source: session-quotation | as-of: 2026-12-04]
+- 재시작 점검 때마다 hooks.py에 PCS·SO Scan·테마·User 회사 변경 제한 훅, What's New, Project 일정 설정이 있는지 확인하고 ping은 `X-Frappe-Site-Name: eclestra` 헤더로 한다. [source: session-quotation | as-of: 2026-12-09]

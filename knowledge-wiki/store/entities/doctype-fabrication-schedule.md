@@ -63,3 +63,16 @@ metadata:
 - 짝 고르기 화면 [[fabrication-project-match]]를 위해 "Create New Project" 체크(`create_project`)와 숨은 후보 목록 칸이 추가됐다; Project 세션은 create_project=1이고 project가 빈 줄을 생성 큐로 읽고 만든 Project를 그 그룹 줄 전부에 채운다 [source: session-eclestra-main | as-of: 2026-12-09]
 - Sales 이니셜 → 사람 제안: KSG Sun Geun KIM, KKW Kil Woo KIM, LJK Jae Kwon Lee, JHB Hyun Bin JUN, SWS Won Sung SONG, LSJ·Jenny = Jenny LEE, J.L은 불분명(Jimmy LEE, John LEUNG, Jenny LEE 중 하나) [source: session-eclestra-main | as-of: 2026-12-09]
 - 2026-12-09 기준 Project 세션이 세용님께 물을 결정: 새 Project 칸 3개 승인, CH-FRANCE CIC 회사가 Clestra Illkirch인지 Clestra Paris인지, Delay·Completed를 Fabrication Schedule 자체 상태로 둘지, 고객 모르는 줄을 [[unknown-migrated]]로 둘지 [source: session-eclestra-main | as-of: 2026-12-09]
+- 세용님 결정 원문(2026-12-09): "Quantity 섹션과 weeks 필드를 제외한 나머지 필드는 중복된 데이터이거나 Sales Order에서 추출해서 Project에서 주로 확인하는 데이터이므로 Project의 Detail 탭으로 옮겨져야 합니다. Quantity 섹션은 Table 타입으로 작성되어 엑셀 파일과 같이 PRODUCED SCHEDULED BALANCE 가 하나의 행으로 보여지는 것이 사용자에게 더 직관적" — 선택지는 "One doc per Project"와 "Create Projects" [source: session-eclestra-main | as-of: 2026-12-09]
+- 2차 짝짓기 verdict 전체: keep 36 / use second 41 / several 32 / other company 9 / create new 46(진행 중 22) [source: session-eclestra-main | as-of: 2026-12-09]
+- 예정 구조(매칭·Project 생성 뒤): Project 링크, Quantity 자식 표(type, category, total, produced, scheduled, balance, 행별 Delay/Completed 상태 가능), Weeks 행은 idx가 아닌 고정 id로 Quantity 행을 참조; 181줄 이전 뒤 리포트·week_totals는 sales_person, contract_status, planned_color, company/mpr를 Project에서 읽는다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 2026-12-09부터 Project doctype 필드 추가와 Project 생성은 [[session-project]] 소관이며 eClestra Main은 Project 필드를 추가하지 않는다 [source: session-eclestra-main | as-of: 2026-12-09]
+
+## 코드 규칙 (2026-12-09)
+- `STATUS_CODE`: Contracted→C, Almost Contracted→AC, Waiting→W, Delay→D, Completed→Done, Cancelled→X [source: session-eclestra-main | as-of: 2026-12-09]
+- whitelisted `set_cell(name, field, value)`: 주 칸 필드명은 `wYYYYMMDD`(월요일)이고 값이 있으면 수정·추가, 0이면 행 삭제; status는 코드→값 변환, so는 so_received 체크; 그 밖에 project_name, sales_person, color, product_type, total_qty, produced_qty만 고칠 수 있다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 새 칸: `create_project`(Check, "Create New Project", project가 비었을 때만 보임), `project_candidates`(JSON, 숨김·읽기 전용, verdict·basis·candidates) [source: session-eclestra-main | as-of: 2026-12-09]
+- 엑셀 이력 규칙: 같은 줄이 공백 뒤 다른 총량으로 다시 나오거나 옛 주가 모두 창 밖으로 밀린 뒤 총량이 바뀌면 새 세대(새 줄)로 나눈다; 문서 produced = max(0, 엑셀 H − 마지막 창 이전 이력 주 합계) [source: session-eclestra-main | as-of: 2026-12-09]
+- `[CH-FRANCE]` 같은 지역 머리글은 REGION에 넣고, 모르는 `[...]` 머리글은 오류를 내며, 총량 없는 줄은 주 합계를 총량으로 넣는다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 리포트 기본 보기: W50 PTN 405, 주차 미정 잔량 330이 엑셀과 같고, W01~W13 범위는 Done 포함 75줄이다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 시험 편집이 실제 데이터(MEDTRONIC W51, AMAZON W51)에 저장되어 Clea 이름으로 되돌렸다 [source: session-eclestra-main | as-of: 2026-12-09]

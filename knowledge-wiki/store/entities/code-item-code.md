@@ -24,3 +24,12 @@ metadata:
 - 2026-08-13부터 `item_code == name == {abbr}-{code}`(예: KR-OPT-084)로 통일했다; [[doctype-item]] 14,074건 전량에 적용 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 get_item_value는 순수 code가 오면 회사 약어를 붙인 `{abbr}-{code}` name으로 폴백 조회한다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 품목 코드 예: KR-OPT-084(한국 옵션), OPT-038·OPT-047·OPT-064(옵션 코드), Keeper-/Hinge- 프리픽스 하드웨어 코드(예: …-WC, …-WC-C) [source: repo-git-log-part1 | as-of: 2026-08-13]
+
+## 자동 채번·이름 훅 (hooks.py, 2026-12-14)
+- Item 이름 규칙은 `{abbr}-{item_code}`이고 `item_rename.autoname`이 ERPNext autoname 뒤에 다시 찍는다; item_code나 company가 바뀌면 `rename_on_item_code_change`가 name을 따라 바꾼다 [source: repo-hooks | as-of: 2026-12-14]
+- 시리즈 채번: 새 Item의 item_code에 "OPT"/"PS"/"SC"(또는 "KR-OPT")만 넣으면 `{약어}-{토큰}-{다음번호}`(예: KR-PS-331)로 채번하고 item_type/item_group을 채운다(`item_code_series.assign_item_code_series`) [source: repo-hooks | as-of: 2026-12-14]
+- 끝번호를 지우면 `release_item_code_series`가 카운터를 되돌려 그 번호를 재사용하고, 위에 살아 있는 번호가 있으면 되돌리지 않는다(중간 빈 번호 재사용 없음) [source: repo-hooks | as-of: 2026-12-14]
+- Gumi Factory 사용자 신규 Item은 company를 Clestra Korea로 먼저 보정해야 "GUMI-" 접두가 생기지 않는다(remap_company를 채번보다 앞에 둠) [source: repo-hooks | as-of: 2026-12-14]
+- 관련 패치: `seed_opt_item_series`, `seed_item_code_series`, `resync_item_code_series`, `rename_items_append_company_abbr`, `item_autoname_expression` [source: repo-hooks | as-of: 2026-12-14]
+- 2026-11-30 실측: Item 15,286건 모두 item_code == name [source: session-pbm | as-of: 2026-11-30]
+- 품목 코드 예(PBM 자료): KR-MP-KT1DV, TC-REIN.-CL300-P95C32-70, TC-REIN.-CL300AS-P95C32-70, TC-P95-NON-WD-GL-LEAF, TC-DROP-SEAL-ALAGD, TC-OPT-012, TC-S-HW-145, TC-S-HW-221, KR-FGD70T-SIDE-SQUARE [source: session-pbm | as-of: 2026-12-14]

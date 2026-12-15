@@ -14,3 +14,11 @@ metadata:
 - `org_chart.json`이 `roles: []`라 Desk 사용자 전원이 볼 수 있다; 직원 이름·직책·소속 노출이 의도인지 확인하라는 지적이 있었다 [source: session-formula-library-part1 | as-of: 2026-11-26]
 - 시험 스크립트 `_tmp_oc_test.py`가 운영 DB에 Department/Department Member 실데이터(Clestra ASIA 트리)를 쓰므로 `cleanup()` 실행을 요청했다 [source: session-formula-library-part1 | as-of: 2026-11-26]
 - `add_department_org_chart_fields`는 `patches.txt`에 등록됐지만 2026-11-26 기준 Patch Log에 기록이 없어 다음 migrate에서 다시 실행된다(`create_custom_fields`가 idempotent라 무해) [source: session-formula-library-part1 | as-of: 2026-11-26]
+
+## 운영 (eClestra Main, 2026-12)
+- 2026-12-04 [[business-review-kr]] 워크스페이스에 Org Chart 바로가기(Page org-chart)가 들어갔다 [source: session-eclestra-main | as-of: 2026-12-04]
+- [[doctype-department-member]] 필드: member_name, title, is_head, location, status(Active/TBH/TBR/Concurrent), from_date, to_date, user; 인원수는 Active + TBR만 세고 Concurrent는 세지 않는다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-10 [[seyong]]이 보드 14번에서 Jenny LEE와 LEE S.J가 같은 사람이라고 확인해 [[jenny-lee]]로 정리했다(Design 팀의 LEE S.J는 다른 사람으로 보고 그대로 둠) [source: session-eclestra-main | as-of: 2026-12-10]
+- Sales Division - KR 책임자 줄: 2026-12-31까지는 LEE S.J Active(정식 자리), 2027-01-01부터 같은 자리를 Concurrent(겸직)로 표시해 이름은 보이되 인원은 대표이사 칸에서 한 번만 센다; Sales Team - KR·Clestra Korea - KR 줄도 같은 계정에 연결했다 [source: session-eclestra-main | as-of: 2026-12-10]
+- 조직도(Department) 편집 권한은 HR Manager 역할에 이미 있다(보드 15번, 2026-12-10 확인); 그때는 HR Manager·HR User 역할 보유자가 없어 실제로 고칠 사람이 없었다 [source: session-eclestra-main | as-of: 2026-12-13]
+- 2026-12-14 Role Profile "Accounts + HR Manager"를 쓰는 HR·회계 담당자 1명이 HR Manager를 가지게 되어 조직도 편집이 사실상 가능해졌다 [source: session-eclestra-main | as-of: 2026-12-14]

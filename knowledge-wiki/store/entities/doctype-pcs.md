@@ -103,6 +103,15 @@ metadata:
 - `test_pcs.py` 7개 테스트가 통과한다(`sites`에서 `../env/bin/python -m unittest clestra_app.clestra_quotation.doctype.pcs.test_pcs`). [source: session-quotation | as-of: 2026-11-30]
 - 확인하지 못한 것: 운영에서 실제 Save 클릭, 견적·SO 저장에서 시작하는 실제 자동 업데이트 전 과정, 46줄 인쇄 PDF 재생성. [source: session-quotation | as-of: 2026-11-30]
 - PCS Cost Code 글을 바꾸면 이미 만든 PCS 목록에도 반영된다(승인된 금액은 그대로). 워크스페이스에 PCS 바로가기는 추가하지 않았다. [source: session-quotation | as-of: 2026-11-30]
+
+## 열람 범위 변화와 운영 상태 (2026-12)
+- 코드 위치: validate에서 `self.set_project_info()`(mpr, job_id, contract_no, project_name, company, customer, general_contractor 읽기), 저장 커밋 뒤 `after_commit.add(partial(_queue_update, name))`, 병합 키 `pcs_update_queued:{pcs 이름}`, 백그라운드 `update_pcs`에서도 `set_project_info()`를 다시 부른다. `project_no`와 `project_name`은 읽기 전용 Data다. [source: session-quotation | as-of: 2026-12-02]
+- Project 계약번호·MPR 변경으로 Project 이름이 바뀌면 rename_doc이 PCS의 project Link도 새 이름으로 바꾸고, PCS의 project_no는 다음 저장이나 자동 갱신 때 새로 계산된다. [source: session-quotation | as-of: 2026-12-03]
+- PCS는 SO 금액을 원가 코드별 합계로 읽어 SO 품목 행 순서와 무관하다. [source: session-quotation | as-of: 2026-12-03]
+- 2026-12-01 User 회사·다중 회사 변경을 System Manager만 하게 막은 규칙은 회사별 열람 범위를 쓰는 PCS 원가 보호에도 필요하다(그 전에는 사용자가 자기 회사를 바꿔 다른 회사 권한을 얻을 수 있었다). [source: session-quotation | as-of: 2026-12-01]
+- 회사 제한 없이 모든 회사 PCS를 볼 수 있는 계정은 2026-11-30 3개였다가, 2026-12-03 KC 감사 계정 2개가 더해져 5개가 됐다(보드 79). [source: session-quotation | as-of: 2026-12-03]
+- [[clea]] 계정은 회사가 지정돼 있지 않고 회사 제한도 없어 모든 회사의 PCS를 다룰 수 있다. [source: session-quotation | as-of: 2026-12-03]
+- PCS 문서는 2026-12-15까지 0건이다(71번 승인자와 79번 계정 결정 전에는 사용 시작을 미루도록 요청). [source: session-quotation | as-of: 2026-12-15]
 ## Formula Library와의 관계 (Quotation 세션 통보)
 - PCS 원가는 견적 엔진이 계산한 [[doctype-formula-library]] 결과(Cost Code별)를 쓴다; 견적 수식이 바뀌면 승인 전 예산 금액도 다음 업데이트 때 바뀌고, 승인된 예산은 그대로다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 2026-11-30 배포에는 새 DocType PCS(커밋 `7e23f50a`)와 hooks.py의 견적·SO `on_change` 훅이 함께 들어갔고, Formula Library 파일은 바뀌지 않았다 [source: session-formula-library-part2 | as-of: 2026-11-30]

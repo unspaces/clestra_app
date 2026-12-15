@@ -183,6 +183,12 @@ metadata:
 - hooks.py는 2026-12-03 555줄(미커밋 +6줄: MBR 09:00 cron, What's New `extend_bootinfo`), 2026-12-14 점검 때 565줄(수정 시각 2026-12-10 15:14:31 KST)이었다. [source: session-one-clestra | as-of: 2026-12-14]
 - 2026-12-15 Wiki 세션이 비공개 지식 베이스(wiki-kb)를 System Manager에게만 보이게 하며 hooks.py에 한 줄과 새 파일 하나를 더했다. [source: session-one-clestra | as-of: 2026-12-15]
 - 규칙(2026-12-04부터 상시): `open(p,"w").write(open(p).read()...)`로 파일을 다시 쓰지 않는다; 먼저 읽고 백업한 뒤 재시작 전에 `wc -c`와 py_compile로 확인한다 [source: session-eclestra-main | as-of: 2026-12-04]
+- .py 변경 반영은 `kill -HUP $(pgrep -o -f "gunicorn.*frappe.app")`(먼저 다른 세션에 통보), 확인은 `/api/method/ping`; Query Report JS는 디스크에서 읽어 강력 새로고침이면 된다 [source: session-eclestra-main | as-of: 2026-12-09]
+- Query Report 칸 바로 편집 방식: 열에 `"editable": 1`, `get_datatable_options`가 `getEditor`를 돌려주고 editor는 `{initValue,getValue,setValue}`이며 setValue가 서버 메서드를 `frappe.xcall`한 뒤 `frappe.query_report.refresh()`; `false`를 돌려주면 편집 불가 칸 [source: session-eclestra-main | as-of: 2026-12-09]
+- 새 doctype은 JSON을 직접 쓰고 `bench execute`로 `frappe.reload_doc('clestra_app','doctype',name)`해 만든다; 스키마 작업은 Administrator, 데이터 쓰기는 Clea로 한다 [source: session-eclestra-main | as-of: 2026-12-04]
+- `bench console`에 여러 줄 스크립트는 `echo "exec(open(p).read(), {'__name__':'x'})" | bench --site eclestra console`처럼 공유 namespace로 실행해야 list comprehension NameError가 안 난다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 워크스페이스는 developer mode에서 Workspace 문서를 (Clea로) 저장하면 JSON 파일로 내보내진다 [source: session-eclestra-main | as-of: 2026-12-04]
+- 부분 파일 커밋은 임시 인덱스(GIT_INDEX_FILE) → commit-tree → update-ref CAS → 실제 인덱스 reset 방식으로 했다 [source: session-eclestra-main | as-of: 2026-12-09]
 
 ## Git 브랜치 정리 (eClestra Main, 2026-12-07)
 - 2026-12-07 기준 GitHub `origin/main`은 04-23 상태로 멈춰 있었고, 서버 `main`은 05-15 커밋에서 멈춰 GitHub보다 16개 앞서 있었으며, 모든 세션은 작업 브랜치 `zone-child-table-migration`에 커밋해 main보다 674개 앞서 있었다(작업 브랜치는 GitHub에 push됨) [source: session-eclestra-main | as-of: 2026-12-07]
@@ -198,3 +204,18 @@ metadata:
 - 2026-12-03 hooks.py 빈 파일 사고(Main 스크립트가 다시 쓰기 전에 비움, 14:39:33~14:40:35 KST): Project 세션 확인 결과 14:39~14:41에 Project·Project Group·Sales Order·Design Request·PBM·Item 수정 0건, 복구 뒤 doc_events 33개와 Project 규칙(계약번호 잠금·MPR 변경 차단·이름 자동 변경) 정상, 워커 재시작은 14:42:03에 실제로 이뤄졌다; 복구된 clestra hooks.py는 555줄 [source: session-project | as-of: 2026-12-03]
 - 2026-12-03 Operation Meeting→Monthly Business Review 이름 변경 때 Project 세션이 hooks.py 388행 매일 09시 알림의 옛 폴더 경로(`operation_meeting`)와 옛 문자열이 남은 파일들을 Main에 알렸고, Main이 고쳤다(새 폴더 `monthly_business_review`) [source: session-project | as-of: 2026-12-03]
 - 미커밋으로 남은 남의 파일(2026-12-03): 워크스페이스 JSON 36개, `site_check.json`, `erpnext/buying/print_format/po/`, `oc_migration/project_before_exxon_01800.sql.gz`(9월 21일자 Project 테이블 덤프, DB 덤프라 커밋 대상 아님) [source: session-project | as-of: 2026-12-03]
+
+## Quotation 세션 관찰 (2026-11-30 ~ 12-15)
+- 공유 파일(hooks.py 등)의 일부만 커밋하는 안전한 방법: `git show HEAD:<file>`에 자기 줄만 정확 일치 치환으로 넣고(각 앵커가 한 번만 나오는지 확인) → `git hash-object -w --stdin` → `git update-index --cacheinfo mode,blob,path` → `git show :<file>`을 파싱하고 `git diff --cached`로 남의 줄이 없는지 확인 → 경로 없이 `git commit`. 작업 트리는 건드리지 않는다. [source: session-quotation | as-of: 2026-11-30]
+- 사고(2026-11-30): eClestra Main이 hooks.py 일부만 커밋하다가 중간 커밋 5280f33c, d6e16935에 195행 SyntaxError가 있는 hooks.py가 들어갔고 5d2e48fa에서 고쳐졌다. 재발 방지로 부분 커밋 때 커밋될 내용의 문법도 확인한다. [source: session-quotation | as-of: 2026-11-30]
+- 규칙: hooks.py를 checkout·stash·restore·revert하지 않고 SO Scan 훅을 지우지 않는다. SO Scan은 `company.ignore_user_permissions=1`이라 훅이 없으면 SO Scan 읽기 권한자 모두가 모든 파일을 본다. [source: session-quotation | as-of: 2026-11-30]
+- developer_mode=1에서 RQ 워커는 작업마다 fork해 새 코드와 hooks를 재시작 없이 읽는다(PCS 훅 probe 작업으로 확인). [source: session-quotation | as-of: 2026-11-30]
+- DB 시계는 UTC이고 `creation`은 KST라, Error Log는 SQL `now()`가 아니라 `now_datetime()`으로 거른다. 이 혼동으로 오류 오경보가 난 적이 있다. [source: session-quotation | as-of: 2026-11-30]
+- Custom DocPerm이 한 줄이라도 있으면 그 doctype의 표준 DocPerm은 무시된다. Role Permission Manager의 `permission_manager.add/update`는 먼저 `setup_custom_perms`로 표준 행을 복사하지만, Custom DocPerm을 직접 insert하면 System Manager 줄이 빠진다. [source: session-quotation | as-of: 2026-11-30]
+- 정기 DB 백업은 cron이 06:00 UTC(15:00 KST)에 `clestra_backup.sh`(mariadb-dump)로 돈다. 웹·socketio와 별개 프로세스라 `restart --web`으로 끊기지 않지만, 백업 중에는 reload-doc·migrate 같은 테이블 구조 변경을 하지 않는다. [source: session-quotation | as-of: 2026-11-30]
+- 2026-11-23 Raven 설치 때 사이트가 500 오류를 냈다. 새 앱 설치 전에는 `clear-cache`를 권한다(캐시가 남으면 새 doctype 저장 때 오류 가능). [source: session-quotation | as-of: 2026-12-02]
+- 사고(2026-12-02 11:00 KST): Account 세션이 새 앱 `accounting_kr`을 만들다 예고 없이 웹과 워커를 재시작했다. 견적·PCS에는 미커밋 Python이 없어 영향이 없었다. [source: session-quotation | as-of: 2026-12-02]
+- 2026-12-02 11:24 KST 회계 메뉴가 사이드바 14번째에 추가되면서 공개 워크스페이스 약 40개 순서가 다시 매겨졌고, 개발자 모드라 frappe·erpnext·hrms 워크스페이스 파일 30여 개와 clestra 워크스페이스 파일이 미커밋으로 바뀌었다. 그대로 두면 다음 `bench update` 때 충돌·덮어쓰기 위험이 있고, 되돌린 뒤 `bench migrate`하면 사이드바 순서도 돌아간다. [source: session-quotation | as-of: 2026-12-02]
+- 2026-12-02 accounting_kr 앱 반영 때 11:00 KST 웹 시작 뒤 바뀐 `.py`는 123개였다. [source: session-quotation | as-of: 2026-12-02]
+- headless UI 시험: `bench browse` + playwright, 스크립트는 scratchpad 하위 폴더에 둔다. 재시작 전에는 `page.route`로 PCS 요청만 가로채 새 `pcs.py`로 답하고(`contextvars.copy_context().run`), `savedocs`를 막고 모두 롤백한다. [source: session-quotation | as-of: 2026-11-30]
+- `flt(x, 0)`은 사이트 반올림 설정을 읽어 DB 연결이 없으면 0을 돌려준다(단위 테스트는 사이트에 연결). [source: session-quotation | as-of: 2026-11-30]

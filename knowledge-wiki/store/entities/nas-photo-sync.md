@@ -16,3 +16,17 @@ metadata:
 - 2026-12-08 03:00 정상: photo 폴더 21,576, pictures 폴더 8,736, 새로 생기거나 바뀌거나 지워진 파일 없음, 썸네일 같은 4장 계속 실패 [source: session-photo-part2 | as-of: 2026-12-08]
 - 2026-12-10 03:00 정상(추가·변경·삭제 0, 썸네일 4장 실패); 2026-12-11·12-12·12-13·12-14 03:00 동기화도 정상, 30,312장·숨김 1,557장 변동 없음 [source: session-photo-part2 | as-of: 2026-12-14]
 - 2026-12-10 01:36 UTC부터 worker.log, .1, .2, .3이 동시에 쓰이므로(root 소유) 동기화 확인은 `logs/worker.log*` 전체를 grep해야 한다(동기화 줄이 worker.log.4에서 발견된 적 있음) [source: session-photo-part2 | as-of: 2026-12-11]
+
+## 구성과 등록 (part1)
+- 대상 공유 폴더는 `photo`와 `pictures` 두 개다(SHARES) [source: session-photo-part1 | as-of: 2026-11-26]
+- `sync_all()`은 공유 폴더마다 `sync_share`를 돌린 뒤 `refresh_primary`, `fill_projects_from_oc`, `fill_all_from_projects`, `propagate`, `prefetch_thumbs` 순으로 실행한다 [source: session-photo-part1 | as-of: 2026-11-26]
+- `enqueue_sync()`는 동기화를 long 큐에 job_id `project_photo_nas_sync`로 넣으며, 동기화는 별도 프로세스라 서버 재시작에 끊기지 않는다 [source: session-photo-part1 | as-of: 2026-11-26]
+- `sync_share`는 NAS 경로가 사라지면 문서를 지우고 다시 넣으므로, 파일을 옮기거나 이름을 바꾸면 그 사진의 태그가 사라진다 [source: session-photo-part1 | as-of: 2026-11-26]
+- `hooks.py` `scheduler_events`에 `"0 3 * * *": ["clestra_app.clestra_app.doctype.project_photo.nas.enqueue_sync"]`가 있다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 사고: `hooks.py`에 넣은 scheduler 항목은 migrate(`sync_jobs`) 때에만 Scheduled Job Type으로 등록되는데, 2026-11-23 추가 후 migrate가 없어 11-23~11-26 매일 동기화가 한 번도 돌지 않았다(사용자가 NAS Pictures에 올린 사진이 안 보인다고 보고) [source: session-photo-part1 | as-of: 2026-11-26]
+- 조치: 2026-11-26 수동 동기화를 돌렸고, Scheduled Job Type 등록(Method `clestra_app.clestra_app.doctype.project_photo.nas.enqueue_sync`, Frequency Cron, Cron Format `0 3 * * *`)은 자동 권한 검사가 막아 사용자 승인 뒤 2026-11-26 07:02 이전에 등록됐다 [source: session-photo-part1 | as-of: 2026-11-26]
+
+## 결과 기록 (part1)
+- 2026-11-26 수동 동기화: photo 공유 21,576 파일(추가 0), pictures 공유 8,736 파일 중 3,334 추가(`/pictures/2022` 101, `2023` 1,004, `2024` 1,303, `2025` 756, `2026` 170) → 새 앨범 42개, 자동 Project 연결 0, 썸네일 3,336 성공·4 실패, 전체 Project Photo 30,312장 [source: session-photo-part1 | as-of: 2026-11-26]
+- 새 앨범 예: 20240610_쇼룸오프닝이벤트 350, Volkswagen (2023) 293, 202305 MITSUBISHI (2023) 279, Seoul Showroom 248, 2310_DLA PIPER 207, 2501_S&I Corp 205, EY KOREA 197, JYP Entertainment, 2506_SYNOPSYS [source: session-photo-part1 | as-of: 2026-11-26]
+- 이 동기화에서 `/pictures/2024/EY KOREA/Hidden/` 사진 187장이 모두에게 보이게 들어온 문제가 드러나 비공개 규칙을 고쳤다([[doctype-project-photo]]) [source: session-photo-part1 | as-of: 2026-11-26]

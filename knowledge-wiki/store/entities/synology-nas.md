@@ -23,6 +23,7 @@ metadata:
 - SO 스캔: `Clestra Korea/SO Scan/디자인팀 자료/01. SO Scan/★01-국내SO(from 2014)★/<초성>/<프로젝트> (<job 번호>)` (예: Netflix Seoul (2360), Netflix Seoul-M_up (2360), Netflix Seoul-본물량) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 설계(디자인팀 DWG) 폴더: `Clestra Korea/SO Scan/디자인팀 자료/03. dwg(backup CD)-편집하지마세요(to 2019)/2021-2030/<연도>/<초성>/<프로젝트>`이며 하위에 `작업`, `접수`, `현장사진(목업)`을 둔다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 설계 폴더는 아직 eClestra 동기화 대상이 아니다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- eClestra의 `project_photo/nas.py`와 SO Scan이 DSM FileStation API와 읽기 전용 계정으로 NAS를 읽고, 도면 분석은 [[clestra-server]]에서 SMB 읽기 전용으로 열었다(원본 불변, 내려받은 사본은 분석 후 삭제). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## 도면 자료와 접근 (Drawings management 기준)
 - NAS 이름은 clestra-nas이고 SMB 공유 `Clestra Korea`가 있다. eClestra용 읽기 전용 NAS 계정으로 읽는다. [source: session-drawings-management | as-of: 2026-12-14]

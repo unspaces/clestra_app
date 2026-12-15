@@ -38,3 +38,17 @@ metadata:
 ## 전체 실행 비용 추정
 - v4 2차 패스 비용 $0.034, 두 패스 합계 $0.065(100장, 95장 라벨, 오류 0) [source: session-photo-part2 | as-of: 2026-12-07]
 - 약 30k장 전체 실행 추정 약 $10(Batch API면 약 $5) [source: session-photo-part2 | as-of: 2026-12-07]
+
+## 시작과 v1·v2 (part1, 2026-11)
+- 시작 요청(사용자): "NAS에 있는 사진들에 Labeling 작업을 할 수 있을까요? eClestra 에서 태그로 Handle, Roombooking 등으로 검색에 나와야할 사진들이 있어요" — 이어 "100장 정도 Haiku 로 테스트해봐주세요" [source: session-photo-part1 | as-of: 2026-11-26]
+- v1 오탐: LED Profile이 천장 조명에, Room Booking이 실내 모니터에 붙어 "do NOT count" 정의를 넣었고, LED Profile은 사용자 요청으로 뺐다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 2026-11-26 사용자 라벨 규칙: LED Profile 제거; 일부만 가린 유리 = Glass Film(Manifestation 대신); 전체가 탁한 유리 = Switchable Glass; 색 태그를 색별로(Wood 포함); Sliding 추가; Greenery 추가; 폰부스 = POD; 격자 창 = French Window; 양개 = Pair Door(Double Door 아님); 모듈 벽 = Operable Wall; 앨범·Project Reference에 Curved glass가 있으면 Curved Glass [source: session-photo-part1 | as-of: 2026-11-26]
+- v2 라벨(16개): Handle, Room Booking System(실내 TV·모니터 제외), Door Closer, Hinge, Lock / Cylinder, Sliding Door, Pair Door, Auto Blind, Switchable Glass, Glass Film, Curved Glass, French Window, Operable Wall, POD, Greenery, Detail Close-up [source: session-photo-part1 | as-of: 2026-11-26]
+- 색 14개: White, Black, Grey, Silver, Wood, Beige, Brown, Bronze, Gold, Blue, Green, Red, Orange, Yellow — 파티션 프레임·패널·도어·POD 색이며 가구·바닥·천장 색이 아니다 [source: session-photo-part1 | as-of: 2026-11-26]
+- Greenery는 화분 하나는 제외하고 벽면 녹화나 붙박이 플랜터만 센다(사용자가 원하면 화분 포함) [source: session-photo-part1 | as-of: 2026-11-26]
+- 사용자가 준 참고 사진 7장을 예시(이미지 + JSON, 마지막 블록에 `cache_control` ephemeral)로 주고, 앨범 이름과 Project의 Additional Features를 힌트로 주되 사진에 보일 때만 태그한다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 표본: 참고 앨범 20장 + 하드웨어 기능 앨범 30장 + 무작위 50장(is_primary=1, restricted=0), ThreadPoolExecutor(6), 재시도 3회; 결과 `label_pilot.csv`(photo, album, ai labels, error, correct?)와 `label_pilot.html`; `apply` 인자로 `DocTags("Project Photo").add(...)` 기록 [source: session-photo-part1 | as-of: 2026-11-26]
+- 모델 `claude-haiku-5-5`(입력 $0.10 / 출력 $0.50 per M tokens, Batch 50% 할인), anthropic SDK 2.10.0, 프롬프트 캐시 동작 확인(cache_read 298,800) [source: session-photo-part1 | as-of: 2026-11-26]
+- v2 100장 시험 비용 $0.02; 점검 결과 KB증권 폰부스 → POD, Farfetch → French Window·Switchable Glass, GSK 이동벽 → Operable Wall, 경찰청 → Switchable Glass [source: session-photo-part1 | as-of: 2026-11-26]
+- 전체 실행 비용 추정: 26,345장 기준 약 $6(Batch 약 $3), 이후 30,312장 기준 $3~7로 안내했다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 결정 대기(2026-11-26): 전체 실행 여부, 태그 권한을 Projects User·Sales 역할에 줄지 [source: session-photo-part1 | as-of: 2026-11-26]

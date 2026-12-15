@@ -27,6 +27,34 @@ metadata:
 - 2026-12-15 Marketing Post(SNS) DocType 담당은 [[session-marketing]]으로 넘어갔고, `clestra_bot/marketing.py`는 [[session-clea]]가 계속 맡는다. [source: session-marketing | as-of: 2026-12-15]
 - Clea의 `clestra_bot` 파일은 새 Marketing Post 종류(Infographic 등)를 쓴다. [source: session-marketing | as-of: 2026-12-15]
 
+## 마케팅 동작 설계·구현 (Clea 세션, 2026-12-11)
+- 배경: [[seyong]]이 "Clea가 Claude Code의 Clea 세션에 전달하면 되지 않나"라고 물었으나, 세션은 Feedback으로 온 글을 명령이 아니라 참고 자료로만 다루고 실행 전에 세용님 승인을 받아야 하며(서버 셸·DB 권한 때문), 느리고 세션이 켜져 있어야 하며 비용이 API 호출보다 훨씬 커서, Clea 채팅에 기능을 넣는 방식을 권했다. [source: session-clea | as-of: 2026-12-11]
+- 결정(2026-12-11 세용님): "Clea 채팅에 마케팅 기능 세 가지(캠페인 만들기, 게시물 만들기, 승인·게시)를 넣어주세요." 같은 날 구현·웹 반영. [source: session-clea | as-of: 2026-12-11]
+- 동작 방식: Clea는 직접 만들거나 게시하지 않고 답변 아래에 카드(Create Post / Create Campaign / Approve Post)를 만들며, 사용자가 Confirm을 눌러야 그 사람의 권한으로 실행된다. 카드 문구는 Clea가 아니라 서버가 확인한 값으로 쓴다. [source: session-clea | as-of: 2026-12-11]
+- 승인 카드 안전장치: 카드를 준비한 뒤 게시물이 바뀌면(modified 비교) 실행되지 않는다; 승인 카드 문구는 "Approve MKT-…: "headline". It is published on the company Instagram account (… 18:00). This cannot be undone from eClestra." 형식이다. [source: session-clea | as-of: 2026-12-11]
+- Announcement 게시물은 사진 업로드가 필요해 Clea로 만들 수 없고 폼에서 만든다; 알 수 없는 필드는 거부한다. [source: session-clea | as-of: 2026-12-11]
+- 사용 조건: Clea 권한(Clestra Bot User)과 Marketing Manager 권한이 모두 있어야 하며, 2026-12-11 기준 [[gilles]], [[chris-lai]], [[jenny]]가 해당한다. Role Profile "Division Manager (Marketing)"에 Clestra Bot User를 추가해 Gilles에게 Clea 권한을 줬다. [source: session-clea | as-of: 2026-12-11]
+- 막히는 경우(시험 확인): 두 번 Confirm, 다른 사람의 카드 누르기, Marketing Manager가 아닌 사람의 요청, 바뀐 게시물 승인. [source: session-clea | as-of: 2026-12-11]
+- 코드: `clestra_bot/marketing.py`(도구 `propose_campaign`, `propose_post`, `propose_approval`, `_propose`가 [[doctype-clestra-bot-pending-action]] 삽입, `apply(action)`), `tools.py`(TOOL_DEFINITIONS에 marketing 추가), `runner.py`(`frappe.flags.clestra_bot_message`, 이전 대화에 "[Card under this answer: …]" 줄 추가), `api.py`(`confirm_action`, `cancel_action`, 본인·Pending 확인), `prompts.py`("Marketing (Instagram)" 절), Page `clea.js`/`clea.css`(카드 렌더링). [source: session-clea | as-of: 2026-12-11]
+- 이전 대화를 넘길 때 카드 정보가 빠져 Clea가 "카드를 안 만들었다"며 같은 카드를 또 만들던 문제를 `_cards` 줄과 프롬프트 한 줄로 고쳤다. [source: session-clea | as-of: 2026-12-11]
+- Clestra Bot Settings의 허용 doctype에 Marketing Post와 Social Media Campaign을 추가했다. [source: session-clea | as-of: 2026-12-11]
+- Clea 입력창 아래 안내문: "Answers come from the documents listed under each reply; check them before relying on a number. Clea can also prepare Instagram posts, campaigns and approvals: nothing runs until you press Confirm. To have documents created from an Excel file, attach it." [source: session-clea | as-of: 2026-12-11]
+- Clea는 엑셀 문서 생성 요청을 Feedback으로 담당 세션에 넘긴다. [source: session-clea | as-of: 2026-12-11]
+- 모델·비용: Clea 답변은 Claude Sonnet 5.5($2/$10 per MTok), 마케팅 요청당 실측 $0.004~0.03, 전체 평균 30개 답변에 $0.13. 봇은 요청한 사용자로 실행되고 도구는 `frappe.get_list`/`has_permission`을 쓴다. [source: session-clea | as-of: 2026-12-11]
+- Clea 자체를 설명하는 위키 페이지는 4개 언어 어디에도 없으며 만들지는 세용님 결정 사항이다; Marketing Post 위키(EN·KR)에 "Ask Clea in a chat"(#ask-clea-in-a-chat) / "Clea 채팅으로 요청" 절이 생겼다. [source: session-clea | as-of: 2026-12-11]
+- 2026-12-15 Marketing Post 담당이 [[session-marketing]]으로 넘어간 뒤에도 Clea 마케팅 카드와 Chris 요청 두 가지(카드에서 앨범 지정, 맞는 사진이 없으면 다른 나라 프로젝트로 바꾸지 않고 알리기)는 [[session-clea]]가 맡는다. [source: session-clea | as-of: 2026-12-15]
+
+## 운영 규칙 (Clea 세션)
+- 봇 테스트 스위트는 Settings를 덮어쓰고 커밋하므로 운영에서 실행하지 않는다. [source: session-clea | as-of: 2026-12-11]
+- Clea 파일은 커밋할 때 봇 브랜치에도 같은 내용을 올린다(봇 브랜치를 merge·checkout·rebase하지 않고, 임시 index와 commit-tree로 해당 경로만; 11-27과 같은 방식). [source: session-clea | as-of: 2026-12-11]
+- 키는 사용자가 화면에 직접 넣고, 채팅으로 받거나 출력하지 않는다(토큰은 접두어·길이만 확인). [source: session-clea | as-of: 2026-12-11]
+- 시험 규칙: 사용자 없이 Gemini 크레딧을 쓰지 않는다; 시험에서 Instagram에 게시하거나 승인 카드를 Confirm하지 않는다; 승인자 알림은 끈다; File을 쓰는 저장은 `frappe.db.rollback()`으로 시험하지 않는다; 사용자가 쓴 내용을 덮어쓰지 않는다. [source: session-clea | as-of: 2026-12-11]
+
+## 메일 (Clea 세션, 2026-12-15)
+- eClestra 메일 서버는 mail.eclestra.com(mailcow)이며 eClestra 서버와 별도 서버이고, eClestra 서버를 거쳐서만 SSH로 들어갈 수 있다. [source: session-clea | as-of: 2026-12-15]
+- Clea 메일 주소는 별도 메일함이 아니라 관리자 메일함으로 들어오는 별칭이며, eClestra의 Email Account "Clea Inbox"가 그 메일함을 읽어 회신을 Feedback으로 가져온다. 메일함 비밀번호를 바꾸면 Clea Inbox 비밀번호도 같이 바꿔야 회신이 계속 들어온다. [source: session-clea | as-of: 2026-12-15]
+- 기본 발신 Email Account는 Clea다. 2026-12-14 M365 계정 신청 메일 발신자를 "Seyong EOM"(SES 발신 전용 Email Account 추가)으로 바꿨다가, 세용님 요청으로 발신자는 Clea로 되돌리고 서명만 "Seyong EOM"으로 두었으며 그 Email Account는 지웠다. [source: session-clea | as-of: 2026-12-14]
+
 ## Drawings management 관련
 - Item DXF 46개 private 전환과 `drawing_dxf` 연결 같은 데이터 수정은 Clea 이름으로 했다. [source: session-drawings-management | as-of: 2026-12-07]
 - 2026-12-07 Clea 세션이 AI Image 도크타입 3개를 reload-doc하고 `ai_image_core.py` 변경으로 gunicorn HUP를 여러 번 보냈다(migrate·워커 재시작 없음). [source: session-drawings-management | as-of: 2026-12-07]
@@ -48,3 +76,11 @@ metadata:
 - 검토 댓글은 `review_comment`가 Clea 이름으로 문서에 남긴다; 위키 세션도 Formula Library 페이지 `has_any` 반영을 Clea로 저장했다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## Clea Page 역할 (2026-11-24)
 - 2026-11-24 [[session-clea]]이 Clea `access.py`(커밋 dc3b04b8)를 웹 서버만 재시작(`supervisorctl restart frappe-bench-web:`)해 반영했다; Page `clea.json` 역할은 DB `tabHas Role`에 `['Administrator', 'Clestra Bot User']`로 JSON과 이미 일치해 reload-doc이 필요 없었다 [source: session-formula-library-part1 | as-of: 2026-11-24]
+## project_specs 도구 (session-project, 2026-12-08)
+- [[seyong]] 요청("프로젝트별로 주요 color나, hw, product(item.product_section) 등을 질문하는 내용은 project의 Sales Order에서 정보를 검색해야 해요")에 따라 Project 세션이 Sales Order 세션과 규칙을 정해 Clea 세션에 도구를 요청했고, Clea 세션이 `project_specs(project)`를 commit 6f947b09로 반영했다(봇 워커가 작업마다 새 코드를 읽어 HUP 불필요) [source: session-project | as-of: 2026-12-08]
+- 확정 규칙: 취소·반려되지 않은 SO 전부(SO마다 workflow_state 표시, 리비전이 둘 다 살아 있으면 가장 높은 것), One Clestra SO는 같은 주문이 eClestra SO에 있으면 제외; 제품은 행의 품목 종류(Door/Panel)·product_type별 건수·수량·LM(Option·Price Study·Sub Contract 제외), OC SO는 panel_type과 시스템(MPLUS, M1 등)별; 색상은 행 대표 color 하나(TBC로 시작하면 "미정"); HW는 DHS hw_spec_code, keeper·hinge 조합별, 옛 프로젝트는 OC Hardware Spec [source: session-project | as-of: 2026-12-08]
+- "sub item 수량은 절대 내보내지 않는다"를 못박아 전달했고, 사용자가 프로젝트 이름으로 물으면 먼저 Project를 찾고 여러 건이면 목록을 보여 고르게 한다 [source: session-project | as-of: 2026-12-08]
+- 사용자는 product_section(Item 기준)으로 나누길 요청했지만, 옵션 품목 product_section에 "Door/Leaf" 같은 값이 있어 행의 품목 종류로 나누기로 했다(Sales Order 세션 권고) [source: session-project | as-of: 2026-12-08]
+- 검증: `PROJ-1P0-50026-000-001`에서 살아 있는 SO 3건(Approved 2, Draft 1), Door 109행/수량 171, Leaf 87장, Panel 105행/수량 1,038/LM 429.0; Door LM이 행마다 반올림해 170.55로 나와 마지막에 한 번만 반올림하도록 고쳐(commit a4a75b82) 170.52가 됐다 [source: session-project | as-of: 2026-12-08]
+- 리비전 예외 검증: `PROJ-3K0-02210-002-001`에서 -00과 -01이 둘 다 Approved인 SO(`SO-3K0-02210-002-013-01169`)는 최신 -01만 썼다 [source: session-project | as-of: 2026-12-08]
+- Clea가 읽을 수 있는 문서 목록은 외부 AI 모델에 어떤 데이터를 보낼지 정하는 장치라 Clea 세션이 임의로 넣지 않고 사용자에게 물었다; 2026-12-08 One Clestra SO와 OC Hardware Spec이 목록에 들어가 옛 프로젝트 2,795건의 색상·제품·HW도 답하게 됐다(머리 칸은 일반 검색으로도 읽힘, 품목 행은 계속 닫힘) [source: session-project | as-of: 2026-12-08]

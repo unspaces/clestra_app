@@ -53,3 +53,4 @@ metadata:
 - FB-00362(Sales Order / Question / Medium, 요청자 Nam NGUYEN TRINH, 2026-12-14): "Project ID registration" — Project Group Job ID를 자동 대신 직접 입력하고 싶다는 요청(현지 ID 1J0-00556-00 → eClestra 1J0-30556-00 예). Job ID는 Project & Project Group 세션 영역이라 그쪽으로 넘겼다 [source: session-sales-order | as-of: 2026-12-14]
 - FB-00363: SO에서 Equal W를 켠 Pair Leaf의 BOM 부품이 PBM에서 전부 빠지던 문제로, PBM 세션이 2026-12-14 project_billing_master.py 5줄을 고쳤다(BOM Item Check 조건 equal_leaf_w·disassembled가 0이면 조건 없음으로) [source: session-sales-order | as-of: 2026-12-14]
 - 2026-12-08 Clea 세션이 Feedback 문서 유형을 reload해 issue_type 선택지를 하나 추가했다 [source: session-sales-order | as-of: 2026-12-08]
+- 2026-12-08 Clea 세션이 Feedback을 reload-doc해 `issue_type`에 "Document Request"를 추가했다(DB·JSON 필드 목록 동일) [source: session-project | as-of: 2026-12-08]

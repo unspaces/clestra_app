@@ -9,6 +9,18 @@ metadata:
 - 1) 견적 단계에서 사람이 제품 모델과 설치 구역(zone)을 지정 → 2) LM 자동 산출과 도어·PC 행 자동 기입 → 3) 디자인팀 컨펌 후 선제작요청서·유리발주서 생성 → 4) 사람이 [[doctype-door-hardware-spec]] 등을 지정하고 최종 컨펌 → 5) [[doctype-clestra-sales-order]] 작성 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 분석 문서 "eClestra 도면 기반 견적·설계·SO 자동화 분석"(Claude Doc)이 이 자동화를 다루며, [[netflix-seoul]] 실제 파일로 검증해 수정 제안을 넣었다([[session-netflix-seoul-check]]) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 
+## 분석 문서의 결론과 진행안 ([[artifact-drawing-automation-analysis]], 2026-12-14 개정본)
+- 견적 자동 산출은 "도면에서 물량 자동 추출 + 화면에서 사람이 확인"하는 반자동이 현실적이고, 설계 자동화는 판넬 분할·도어 개구부 배치·입면도 초안만 규칙 기반으로 하며, SO 자동 작성이 셋 중 가장 빨리 효과를 본다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 핵심 원칙: 파이프라인 출력을 [[doctype-clestra-quotation]] 행과 [[doctype-design-request]] 품목 행에 맞추면 단가·면적·VP·SO·PBM은 기존 로직이 처리하고, 도면에서 뽑을 것은 층별 LM, 도어 세트 수·폭, PC 수, CH 네 가지다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 단계별 진행안: 1 조사(2026-12-14 완료) → 2 SO 자동 작성 PoC(설계팀 엑셀 차수별 시트 → DR 또는 SO 품목 초안) → 3 견적 물량 PoC(레이어·블록 이름 규칙 + MTEXT 태그 파서 + 평면 영역 선택 + 확인 화면, 첫 산출물은 유리발주서 자동 생성) → 4 설계 보조(판넬 분할 규칙 엔진·입면 DXF) → 5 표준 정착(도면 템플릿·블록 라이브러리 배포, 비정형 도면 AI 보조). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 제안 DocType(운영 미반영): [[doctype-drawing-takeoff-rule]](레이어·블록 이름 패턴 → Quotation Master ID Code / item_type, 태그 별칭 행)과 [[doctype-drawing-import]](원본·상태·추출 JSON·미매칭 행·생성된 DR/SO 링크). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 자동 생성 문서는 항상 Draft로 두고 기존 검증·승인 워크플로는 그대로 두며, 변환·추출은 frappe.enqueue 백그라운드로 한다(제안). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 입력별 가능성: 전용 레이어·블록 DWG/DXF 높음(규칙 지키면 LM ±3% 기대), 고객·건축 평면 DWG는 영업이 파티션 경로를 찍는 반자동, 벡터 PDF 낮음, 스캔 PDF·이미지는 AI 비전 대략 개수로 견적 근거로 어려움. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 설계 자동화 항목: A 판넬 분할(DR panel_module_size, Netflix는 프로파일 정척 수량이 핵심), B ezdxf 입면도 초안 DXF, C Dynamic Block + 속성(ZONE, ITEM, W, H, CH, HW)으로 통일해 AutoCAD Data Extraction 스케줄 표, D 실측 연동 재계산, E 유리발주서 자동 생성(GLASS 12T 치수 폭·개수가 유리발주서 6F 행과 일치, 높이 PH 2620). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 견적 표기 도면 자동화 반영 6가지: 레이어→ID Code 매핑은 도면마다 사람이 정함, 태그 별칭 사전, LM 정본은 NOTE(신규) 숫자(치수 합과 0.1% 넘게 다르면 사람에게), "파일 = 층" 가정 금지, 표기 여부는 그린 치수·글자 수로 판정, 철거·재사용 레이어 규칙 별도([[quotation-drawing-rules]]). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 초안(개정 전)의 가정 — 레이어 선 길이 합 = Wall LM, 블록 속성(TYPE, WIDTH, ZONE, ITEM)으로 도어·SO 필드 매핑, Zone 경계 폴리곤(shapely), ODA File Converter 2차 변환기, DR 흐름 PoC 1순위, 검증 목표 LM ±3% — 는 2026-12-14 개정에서 대체됐다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 건축 평면에서 완성 설계까지 자동 생성은 기둥·커튼월·천장 단차 같은 예외 때문에 권하지 않으며, 디자인팀 레이어·블록 관행 확인과 표준안 확정이 선행 조건이다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+
 ## 분석 문서 검증 결과(Netflix Seoul)
 - 틀린 가정: 레이어 선 길이 = LM, 블록 속성으로 도어·SO 필드 매핑, Zone 폴리곤, CH를 메모에서 읽기, 8MB 기준과 ODA만 대안으로 둔 것, 견적 도구를 Clestra Quotation으로 본 것, PoC 1순위를 Design Request 흐름으로 둔 것 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 맞는 가정: mm 단위, 면적 공식, SO Scan 범위, 설계 폴더가 아직 동기화 대상이 아니라는 점 [source: session-netflix-seoul-check | as-of: 2026-12-14]

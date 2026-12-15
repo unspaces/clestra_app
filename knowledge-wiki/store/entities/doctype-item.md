@@ -41,6 +41,9 @@ metadata:
 ## 라벨·QR 관련 필드
 - Item에 "Item Name (Chinese)" 필드가 있으며, 값을 채우면 QR 라벨에 중국어 품명이 인쇄된다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - Packing QR에서 QR이 생성되려면 품목이 Item 마스터에 등록돼 있어야 한다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 2026-10-15부터 Taicang bottom-up 포장용으로 품목마다 한 번 발급되고 바뀌지 않는 짧은 고유 번호 바코드가 있으며(item code는 최대 93자라 인코딩하지 않음), billing master 사용 품목 1,560개에 발급됐다([[packing-and-qr-labels]]) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 도어 프레임 Item의 도어 속성(Product Type, Door Set Type, Frame Code, Applicable Leaf Thickness, Frame Hinge Type, Door Open Type, Transom)은 Formula Library 조건이 직접 읽으므로, 새 도어 프레임을 만들 때 채워야 치수가 계산된다; 값은 Item 폼 표기 그대로(대소문자·공백 포함) 비교된다([[artifact-door-attribute-conditions]]) [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
+- Applicable Leaf Thickness는 한 프레임에 여러 값(예: 40T, 54T)을 가질 수 있다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 ## 수식 조건에 쓰는 Item 속성 (Formula Library)
 - [[doctype-formula-library]] 수식에는 상위 Door(door_frame) Item 속성 7종 `product_type`, `frame_code`, `transom`, `door_leaf_thk`, `door_set_type`, `door_open_type`, `frame_hinge_type`이 주입된다 [source: session-formula-library-part1 | as-of: 2026-11-10]
 - 2026-11-10부터 Leaf Item 속성 4종 `leaf_thk`, `leaf_act_status`, `leaf_material`, `leaf_glazing`도 Leaf 경로(`leaf_item_code`)로 주입된다 [source: session-formula-library-part1 | as-of: 2026-11-10]
@@ -79,3 +82,28 @@ metadata:
 - 같은 커밋에서 `sales_order_formula._resolve_item_code`는 passthrough가 됐고, 쓰이지 않던 overrides/item_price.py·importer_patch를 제거했다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - 2026-08-13 Item Search Helper([[doctype-clestra-sales-order]])가 Item 폼의 "… Specification" 섹션 구성대로 item_type별 사양 필터를 제공하게 됐다; Door 908건 중 frame_code 465건, hinge_type 542건이 채워져 있었다 [source: repo-git-log-part1 | as-of: 2026-08-13]
 - Item Door Specification 섹션은 2열이고 frame_code는 transom 뒤, hinge_type은 handle_direct 뒤에 있다(Custom Field insert_after 기준); Leaf Specification도 2열이다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+
+## hooks.py doc_events (2026-12-14 기준)
+- `autoname` → `item_rename.autoname`: 새 Item 이름에 회사 약어를 붙인다(`{abbr}-{item_code}`); ERPNext controller autoname(name=item_code) 뒤에 돌아 name을 다시 찍고, 주석상 item_code는 순수 코드로 둔다 — [[code-item-code]] [source: repo-hooks | as-of: 2026-12-14]
+- `before_insert` 순서 1: `item_rename.before_insert_remap_company` — [[gumi-factory]] 사용자가 만든 신규 Item의 company를 Clestra Korea(카탈로그)로 보정한다 [source: repo-hooks | as-of: 2026-12-14]
+- `before_insert` 순서 2: `item_code_series.assign_item_code_series` — item_code에 "OPT"/"PS"/"SC"(또는 "KR-OPT")만 넣으면 `{약어}-{토큰}-{다음번호}`로 채번하고 item_type/item_group도 채운다; remap_company 뒤에 둬야 보정된 회사 약어를 써서 GUMI- 접두가 생기지 않는다 [source: repo-hooks | as-of: 2026-12-14]
+- `before_insert` 순서 3·4: `item_door_attrs.apply_door_attrs`(신규 Door Item 이름에서 door_set_type/door_open_type/transom/door_leaf_thk를 최초 1회 채움), `item_leaf_attrs.apply_leaf_attrs`(신규 Leaf Item 이름에서 leaf_act_status/leaf_thk/leaf_material/leaf_glazing/leaf_glazing_layer를 최초 1회 채움) — before_insert라 이후 사용자가 지워도 다시 채우지 않는다 [source: repo-hooks | as-of: 2026-12-14]
+- `validate`: `item_image_variant.validate_image_variants`(image_variants의 조건 문법·필드명을 저장 때 검증 — 오타가 "이미지가 안 나온다"는 무증상 버그가 되지 않게), `item_hooks.sync_product_section`, `item_hooks.sync_detail_spec` [source: repo-hooks | as-of: 2026-12-14]
+- `on_update` 순서: `propagate_item_type_to_item_price`(item_type 변경을 fetch_from으로 참조하는 Item Price에 전파), `propagate_company_to_item_price`(company 변경을 Item Price.company에 전파), `item_rename.rename_on_item_code_change`(item_code나 company가 바뀌면 name을 `{abbr}-{item_code}`로 자동 rename) — rename이 Link를 모두 갱신하므로 마지막에 둔다 — [[doctype-item-price]] [source: repo-hooks | as-of: 2026-12-14]
+- `rename_on_item_code_change` 도입 계기: autoname은 생성 때만 돌아 Data Import로 item_code만 고치면 name이 옛 코드로 남아 2026-08-04에 728건이 어긋났다 [source: repo-hooks | as-of: 2026-12-14]
+- `after_delete` → `item_code_series.release_item_code_series`: 끝번호(예: KR-PS-331)를 지우면 채번 카운터를 되돌려 그 번호를 다시 쓰게 하고, 그 위 번호가 살아 있으면 되돌리지 않는다(중간 빈 번호는 재사용 안 함) [source: repo-hooks | as-of: 2026-12-14]
+- `before_rename`·`after_rename` → `item_rename.before_rename_item`·`after_rename_item` [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_js` `public/js/item.js`, `doctype_list_js` `public/js/item_list.js` [source: repo-hooks | as-of: 2026-12-14]
+- PBM 인쇄는 `Item.image` 대신 Jinja `pick_image`(회사·조건별 이미지 변형)를 부른다 [source: repo-hooks | as-of: 2026-12-14]
+
+## Item 관련 패치 (patches.txt, 2026-12-14)
+- 이름·코드: `rename_items_append_company_abbr`, `add_item_autoname_property_setter`, `item_autoname_expression`, `seed_opt_item_series`, `seed_item_code_series`, `resync_item_code_series` [source: repo-hooks | as-of: 2026-12-14]
+- 필드 구성: `add_item_custom_fields`, `set_item_type_field`, `hide_item_legacy_fields`, `add_item_detail_spec`, `reorganize_item_custom_fields`, `set_item_field_order`, `translate_item_field_descriptions`, `move_item_image_settings_section`, `add_item_wiki_page_link`, `add_item_qr_print_exception`, `add_item_sales_order_handling_section` [source: repo-hooks | as-of: 2026-12-14]
+- 도어·leaf 속성: `backfill_door_attributes`, `add_item_door_leaf_thk`, `backfill_item_transom`, `merge_transom_solid_into_steel`, `add_transom_open_wood`, `add_door_leaf_thk_standard_filter`, `add_item_frame_code_hinge_type`, `add_item_leaf_attributes`, `fix_leaf_attr_typos`, `rename_item_hinge_type`, `add_leaf_thk_link_filter`, `add_frame_code_c60`, `merge_product_thickness_44`, `merge_product_thickness_25` [source: repo-hooks | as-of: 2026-12-14]
+- 입력 플래그: `add_item_requires_color_input`, `add_item_requires_abl_input`, `add_item_use_billing_color`, `add_item_use_screw_color`, `add_item_image_variants` [source: repo-hooks | as-of: 2026-12-14]
+- 기타: `item_company_ignore_user_permissions`, `backfill_item_type_from_product_section`, `copy_finished_items_product_section_to_item_type` [source: repo-hooks | as-of: 2026-12-14]
+
+## 조회·성능 (PBM 세션 관찰)
+- 2026-11-30 기준 `Item.item_code == Item.name`이 15,286건 중 어긋난 것 0건이다(`item_rename.autoname`이 둘 다 세팅) [source: session-pbm | as-of: 2026-11-30]
+- `item_code` 컬럼에는 인덱스가 없어 item_code로 조회하면 전 건 스캔이 된다; PBM은 2026-11-30부터 이름(name)으로 조회한다 [source: session-pbm | as-of: 2026-11-30]
+- `exclude_from_cover` 체크 필드가 PBM에서 그 품목을 Door Cover에서 빼고 Sub Items에 둘지를 정한다(예: TC-P95-NON-WD-GL-LEAF는 2026-12-01 Taicang 사용자가 1→0으로 바꿔 Door Cover로 옮겨짐) [source: session-pbm | as-of: 2026-12-01]

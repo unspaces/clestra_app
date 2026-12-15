@@ -33,3 +33,7 @@ metadata:
 - 이 doctype들의 권한은 이후 JSON이 아니라 Role Permission Manager(`/app/permission-manager`)에서만 바꾼다; 기존 사용자의 접근 권한은 바뀌지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-03]
 ## 권한 전환 영향 (session-project)
 - 2026-12-03 eClestra Main이 KC Auditor 역할을 만들면서 Project References와 Project Photo를 포함한 Clestra doctype 27개의 권한이 Role Permission Manager(Custom DocPerm) 기준으로 바뀌었다고 Project 세션에 알렸다 [source: session-project | as-of: 2026-12-03]
+
+## 견적·PCS (Quotation 세션)
+- 2026-12-03 KC Auditor 역할에 [[doctype-clestra-quotation]], [[doctype-quotation-master]], [[doctype-pcs]] 읽기 한 줄씩이 더해졌고, [[doctype-pcs-cost-code]]는 이때 처음 Custom DocPerm 대상이 돼 기존 System Manager 권한이 그대로 옮겨졌다. [source: session-quotation | as-of: 2026-12-03]
+- 감사 계정 2개는 다중 회사로 설정돼 있고 회사 제한(Company User Permission)이 하나도 없어, 모든 회사의 PCS 원가·마진, 견적, 견적 마스터를 읽을 수 있다(수정 불가). 그룹 감사라 전체 열람이 맞는지는 결정 대기(보드 79)다. [source: session-quotation | as-of: 2026-12-03]

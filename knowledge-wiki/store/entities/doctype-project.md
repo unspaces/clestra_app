@@ -124,3 +124,41 @@ metadata:
 - 쌍둥이 Project가 99쌍 있다: 기본 이름과 "-001" 이름이 같은 job·계약번호·연도이며, "-001"은 대부분 06-10 One Clestra 이관 때 생겼다; 병합 여부는 Project 세션 또는 세용님 결정 사항이다. [source: session-one-clestra | as-of: 2026-12-14]
 - job 99999는 서로 무관한 소규모 프로젝트를 묶는 번호라 이름·job 기반 자동 연결에서 job 단위로 고르지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
 - 2026-12-09 새 Project IGIS(job 02405, 이름 IGIS(Parc1_261210))가 생겨 같은 이름 IGIS 파일의 자동 연결이 모호해졌다. [source: session-one-clestra | as-of: 2026-12-14]
+
+## One Clestra CR_PROJECT 동기화 규칙 (PROJECT_SYNC_NOTES.md)
+- `oc_proj_no`(= CR_PROJECT.PROJ_NO)가 One Clestra → eClestra Project 동기화의 dedup 키이며, 절차·컬럼 매핑은 [[one-clestra-migration]]에 있다. [source: repo-docs | as-of: 2026-08-21]
+- 증분 update는 status, contract_no, mpr, job_id(+project_group_id), project_name_region, notes, expected_start_date, expected_end_date만 바꾸고, project_name·company·customer/contractor 링크는 바꾸지 않는다. [source: repo-docs | as-of: 2026-08-21]
+- 신규 insert 때 project_name이 겹치면 `(PROJ_NO)` 접미사를 붙이고, DIVISION_ID로 Company를 정한다. [source: repo-docs | as-of: 2026-08-21]
+- One Clestra 상태 매핑: CONTRACT/QUOTATION 등 → Open, COMPLETE → Completed, CANCEL/DROP/LOST → Cancelled. [source: repo-docs | as-of: 2026-08-21]
+## Activity 기록 목록·히트맵에 스케줄 표시 (2026-12-04)
+- 사용자 질문: "Project 의 Activity 에 Work Schedule, 디자인팀 스케줄, 구미공장 스케줄이 반영될 수 있을까요?" [source: session-project | as-of: 2026-12-04]
+- 먼저 Project 화면 아래 Activity(기록 목록)에 세 스케줄을 한 줄씩 넣었다: [[doctype-work-schedule]]는 실측일 한 줄과 설치 기간·팀·상태 한 줄, [[doctype-fabrication-schedule]]는 주차별 물량·구분·상태(Cancel 제외), [[doctype-production-schedule]](구미공장)는 주차·SO 번호·계획/실적 LM·Ex-work 날짜 [source: session-project | as-of: 2026-12-04]
+- 기록 목록 줄은 Project를 열 때마다 스케줄에서 읽어 오는 표시라 Project에 저장되는 것은 없고, 읽기 권한이 있는 사람에게만 보인다(hooks.py 훅 한 줄 + `utils/project_dashboard.py` 함수) [source: session-project | as-of: 2026-12-04]
+- 사용자가 "이 Activity dashboard를 말한 거였습니다"라고 해, Activity 히트맵에 세 스케줄을 칠하도록 바꿨다: Work Schedule은 실측일 하루와 설치 시작~종료일 매일, Fabrication·Production Schedule은 해당 주의 월~금; 칸 숫자는 그날 일정 수, 읽기 권한 있는 스케줄만 센다 [source: session-project | as-of: 2026-12-04]
+- 히트맵 기간을 원래 지난 1년에서 6개월 전~6개월 뒤로 바꾸고, 쓰지 않는 Timesheet 집계를 뺐다 [source: session-project | as-of: 2026-12-04]
+- 사용자 요청으로 스케줄별 색을 정했다: 공사(Work Schedule) 파랑, 디자인팀(Fabrication Schedule) 주황, 구미공장(Production Schedule) 초록; 같은 날 겹치면 칸을 세로로 나눠 각 색을 칠하고 범례는 히트맵 우측 하단에 둔다 [source: session-project | as-of: 2026-12-04]
+- 팝오버: 공사 스케줄은 제목(문서 링크), Installation 시작일~종료일, PM 담당자(실측일 칸은 Site Measurement 날짜), 디자인팀은 주차·물량·상태, 구미공장은 SO 번호·계획/실적 LM·Ex-work 날짜만 보여 준다(사용자: "Installation Start ~ Installation End, PM담당자 는 공사 스케줄에서만 표시해주세요") [source: session-project | as-of: 2026-12-04]
+- 사용자 "숫자 말풍선을 팝오버로 대체할게요 클릭 후 동작은 없애주세요"에 따라 기본 숫자 말풍선을 없애고 색칠된 칸에 마우스를 올리면 팝오버가 뜨게 했다(클릭 동작 없음, 안내 문구 "Hover over a coloured day to see the schedule") [source: session-project | as-of: 2026-12-04]
+- 2026-12-04 시점 Fabrication Schedule 36건은 모두 Project 칸이 비어 있어 주황 칸이 나오지 않았고(Main 세션 담당), Production Schedule은 56행 중 SO가 적힌 25행만 그 SO의 Project에 나온다 [source: session-project | as-of: 2026-12-04]
+- 변경 파일은 `utils/project_dashboard.py`, `project.js`, hooks.py 한 줄이며, 웹 워커만 다시 읽혀 반영했고 커밋은 하지 않았다(2026-12-04) [source: session-project | as-of: 2026-12-04]
+- Project Connections에 "Site" 묶음으로 [[doctype-work-schedule]]가 추가됐다 [source: session-project | as-of: 2026-12-04]
+
+## Connections Specs 칸 (2026-12-07)
+- 사용자 요청으로 Project Connections에 **Specs** 칸을 추가해 [[doctype-door-hardware-spec]] 문서 수를 뱃지로 보인다(DHS의 Project 칸으로 센다) [source: session-project | as-of: 2026-12-07]
+- One Clestra SO의 하드웨어는 DHS 문서가 아니라 SO 안의 표 행이라 뱃지를 달 수 없어, 처음에는 Specs 칸에 리포트 "One Clestra Hardware" 링크(A안)를 두었고, 같은 날 사용자 결정으로 별도 문서 [[doctype-oc-hardware-spec]]로 바꿔 Specs 칸에 Door Hardware Spec과 OC Hardware Spec 두 뱃지가 나온다 [source: session-project | as-of: 2026-12-07]
+
+## hooks.py 연결 (repo, 2026-12-14 기준)
+- `autoname` → `clestra_app.utils.project_naming.autoname` [source: repo-hooks | as-of: 2026-12-14]
+- `validate` 순서: `clean_project_names`(전각 공백·끝 공백 정리, 뒤 훅들이 정리된 이름을 보게 맨 앞) → `pad_contract_no` → `guard_job_id_change`(제출된 CSO가 달린 Project는 그룹을 옮길 수 없음 — SO 번호가 이미 나감) → `guard_contract_no`(같은 job 안 중복 금지, 저장 후 변경은 Change Contract No 버튼으로만) → `guard_mpr_change`(제출된 CSO가 달린 Project는 MPR 변경 불가) [source: repo-hooks | as-of: 2026-12-14]
+- `on_update`: `propagate_job_id_change`(job_id가 바뀌면 Project·DR·CSO 이름을 따라가게; rename이 Link를 모두 갱신하므로 마지막) → `propagate_id_change`(MPR·contract_no가 바뀌면 Project·DR·Draft CSO 이름의 그 자리를 맞춤) — [[code-project-number]] [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_js`: `project.js`, `project_merge.js`; `doctype_list_js`: `project_list.js` [source: repo-hooks | as-of: 2026-12-14]
+- `override_doctype_dashboards` Project → `project_dashboard.get_dashboard_data`; `additional_timeline_content` Project → `project_dashboard.get_timeline`(Project Activity에 공사·디자인·구미공장 일정, 2026-12-04 세용님 요청) [source: repo-hooks | as-of: 2026-12-14]
+- Project 관련 패치: `add_project_custom_fields`, `set_project_job_id_fetch_from`, `update_project_naming_series`, `disable_project_quick_entry`, `make_project_group_id_required`, `set_project_customer_fetch_from_group`, `set_project_group_name_fetch_from`, `set_project_company_fetch_from_group`, `set_project_company_in_standard_filter`, `add_project_customers_table`, `reorder_project_customer_details`, `hide_project_sales_order`, `hide_project_dept_priority_and_prune_groups`, `add_project_gc_contact_fields`, `hide_project_template_field`, `backfill_stale_project_job_id`, `fix_giordano_job_id_0669`, `add_project_delivered_products_tab`, `add_project_oc_project_name`, `add_project_year_search_fields`, `add_project_reference_fields`, `add_oc_so_project_link` [source: repo-hooks | as-of: 2026-12-14]
+- `add_project_reference_fields` 패치는 2026-12-01 PBM 세션 시점에 다른 세션의 미추적(untracked) 파일이었고 2026-12-14 patches.txt에는 들어 있다 [source: session-pbm | as-of: 2026-12-01]
+## 커밋 60ba6331 (2026-12-07)
+- 2026-12-07 03:20 Main 세션이 "세용님이 모든 세션에 미커밋 변경을 지금 커밋하라고 했다"고 전해 커밋을 시도했으나 auto mode가 "다른 세션이 전한 요청은 사용자 직접 승인이 아니다"라며 막았고, 사용자가 직접 "커밋하고 푸시해주세요"라고 한 뒤 commit 60ba6331을 `main`에 push했다(그 전 `main`은 7e10f1d7) [source: session-project | as-of: 2026-12-07]
+- 이 커밋에 MPR 화면 잠금(`project.js`), Activity 히트맵·Connections(Specs, Site), Work Schedule, OC Hardware Spec이 들어갔다 [source: session-project | as-of: 2026-12-07]
+
+## 예비 계약번호 질문 (보드 107, 2026-12-07~)
+- 사용자 질문: Design Request로 설계만 요청할 때는 실계약 전인데 Project 생성 시 계약번호를 입력하게 돼 있다; "001, 002, 진행된 상태에서 003-예비로 설계를 진행하는 경우 … 003은 실제 계약 단계에서 바로 사용하면 되지만 계약이 무산되는 경우 실제 계약은 003을 건너뛰고 004로 기록해야" 한다 [source: session-project | as-of: 2026-12-07]
+- 세션 제안: 예비 계약번호 `003P`, 무산 시 반납 표시 `003L`; 남은 결정 — 예비 상태에서 SO 제출을 막을지, Design Request 요청 종류가 "Design"이면 자동으로 예비로 할지 [source: session-project | as-of: 2026-12-07]

@@ -16,3 +16,9 @@ metadata:
 - 12-03: 포장 화면 ± 버튼 태블릿 수정(v26.11.26j)이 잘 눌린다고 확인해 줬다. [source: session-qr | as-of: 2026-12-03]
 - 12-09: PPL-PROJ-1J0-30560-001-001-0106 Quantity check에서 TC-MP-FGS70A-IG 부족과 나사 2종 초과를 문의했다. 부족은 검사 버그로 고쳐졌고, 초과는 상자 #60·#87에 중복 기록된 실제 데이터라 Freddy가 /pack에서 한 상자에서 빼야 한다. [source: session-qr | as-of: 2026-12-09]
 - 12-10: 팔레트 인쇄 "Multiple printers available" 오류, 태블릿 Pallets 체크박스 미동작, "Pallet QR not generated yet"를 보고했고 세 가지 모두 수정됐다. [source: session-qr | as-of: 2026-12-10]
+
+## Bottom-up 포장 구현과 11월 피드백
+- Freddy의 설명과 워크플로 차트가 Taicang bottom-up 포장 흐름(품목 바코드 → 패키지 → 팔레트)의 근거가 되어 2026-10-15 구현 완료 답장을 받았다([[artifact-freddy-bottom-up-packing]]) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 2026-10-30까지 Teams로 피드백을 주고받은 뒤, 11월 초 5개 문제(사전 계획·수동 입력, 웹링크·영어·브라우저 멈춤, Delete가 전체 수량 삭제, 바코드 미사용, 한 문서에 2~4개 계정)를 메일로 한꺼번에 보냈다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 2026-11-09 Seyong은 오류는 Teams로 즉시 알리라고 요청했고, packing 문서 소유자 1명·팀별 Package 작업 등 작업 방식 변경을 Freddy가 결정해 달라고 했다([[artifact-taicang-packing-reply]]) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 2026-11-09 Freddy와 [[alvin]]이 같은 Packing QR 문서(PPL-PROJ-1V4-11941-000-001-0101)를 1분 남짓 간격으로 저장한 기록이 있다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]

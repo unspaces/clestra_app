@@ -44,3 +44,15 @@ metadata:
 - 사진은 division(KR, CN, JP, HK, SG, EU)으로 필터링할 수 있어 국가별 비교 태그는 따로 두지 않는다 [source: session-photo-part2 | as-of: 2026-12-07]
 - 2026-11-23 [[session-photo]]가 새 도크타입 Project Photo와 Project References 필드를 migrate로 올렸고, 이어 Project Photo 컬럼 1개와 Project Connections의 Photos 그룹을 추가했다 [source: session-formula-library-part1 | as-of: 2026-11-23]
 - 2026-11-23 `project_photo.json`에 새 Link 필드 `project`(search_index)를 넣고 restart만 하려던 계획에 대해, restart는 JSON을 DB에 반영하지 않으므로 `reload-doc`이 필요하다는 지적이 있었다 [source: session-formula-library-part1 | as-of: 2026-11-23]
+
+## 태그 기능과 이미지 보기 (part1, 2026-11-26)
+- 사진 태그는 Frappe 기본 태그(`_user_tags`, `DocTags(dt).add(dn, tag)`)로 저장하며 쓰기 권한이 필요하다; Project Photo 필드는 모두 read_only라 쓰기 권한이 사실상 태그 권한이다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 태그는 사진 폼의 왼쪽 사이드바에서 붙이고(오른쪽 "Add a tag"는 없음, 사용자 정정), 여러 장은 목록·이미지 보기 Actions → Add Tags로 붙인다 [source: session-photo-part1 | as-of: 2026-11-26]
+- Frappe 코어 버그로 이미지 보기의 썸네일 img가 체크박스를 덮어 여러 장 선택이 안 됐고, `project_photo_list.js` 최상단에 `.image-view-item .list-row-checkbox{position:relative;z-index:2}` 스타일을 넣어 고쳤다(커밋 0facfca6) [source: session-photo-part1 | as-of: 2026-11-26]
+- `ImageView.setup_view`는 `listview_settings.onload`를 부르지 않으므로 이미지 보기용 코드는 `*_list.js` 최상단에 두며, list js 변경은 clear-cache가 필요하다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 목록 기본 필터는 `is_primary = 1`로 같은 사진의 저해상도·TIF 사본을 숨긴다 [source: session-photo-part1 | as-of: 2026-11-26]
+
+## 비공개(restricted) 규칙 변경 (part1)
+- `Project Photo.restricted`는 `nas.propagate()`가 정하고, 권한 쿼리(`project_photo.py`)와 has_permission이 이 값을 써서 역할 "Project Photo Confidential"(`_can_see_restricted`)만 비공개 사진을 본다 [source: session-photo-part1 | as-of: 2026-11-26]
+- 2026-11-26 전까지는 앨범 이름이 Hidden 표시이거나 [ND]를 포함할 때만 숨겼다(~2026-11-26까지) [source: session-photo-part1 | as-of: 2026-11-26]
+- 2026-11-26부터 앨범 안 `Hidden` 하위 폴더 사진도 숨긴다: `p.restricted = (ifnull(r.disclosure, '') = 'Hidden' or ifnull(r.nas_path, '') like '%%[ND]%%' or p.nas_path like '%%/Hidden/%%')`(커밋 ca651138); EY KOREA 앨범에서 187장이 비공개, 10장이 공개로 확인됐다 [source: session-photo-part1 | as-of: 2026-11-26]

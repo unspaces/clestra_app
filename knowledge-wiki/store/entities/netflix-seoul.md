@@ -47,3 +47,14 @@ metadata:
 - 6F와 8F는 도어, KAB, KT1, ABM, PC 수가 최종 견적과 같았다(직접 확인) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 영업 견적 마크업 도면(A1001~A1004, 251202)의 치수 합과 태그 수만으로 251202 견적 스프레드시트의 층별 LM 53.745 / 37.747 / 98.734 / 95.74와 도어·PC·라운드 수가 전 층에서 정확히 재현됐다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 6F 도면 GLASS 12T 치수의 13개 폭 그룹이 유리발주서와 정확히 일치했다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+
+## 분석 문서의 대조표 ([[artifact-drawing-automation-analysis]])
+- 최종 견적 기준 시트는 261021 파일 "260710 저철분 (야간) (층별) (양개 제외)"(G-TOTAL 587,000,000원)와 추가분 "261021" 시트로 보이며 영업 확인이 필요하다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 최종 견적/도면 층별 대조: 단일 도어 6F 18/18, 7F 16/16, 8F 33/33, 9F 34/34; KAB 18/18, 14/14, 35/35, 32/31; KT1 14/14, 14/14, 31/31, 31/31; ABM 1/1, 0/0, 2/2, 0/0; PC 15/15, 14/14, 33/33, 31/31(6F는 PL-06(261022), 8F는 PL-08(260624) 직접 집계, 7F·9F는 서버 세션 집계). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 층별 LM(견적/설계팀 엑셀, m): 6F 51.863/57.1, 7F 38.036/38.04, 8F 92.713/94.74, 9F 90.57/90.6. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 260727 도면 SCOPE 길이 합: 6F 56.54, 7F 38.41, 8F 94.74, 9F 90.92(6·7·9F는 평면 2벌이라 반으로 나눈 값). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 251202 견적 표기 도면 태그 수: 6F DOOR 17·PC300 17·ROUND 9, 7F 14+양개 1·14·5, 8F 32+양개 1·32·8, 9F 33+양개 1·31·8. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 업무 연표 시작: 2025-07-31 설계 작업 요청서(영업 → 디자인팀, 8-9F 선작업; 제품 Mplus, CH, 프레임·문짝·하드웨어, 유리), 2025-10-16 인테리어 CAD 수령·디자인팀 1차 평입면, 2025-12-02 영업 견적 표기·견적 엑셀. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 작업/최종/이전 개정 차수: PL-06 17, PL-07 11, PL-08 17, PL-09 10. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 유리발주서 S-165·S-196·S-226의 6F 행 합계가 최종 PL-06 GLASS 12T 치수 폭(594, 794, 832, 842, 898, 931, 965, 1075 등)·개수와 맞고 높이는 PH 2620이다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 설계팀 엑셀 1차 시트 수량은 One Clestra SO SOR202607-0040과 같다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]

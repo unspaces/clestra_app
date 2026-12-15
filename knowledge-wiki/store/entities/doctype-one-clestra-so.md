@@ -30,3 +30,11 @@ metadata:
 - 원가 칸: Fabrication Cost (AA10), Discount Cost, Plus Values Cost (AA11), Transport Cost (AB10), Sub Cost (Group D), G-Total Cost; Mplus 총 LM·M2 [source: repo-doctypes | as-of: 2026-12-14]
 - `oc_migrated_at`에 이관 시각을 기록한다 [source: repo-doctypes | as-of: 2026-12-14]
 - 이 DocType을 Link로 참조하는 커스텀 DocType(5곳): [[doctype-clestra-commercial-invoice]](`one_clestra_so`), [[doctype-so-archive-index]](`one_clestra`), [[doctype-oc-hardware-spec]](`latest_so`), [[doctype-oc-hardware-spec-so]](`one_clestra_so`), [[doctype-so-scan]](`one_clestra_so`) [source: repo-doctypes | as-of: 2026-12-14]
+
+## 사용 규칙 (session-one-clestra)
+- 사용자 결정: One Clestra SO는 복사할 수 없어야 한다. [source: session-one-clestra | as-of: 2026-12-01]
+- 목록은 회사별로 나뉘어 보인다(예: 중국 법인 직원은 중국 주문만); HK 전용 사용자와 Korea 전용 사용자의 보이는 범위가 OC Hardware Spec 검증 기준이 됐다. [source: session-one-clestra | as-of: 2026-12-07]
+- One Clestra SO 번호 형식은 `SOR<YYYYMM>-<NNNN>`이고, One Clestra에서 삭제된 SOR202607-0070·SOR202608-0029·SOR202608-0030이 eClestra에 남아 있다(제외 권장, 사용자 결정 대기). [source: session-one-clestra | as-of: 2026-12-01]
+- 이 DocType은 [[role-kc-auditor]]의 읽기·인쇄·보고서 대상이다. [source: session-one-clestra | as-of: 2026-12-03]
+- 사이드바 'One Clestra' 워크스페이스에 One Clestra SO 바로가기가 있다(12-02 저장, 12-07 SO Scan 바로가기 추가). [source: session-one-clestra | as-of: 2026-12-07]
+- One Clestra SO 화면에서 연결된 SO Scan을 누를 때 "Unknown column" 오류가 난 적이 있었고, 원인은 멈춘 reload-doc이라 안전 순서로 고쳤다. [source: session-one-clestra | as-of: 2026-12-01]

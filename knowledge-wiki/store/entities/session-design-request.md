@@ -5,3 +5,18 @@ aliases: ["Design Request 세션", "Design Request"]
 metadata:
   type: workstream
 ---
+## 범위와 소유
+- "Design Request" 세션(보드 이름 "Design Request", feedback inbox `design_request`)은 [[doctype-design-request]] DocType을 소유하고, Feedback 라우팅상 [[doctype-door-hardware-spec]]도 맡는다(feedback.py가 "Design Request"와 "Door Hardware Spec"을 design_request 세션으로 보냄) [source: session-design-request | as-of: 2026-12-02]
+- 이 세션 자료 기간은 2026-12-01~2026-12-15이며, 그 전까지 DR 기능(목록 Assigned To, print_attachments, Approved 알림, Truck 자동 입력, 통화 자동 입력, GC/End Client/Building 주소, drawing_type·additional features 멀티셀렉트, Create > Sales Order, Approved DocShare, 고아 파일 입양, rename_for_job_id, SO Status와 백필)은 모두 완료·커밋됐다 [source: session-design-request | as-of: 2026-12-02]
+- 이 기간 DR 코드 파일 변경은 없었다(마지막 DR 커밋 4cd64a93 / 416e5c16). 대신 다른 세션의 재시작·migrate 통보를 확인하고 충돌이 있을 때만 답했다 [source: session-design-request | as-of: 2026-12-02]
+- 건드리지 않는 파일: clestra_sales_order.py, clestra_sales_order_list.js(SO 세션), utils/codification.py, utils/project_naming.py(Project 세션). hooks.py는 공유라 기존 항목을 두고 목록만 늘린다 [source: session-design-request | as-of: 2026-12-02]
+- 작업 규칙: reload 후 `clestra_app.utils.custom_permissions.ensure_custom_permissions`를 다시 돌리고, 스키마 변경은 바로 커밋하며, Python 변경은 통보 후 bench restart, JS는 clear-cache. config/supervisor.conf(Node 22 socketio)는 되돌리지 않는다 [source: session-design-request | as-of: 2026-12-02]
+- feedback 수정은 사용자가 이 세션에서 승인할 때까지 빌드·재시작·migrate·커밋·회신 전에 멈춘다. 사용자 이메일은 비공개로 다룬다 [source: session-design-request | as-of: 2026-12-02]
+- 자기 patches.txt 줄만 stage하는 방법: HEAD 파일에 자기 줄만 더한 사본을 `git hash-object -w`로 만들어 `git update-index --cacheinfo`로 올린다 [source: session-design-request | as-of: 2026-12-02]
+
+## 산출물 (2026-11 말 ~ 2026-12-03)
+- FB-00166: DHS에 읽기 전용 Project Group 필드와 목록 필터 추가(커밋 b682db0a), 640건 백필, Resolved [source: session-design-request | as-of: 2026-12-02]
+- FB-00349: MPR이 바뀐 Project의 DR 이름을 고쳐 Resolved, 남은 불일치는 Project 세션에 인계(보드 48) [source: session-design-request | as-of: 2026-12-02]
+- 2026-12-03 Project 이름 정리 뒤 DR 5건 이름을 Project 번호에 맞췄고(같은 이름은 작성 순으로 -01, -02) 보드 48을 Done으로 닫았다 [source: session-design-request | as-of: 2026-12-03]
+- 2026-12-03 사용자가 직접 고친 DR 리스트 설정(job_id를 리스트 열·리스트 필터에 표시)을 design_request.json만 커밋해 보존했다(커밋 fc2a9e99, 푸시 안 함) [source: session-design-request | as-of: 2026-12-03]
+- DR 5건 이름 변경과 댓글은 Clea 기록 규칙 이전에 실행돼 Administrator 이름으로 남아 있다 [source: session-design-request | as-of: 2026-12-03]

@@ -80,6 +80,8 @@ metadata:
 - 38f8a48b: PBM 하드웨어(hinge/keeper) 전개에 Item `door_open_type`/`door_set_type` 게이트를 넣었다([[bom-explosion]] 참조) [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 585ac172: po_items Leaf 행 subrow의 Glass A/B 셀을 Leaf 유리 정본 필드 `leaf_glass_a/b`에 바인딩했다 — Panel용 `glass_a/b`만 읽어 항상 빈 칸이었다(PBM-KR-26-131 #20); 데이터 이동 없음, BOM 매칭 불변, Panel 행은 그대로 [source: repo-git-log-part2 | as-of: 2026-09-22]
 - 081fdd82 시점 기록: PBM은 astragal 필드가 있어 Leaf 폭 수식의 Pair 분기가 정상 동작했고, SO만 astragal이 없어 SO와 PBM의 Leaf 폭이 갈렸다 [source: repo-git-log-part2 | as-of: 2026-09-23]
+- 532d2b4e: Taicang PBM의 Hinge Type을 Door Hardware Spec 기준으로 자동 채운다(Korea Mplus 규칙 재사용: FL "Hinge Type - Mplus" 경로, DHS Butt/Standard → BUTT(4"x3") 등, fill-if-empty) — Taicang은 hinge_num만 leaf 높이로 계산하고 Hinge Type을 비워 BOM의 Hinge Type 조건(BUTT/CL-300 등)이 무필터가 되어 Butt 도어에 CL-300 D/C 블록이 함께 전개됐다(PBM-TC-26-129, 10개) [source: repo-git-log-part2 | as-of: 2026-10-19]
+- 532d2b4e: leaf 높이가 없어도 Hinge Type은 채우고 hinge_num만 미적용; PBM-TC-26-129는 Door 2·Leaf 2행 채운 뒤 재전개해 CL-300 블록 10→0 [source: repo-git-log-part2 | as-of: 2026-10-19]
 
 ## 작업 보고서 2026-03-12 (PBM 기능 개선)
 - detail_bom_items 그룹 선택: `indent_level == 0` 부모 체크박스를 누르면 하위 자녀가 함께 선택/해제되고, 자녀(`indent_level > 0`)는 개별 선택만 되며, 선택 행은 색으로 강조되고 헤더 체크박스 상태가 자동 갱신된다. [source: repo-docs | as-of: 2026-03-12]
@@ -159,6 +161,8 @@ metadata:
 - PBM 인쇄 양식: "Clestra PBM", "Clestra PBM EN", "PBM Print"(앱 JSON 파일 + DB), "Billing Master Preview"(DB에만 있음) [source: session-pbm | as-of: 2026-12-03]
 - 표준 인쇄 양식은 앱 JSON 파일과 DB `format_data` 두 곳에 있고, developer_mode에서 `doc.save()`하면 파일을 다시 내보내므로 DB는 `frappe.db.set_value` 후 `frappe.clear_document_cache`로 고친다; 인쇄 양식 변경은 DB에서 바로 적용돼 재시작이 필요 없다 [source: session-pbm | as-of: 2026-12-03]
 - 인쇄 시험은 `frappe.www.printview.get_rendered_template(doc, print_format=..., no_letterhead=1)`로 메모리 렌더한다; `frappe.get_print`는 내부에서 커밋하므로 라이브 문서에 임시 데이터를 넣지 않는다 [source: session-pbm | as-of: 2026-12-14]
+- 2026-10-15부터 Taicang billing master 출력물의 모든 품목 행(door, door leaf, panel, 각 sub-item line)에 품목 바코드가 인쇄되어, 포장 작업자가 이 종이를 스캔해 패키지를 만든다(Door와 Leaf는 따로 바코드를 가짐)([[packing-and-qr-labels]]) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 바코드는 billing master 출력물에서 각 품목명 아래에 있다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 
 ## 피드백 처리 기록
 - FB-00344("Keeper 조건 설정 설명", [[alvin]]): 사용자 승인 "FB-00344 건 승인합니다. 사용자가 잘못 설정한 조건에 대해 반드시 설명해주시기 바랍니다." 후 처리, 11-23부터 Resolved, 2026-11-30 보드 28 종료 [source: session-pbm | as-of: 2026-11-30]

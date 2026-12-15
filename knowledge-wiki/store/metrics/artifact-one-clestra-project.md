@@ -1,0 +1,5 @@
+One Clestra Project 목록에 보이는 행 | 약 50행 | 접수일 2026-05-27~2026-07-30, 화면 캡처 | 2026-07-30 | [source: artifact-one-clestra-project]
+One Clestra Project 목록 열 수 | 28개 | Project List 그리드 | 2026-07-30 | [source: artifact-one-clestra-project]
+Project 고객 슬롯 수 | 7개(Main + Sub 1~6) | Client Info | 2026-07-30 | [source: artifact-one-clestra-project]
+Project 수량 슬롯 | Expected/Quotation/Contract × 7(Main + Sub 1~6) | Project Information | 2026-07-30 | [source: artifact-one-clestra-project]
+2026-07 접수 Project 번호 최댓값 | PRJ202607-0055 | Reg Number 일련번호 | 2026-07-30 | [source: artifact-one-clestra-project]

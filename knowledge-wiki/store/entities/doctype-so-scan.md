@@ -10,6 +10,7 @@ metadata:
 - 보안 제약(사용자 지시): "SO Scan 은 Clestra Korea 직원만 접근이 가능하도록 해주세요. 다른 디비전에서 봐선 안됩니다." [source: session-sales-order | as-of: 2026-12-03]
 - 2026-12-07 SO Scan 바로가기를 Selling 워크스페이스(첫 줄 Item 옆)와 One Clestra 워크스페이스(One Clestra SO 옆)에 넣었다(커밋 daf37198) [source: session-sales-order | as-of: 2026-12-07]
 - 바로가기는 SO Scan 읽기 역할이 있는 다른 디비전 사용자에게도 보이지만 눌러도 빈 목록만 나와 파일은 노출되지 않는다 [source: session-sales-order | as-of: 2026-12-07]
+- SO Scan은 NAS를 DSM FileStation API와 읽기 전용 계정으로 읽으며 "01. SO Scan" 폴더만 본다(설계 폴더 03. dwg(backup CD)는 대상 아님). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## 미리보기 (2026-12-07, 커밋 5754f148)
 - 사용자는 SO Scan 문서를 열면 파일 미리보기가 뜨고 생성은 NAS에 맡기기를 원했다 [source: session-sales-order | as-of: 2026-12-07]

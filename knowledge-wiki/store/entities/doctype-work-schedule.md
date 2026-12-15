@@ -36,3 +36,7 @@ metadata:
 - 옛 연도 Project에 잘못 붙은 자동 연결(Solta, Syneos, VIG, SL Investment, UL, RICHEMONT)은 떼고 Solta ×2 → PROJ-3K0-02201-002-001, SL Investment → PROJ-3K0-01499-010-001, RICHEMONT → PROJ-3K0-02324-001-001로 다시 붙였다 [source: session-project | as-of: 2026-12-04]
 - Sales·PM 이니셜 7개(KSG, KKW, JHB, JER, KTH, YBS, YSH)를 사용자 계정으로 연결했다 [source: session-project | as-of: 2026-12-04]
 - 옮기지 않은 것: 휴가(YSH, KTH) 행, 이지월 팀 "일정 불가" 표시; 스케줄관리 시트의 Sales 칸 "AS"와 물량 "16/5" 같은 값은 비고로 옮겼다 [source: session-project | as-of: 2026-12-04]
+## 이후 경과
+- 2026-12-04 Main 세션이 Selling 워크스페이스에 [[doctype-fabrication-schedule]] 바로가기를 추가하면서 Work Schedule Gantt 바로가기는 유지됐다 [source: session-project | as-of: 2026-12-04]
+- 2026-12-07 사용자 "커밋하고 푸시해주세요"에 따라 commit 60ba6331로 `main`에 push했다: `site_operations/doctype/work_schedule`, `project.js`, `utils/project_dashboard.py`, hooks.py의 `additional_timeline_content` 한 줄, `site_operation.json`의 바로가기 두 개, `selling.json`의 바로가기 하나(다른 세션 변경은 제외) [source: session-project | as-of: 2026-12-07]
+- 보드 주제 103(Waiting on Seyong): 간트에서 실측·철거·설치 막대를 나눌지(필요하면 일정 문서를 따로 두는 구조), 휴가·팀 일정 불가를 보일지, Activity 타임라인 줄을 유지할지; Main 세션은 Fabrication Schedule의 Project 칸 채우기 [source: session-project | as-of: 2026-12-07]

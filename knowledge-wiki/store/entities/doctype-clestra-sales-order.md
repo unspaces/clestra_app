@@ -87,6 +87,7 @@ metadata:
 
 ## 데이터 범위
 - 2022년 4월 이전 주문은 [[one-clestra]] SO 데이터가 없고 스캔 이미지만 있어 색상 등 항목 집계가 불가능하다. 집계 가능 범위는 2022년 4월부터다 [source: session-sales-order | as-of: 2026-12-08]
+- 사용자 결정(2026-11-27): CSO 목록은 레거시(One Clestra) 주문을 기본으로 숨긴다(생성일 정렬 시 872건이 묻히는 문제); 두 시스템에 모두 입력된 주문 19건은 이관에서 제외; 2022-04 이전 주문은 SO 스캔 기반 CSO로 만든다는 계획은 승인 대기([[one-clestra-migration]]). [source: session-one-clestra | as-of: 2026-11-27]
 
 ## 변경 이력: VP·금액·자리수
 - d3c569bc: VP 금액 계산에 쓰는 측정치(면적 ㎡·길이 m·미터높이)를 소수 2자리에서 3자리로 바꿨다(사용자 요청: mm→㎡ 환산 시 작은 면적 행의 금액 오차); 표시 단위 /M2·/LM·/MH는 유지 [source: repo-git-log-part2 | as-of: 2026-09-17]
@@ -125,16 +126,22 @@ metadata:
 - fd6b1d59: Zone CH 목록에서 부속 행(Option·Sub Contract)의 높이·ch를 뺀다 — 부속 행 ch는 Add Sub Item이 부모에서 복사한 값이라 Move to Zone으로 옮긴 그룹의 옛 CH(2703)가 2차 Zone에 섞였다(SO-3K0-02324-001-005-01222-00 제보); 화면 `_fi_zone_height_value` / 서버 `_zone_height_value` [source: repo-git-log-part2 | as-of: 2026-09-29]
 - 5d604435: Zone CL/Base를 Ceiling·Base 따로, 타입이 입력된 첫 최상위 행에서 (타입, 높이) 짝으로 가져온다 — 첫 행(Panel)이 비면 Zone 목록이 비던 문제; 화면 `_fi_take_zone_clbase` / 서버 `_take_zone_clbase` 같은 규칙 [source: repo-git-log-part2 | as-of: 2026-09-29]
 - 9a794eb8: 적대적 리뷰(8건) 반영 — Zone 요약 CL/Base 높이는 대표 행 값을 그대로(행에서 고친 높이가 Zone 목록·인쇄 V.H.에 안 가던 문제), CL & Base 모달은 Enter 시 먼저 blur, 모달이 열린 동안 자동저장을 미루고 바뀐 행 이름을 따라간다 [source: repo-git-log-part2 | as-of: 2026-09-29]
+- 84cbded6: Leaf 행 높이 칸은 Leaf Height만 표시하고(그리드에 CH/PH 미표시) 서버 before_save가 Leaf의 ph를 0으로 비운다 — 01234-00에서 판넬(2215 / 2185) 뒤 Door가 PH를 복제해 오고 Add Sub Item이 Leaf에 넘겨 Leaf 높이 칸이 2143 대신 2215 / 2185로 보였다 [source: repo-git-log-part2 | as-of: 2026-10-13]
+- 0495fe1e: PH는 판넬만 — Door도 높이 칸에 CH/PH를 보이지 않고 저장 때(Leaf 계산 전) PH를 비운다 [source: repo-git-log-part2 | as-of: 2026-10-13]
+- 6960cfda: 해외 목재 포장 옵션(KR-OPT-084)은 Leaf 밑에서도 Door Unit 폭으로 계산하고 양개는 나눈다(서버 `osp_door_unit_widths` / 화면 `_osp_door_unit_widths`) — 31024-01에서 Leaf(906) 폭으로 Door(1000)보다 적게 산정(53.454 → 59 VP); 다른 LM 옵션은 Leaf 폭 그대로 [source: repo-git-log-part2 | as-of: 2026-10-16]
 
 ## 변경 이력: Pair 도어·하드웨어
 - 01e2c726: 인쇄물에서 Pair(양개) 도어의 Leaf 누락을 표시한다 — 해당 Door 하드웨어 줄 밑에 "⚠ Pair door — 2 leaves expected, 1 entered."; 판정 근거는 `Item.door_set_type`(Single/Pair)이지 품목코드 표기(-P- 등, 접두사 KR-/TC-·접미사 -B/-P가 섞여 있음)가 아니다, 2개 초과도 경고 (62005 제보) [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 8dd7fad0: Pair 도어 Leaf 누락을 입력 화면에서도 경고한다(painted-warn-row 경로, `check_painted_options`); 판정은 모듈 함수 `pair_door_leaf_gaps()`로 인쇄(`get_pair_door_leaf_gaps`)·화면이 공유하고 미저장 dict 행도 검사한다 [source: repo-git-log-part2 | as-of: 2026-09-18]
 - 83c95a9a: `render_hw_spec_summary`가 매핑에서 탈락한 DHS를 참조하는 행을 발견하면 같은 슬롯의 대체 spec으로 일괄 갱신을 confirm한다(No/대체 없음이면 비움) — 매핑 밖 spec이 행에 남아 PBM까지 흘러가던 사고 방지 [source: repo-git-log-part2 | as-of: 2026-09-18]
+- 8b587701: Door Hardware Spec 체크 칸을 10 → 30(`hw_check_11`~`hw_check_30`)으로, 화면·서버 `HW_SPEC_SLOTS = 30`, Spec 조회 limit 20 제거(Spec 11개 이상 프로젝트, 예 30543: 14개); 체크박스 영역은 약 5줄 넘으면 스크롤(max-height 200px) [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 8b587701: 인쇄(`get_hw_spec_summary`)가 `hw_spec_mapping`을 무시하고 생성순 처음 10개를 칸 위치로 짝지어 Spec을 지우고 다시 만들면 화면과 다른 Spec이 인쇄됐다(라이브 11건, 승인 8건) — 이제 화면과 같은 매핑(칸 → Spec) 중 체크된 칸을 칸 번호 순으로 [source: repo-git-log-part2 | as-of: 2026-10-08]
 
 ## 변경 이력: 인쇄
 - 4fc2db7d: 인쇄 Codes Sum 컬럼 폭 재배분 — Item Name 20→15, LM 6→7, M² 7→8, VP 7→9, Total VPs 9→11, Price 9→8(합 100%, table-layout:fixed); VP 단위(/M2·/LM)는 숫자 아래 줄로 내렸다 [source: repo-git-log-part2 | as-of: 2026-09-17]
 - 8544e395: 인쇄 ITEMS 섹션 Unit Price를 굵게 표시하지 않는다(Height·Width와 같은 굵기), Qty는 굵게 유지 [source: repo-git-log-part2 | as-of: 2026-09-21]
 - 첨부 PDF 인쇄 변환·캐시·진행률은 [[print-attachments]]에서 다룬다(2026-09-18~21 변경) [source: repo-git-log-part2 | as-of: 2026-09-21]
+- 5e8d9e08: 인쇄 ITEMS 코드 아래 Color 표시 — Panel: Color (12T+10T)(glass_a/glass_b, 숫자로 끝나면 T), Door: Color, Leaf: Color (leaf_glass_a+leaf_glass_b), Panel에 PH가 있으면 높이 아래 `PH={ph}`; 병합 키에 ph·glass 5필드 추가(362건 중 6건이 갈라짐) [source: repo-git-log-part2 | as-of: 2026-10-13]
 
 ## 변경 이력: 초기 구축 (2026-03~07, repo-git-log-part1)
 - 2026-03-09 Sales Order·Quotation Pricing·PBM 동시 업데이트 커밋이 있었다(clestra_sales_order.json/py/js) [source: repo-git-log-part1 | as-of: 2026-03-09]
@@ -216,3 +223,46 @@ metadata:
 - 2026-11-23 커밋 b040e66f(FB-00346), 2026-11-24 da7aa4f2(FB-00347), 2026-11-24 f3a0ab1c(FB-00350)로 `clestra_sales_order.py`가 배포됐다(migrate 없음) [source: session-formula-library-part1 | as-of: 2026-11-24]
 - 2026-11-25 커밋 5507719a(FB-00351): 제품 행이 없는 SO의 제출(submit)을 막는다(`clestra_sales_order.py` 3줄) [source: session-formula-library-part1 | as-of: 2026-11-25]
 - 2026-11-26 [[session-eclestra-main]]이 `Clestra Sales Order Attachment`(자식표)에 `file_category` 필드를 추가했다(JSON 4 = DB 4) [source: session-formula-library-part1 | as-of: 2026-11-26]
+
+## hooks.py doc_events (2026-12-14 기준)
+- `before_insert` → `codification.assign_serial_to_sales_order`: 회사(발행국)+공장 기준으로 다음 가용 Serial No를 자동 지정한다(Project Codification Asia); SO autoname에 serial_no가 들어가므로 이름 생성 전에 해야 하며, Revision(같은 job_id+contract+sub)은 원 주문의 serial을 재사용한다 — [[code-project-number]] [source: repo-hooks | as-of: 2026-12-14]
+- `after_insert` → `codification.bind_serial_to_sales_order`: Serial No 레지스트리 행에 SO 정보 스냅샷 + 바인딩(고유성 강제) [source: repo-hooks | as-of: 2026-12-14]
+- `on_trash` → `codification.release_serial_on_trash`: 다른 revision이 없으면 serial을 해제(Available)하고, 있으면 최신 revision으로 다시 지정한다 [source: repo-hooks | as-of: 2026-12-14]
+- `on_update` → `clestra_app.drawing_converter.pipeline.run`(첨부 DWG/DXF 도면을 인쇄용 PNG로 자동 변환·캐싱, 무거우면 자동 enqueue — [[drawing-automation]]) 그리고 `codification.refresh_serial_snapshot`(SO Archive Index 열 갱신: 첫 Zone·Computation 합계·Door·승인일 — [[doctype-so-archive-index]]) [source: repo-hooks | as-of: 2026-12-14]
+- `on_update_after_submit` → `codification.refresh_serial_snapshot` [source: repo-hooks | as-of: 2026-12-14]
+- `on_change` 3개(순서대로): `billing_master_preview.on_cso_workflow_change`(Approved 진입 시 [[doctype-billing-master-preview]] 백그라운드 생성), `design_request.on_cso_change`(연결된 [[doctype-design-request]]의 SO Status 갱신, 링크·docstatus가 바뀐 경우만), `pcs.on_source_change`(이 프로젝트의 예산서 [[doctype-pcs]]에서 승인 전 단계를 백그라운드 갱신) [source: repo-hooks | as-of: 2026-12-14]
+- `after_delete` → `design_request.on_cso_after_delete`: on_change는 행을 지우기 전에 불려 지워질 주문이 아직 보이므로 삭제 뒤 최종 SO Status를 다시 계산한다 [source: repo-hooks | as-of: 2026-12-14]
+- daily 스케줄 `codification.notify_serial_integrity`가 CSO ↔ Serial No 정합성을 스캔한다(32099·22041이 몇 주 뒤 사용자 제보로 발견된 것이 계기) [source: repo-hooks | as-of: 2026-12-14]
+- `doctype_js`의 `drawing_annotation_forms_v7.js`(주석 도면 미리보기), `app_include_css`의 `clestra_sales_order_v47.css`, `clestra_tree_lines_v1.js`(finished_items 트리 연결선) [source: repo-hooks | as-of: 2026-12-14]
+- PCS `on_change` 훅은 2026-11-30 Quotation 세션이 CSO on_change 목록 끝(BMP 훅 뒤)에 추가했다; SO 저장 때 연결된 PCS를 찾아 저장 뒤 갱신을 큐에 넣으며, 조회·큐 넣기가 실패하면 SO 저장도 실패한다 [source: session-pbm | as-of: 2026-11-30]
+- [[doctype-project-billing-master]]가 `billing_status`를 `frappe.db.set_value`로 직접 써서 이 on_change 훅들은 PBM의 청구 상태 변경으로는 돌지 않는다 [source: session-pbm | as-of: 2026-12-01]
+
+## PBM과 맞닿은 SO 동작 (PBM 세션 관찰)
+- SO 인쇄는 Zone별로 묶어 보여 주고 PBM은 SO 행 번호 순이라 같은 품목이 다른 번호로 보였다; 사용자 요청 "승인할 때 한 번만 재정렬하는 방식으로 수정해달라고 SO 세션에 전달해주세요."에 따라 Sales Order 세션이 제출 시 Zone 순서 정렬을 배포했다(커밋 eb3e184c) [source: session-pbm | as-of: 2026-12-03]
+- 배포 뒤 승인된 SO 4건 모두 행 순서가 인쇄물 Zone 순서와 같고 PBM으로도 그 순서로 들어오는 것을 확인했다(보드 91 Done) [source: session-pbm | as-of: 2026-12-03]
+- Pair 도어 Leaf의 "Equal W"(`equal_leaf_w`, Leaf 폭 = Door 폭 / 2) 체크는 08-21 Sales Order 세션이 추가했고 PBM Leaf 행으로 복사된다; 2026-12-14부터 PBM BOM 전개에서는 이 값이 BOM 필터로 쓰이지 않는다(FB-00363, [[bom-explosion]]) [source: session-pbm | as-of: 2026-12-14]
+- 자식 표 `tabSales Order Finished Items`에는 `fg_reference_id`와 `equal_leaf_w`가 있고 `door_set_type` 컬럼은 없다 [source: session-pbm | as-of: 2026-12-14]
+- 2026-12-01 Sales Order 세션 재시작으로 [[doctype-so-scan]] 열람이 Clestra Korea 직원으로 제한됐고, 같은 날 두 번째 재시작으로 User의 회사·다중 회사 값을 System Manager만 바꿀 수 있게 됐다 [source: session-pbm | as-of: 2026-12-01]
+
+## 변경 이력: 워크플로·검색·회사 판정
+- 66bc53fd: Submit 버튼 클릭 시 확인 창(frappe.confirm) — DR과 같은 clestra.workflow 블록, Yes면 코어 핸들러(필수값 검사 → before_workflow_action → apply_workflow) 그대로 [source: repo-git-log-part2 | as-of: 2026-10-02]
+- fc3ee3cb: Item Search Helper의 Door 사양 필터가 통째로 안 뜨던 문제 수정 — 목록의 `hinge_type`은 Item에 없는 필드였다(실제 `frame_hinge_type`: Butt/Pivot/Floor); 2026-08-13 cf27a467부터 깨져 있었고, 없는 필드는 건너뛰게 했다 [source: repo-git-log-part2 | as-of: 2026-10-02]
+- 1ceb8288: 품목 `app_country` 판정 기준을 SO country(배송국)에서 주문 회사(Company.abbr)로 바꿨다(사용자 지정) — Singapore 주문에 KR 전용 품목이 들어간 사례(31027-00); item_code 드롭다운·Load more·Item Search Helper·이름 검색·번들 추천 등 6곳이 so_company를 보낸다 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 1ceb8288: 검색 목록만 거르고 코드를 직접 입력·붙여넣으면 Link 검증이 품목 존재만 봐서 들어왔다 — 입력 즉시(`_fi_item_country_ok`)와 저장 때(`_check_item_countries`, validate) 막는다 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 7ec964b4: app_country 회사 코드는 abbr 그대로 쓰고 Clestra K.K.만 매핑 `APP_COUNTRY_CODE_BY_ABBR = {"KK": "JP"}`(사용자 지정; 일본 품목은 app_country가 JP로 적혀 있음) — 국가 코드 폴백은 뺐다; 라이브 위반은 31027-00 5행뿐 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 9a8c5421: item_code Load more·품목명 검색·묶음 추천도 공장 판정 공용 함수 `_item_company_for_warehouse`(GUMI·TC·PUNE)를 쓴다 — GUMI·TC만 아는 사본 때문에 PUNE 창고 주문에서 company=''로 전체 6,653개(인도 162개) 품목이 섞였다 [source: repo-git-log-part2 | as-of: 2026-10-15]
+
+## 변경 이력: Zone
+- 494510f7: Project를 바꿔도 품목 행의 Zone(zone_name·zone_selected)을 지우지 않는다 — Zone이 Project 소속이던 시절 코드; 지금 Zone은 문서의 zone_summary(고유 id)에 속해 Project와 무관하다; 사례 SO-3K0-01892-006-006-01239-01(취소·Amend 후 Project 005→006 변경으로 2행이 숨고 재입력해 Codes Sum 두 배) [source: repo-git-log-part2 | as-of: 2026-10-06]
+- 8878ccd3: Zone 밖 품목 행 안전장치 — 서버 `_place_rows_without_zone`(before_save, Zone 집계 전)이 부모 행 Zone이 유효하면 그 Zone, 아니면 Zone이 하나뿐일 때 그 Zone에 넣고, 화면 `_fi_stray_zone_alert`가 남은 행을 상단에 알리고 'Move to {Zone}' 버튼 제공(Draft만) [source: repo-git-log-part2 | as-of: 2026-10-06]
+- 8878ccd3 배경: Zone이 비었거나 없는 Zone을 가리키는 행은 그리드·인쇄 ITEMS에서 빠지는데 Codes Sum·LM/㎡·VP 합계에는 잡혀 인쇄물과 금액이 어긋났다(01239-01) [source: repo-git-log-part2 | as-of: 2026-10-06]
+
+## 변경 이력: 할인
+- c91af7cc: Manufacturer Discount를 규칙으로 기록 — 숨김 JSON 필드 `manufacturer_dc_rules`에 Apply 시 {범위, 요율, Product Type}을 순서대로 기록(같은 범위는 교체, 마지막 규칙이 이긴다, 0 = 제거), 범위 판정 `_mfr_dc_scope_match`를 다이얼로그·자동 적용·서버가 공유, 새 행은 품목 선택 후 규칙 요율(`_mfr_dc_rule_rate`), 기존 행은 개별 수정 존중 [source: repo-git-log-part2 | as-of: 2026-10-12]
+- c91af7cc 배경: 할인 요율을 Apply 시점에 있던 행에만 찍어 그 뒤 추가한 행이 0%로 남았다(SO-1V1-11984-000-003-42505-00: 적용 뒤 추가한 35행을 -01에서 다시 15%) [source: repo-git-log-part2 | as-of: 2026-10-12]
+- 8b82cee8: Sub Contract(외주) 행은 Manufacturer Discount를 받지 않는다 — 서버 before_save가 SC 행 manufacturer_dc = 0, 화면은 품목 선택 시 0·Edit Price and Discount 요율 칸 읽기 전용; Add Sub Item·복제가 부모 요율(15%)을 복사해 31023-04의 SC 3행에 할인이 붙었고, 일괄 적용 'All Items (without SC)'는 외주를 건드리지 않아 남았다(라이브 할인 붙은 외주 53행 전부 부모 요율 복사) [source: repo-git-log-part2 | as-of: 2026-10-14]
+- 5b0ccacf: 외주 할인이 남은 초안은 열 때(refresh) SC 행 manufacturer_dc를 0으로 고치고 자동 저장한다(쓰기 권한 있는 Draft만) — 예: AD03_G 할인 26,100이 그대로 보이던 31023-04 [source: repo-git-log-part2 | as-of: 2026-10-14]
+## 상태별 건수와 리비전 규칙 (session-project, 2026-12-08)
+- 2026-12-08 CSO 상태: Draft 60, Submitted 13, Reviewed 1, Approved 564 (docstatus<2); Rejected 205, Cancelled 141 (docstatus 2) [source: session-project | as-of: 2026-12-08]
+- 리비전을 만들면 이전 것이 docstatus 2가 되므로 보통 SO 하나에 살아 있는 문서는 1건이다; 예외로 `SO-3K0-02210-002-013-01169`의 -00과 -01이 둘 다 Approved다(07-21 따로 생성, amended_from 없음) — 이름 끝 "-NN"을 뗀 기준으로 가장 높은 리비전만 쓴다 [source: session-project | as-of: 2026-12-08]
+- CSO의 색상·제품·HW가 든 행 목록은 `finished_items`이다 [source: session-project | as-of: 2026-12-08]

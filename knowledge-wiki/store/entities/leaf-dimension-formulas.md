@@ -57,13 +57,13 @@ metadata:
 ## 파생 연결 전 보류 문서 (2026-11-30)
 - `COND(leaf_width)-7`은 베이스 `COND(leaf_width)`와 4행(두께 목록 40T/43T/44T/45T/54T/70T)만 다르다; 파생으로 바꾸면 결과가 달라지는 것은 두께 10T 또는 공란·leaf_width 공란인 Mplus/ALTO Pair C26/C32 프레임 4개(`KR-AT-P1B-P-C32-10-CL`, `KR-MP-P1B-P-C32-10-CL`, `TC-MP-NO-DOOR-FRAME-P-C26`, `TC-MP-NO-DOOR-FRAME-P-C32`)뿐이고 PBM 사용은 0건이다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 10T를 일부러 뺐는지 [[hye-jin-kim]] 확인 전까지 `COND(leaf_width)-7`은 파생으로 바꾸지 않았다(보드 토픽 58, ~2026-12-01까지) [source: session-formula-library-part2 | as-of: 2026-11-30]
-- 보류 문서 `COND(AL44T_INA_leaf_width)-55` 5행, `COND(AL40T_INA_leaf_width)-80` 7행(C26), 옛 방식 표의 `COND (leaf_open_height)-40`에 대해 11-27 hj.kim에게 메일로 물었고 11-30까지 회신이 없었다(독촉 메일은 승인되지 않음) [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 보류 문서 `COND(AL44T_INA_leaf_width)-55` 5행, `COND(AL40T_INA_leaf_width)-80` 7행(C26), 옛 방식 표의 `COND (leaf_open_height)-40`에 대해 11-27 [[hye-jin-kim]]에게 메일로 물었고 11-30까지 회신이 없었다(독촉 메일은 승인되지 않음) [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 사용자가 11-30 11:22에 `COND(leaf_width)` 1행을 `leaf_width + 0`으로 바꿨다가 11:28에 되돌렸다(SOF 복사본 영향 없음 확인) [source: session-formula-library-part2 | as-of: 2026-11-30]
 ## A-COND 통합 베이스 (2026-12-01~)
-- 2026-12-01 11:32~15:18에 hj.kim이 `COND(leaf_width)`를 `A-COND(leaf_width)`로 개명하고 10행에서 16행으로 늘렸다; 따로 있던 `COND(AL40T_leaf_width)`, `COND(AL44T_INA_leaf_width)` 등을 모두 이 베이스의 파생으로 연결했다(파생 34개, 당시 베이스와 어긋난 것 0) [source: session-formula-library-part2 | as-of: 2026-12-01]
+- 2026-12-01 11:32~15:18에 [[hye-jin-kim]]이 `COND(leaf_width)`를 `A-COND(leaf_width)`로 개명하고 10행에서 16행으로 늘렸다; 따로 있던 `COND(AL40T_leaf_width)`, `COND(AL44T_INA_leaf_width)` 등을 모두 이 베이스의 파생으로 연결했다(파생 34개, 당시 베이스와 어긋난 것 0) [source: session-formula-library-part2 | as-of: 2026-12-01]
 - 같은 방식으로 `A-COND(leaf_open_width)`, `A-COND(leaf_height)`가 만들어졌고, 개명으로 끊어진 참조는 없었다 [source: session-formula-library-part2 | as-of: 2026-12-01]
-- 이 통합으로 `COND(leaf_width)-7`과 `COND(AL44T_INA_leaf_width)-55` 계열 보류 건(토픽 58·18)이 hj.kim의 직접 연결로 해소되었다 [source: session-formula-library-part2 | as-of: 2026-12-01]
-- 2026-12-02 hj.kim이 `A-COND(ph)`, `COND(ph-70)`도 수정했다 [source: session-formula-library-part2 | as-of: 2026-12-02]
+- 이 통합으로 `COND(leaf_width)-7`과 `COND(AL44T_INA_leaf_width)-55` 계열 보류 건(토픽 58·18)이 [[hye-jin-kim]]의 직접 연결로 해소되었다 [source: session-formula-library-part2 | as-of: 2026-12-01]
+- 2026-12-02 [[hye-jin-kim]]이 `A-COND(ph)`, `COND(ph-70)`도 수정했다 [source: session-formula-library-part2 | as-of: 2026-12-02]
 - A-COND 베이스와 파생은 BOM Item의 leaf_width 727행, leaf_height 490행 등에서 쓰여 새로 계산하는 PBM·Sales Order에 바로 반영된다 [source: session-formula-library-part2 | as-of: 2026-12-01]
 - 통합 전에는 아스트라갈 Y일 때 AL 40T는 `-2`, AL 44T는 `-3`을 더 빼는 행이 각 수식에 있었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## A-COND(leaf_width) 아스트라갈 행 순서 문제 (토픽 85)
@@ -80,7 +80,7 @@ metadata:
 - 예: PBM-KR-26-166의 Leaf A(`KR-MP-ALDGAGDA40T`)와 Leaf B(`KR-MP-ALDGAGDI40T`)는 둘 다 40T·AL로 읽혀 같은 행·같은 값이 나온다(최근 KR PBM에 아스트라갈 Y Pair 도어가 없어 N으로 확인) [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## A-COND(leaf_open_height) Half Glazing 행 (2026-12-04)
 - 2026-12-04 10:37 KST 저장된 `A-COND(leaf_open_height)` 3·5행 결과식에 오타 `penel_crh`가 있었고, 파생 `COND (leaf_open_height)-40`과 `COND((((open_height)+300)/1000)*1.1)*qty`에도 복사됐다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- Half Glazing 행(3·5·7·9·11·13·15행)이 같은 조건의 일반 행 바로 아래 있어 적용되지 않던 행 순서는 10:55 KST에 hj.kim 계정으로 이미 고쳐졌다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- Half Glazing 행(3·5·7·9·11·13·15행)이 같은 조건의 일반 행 바로 아래 있어 적용되지 않던 행 순서는 10:55 KST에 Hye Jin Kim 계정으로 이미 고쳐졌다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - FL 세션이 사용자 지시로 `penel_crh`→`panel_crh`를 고치고(재정렬 후 베이스 2·4행) 파생 2개를 갱신했다; 144개 조합 비교에서 바뀐 14개는 모두 Half Glazing 도어로, 오류로 비던 값이 정상값이 되었다(수정자 Clea) [source: session-formula-library-part2 | as-of: 2026-12-04]
 - Half Glazing 도어에 `panel_crh`가 입력되지 않으면(0) 이 수식도 `leaf_height+under_cut`이 그대로 나온다; PBM-KR-26-157의 Half Glazing 도어는 모두 `panel_crh`가 0이었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## has_any 변환 (2026-12-04)

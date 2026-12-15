@@ -35,6 +35,11 @@ metadata:
 - 다운스트림 SO serial 안의 옛 job_id는 다시 쓰지 않는다(`merge()`와 같은 깊이: 그룹 + 자식 Project까지만). [source: session-wiki-old | as-of: 2026-11-26]
 - 기존 레거시 중복(`99999`×6, `11227`×3 등)은 초기 일괄 이관이 `db_insert`로 validate를 우회해 넣은 것이다. [source: session-wiki-old | as-of: 2026-11-26]
 
+## One Clestra 화면의 Job ID 표기
+- One Clestra Project 목록의 Job ID 열은 MPR 3자리 + job 5자리 + 계약번호 3자리를 구분자 없이 붙인 11자리다(예: 3K001985003, 1P060018000, 7K001582045)([[artifact-one-clestra-project]]) [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- One Clestra Order 표기는 점으로 나눈 `3K0.01985.003.001.01184-00`에 공장 코드 `(CHKORGUMI)`를 붙인다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- One Clestra의 인도 프로젝트 Job ID 예는 60016~60018(MPR 1P0)이다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+
 ## 문서 안의 Job ID 표기 (Sales Order 세션)
 - 설계팀 선제작 엑셀 머리글의 Job ID는 정규식 `\d[A-Z]\d-\d{5}-\d{3}-\d{3}` 형식이다(예: 1K0-02373-000-001)([[preproduction-request]]) [source: session-sales-order | as-of: 2026-12-14]
 - FB-00362(2026-12-14): 해외 사용자가 Project Group Job ID를 자동 대신 직접 입력하고 싶다고 요청했다(현지 ID 1J0-00556-00 → eClestra ID 1J0-30556-00 예, Shirleyley Tokyo Factory Set-up Project). Job ID는 Project & Project Group 세션 영역이라 그쪽으로 넘어갔다 [source: session-sales-order | as-of: 2026-12-14]
@@ -45,3 +50,8 @@ metadata:
 - `next_job_id`는 Korea 번호를 정규식 `^0[0-9]{4}$`로 스캔해 다음 번호를 정하므로 4자리로 저장된 0669는 채번 순열 바깥에 떠 있었다 [source: repo-git-log-part2 | as-of: 2026-09-28]
 - 2026-09-28 기준 Project Group 2,473건 중 job_id가 5자리가 아닌 건은 KR-지오다노-0669, CN-VTB Bank Ph3-1V1 두 건뿐이었다 [source: repo-git-log-part2 | as-of: 2026-09-28]
 - Job ID를 아직 못 받은 Project는 폴백 번호 99999(KR-CLESTRA OFFICE-99999 그룹, Project 450개)를 함께 쓰고, Clestra Korea 사무실은 Job ID가 없을 때 job 99999 / contract 000을 고정으로 쓴다 [source: repo-git-log-part2 | as-of: 2026-09-29]
+
+## 자동 부여 훅 (hooks.py, 2026-12-14)
+- Project Group `before_insert` 훅 `codification.assign_job_id_to_project_group`이 국가 코드 규칙대로 다음 Job ID를 자동 부여한다([[doctype-project-group]]) [source: repo-hooks | as-of: 2026-12-14]
+- Job ID는 2026-07-20 수기 입력으로 한 번 바뀌었다가 2026-07-21 자동 생성으로 원복됐고, 2026-12-14 hooks.py에도 자동 부여가 켜져 있다 [source: repo-hooks | as-of: 2026-12-14]
+- Project의 job_id가 바뀌면 `propagate_job_id_change`(on_update, 마지막 훅)가 Project·DR·CSO 이름을 따라 바꾸고, 제출된 CSO가 달린 Project는 `guard_job_id_change`가 그룹 이동을 막는다 [source: repo-hooks | as-of: 2026-12-14]

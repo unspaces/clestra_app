@@ -15,6 +15,8 @@ metadata:
 - 2026-07-05 apps/wiki는 독립 git 저장소라 bench 루트 저장소에서 ignore 처리했다 [source: repo-git-log-part1 | as-of: 2026-07-05]
 - 2026-08-09 `f9eea9bd` 누적 작업 일괄 커밋: finished_items 계층(indent_level) 리팩터와 데이터 패치의 롤백 기준점으로 남긴 스냅샷이며, oc_forms/([[one-clestra]] 역분석 산출물)를 .gitignore로 제외했다 [source: repo-git-log-part1 | as-of: 2026-08-09]
 - 2026-08-09부터 bench 루트 저장소 커밋 다수가 별도 apps/clestra_app 저장소의 커밋(예: eaf73a4, 730254d)을 "(bench 루트 반영)"으로 옮겨 싣는 형태다 [source: repo-git-log-part1 | as-of: 2026-08-09]
+- b722f83e: Manufacturing 워크스페이스 Master Data 섹션 끝(Product Color 다음)에 Item BOM Alias 바로가기 추가; 규칙 — after_migrate의 `apply_workspace_overrides`가 fixture로 DB를 덮어쓰므로 워크스페이스 변경은 fixture(fixtures/workspaces/manufacturing.json)와 모듈 JSON을 함께 갱신해야 한다 [source: repo-git-log-part2 | as-of: 2026-10-15]
+- 69508a2f 교훈: UI에서 DocType 모듈을 바꾸면 개발자 모드가 새 폴더에 빈 기본 컨트롤러를 만들어 재시작 시 기능이 빈 코드로 바뀔 수 있다 [source: repo-git-log-part2 | as-of: 2026-10-01]
 
 ## 권한 설계·API 접근
 - 2026-07-31 권한 배정 워크시트([[artifact-permission-worksheet]])는 권한 유형 8개(Read, Write, Create, Submit, Cancel, Revise, Print, Export)와 문서 5개(Customer, Project, Project Group, Design Request, Clestra Sales Order)를 대상으로 했다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
@@ -46,6 +48,9 @@ metadata:
 - 회사 권한(Company User Permission)은 보통 사용자의 회사에 맞춰 자동 등록되지만, 다중 회사(Multi-Company)가 켜진 사용자는 직접 등록해야 한다. 2026-12-01 기준 다중 회사 사용자는 Administrator 제외 10명이고 그중 8명만 회사 권한이 있다. [source: session-quotation | as-of: 2026-12-01]
 - 2026-12-01 기준 회사 제한이 없는 계정 3개가 있다: 다중 회사가 켜졌지만 회사 권한이 등록되지 않은 2명(Clestra China 1, Taicang Factory 1)과 사용자 정보에 회사가 빈 1명. 이들은 모든 회사의 회사별 문서를 볼 수 있다. [source: session-quotation | as-of: 2026-12-01]
 - 2026-12-01 기준 회사가 Clestra Korea인 활성 사용자는 27명이다. [source: session-quotation | as-of: 2026-12-01]
+- 코드: `utils/user_permissions.py`의 `sync_user_company_permission`은 `custom_multi_company=1` 계정과 회사가 빈 사용자를 건너뛰고, `block_company_change`(User validate)는 System Manager만 company·multi-company를 바꾸게 한다. [source: session-quotation | as-of: 2026-12-02]
+- 2026-12-03 KC 감사 계정 2개도 다중 회사이고 회사 권한이 없어, 회사 제한 없는 계정은 5개가 됐다(Quotation 보드 79). [source: session-quotation | as-of: 2026-12-03]
+- 테마 v2의 머리글 색은 `--clestra-head:#465767`이고, `.pbm-table`, `.cqs-table`, 인라인 배경 `fff8e1` 행은 제외한다. [source: session-quotation | as-of: 2026-12-02]
 
 ## 로고 (eClestra Main, 2026-12-09)
 - 2026-12-09 [[seyong]]이 올린 민트색 로고 `eClestra_logo_A_FreshMint`(PNG·SVG)로 eClestra 로고를 바꿨다: desk 왼쪽 위(SVG, 28px), 로그인 화면, 브라우저 탭 아이콘(파비콘), /apps 앱 선택 화면 eClestra 타일 [source: session-eclestra-main | as-of: 2026-12-09]
@@ -55,3 +60,7 @@ metadata:
 - 가로형 로고 `eClestra_lockup_1_horizontal`(SVG·PNG)은 로그인·위키·포털 화면 맨 위 흰 막대에 135×22로 넣었다(공개 사본 SVG에 704.96×114.75 크기 값 추가) [source: session-eclestra-main | as-of: 2026-12-09]
 - desk 상단 메뉴는 짙은 블루그레이 배경에서 가로형 로고의 짙은 "CLESTRA" 글자가 안 보여 아이콘 로고를 유지했고, 로그인 화면 가운데 로고도 같은 설정을 써서 아이콘이다(흰 글자 버전이 있으면 가로형 가능) [source: session-eclestra-main | as-of: 2026-12-09]
 - 레터헤드·인쇄 서식·메일 서명에 쓰는 회사 "CLESTRA" 로고는 다른 로고라 바꾸지 않았다 [source: session-eclestra-main | as-of: 2026-12-09]
+- Website Settings 값(2026-12-09): app_logo `/files/eClestra_logo_A_FreshMint.svg`, favicon `..._192px.png`, banner_image `/files/eClestra_lockup_1_horizontal.svg`, splash_image `..._150px.png`; desk 로고는 Website Settings.app_logo가 Navbar Settings보다 우선한다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 2026-12-09 즐겨찾기 아이콘이 안 바뀐다는 지적에, 브라우저가 따로 찾는 `/favicon.ico`와 `/apple-touch-icon.png`가 404였던 것을 확인하고 Website Settings route_redirects 2개(`favicon\.ico`, `apple-touch-icon(-precomposed)?(-\d+x\d+)?\.png` → 192px PNG, 302)를 Clea 이름으로 추가했다 [source: session-eclestra-main | as-of: 2026-12-09]
+- Website Settings.favicon은 desk app.html과 base.html 모두에 쓰이고, route_redirects는 정규식이며 `website_redirects` 캐시에 저장된다 [source: session-eclestra-main | as-of: 2026-12-14]
+- iPhone Safari는 호스트별로 사이트 아이콘을 캐시해 새로 즐겨찾기를 추가해도 옛 아이콘이 보일 수 있다(2026-12-09 사용자 보고, 보드 112번); 다음 대안인 apple-touch-icon link 추가는 코어 app.html 수정이 필요해 하지 않았다 [source: session-eclestra-main | as-of: 2026-12-14]

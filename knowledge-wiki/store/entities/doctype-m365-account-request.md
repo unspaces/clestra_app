@@ -25,3 +25,13 @@ metadata:
 - Location·Usage Location 선택지: Korea / China / Hong Kong / Singapore / Japan / India [source: repo-doctypes | as-of: 2026-12-14]
 - 삭제·정지 사유: Resignation / Long-term Leave / Other; 조치(`account_action`): Delete Immediately / Auto-Reply Until Date, Then Delete / Suspend (Block Sign-in) [source: repo-doctypes | as-of: 2026-12-14]
 - 플랜 변경(`change_type`): Upgrade Plan / Downgrade Plan / Add License [source: repo-doctypes | as-of: 2026-12-14]
+
+## 워크스페이스·권한 변경 (eClestra Main, 2026-12-14)
+- M365 계정 신청 화면은 2026-12-14 전까지 IT Admin 워크스페이스에만 있었다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 [[seyong]] 요청으로 HR 워크스페이스(/app/hr)에는 "Your Shortcuts" 아래 M365 Account Request 바로가기(목록) 하나만 남겼다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 옛 HR 화면 전체(설정 안내 onboarding, Hiring vs Attrition Count 차트, 바로가기 7개(Employee, Leave Application, HR Dashboard 등), 링크 37개·카드 8개)는 숨긴 워크스페이스 HR Archive(/app/hr-archive, public=1, is_hidden=1, 모듈 없음, DB에만 있음)로 옮겼다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 처음에는 바로가기 줄만 숨겨 첫 화면이 똑같아 보였고, 사용자의 "shortcuts"는 화면 전체를 뜻한다는 교훈으로 전체를 옮겼다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 사이드바의 HR 하위 워크스페이스(Leaves, Recruitment 등)는 별도 워크스페이스라 그대로 두었고 숨길지는 결정 대기였다 [source: session-eclestra-main | as-of: 2026-12-14]
+- HR 워크스페이스 저장은 developer mode에서 hrms 코어 파일 `apps/hrms/hrms/hr/workspace/hr/hr.json`으로 내보내져 2026-12-14 기준 미커밋이었다 [source: session-eclestra-main | as-of: 2026-12-14]
+- 2026-12-14 Role Profile "Accounts + HR Manager"(HR Manager, HR User, Accounts Manager, Accounts User, Employee)에 IT Admin 역할을 더해, 그 프로필의 유일한 사용자(HR·회계 담당자 1명)가 M365 신청 보기·수정·작성·제출을 할 수 있게 했다(그 결과 IT Admin 워크스페이스도 보임) [source: session-eclestra-main | as-of: 2026-12-14]
+- 규칙: Role Profile이 지정된 사용자는 User 저장 때마다 역할이 프로필 내용으로 다시 맞춰지므로, 계정에 역할을 직접 넣으면 사라진다; 프로필에 역할을 넣고 `rp.update_all_users()`를 부른다 [source: session-eclestra-main | as-of: 2026-12-14]

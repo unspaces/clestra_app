@@ -5,6 +5,13 @@ aliases: ["Project No", "프로젝트 번호", "Contract No"]
 metadata:
   type: code_scheme
 ---
+## One Clestra 등록 번호
+- 레거시 [[one-clestra]] Project 등록 번호(Reg Number)는 `PRJ<YYYYMM>-<NNNN>` 형식이다(예: PRJ202607-0053, PRJ202606-0073)([[artifact-one-clestra-project]]) [source: artifact-one-clestra-project | as-of: 2026-07-31]
+
+## One Clestra SO 주문 번호
+- One Clestra SO의 Order 번호는 `<MPR Code>.<Job ID>.<Contract No>.<Sub No>.<Serial No>-<Revision>` 뒤에 공장 코드를 괄호로 붙인다: 예 `3K0.01985.003.001.01184-00 (CHKORGUMI)`(MPR 3K0, Job ID 01985, Contract 003, Sub 001, Serial 01184, Revision 00)([[artifact-one-clestra-sales-order]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- SO 화면에서 번호 조각(MPR Code, Job ID, Contract No, Sub No, Serial No, Revision)은 따로 입력·표시되고, "Sales order renumbering"(SO0210P03) 팝업으로 Job ID·Contract No·Sub No·Serial No·Revision을 바꿀 수 있었다 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+
 ## Project ID 형식
 - 표준 Project ID는 `PROJ-{mpr}-{job}-{contract}-{NNN}` 5조각이고 마지막 조각이 serial이다 [source: session-project | as-of: 2026-11-27]
 - serial 없는 4조각 이름(예: `PROJ-3K0-01693-047`)이 142건 있다. `_canonical_project_name`이 이를 rsplit해 contract_no를 serial로 오인해 `-047-047`처럼 붙이던 결함을 조각 수 검사로 막았다(commit bc467622, `project_group_merge.py`) [source: session-project | as-of: 2026-11-27]
@@ -37,3 +44,13 @@ metadata:
 - 레거시 [[one-clestra]] SO 번호 형식 예: SOR202607-0040 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - NAS SO Scan 폴더 이름은 `<프로젝트명> (<job 번호 끝 4자리>)` 형식이다(예: Netflix Seoul (2360)) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - Packing QR 문서 이름 예: PPL-PROJ-1V4-11941-000-001-0101(Taicang) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+
+## SO Serial No 자동 부여 (hooks.py, 2026-12-14)
+- CSO `before_insert` 훅 `codification.assign_serial_to_sales_order`가 회사(발행국)+공장 기준 다음 가용 Serial No를 지정한다("Project Codification Asia"); SO autoname에 serial_no가 포함되므로 이름 생성 전에 정한다 [source: repo-hooks | as-of: 2026-12-14]
+- Revision(같은 job_id + contract + sub)은 원 주문의 serial을 재사용한다 [source: repo-hooks | as-of: 2026-12-14]
+- `after_insert` `bind_serial_to_sales_order`가 Serial No 레지스트리 행에 SO 스냅샷을 남기고 바인딩해 고유성을 강제하며, `on_trash` `release_serial_on_trash`는 다른 revision이 없으면 serial을 Available로 해제하고 있으면 최신 revision으로 다시 지정한다 [source: repo-hooks | as-of: 2026-12-14]
+- 매일(`daily`) `codification.notify_serial_integrity`가 CSO ↔ Serial No 정합성을 검사한다; serial 32099·22041 불일치가 몇 주 뒤 사용자 제보로 발견된 것이 계기다 [source: repo-hooks | as-of: 2026-12-14]
+- Project의 MPR·contract_no가 바뀌면 `propagate_id_change`가 Project·DR·Draft CSO 이름의 그 자리를 맞추고, 제출된 CSO가 있으면 `guard_mpr_change`가 MPR 변경을 막는다 [source: repo-hooks | as-of: 2026-12-14]
+- SO 이름 예(PBM 자료): SO-1W0-11165-001-002-21085-01, SO-3K0-02133-025-044-01304-00, SO-7K0-01944-005-011-01305-00, SO-1G0-62027-001-001-32267-01; BMP 이름 예: BMP-KR-26-284, BMP-HK-26-359, BMP-SG-26-440 [source: session-pbm | as-of: 2026-12-14]
+## 예비 계약번호 제안 (2026-12-07)
+- 설계만 먼저 진행하는 미계약 건을 위해 예비 계약번호 `NNNP`(예: 003P)를 쓰고, 계약이 무산되면 `NNNL`(예: 003L)로 반납 표시해 실계약은 다음 번호(004)로 가는 안을 [[session-project]]가 제안했다(보드 107, 사용자 결정 대기) [source: session-project | as-of: 2026-12-07]

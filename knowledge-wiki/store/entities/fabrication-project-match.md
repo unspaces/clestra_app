@@ -13,3 +13,7 @@ metadata:
 - Create New Project로 표시된 줄은 [[session-project]]가 규칙(Project Group, Job ID, 계약번호)대로 Project를 만들어 연결한다 [source: session-eclestra-main | as-of: 2026-12-09]
 - 짝을 고르는 즉시 그 Project의 Project Activity 히트맵에 디자인 주가 보인다(히트맵이 Fabrication Schedule.project를 읽음) [source: session-eclestra-main | as-of: 2026-12-09]
 - 코드 `page/fabrication_project_match/*.py`는 2026-12-09 05:39 UTC 저장되어 QR 세션의 HUP 때 함께 반영됐다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 페이지 역할: System Manager, Projects Manager, Projects User, Design Manager [source: session-eclestra-main | as-of: 2026-12-09]
+- `get_queue(region, open_only)`: project가 없고 create_project=0인 줄을 (지역, 정규화한 이름)으로 묶고, 후보는 `project_candidates` JSON에 Project 필드를 붙여 보이며, 진행 중 먼저·verdict 순으로 정렬한다 [source: session-eclestra-main | as-of: 2026-12-09]
+- `set_project(lines, project)`: project를 넣고 create_project를 끄거나, create_project=1로 표시한 뒤 저장한다; `saving` 가드로 중복 저장을 막는다 [source: session-eclestra-main | as-of: 2026-12-09]
+- 2026-12-09 기준 164그룹(진행 중 38), 추천 77개; 커밋 `67f0ae5d` [source: session-eclestra-main | as-of: 2026-12-09]

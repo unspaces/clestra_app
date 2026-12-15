@@ -27,3 +27,30 @@ metadata:
 ## 담당과 후속 변경 (session-pbm 노드에서 옮김)
 - [[session-pbm]]이 BOM Creator 영역을 맡는다 [source: session-pbm | as-of: 2026-12-14]
 - `55b9f765`·`9c1a24ec` (2026-12-09): 취소된 BOM Creator 문서에 "Back to Draft / Draft로 되돌리기" 버튼과 회사별 언어 표시를 넣었다 [source: session-pbm | as-of: 2026-12-09]
+
+## Override 구조 (BOM_CREATOR_POST_UPDATE_NOTES.md, 작성 2026-06-09, 최종 커밋 2026-07-05)
+- BOM Creator 본체는 Clestra override(`apps/clestra_app/clestra_app/overrides/bom_creator/bom_creator.py`, 약 54KB, `bom_creator_item.py`)이고, upstream `erpnext/manufacturing/doctype/bom_creator/`는 순정(pristine)으로 둔다. [source: repo-docs | as-of: 2026-07-05]
+- 등록: hooks.py `override_doctype_class`, `override_whitelisted_methods`(11개 함수), 폼 JS는 `public/js/bom_creator.js`(doctype_js). [source: repo-docs | as-of: 2026-07-05]
+- Custom Field는 BOM Creator 80개 + BOM Creator Item 78개(`patches/add_bom_creator_custom_fields.py`), Property Setter는 BOM Creator 9개 + BOM Creator Item 1개(`patches/add_bom_creator_property_setters.py`)다. [source: repo-docs | as-of: 2026-07-05]
+- 발행(publish) 대상 BOM/BOM Item Custom Field는 `patches/add_bom_custom_fields_mirror.py`가 BOM Creator·BOM Creator Item 정의를 미러링한다(BOM 66개, BOM Item 63개, patches.txt 등록, migrate마다 멱등 재실행). [source: repo-docs | as-of: 2026-07-05]
+- 발행 흐름: `on_submit` → `enqueue_create_boms` → `create_boms`(약 484행)가 items를 idx 순서로 돌며 `production_item_wise_rm[(fg_item, fg_reference_id)]`를 만들고, 하위→루트(reverse_tree) 순서로 `create_bom`(약 563행)을 불러 BOM을 만든 뒤 save·submit한다. [source: repo-docs | as-of: 2026-07-05]
+- `create_bom`은 BOM 부모에 `BOM_FIELDS`·`SIZE_FIELDS`·`BOM_DETAIL_FIELDS`를 행 값(없으면 BOM Creator 값)으로 복사하고, BOM Item에 `ALL_BOM_ITEM_FIELDS`(= BOM_ITEM_BASE + BOM_ITEM_QTY + SIZE_FIELDS + BOM_DETAIL_FIELDS)를 복사한다. 이 상수 목록에 없는 필드는 BOM에 저장되지 않는다. [source: repo-docs | as-of: 2026-07-05]
+- `SIZE_FIELDS` = width, ch, pw, ph, leaf_width, leaf_height, ceiling_visible, base_visible_h, under_cut, open_width, open_height, panel_crh, panel_trh, abl_a, abl_b, depth. [source: repo-docs | as-of: 2026-07-05]
+- `BOM_DETAIL_FIELDS`에는 door_open_type, door_set_type, door_frame, door_closer, handle_direct, hw_options, sub_contract, price_study, keeper·hinge 계열, leaf_* 계열, equal_leaf_w, auto_drop_seal, astragal, flush_bolt, app_country, print_hide, qty_custom/prefix/suffix, use_unit, show_qty_bracket, exclude_fields, for_pair_door 등이 있다. [source: repo-docs | as-of: 2026-07-05]
+- `PARENT_ITEM_FIELDS` = product_section, product_keyword, door_open_type, door_set_type, color, print_hide, show_qty_bracket. [source: repo-docs | as-of: 2026-07-05]
+- 발행 매칭 키: `BOM.bom_creator`(BOM Creator 이름) + `BOM.bom_creator_item`(발행한 fg 행 name, top-level은 ""). BOM Item 순번은 `ROW_NUMBER() OVER (PARTITION BY parent, parent_row_no, item_code ORDER BY idx)`와 같다(sub-tree aware). [source: repo-docs | as-of: 2026-07-05]
+- parent_row_no를 무시한 평면 매칭은 BOM Creator Item 17,031행 중 6,721행(40%)을 다른 행과 잘못 매칭한다. [source: repo-docs | as-of: 2026-07-05]
+- hooks.py doc_events "BOM Creator" `on_update`는 leaf_height/leaf_width 수식을 가진 item_code 레코드를 `sales_order_formula.on_bom_creator_update`로 upsert한다(발행과 무관). [source: repo-docs | as-of: 2026-07-05]
+
+## bench update 손상과 복구 (2026-06)
+- bench update v15.33→v15.110(2026-06-08) 뒤 "BOM Creator가 BOM을 잘못 저장한다"는 보고가 있었다: 2026-06-01 15:30 이후 발행 BOM에서 leaf_width·leaf_height·door_frame 등 커스텀 필드가 NULL, PBM Get BOM Items에서 LH/RH 자식이 잘못 나오고 같은 item_code(예: KR-MP-AL-70FGDA)마다 자식 수가 달랐다. [source: repo-docs | as-of: 2026-07-05]
+- 원인: update가 `tabCustom Field`의 BOM/BOM Item 항목을 0건으로 지워(DB 컬럼은 남음) `bom.set("leaf_width", …)`가 조용히 버려졌다. 복구는 `add_bom_custom_fields_mirror` 패치다. [source: repo-docs | as-of: 2026-07-05]
+- 데이터 복구 시행착오: 1차 item_code만으로 JOIN(같은 item_code 다중 행에 같은 값 복사, BEAD25/GASKET 오류) → 2차 parent+item_code ROW_NUMBER(LH/RH sub-BOM 자식 오매칭) → 3차 sub-tree aware ROW_NUMBER(PARTITION BY parent, COALESCE(parent_row_no,''), item_code)로 67개 필드 정정. 임시 스크립트는 모두 지웠다. [source: repo-docs | as-of: 2026-07-05]
+- 2026-06-02 추가 진단: 격리 시뮬레이션(save 후 rollback)으로 현재 override 발행 흐름은 정상이고, 사용자 사례(예: `B-CL-353-SEAL-001` BI leaf_width에 부모 값)는 2025-12-03~2026-06-08 bench update 시점에 발행된 BOM의 과거 데이터 손상으로 결론 냈다. [source: repo-docs | as-of: 2026-07-05]
+- 2026-06-02 정정: 전체 BOM 3,094개 중 336개 BOM(730 BOM Item 행, 1,611 필드)이 BOM Creator와 불일치했고, sub-tree aware backfill(size_fields·detail_fields 전체)로 1,611 필드를 정정했다. [source: repo-docs | as-of: 2026-07-05]
+- 메타 무결성 기대값: Custom Field BOM ≥ 66, BOM Item ≥ 63, BOM Creator ≥ 80, BOM Creator Item ≥ 78. 부족하면 add_bom_creator_custom_fields, add_bom_creator_property_setters, add_bom_custom_fields_mirror 패치를 다시 돌린다. [source: repo-docs | as-of: 2026-07-05]
+- 다시 불일치가 나면 진단 순서: 증상 확정(BOM Creator 이름·발행 시각) → BOM Creator Item vs BOM/BOM Item SQL 비교 → create_boms/create_bom 로깅 → Custom Field 수 확인 → override 컨트롤러 활성 확인(`clestra_app.overrides.bom_creator.bom_creator`) → upstream 대비 diff. [source: repo-docs | as-of: 2026-07-05]
+## Cancelled → Draft 되돌림 (session-project, 2026-12-08)
+- 사용자 요청으로 BOM Creator 7건(KR-M1-KDV1835, KR-M1-KDV1850, KR-M1-KDV3550, KR-M1-KDV5050, KR-M1-KDV3535, KR-M1-KLS18, KR-M1-KLS35; 행 수 13·14·14·14·24·6·6)을 Cancelled에서 Draft로 되돌렸다; 같은 날 16:18~16:38에 한 사용자가 제출했다가 바로 취소한 문서들이었다 [source: session-project | as-of: 2026-12-08]
+- Amend를 쓰면 `KR-M1-KDV1835-1`처럼 새 번호가 생기므로 같은 문서 번호를 그대로 Draft로 바꾸고 품목 행도 Draft로 바꿨다; 이 문서들로 만든 BOM이 없어 영향받는 문서는 없었다 [source: session-project | as-of: 2026-12-08]
+- Clea 이름으로 고치고 문서마다 "Cancelled에서 Draft로 되돌림" 댓글을 남겼으며, 되돌리기 전 내용을 백업했다; 이미 Completed인 `KR-M1-KLS35-B`는 손대지 않았다 [source: session-project | as-of: 2026-12-08]

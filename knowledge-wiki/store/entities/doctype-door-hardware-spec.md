@@ -64,3 +64,6 @@ metadata:
 - [[netflix-seoul]]에서 양개 2000 도어 힌지는 도면 태그 H:PC, 설계팀 엑셀·SO H:WC로 엇갈리고, DHS `-GEN-2000-01`은 만들어 놓고 SO에서 쓰지 않았다; 사용자는 실무자 확인 전까지 둘 다 바꾸지 말라고 했다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - PROJ-1K0-02360-000-001에도 DHS 4개가 붙어 있고, ASD용 DHS가 02360-001에 만들어진 뒤 4분 후 02373에 다시 만들어졌다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 목표 흐름에서 DHS는 디자인팀 컨펌(선제작요청서·유리발주서) 뒤 사람이 지정하고 최종 컨펌하면 SO가 작성되는 단계에 있다([[drawing-automation]]) [source: session-netflix-seoul-check | as-of: 2026-12-14]
+## Project 연동 (session-project, 2026-12-07)
+- Project Connections의 Specs 칸에 "Door Hardware Spec" 문서 수 뱃지가 나온다; 템플릿이 아닌 DHS 665건이 Project 323개에 연결돼 있고, 템플릿(TPL-…) 중 12건도 Project 칸이 채워져 있어 함께 센다(예: `PROJ-1V1-11984-000-001` 뱃지 8) [source: session-project | as-of: 2026-12-07]
+- One Clestra SO 하드웨어 행을 DHS 문서로 바꾸는 안(B)은 권하지 않았다: DHS의 Handle·Mortise 등은 [[doctype-selection-library]]에서 고르는 칸인데 OC 값은 손으로 쓴 글("安朗杰锁", "同42396订单" 등)이고, 한 Project 안에서 같은 도어 코드가 SO마다 다른 사양(예: `PROJ-3K0-02028-001-001`의 "GEN" 4행)이라 "Project 안 DHS 코드 중복 금지" 규칙과 충돌하며, DHS는 SO·PBM으로 값이 이어지기 때문이다 [source: session-project | as-of: 2026-12-07]

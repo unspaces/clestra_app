@@ -46,3 +46,17 @@ metadata:
 - `/app/project-match` 이중 저장 오류("Document has been modified")를 고쳤다(Photo 세션 파일 `project_match.js`) [source: session-project | as-of: 2026-12-03]
 - 사용자 요청으로 저장된 Project의 MPR 칸을 화면에서 읽기 전용으로 만들었다(`project.js`, 미커밋, 보드 97) [source: session-project | as-of: 2026-12-03]
 - 2026-12-03부터 세션·스크립트의 데이터 쓰기를 Administrator 대신 [[clea]] 이름으로 남기는 규칙(Main이 "세용님 지시"로 전달)을 따르기로 했다 [source: session-project | as-of: 2026-12-03]
+
+## 주요 산출물 (2026-12-04)
+- 공사팀(PM팀) 공사 스케줄 엑셀을 새 DocType [[doctype-work-schedule]](간트, Project 연결, Site Operation·Selling 바로가기)로 만들고 41건을 이관했다(보드 103) [source: session-project | as-of: 2026-12-04]
+- Project Activity 기록 목록과 히트맵에 Work Schedule(파랑)·Fabrication Schedule(주황)·Production Schedule(초록)을 표시하고 범례·호버 팝오버를 넣었다 [source: session-project | as-of: 2026-12-04]
+
+## 주요 산출물 (2026-12-07)
+- Project Connections에 Specs 칸(DHS 뱃지)을 추가하고, One Clestra SO 하드웨어 행 11,045개로 [[doctype-oc-hardware-spec]] 5,377건을 만들었다(보드 104 Done) [source: session-project | as-of: 2026-12-07]
+- commit 60ba6331을 `main`에 push했다(Work Schedule, OC Hardware Spec, project.js, project_dashboard.py, hooks.py 한 줄, 워크스페이스 바로가기) [source: session-project | as-of: 2026-12-07]
+- 예비 계약번호(003P)·무산 반납(003L) 안을 제안했다(보드 107, 결정 대기) [source: session-project | as-of: 2026-12-07]
+- 작업 브랜치가 `main`으로 바뀌어 커밋은 `main`에 push한다 [source: session-project | as-of: 2026-12-07]
+
+## 주요 산출물 (2026-12-08)
+- Sales Order 세션과 프로젝트 사양 검색 규칙을 정해 Clea 세션의 `project_specs` 도구로 반영되게 했다(보드 108, 같은 날 Done) [source: session-project | as-of: 2026-12-08]
+- 사용자 요청으로 BOM Creator 7건(KR-M1-KDV…, KR-M1-KLS…)을 Cancelled에서 Draft로 되돌렸다 [source: session-project | as-of: 2026-12-08]

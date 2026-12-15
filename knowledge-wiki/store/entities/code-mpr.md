@@ -5,6 +5,10 @@ aliases: ["MPR", "MPR 코드"]
 metadata:
   type: code_scheme
 ---
+## One Clestra 화면의 MPR 글자 안내
+- One Clestra SO 화면의 "Reference of MPR Code": K - Gumi, J - Japan, V - Taicang, W - Hongkong, G - Singapore, F - USA([[artifact-one-clestra-sales-order]]) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- One Clestra 주문 번호는 MPR Code가 맨 앞에 온다(예 `3K0.01985.003.001.01184-00`) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+
 ## 2번째 글자 = 지역 (Project Match 기준)
 - `Project.mpr`(Custom Field, 예 1K0, 1W0, 3V6)의 2번째 글자가 지역을 뜻한다는 것이 [[seyong]]의 규칙이다("MPR 글자=지역") [source: session-photo-part2 | as-of: 2026-12-11]
 - 2번째 글자별 Project 수(회사 기준): K Korea 1637; V China 1054; W HK 455·Korea 81; G Singapore 477·HK 34·Korea 33; J K.K. 385·Korea 41; P India 21·Korea 18; F France [source: session-photo-part2 | as-of: 2026-12-11]

@@ -20,6 +20,8 @@ metadata:
 ## 운영 데이터 현황(2026-12-14)
 - Quotation Master는 181건이고 라운드 코드는 없다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 양개 프레임 P1B-P-*의 door_set_type이 "Single Door"로 되어 있어 데이터 오류로 보인다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- Netflix 품목은 라운드를 빼면 모두 Quotation Master에 있다: KDV(판넬), P1B-C26-4054(44)(단일 프레임), P1B-P-C26-4054(44)(양개 프레임), 54T FGD A/I(문짝), PC, KABDV, KT1DV, ABM30, ABL. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 제안 라운드 코드(KDV-R200 등)에 연결할 Item 코드는 API 권한(Item 403)으로 확인하지 못해 설계팀 확인이 필요하다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## 라운드 품목 ID Code 제안(문서 제안, 운영 미반영)
 - `KDV-R200` = Mplus Double Glazed Round Partition (R200), 단위 Nos, 기준 단가 751,000원(260710 견적 시트); 라운드 코너 1개 = 1 Nos, 원가 AA10 395,200, AB20 100,000, AD43 11,856, AD41 11,856, AB52 29,323, SP1 16,756 [source: session-netflix-seoul-check | as-of: 2026-12-14]
@@ -37,6 +39,13 @@ metadata:
 - d667da73: Company 아래 Factory(`set_warehouse`, 기본 GUMI) 추가, 기존 86건 GUMI 백필; Factory로 Item Price VP 가격표를 매핑(GUMI/TC/Pune) [source: repo-git-log-part2 | as-of: 2026-09-30]
 - d667da73: `vp_rate`를 Int에서 [[doctype-point-value]] Link로 바꿨다(기본 GUMI-DO-26-01=304, Active만 선택, 기존 숫자 304 → GUMI-DO-26-01 매핑); 엔진은 Link 이름을 `point_value_rate()`로 해석(86건 재계산 결과 전환 전과 동일) [source: repo-git-log-part2 | as-of: 2026-09-30]
 - 변수 접미사 규칙: `*_vp` = VP Management, `*_price` = Item Price [source: repo-git-log-part2 | as-of: 2026-09-30]
+- 6934e1b7 동반 데이터 정리: Q-DOOR FRAME-ST-CUTOUT X-AA10 수식을 원래 구조 `(item_vp+transom_cladding_price*2)*vp_rate+...`로 복원하고 SCT 마스터 변수값 114 VP(품목 KR-PS-092 = VP from GUMI 114)를 복원 — AA10 496,371.20 동일 [source: repo-git-log-part2 | as-of: 2026-09-30]
+- 5d7e4d2a: 설치 단가를 계산 시점에 [[doctype-estimate-installation-cost]]에서 서버 조회한다(quotation_engine `INST_TYPE_COLUMNS`·`installation_cost`·`fill_install_cost`, calculate()에서 호출) — QM 저장/재계산과 견적 행 계산이 모두 단가표 현재값을 써 스냅샷 드리프트 제거; `quotation_master.get_installation_cost` 삭제(엔진으로 이동) [source: repo-git-log-part2 | as-of: 2026-10-01]
+- 5d7e4d2a: 단가표에 품목이 없으면 inst_cost 입력값을 유지하고 경고(0으로 덮지 않음), AB20 행 Missing 표시; QM 폼에서 Install Type 선택은 재계산만 호출, 단가표 값일 때 Install Cost 읽기 전용 [source: repo-git-log-part2 | as-of: 2026-10-01]
+- f6ae3de0: VP Management가 없는 품목(하드웨어 KR-SC-* 등)의 item_vp를 Item Price 값 그대로(회사 통화 판매가 → 없으면 공장 VP 가격표) 쓴다 — `get_vp`는 VP Management 다음 순서로 Item Price 폴백(company·set_warehouse 인자), `quotation_engine.fill_item_vp`가 계산 시점에 같은 규칙으로 갱신, 가격 없음 + item_vp 0일 때만 경고 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- e65a9b54: VP 변수의 빈칸=미입력, 0=입력값으로 구분 — QM `clch_vp`/`base_vp`/`joint_vp`/`leveler_vp` Int→Data, Clestra Quotation Child.value Float→Data(빈칸 저장 가능); 엔진은 빈칸을 0으로 계산하되 Missing 표시, item_vp(Int)는 기존처럼 0=미입력; 패치로 품목 없이 0인 변수 행 11건 등 정리 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- e65a9b54 배경: 숫자 필드(NOT NULL DEFAULT 0)는 빈칸을 저장할 수 없어 0이 '미입력'을 겸했고, 의도적 0(예: KR-No-VP-Item)에도 미입력 경고가 떴다 [source: repo-git-log-part2 | as-of: 2026-10-08]
+- 0554f340: Quotation Master `title_field=id_code` + `show_title_field_in_link` — 링크가 id_code로 보인다; 한 Item에 QM이 여럿(AL/SL, Active/Inactive)이라 견적 행은 ID Code(마스터)를 직접 고른다 [source: repo-git-log-part2 | as-of: 2026-10-13]
 
 ## 마스터 데이터 현황과 결정 대기 (session-quotation, 2026-11-30)
 - 활성 판넬 마스터 43개는 모두 단위가 비어 있고, 면적 단가 판넬 마스터 중 어느 것을 M2로 지정할지 결정 대기다(보드 66). [source: session-quotation | as-of: 2026-11-30]

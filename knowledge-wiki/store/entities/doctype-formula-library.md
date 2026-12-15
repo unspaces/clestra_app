@@ -96,6 +96,7 @@ metadata:
 - Derived Expression이나 Base Formula를 바꿔 저장하면 행이 다시 만들어진다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - Base Formula를 지우고 저장하면 행은 남고 그리드가 다시 편집 가능해진다; `derived_expression` 값은 저장된 채 숨겨지고, 그 문서는 더 이상 1차를 따라가지 않는다(outdated 추적 대상 아님) [source: session-formula-library-part2 | as-of: 2026-11-30]
 - `{BASE} - 7`처럼 공백을 넣어도 동작한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
+- 사용 절차(2026-11-30 사용자 공지 문안): Formula Type을 Conditional로 두고 Base Formula에 1차 수식을 고른 뒤, Derived Expression에 `{BASE}`로 차이를 적고(예 `{BASE}-110`) Conditions는 비워 저장한다 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 확인창 문구(원문): 한글 "아래 2차 수식이 Base Formula 와 다릅니다. 지금의 Base Formula 로 업데이트할까요?" / 영어 "These formulas differ from their Base Formula. Update them to match it now?" [source: session-formula-library-part2 | as-of: 2026-11-30]
 - 시험 결과(2026-11-30): 실제 파생 25개·base 14개는 어긋남 0; `test COND(leaf_width)-999`(base `COND(leaf_width)`, `{BASE}-999`)는 10행 `((width-44*2-6-4)/2)-999`를 만든다; No로 거절한 상태는 무관한 저장에도 유지; Yes는 바뀐 행과 추가된 행을 갱신 [source: session-formula-library-part2 | as-of: 2026-11-30]
 - JS(`formula_library.js`) 구성: `FL_METHOD`, `ask_update_derived(frm, names)`, `check_outdated(frm, ask)`; `refresh`에서 `check_outdated(frm, false)`, `after_save`에서 base가 없는 문서일 때만 `check_outdated(frm, true)` [source: session-formula-library-part2 | as-of: 2026-11-30]
@@ -141,11 +142,11 @@ metadata:
 ## 파생 구조 현황 (2026-12-04)
 - 베이스별 파생 수: `A-COND(leaf_width)` 30개, `A-COND(leaf_height)` 6개, `A-COND(leaf_open_height)` 2개, `A-COND(leaf_open_width)` 3개, `A-COND(ph)` 1개(`COND(ph-70)`) [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 예전 베이스였던 `COND(AL40T/AL44T(_INA)_leaf_width)` 문서들은 이제 `{BASE}` 파생 문서다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 파생 수 기록 변화: 2026-11-30 실제 파생 25개·베이스 14개 → 2026-12-01 `A-COND(leaf_width)` 파생 34개(hj.kim 통합 직후) → 2026-12-04 위 분포 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 파생 수 기록 변화: 2026-11-30 실제 파생 25개·베이스 14개 → 2026-12-01 `A-COND(leaf_width)` 파생 34개(Hye Jin Kim 통합 직후) → 2026-12-04 위 분포 [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## COND(width-30) → width-30 이력 (2026-12-02~12-04)
-- 2026-12-02 hj.kim이 만든 `COND(width-30)`은 1행 `(width is None) or (width == 0)` → `width - 30`, 2행 `width > 0` → `width-24`였다(`BOM-KR-AT-AS-J6-001`의 `KR-CL-182` 한 곳 사용) [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-02 [[hye-jin-kim]]이 만든 `COND(width-30)`은 1행 `(width is None) or (width == 0)` → `width - 30`, 2행 `width > 0` → `width-24`였다(`BOM-KR-AT-AS-J6-001`의 `KR-CL-182` 한 곳 사용) [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 2026-12-04 사용자 결정으로 폭이 없을 때 계산하지 않도록 1행을 지웠다가, 되돌렸다가, 최종적으로 `width > 0` → `width-24` 한 행으로 확정했다 [source: session-formula-library-part2 | as-of: 2026-12-04]
-- 같은 날 12:05 KST hj.kim이 결과식을 `width-30`으로 바꿨고, 12:26 문서 이름을 `width-30`으로 바꾸며 Conditional→General(`width-30` 한 줄)로 바꿨다; BOM 참조는 새 이름을 따라갔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 같은 날 12:05 KST [[hye-jin-kim]]이 결과식을 `width-30`으로 바꿨고, 12:26 문서 이름을 `width-30`으로 바꾸며 Conditional→General(`width-30` 한 줄)로 바꿨다; BOM 참조는 새 이름을 따라갔다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - General 유형은 `width > 0` 가드가 없어 폭이 없으면 빈 값이 아니라 `-30`이 계산된다; 기존 `width-64`, `width-112` 등 General `width-N` 수식(비슷한 것 10개)도 같은 방식이다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## 변수 카탈로그·작성 도구 (part2)
 - 변수 카탈로그는 `formula_helper.get_variable_catalog`가 만든다; Size Calculation 기준 PBM 32개·Sales Order 32개 변수가 공급된다 [source: session-formula-library-part2 | as-of: 2026-11-30]
@@ -166,6 +167,8 @@ metadata:
 - 398cd3d9: 수식 빌더에서 변수를 직접 추가(`add_formula_variable()`: isidentifier 검증·쓰기 권한·중복 시 무동작)하고 [[doctype-formula-variable]] 레지스트리 등록 변수를 팔레트에 표시한다 — 등록 변수는 grade="registered"로 경고 처리(이전엔 린트가 "공급되지 않는 변수"로 빨갛게: leaf_thk, leaf_material, leaf_act_status) [source: repo-git-log-part2 | as-of: 2026-09-30]
 - 475a0a3d: 빌더 변수 탭(PBM/Quotation/Sales Order) — `formula_helper._source_groups()`가 문서별 변수 묶음을 카탈로그에 싣고, Quotation 탭에 Quotation Master 입력(DIM_INPUT_ORDER·VP_PARENT_VARS) 추가; 전용 스코프 문서(Mplus 힌지)는 탭 하나만 [source: repo-git-log-part2 | as-of: 2026-09-30]
 - f7f7a9c2: 수식 빌더 UI 정리 — 시각 언어 셋(모노스페이스 알약=수식 토큰 / btn-group 세그먼트=탭 / 텍스트 링크(+ 변수)=등록 동작), Item 픽커를 '코드' 라벨 행으로, `__ITEM__` 특수 토큰 제거, 변수 검색(견적 변수 63개), 커서 위치 삽입(기존엔 항상 수식 맨 뒤에 붙었다) [source: repo-git-log-part2 | as-of: 2026-09-30]
+- 85ff73b7: track_changes 활성화 — 저장 시 Version 문서가 생겨 폼 Activity에서 formula·conditions 변경 내역을 본다 [source: repo-git-log-part2 | as-of: 2026-10-01]
+- d687cd2f: Formula Library 브레드크럼을 'Clestra Manufacturing' 워크스페이스로(`breadcrumbs.preferred`), 모듈은 Clestra App 유지 [source: repo-git-log-part2 | as-of: 2026-10-01]
 
 ## Formula Code Set 도입 (2026-09-10, 안내 문서)
 - 2026-09-10 조건부 수식이 도어 프레임 item code를 한 행씩 나열하던 방식이 [[doctype-formula-code-set]] 이름(`door_frame in {LEAF_H_42}`)을 쓰는 방식으로 바뀌었다: 조건 행 2,242 → 561, 수식 74개(KR 50, TC 24) 재작성, 코드 세트 82개 [source: artifact-formula-code-sets | as-of: 2026-09-10]
@@ -179,3 +182,9 @@ metadata:
 - 속성 조건으로 바뀐 수식: COND (leaf_width), COND (AL40T_AC_leaf_width), COND (AL40T_INA_leaf_width), COND (AL44T_AC_leaf_width), COND (AL44T_INA_leaf_width) — Clestra Korea만, Taicang 수식은 그대로 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 - 빈 속성은 어떤 행에도 맞지 않아 치수가 비므로, 새 도어 프레임 Item을 만들 때 Frame Code·Applicable Leaf Thickness 등 도어 속성을 채워야 한다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
 - 리프 재질(AL)은 도어 속성이 아니므로 AL 리프는 자체 수식(COND (AL40T_…), COND (AL44T_…))을 유지하고 BOM이 어느 수식을 쓸지 고른다 [source: artifact-door-attribute-conditions | as-of: 2026-09-15]
+
+## 견적 수식 검토 요청 (Quotation 세션 관찰)
+- 2026-12-04부터 사람이 수식을 저장하면(Quotation 카테고리 포함) `formula_review.py`가 저장 뒤 따로 Formula Library 세션에 검토 요청을 보내며, 실패해도 오류 기록만 남기고 저장은 막지 않는다. 스크립트로 `as_clea()` 저장하면 요청이 생기지 않는다. [source: session-quotation | as-of: 2026-12-04]
+- 2026-12-04 `has_any` 함수는 PBM·Sales Order Formula 스코프에만 추가됐고 견적 엔진과 Quotation 카테고리 빌더에는 나오지 않는다. [source: session-quotation | as-of: 2026-12-04]
+- 2026-11-30 운영 데이터의 2차(파생) 수식 25건은 모두 1차 수식과 일치했다. 2차 수식을 실제로 업데이트하면 견적 금액이 바뀔 수 있어 Quotation 세션이 전후 비교를 다시 돌린다. [source: session-quotation | as-of: 2026-11-30]
+- 2026-11-30 Formula Library 270건 전부에서 변경 전후 변수 카탈로그를 읽기 전용으로 비교해 차이·오류가 없었다(영어 안내 문구 변경 때). [source: session-quotation | as-of: 2026-11-30]

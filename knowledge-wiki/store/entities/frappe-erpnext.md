@@ -9,6 +9,39 @@ metadata:
 ## 버전
 - 2026-05 기준 upstream-pristine 복원 기준은 Frappe v15.33.0, ERPNext v15.29.0이었다(~2026-07-05까지) [source: repo-git-log-part1 | as-of: 2026-05-13]
 - 2026-07-05 bench update로 v15.33→v15.110이 되었고 frappe/erpnext/hrms upstream 트리 스냅샷을 갱신했다; upstream 본체 무수정 정책을 유지한다 [source: repo-git-log-part1 | as-of: 2026-07-05]
+- UPSTREAM_DRIFT.md에 따르면 실제 bench update(Option B-full)는 2026-06-08에 했고, frappe v15.33.0·erpnext v15.29.0 → 둘 다 v15.110.0(frappe 약 3,679커밋, erpnext 약 6,302커밋), hrms는 `develop`(17.0.0-dev, v15 erpnext와 비호환)에서 `version-15`(v15.60.4)로 바꿨다. [source: repo-docs | as-of: 2026-07-05]
+- update 뒤 최종 상태: frappe 15.110.0(`dc1301d95c Clestra local drift`가 upstream 위에), erpnext 15.110.0(`24a327cb0e Clestra local drift`), hrms 15.60.4(clean). [source: repo-docs | as-of: 2026-07-05]
+
+## bench update 절차 기록 (2026-06-08, UPSTREAM_DRIFT.md)
+- 순서: 새 DB 백업(약 2.5GB) → 로컬 drift를 patch 파일로 저장 → v15.33.0/v15.29.0으로 `git reset --hard` → `bench update --no-backup --apps frappe,erpnext` → migrate → `git am --3way`로 drift 재적용 → `bench restart` + smoke test(루트와 /app/bom-creator HTTP 200). [source: repo-docs | as-of: 2026-07-05]
+- update 중 `apps/clestra_app_backup_*` 디렉터리 때문에 bench가 이름 바꾸기를 시도해 4개 백업 디렉터리를 bench 밖으로 옮기고 다시 돌렸다. [source: repo-docs | as-of: 2026-07-05]
+- 첫 migrate는 HRMS `Shift Type.on_doctype_update`가 erpnext v15에 없는 `is_half_holiday`를 찾아 실패했고, hrms를 version-15로 바꾼 뒤 깨끗이 끝났다. [source: repo-docs | as-of: 2026-07-05]
+- drift 재적용 충돌 처리: FetchFromControl.vue·treeview.py는 수동 병합(upstream 보안 수정 `override_whitelisted_method` 수용 + Clestra idx 기반 로직 유지), `bom_configurator.bundle.js`는 Clestra판 채택, bom.json/project.json은 타임스탬프 충돌이라 upstream, bom.py 4건은 upstream 채택(4번째는 get_list 필드 `qty` vs `idx`; BOM Creator 트리가 깨지면 `idx`를 다시 적용). [source: repo-docs | as-of: 2026-07-05]
+- update 뒤 확인 대상: BOM Creator 트리(추가·삭제·복제), PBM 그리드·들여쓰기, CSO finished_items 그리드, Quick Entry 회사 자동 채움(Item/Project), 인쇄 형식, HRMS 폼. [source: repo-docs | as-of: 2026-07-05]
+- update가 BOM/BOM Item Custom Field 65개 이상을 지워(DB 컬럼은 남음) 2026-06-01 15:30 이후 발행 BOM의 leaf_width 등이 NULL이 됐고, `add_bom_custom_fields_mirror` 패치와 일회성 SQL backfill(+89 BOM, +328 BOM Item leaf_width)로 복구했다([[doctype-bom-creator]]). [source: repo-docs | as-of: 2026-07-05]
+
+## 저장소 구조 (Option A, 2026-06-08)
+- 2026-06-08 전에는 `apps/*` 전부가 `unspaces/eClestra.git` 단일 monorepo 안의 평범한 파일이라(앱별 `.git` 없음) `bench update`의 앱별 `git pull`이 동작하지 않았다(~2026-06-08까지). [source: repo-docs | as-of: 2026-07-05]
+- 2026-06-08부터 앱마다 자기 git 저장소와 upstream remote를 둔다: frappe `version-15`(v15.33.0 기준), erpnext `version-15`(v15.29.0), hrms·payments·bench_manager·print_designer `develop`, clestra_app `main`(초기 스냅샷 2077ac3, remote 없음). 작업 트리는 건드리지 않고 `.git`만 만들었다. [source: repo-docs | as-of: 2026-07-05]
+- 첫 `git status` drift: frappe 9개 수정 파일(문서화된 drift), erpnext 13개 수정(번들 drift와 아직 옮기지 않은 BOM·project 파일), hrms 889개(upstream develop 진행분). [source: repo-docs | as-of: 2026-07-05]
+- 상위 monorepo `unspaces/eClestra.git`은 그대로 남아 `apps/*` 전체를 추적하는 스냅샷 백업 역할이고, upstream 앱의 정본 코드는 각 앱 저장소다. `bench list-apps`의 브랜치 열은 상위 repo 이름을 보여 줄 뿐이다. [source: repo-docs | as-of: 2026-07-05]
+- Option A 시점 남은 일: HRMS 889파일 drift 정리(Clestra는 HRMS를 고치지 않으므로 upstream 수용 예상), clestra_app용 원격 저장소 만들기. [source: repo-docs | as-of: 2026-07-05]
+
+## 의도적으로 남긴 upstream drift (UPSTREAM_DRIFT.md)
+- 원칙: `apps/frappe`·`apps/erpnext`에서 upstream과 다르게 남긴 파일은 clestra_app으로 옮길 수 없는 것(예: 빌드 때 컴파일되는 Vue)뿐이며, Frappe/ERPNext 버전을 올리면 다시 적용해야 한다. [source: repo-docs | as-of: 2026-07-05]
+- `erpnext/public/js/bom_configurator/bom_configurator.bundle.js`: BOM Creator 트리 위젯 UI(+1117줄, `erpnext.bom.BomConfigurator` 재정의). apps.txt 순서가 frappe → clestra_app → erpnext라 clestra_app의 app_include_js 덮어쓰기가 erpnext 번들에 다시 덮여서 직접 수정을 유지한다. [source: repo-docs | as-of: 2026-07-05]
+- Frappe `tree.js`(120줄 차이)·`treeview.js`(47줄)·`treeview.py`(77줄)·`tree.scss`(9줄): BOM Creator 의미(`idx`, `parent_row_no`)로 노드를 식별·로딩하도록 고친 것이라 직접 수정을 유지한다. [source: repo-docs | as-of: 2026-07-05]
+- `FetchFromControl.vue`: `props.value`를 `.`로 나눌 때 null 가드, 값이 이미 비었으면 빈 문자열 emit 억제 — upstream 버그 수정이라 upstream PR 후보. [source: repo-docs | as-of: 2026-07-05]
+- `frappe/website/website_theme/standard/standard.json`: 복원하면 깨진 `theme_url`(`/assets/css/standard_style.css`)이 DB에 써져 웹사이트 CSS가 깨지므로 HEAD로 유지한다. [source: repo-docs | as-of: 2026-07-05]
+- `erpnext/public/js/utils.js`의 Item link formatter 잔여 drift는 2026-06-08 사용자 지시로 완전히 upstream으로 되돌렸다: 그 뒤 Item 링크 칸은 `item_code: item_name`으로, 빈 자식 행은 item_name으로 보인다(전에는 item_code만). 줄이고 싶으면 clestra_app monkey-patch로 다시 넣는다. [source: repo-docs | as-of: 2026-07-05]
+- Item 들여쓰기 표시는 전역 link_formatter가 아니라 doctype별 핸들러가 한다: PBM `apply_po_items_indent_display()`(`.po-indent-prefix`), BOM Creator `bom_creator_indent.js`(`.bom-indent-prefix`), CSO finished_items는 is-parent-row/is-child-row/is-sub-2 클래스(색·테두리). [source: repo-docs | as-of: 2026-07-05]
+- 2026-05-14 들여쓰기 행 수 검증: BOM Item 0, PBM Item 534, PBM Sub Item 21,453, BOM Creator Item 10,459, Sales Order Finished Items 120, Quotation Item 0. [source: repo-docs | as-of: 2026-07-05]
+- ERPNext v15.29.0 upstream 버그: daily scheduler가 `erpnext.assets.doctype.asset.asset_maintenance_log...` 잘못된 경로를 가리켜 매일 ImportError가 남는다. clestra_app/hooks.py `scheduler_events.daily`에 올바른 경로를 따로 등록해 우회한다(upstream 수정 시 제거). [source: repo-docs | as-of: 2026-07-05]
+- `erpnext/projects/dashboard_chart/project_summary/project_summary.json`은 upstream으로 되돌려 `is_public: 1`이 되어 Project Summary 차트가 모든 사용자 Projects 워크스페이스에 보인다(숨기려면 Customize Dashboard). [source: repo-docs | as-of: 2026-07-05]
+- `erpnext/templates/includes/footer/footer_extension.html`은 어디서도 include하지 않아 upstream으로 되돌려도 영향이 없다. `erpnext/.gitignore`의 사이트 전용 항목은 bench 루트 .gitignore로 옮겼다(Wave 14, 2026-05-15). [source: repo-docs | as-of: 2026-07-05]
+- Wave 12(2026-05-14) 폼 코어 JS 6개 복원과 clestra_app 대체: `create_new.js`의 복사본 이름 "-Copy" 접미사 → `copy_doc_autoname_v1.js`, `grid.js`의 show_search:false → `remove_grid_filter_row_v3.js`(filter-row 숨김, PBM detail_bom_items 예외), `formatters.js`의 qty에 stock_uom 붙이기 → `formatters_qty_uom_v1.js`; dashboard.js(col-22)·form.js(col-md-30)는 원래 깨진 값이라 그냥 복원; frappe/hooks.py 주간 check_for_update 재활성. 패치는 `__clestra_*_patched` 플래그로 멱등이다. [source: repo-docs | as-of: 2026-07-05]
+- Wave 13(2026-05-14) CSS 복원: bootstrap.css 인쇄 `.no-word-break` → `frappe_overrides_v3.css`, grid.scss 사용자 정의(행 높이 32~50px, `.qty-bracket` 괄호 표시, `.no-word-break`, `.grid-overflow-no-ellipsis`) → `grid_overrides_v15.css` 2~5절; `.toggle-sub-items` 터치 영역 확대는 버림. [source: repo-docs | as-of: 2026-07-05]
+- Wave 1 의도적 손실: 전역 `.ellipsis` 2줄 말줄임(desk)과 웹 `.ellipsis` CJK 줄바꿈은 목록 행(고정 40px) 레이아웃을 깨서 버렸다. 필요하면 폼 섹션 등 좁은 범위에만 다시 넣는다. [source: repo-docs | as-of: 2026-07-05]
 
 ## 변경 이력 (upstream restoration, 2026-05)
 - 원칙: 코어(Frappe/ERPNext) 파일에 직접 넣은 Clestra 수정을 clestra_app으로 옮겨 이후 bench update가 깨끗이 적용되게 한다; 남은 drift는 `UPSTREAM_DRIFT.md`에 기록한다 [source: repo-git-log-part1 | as-of: 2026-05-13]

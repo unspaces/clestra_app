@@ -10,3 +10,10 @@ metadata:
 - 권한: System Manager만 [source: session-photo-part2 | as-of: 2026-12-07]
 - API 키 입력·모델 id 확인·단가 입력은 보드 105번 주제로 [[seyong]] 대기 [source: session-photo-part2 | as-of: 2026-12-07]
 - [[doctype-ai-image-generation]]에서 쓰인다 [source: session-photo-part2 | as-of: 2026-12-07]
+## DocType 정의 (repo 기준)
+- `AI Image Settings`는 Clestra App 모듈(폴더 `clestra_app`)의 Single(issingle) 커스텀 DocType이다 [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-12-14 repo head 기준 권한 역할은 Marketing Manager, System Manager다(2026-12-07 기록의 "System Manager만"에서 Marketing Manager가 더해짐) [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 11개; 필수(*): `model` [source: repo-doctypes | as-of: 2026-12-14]
+- `model` 선택지: gemini-nano-banana-2.1 / gemini-3.1-flash-image; `default_resolution`: 1K/2K/4K; `default_aspect_ratio`: 16:9/3:2/4:3/1:1/3:4/9:16 [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: api_key:Password, timeout_seconds:Int, max_reference_images:Int, input_price_per_mtok:Float("Input Price per 1M Tokens (USD)"), image_price_1k/2k/4k:Float(이미지당 USD), base_rules:Long Text [source: repo-doctypes | as-of: 2026-12-14]

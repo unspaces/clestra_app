@@ -1,0 +1,7 @@
+[[artifact-one-clestra-project]] | describes | [[one-clestra]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-one-clestra-project]
+[[artifact-one-clestra-project]] | describes | [[code-project-number]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-one-clestra-project]
+[[artifact-one-clestra-project]] | describes | [[code-job-id]] | valid_from=2026-07-31 | valid_to=open | [source: artifact-one-clestra-project]
+[[one-clestra]] | used_by | [[clestra-korea]] | valid_from=2026-05-27 | valid_to=open | [source: artifact-one-clestra-project]
+[[one-clestra]] | used_by | [[clestra-india]] | valid_from=2026-05-28 | valid_to=open | [source: artifact-one-clestra-project]
+[[seyong]] | uses | [[one-clestra]] | valid_from=2026-07-30 | valid_to=open | [source: artifact-one-clestra-project]
+[[dae-chun-yun]] | sales_for | [[pune-factory]] | valid_from=2026-07-06 | valid_to=open | [source: artifact-one-clestra-project]

@@ -10,3 +10,11 @@ metadata:
 - 레코드 "ALTO"([[alto]])를 규칙 기본값으로 만들었다(유리 최대 1100, 문 700–1200 × 2500–3000), Clea 이름으로 생성 [source: session-photo-part2 | as-of: 2026-12-07]
 - 상세 렌더 3장(head track, floor track, glass joint)을 설명과 함께 첨부하는 일은 세용님 대기 [source: session-photo-part2 | as-of: 2026-12-07]
 - [[doctype-ai-image-generation]]에서 쓰인다 [source: session-photo-part2 | as-of: 2026-12-07]
+## DocType 정의 (repo 기준)
+- `AI Image Product`는 Clestra App 모듈(폴더 `clestra_app`)의 커스텀 DocType이다; 이름 규칙(autoname) `field:product_name` [source: repo-doctypes | as-of: 2026-12-14]
+- 2026-12-14 repo head 기준 권한 역할은 Marketing Manager, System Manager다(2026-12-07 기록의 Design Manager/Design User 권한과 다름) [source: repo-doctypes | as-of: 2026-12-14]
+## 필드 (repo 기준)
+- 필드 12개; 필수(*): `product_name` [source: repo-doctypes | as-of: 2026-12-14]
+- Link → [[doctype-product-name]]: `product_name` ("Product") [source: repo-doctypes | as-of: 2026-12-14]
+- Table `detail_images` ("Detail Images") → [[doctype-ai-image-reference]] (자식 표 필드 3개: image, role, description) [source: repo-doctypes | as-of: 2026-12-14]
+- 기타 필드: description:Small Text, sample_model:Attach("Sample Section Model (GLB)"), door_model:Attach("Door Model (GLB)"), max_glass_width:Int, equal_panel_width:Check, door_width_min/max:Int, door_height_min/max:Int, product_prompt:Long Text("Product Conditions") [source: repo-doctypes | as-of: 2026-12-14]

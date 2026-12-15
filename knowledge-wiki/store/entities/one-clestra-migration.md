@@ -72,3 +72,7 @@ metadata:
 - 2026-08-21 야간 Project 동기화 배치 `07_apply_w4_projects.py`가 약 두 달간 매일 밤 다른 Project Group을 잠식한 결함을 고쳤다([[doctype-project-group]]); 원본이 .gitignore(L60) 대상 analysis_scripts/에 있어 변경 기록이 없었으므로 수정 전후 사본을 oc_migration/analysis_scripts_snapshot/에 남겼다 [source: repo-git-log-part1 | as-of: 2026-08-21]
 - 2026-08-21 원칙 "운영 배치가 추적 밖에 있으면 안 된다"에 따라 analysis_scripts/를 git 추적으로 전환했다(27개 .py + PROJECT_SYNC_NOTES.md, 312K; 접속 정보는 모두 site_config/env 참조로 비밀값 없음 확인) [source: repo-git-log-part1 | as-of: 2026-08-21]
 - 2026-08-24 Oracle 이관 트윈과 손입력 Project가 겹친 4쌍은 손입력본을 정본으로 병합했다(merge_native_canonical_20260824.py) [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-26 CSO가 One Clestra 레거시 serial을 이어받던 동작(OC 주문을 eClestra에서 이어 쓰라는 취지)을 사용자 결정으로 폐지했다 — OC와 번호를 공유한 32099, OC가 따로 채번한 22041과 충돌한 사고 때문; 정합성 일일 스캔이 CSO↔OC 번호 충돌을 잡는다([[doctype-clestra-sales-order]]) [source: repo-git-log-part1 | as-of: 2026-08-26]
+- 2026-08-27 CSO Sub No 자동 채번은 eClestra에 문서가 없는 OC 발행 sub도 센다(예 job 02276: OC에 001·002, eClestra 0건 → 003) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-08 Customer Group 정리(Contractor → General Contractor, Others 삭제)에 맞춰 analysis_scripts 03/04/05/07 매핑도 고쳤다 — 07_apply_w4_projects.py는 매일 07:00 KST cron(run_daily_sync step 4)으로 돌아, 안 고치면 지운 그룹을 다시 만든다([[doctype-customer]]) [source: repo-git-log-part1 | as-of: 2026-09-08]
+- 2026-09-09 Project 이관에서 나온 잘못된 MPR Code 000/001/110/113을 비활성화했다(Project 7건이 참조, [[doctype-mpr-code]]) [source: repo-git-log-part1 | as-of: 2026-09-09]

@@ -13,3 +13,5 @@ metadata:
 - Link → [[doctype-drawing-type]]: `drawing_type` ("Drawing Type") [source: repo-doctypes | as-of: 2026-12-14]
 ## 구조와 쓰임
 - 부모 DocType(이 표를 Table로 쓰는 곳): [[doctype-design-request]](`drawing_type`) [source: repo-doctypes | as-of: 2026-12-14]
+## 변경 이력 (repo-git-log-part1)
+- 2026-09-08 `d9e348d8` Design Request.drawing_type을 Select에서 Table MultiSelect로 바꾸면서 [[doctype-drawing-type]]과 함께 신설됐다 [source: repo-git-log-part1 | as-of: 2026-09-08]

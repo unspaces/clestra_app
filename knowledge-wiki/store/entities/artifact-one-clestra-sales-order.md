@@ -37,6 +37,9 @@ metadata:
 - Door HARDWARE 항목: Dummy for Pair, AL.case for Lock, Key Cylinder, Master Key, Electric St/Mo, Hinge, Auto Drop-seal, Door closer, Etc, Mortise, Lockset Height, Handle, Flush Bolt, AL.extend strip, Door Glass THK; Keeper Code, Hinge Code [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Door 치수 항목: Transom, Frame, Leaf, Fix Size / Equal Size (Width), Leaf Glass (THK), Glass Type, Under-cut, Ceiling Visible, CRH, TRH [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Register Special Item 항목: Image, Height, Width, Hardware Code, Accounting, Wording, Code, Unit, Unit Price, Type, Kinds [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- ITEMS 탭 버튼: Zone List(Copy, Change Unit Price, Glass Height), Special Item, View V.P, Main Elements·Sub Elements 각각 Add/Copy/Delete [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- Panels 화면 버튼 View V.P, New, Save, Apply, Add Sub; 입력 항목 Type, System, Floor, CH/UH, CH, PH, Width, V.P, Wording, Q'ty, Unit, Item Group, Color, Ref., Code, Panel Type, Item Note, 1st/2nd Thk, CRH, TRH [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- Zone copy(SO0240P10) 화면: Saved Zone Info / Copied Zone, Saved Panels info / Copied Zone's Elements 두 쌍의 그리드(열에 GLASS_THK_1ST/2ND, PANEL_CRH, PANEL_TRH 포함) [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 ## COMPUTATION 탭 (원가 그룹)
 - 열: H/W Code, Description, Cost, Cost Division, Factory Discount (%), Sale Price, Sale Price Division; 합계 Total L/M, Total M2, Total V.P, Point Val. [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Group A: AA10 Fab, AA11 Plus Values, AA60 Total points [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
@@ -51,5 +54,6 @@ metadata:
 ## 화면 예시 (DOW CHEMICAL)
 - Project DOW CHEMICAL, Local proj. no PRJ202607-0053, 상태 On-going, 2026-07-29, 공장 구미([[gumi-factory]]), Sales 이수진(Jenny Sujin LEE), 대한민국 서울 현장, 통화 KRW, 환율 1 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - 내용: "1. Dow chemical - Acc'y 발주 건", "2. Domus lever handle 15개 - 노후로 인한교체 건"; Ex-Work 2026-08-28, On-site 2026-08-29 [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
+- Client 회사 (주)디에프디자인, 현장 건물 아이파크타워(서울 강남구 삼성동); REPORT 머리의 Salesman 표기는 "Jenny Sujin LEE", FACTORY Gumi, SITE INFO Korea, SEOUL [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - Zone 행: System M1, Floor 4, Zone 1, CH/UH 2,715, PH 2,715, PAINT, CL/CH KLP35(보이는 높이 20), Base KLS35(26), 색 TR-K, STD [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]
 - 원가: Point Val.(V.P) 304, AA10 Fab 403,157.2, AD01_D Locks -by DIV. 603,750, 합계 1,006,907.20 KRW [source: artifact-one-clestra-sales-order | as-of: 2026-07-31]

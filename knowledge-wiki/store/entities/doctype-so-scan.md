@@ -58,6 +58,7 @@ metadata:
 - 사용자 결정: 연결 안 된 BQ·유리발주서·요청서는 그대로 두고 사용자가 직접 Project를 고른다; 검토 목록으로 이름→Project 매핑을 만들지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
 - 모호한 PDF 1,007개는 자동 생성하지 않고 검토 목록(`so_scan_review_20261127.xlsx`)으로 보낸다. [source: session-one-clestra | as-of: 2026-11-27]
 - 한 파일에서 고른 Project를 같은 이름 파일에 적용하는 기능은 사용자가 요청할 때만 만든다. [source: session-one-clestra | as-of: 2026-12-01]
+- 발행일 읽기 작업은 처음에 NAS에서 내려받는 동안 DB 트랜잭션을 잡고 있었고, 이후 먼저 내려받은 뒤 쓰도록 고쳤다. [source: session-one-clestra | as-of: 2026-12-01]
 
 ## 권한 상세 (Clestra Korea 전용)
 - 사용자 결정: SO Scan은 [[clestra-korea]] 직원만 본다(Sales Order 세션에서 요청). [source: session-one-clestra | as-of: 2026-12-01]
@@ -82,7 +83,8 @@ metadata:
 - 2026-12-02 04:00 동기화: 전체 19,205개, 신규 4, 변경 9, 삭제 0. [source: session-one-clestra | as-of: 2026-12-03]
 - 2026-12-04 04:00 동기화: 전체 19,211개, 신규 3, 변경 25, 삭제 0. [source: session-one-clestra | as-of: 2026-12-05]
 - 2026-12-05 04:00 동기화: 전체 19,213개, 신규 2, 변경 22, 삭제 0. [source: session-one-clestra | as-of: 2026-12-06]
-- hooks.py에서 SO Scan 권한 훅 2줄은 195·200행, 매일 04:00 동기화 등록은 378행에 있었다. [source: session-one-clestra | as-of: 2026-12-02]
+- hooks.py에서 SO Scan 권한 훅 2줄은 195·200행, 매일 04:00 동기화 등록은 378행에 있었다(~2026-12-03까지). [source: session-one-clestra | as-of: 2026-12-02]
+- 2026-12-03 점검(hooks.py 555줄, 수정 14:40:26)부터 SO Scan 줄은 195·200·380행이다. [source: session-one-clestra | as-of: 2026-12-03]
 - SO Scan 커밋 3개(매일 04:00 동기화·발행일 읽기, Korea 직원만 열람, 회사 값 변경 제한)는 2026-12-03 기준 모두 원격에 푸시됐다. [source: session-one-clestra | as-of: 2026-12-03]
 - 2026-12-03 eClestra Main이 데이터 수정을 Administrator 대신 Clea 이름으로 남기는 규칙을 알렸다; Korea 전용 규칙의 예외는 Administrator뿐이고 Clea는 회사 값이 비어 있어 Clea 이름으로 실행한 스크립트는 SO Scan을 읽거나 고치지 못한다. [source: session-one-clestra | as-of: 2026-12-03]
 - 필요하면 Clea를 예외에 넣는 한 줄 수정을 사용자 승인 뒤에 하기로 했고, Clea에 회사 권한(User Permission)을 주는 방식은 다른 화면에서 Clea가 그 회사 문서만 보게 되므로 쓰지 않기로 했다. [source: session-one-clestra | as-of: 2026-12-03]

@@ -56,6 +56,14 @@ metadata:
 - `52bb4d08`(v26.12.10d): 팔레트 화면에서 상자 줄(`.pk-line`)을 탭하면 그 상자를 연다(보기 전용 사용자도 내용 확인 가능). [source: session-qr | as-of: 2026-12-10]
 - `translations/ja.csv`에 /pack 문구 17줄(예: Loaded=積載済, LABEL OUT OF DATE (reprint)=ラベルが古い(再印刷が必要), Pallet {0}=パレット {0})을 더해 일본어 화면을 보강했다. [source: session-qr | as-of: 2026-12-10]
 
+## 첫 로딩 실패 버그와 설계 원칙 (Taicang 답장, 2026-11-09)
+- /pack은 2026-10-19부터 2026-11-09 수정 전까지 한 버전만 있었고 첫 로딩마다 "Loading…"에서 멈췄다; 두 결함이 겹쳐 화면에도 브라우저 콘솔에도 오류가 나오지 않았고 캐시 삭제로는 고칠 수 없었다(그동안 Taicang은 손으로 포장) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 2026-11-09부터 화면이 중국어로 나온다(이전에는 영어 전용) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 작업자 화면은 한 페이지 깊이, 큰 버튼, 폰 카메라로 쓰도록 만든 화면이며 작업자는 컴퓨터 지식이 필요한 데스크 화면을 열지 않는다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 작업자 화면은 폼을 열어 두지 않고 스캔마다 즉시 서버로 보내며 서버가 그 순간 상자를 다시 읽으므로, 두 사람이 같은 상자에 스캔하면 덮어쓰지 않고 수량이 합산된다; 단 같은 상자의 같은 행 수량을 두 사람이 고치면 나중 사람이 경고 없이 이긴다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 작업 순서: New package → Scan item → 수량 입력 → Close(상자당 QR 라벨 1장 인쇄) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 2026-10-15 설계 기준: 스캔 창·버튼 크기·소리는 한 손으로 쓰는 저가 폰 기준이며, 현장 시험 피드백을 요청했다 [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+
 ## 변경 이력 (repo-git-log-part2)
 - ba057edc: /pack 중국어 지원 + 첫 로드에 한 번도 동작한 적 없던 boot 경쟁·CSRF 수정 — Freddy(Taicang) 2026-11 "Weblink is not easy to use for the workers in English"; /pack에는 중국어 문자열이 0개였다 [source: repo-git-log-part2 | as-of: 2026-11-09]
 - ba057edc 언어 결정 `pack.py _resolve_lang`: `?lang=` > 회사 country > User.language > en — Taicang/China 사용자 23명 중 21명이 en/en-US라 계정 설정이 아니라 회사로 가른다; 번역 원본은 translations/zh.csv 하나 [source: repo-git-log-part2 | as-of: 2026-11-09]

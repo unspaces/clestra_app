@@ -12,6 +12,8 @@ metadata:
 - 12-10: 태블릿에서 손 스캐너로 찍은 값이 깨지는 영상을 보냈고, 원인은 태블릿 중국어 입력기(스캐너 글자를 병음으로 조합)로 밝혀졌다. 현장에서 입력기를 영문으로 바꿔야 한다(세션 보드 116번). [source: session-qr | as-of: 2026-12-10]
 - 2026-11-27 [[doctype-packing-qr]]에서 "Check Qty vs Billing" 버튼이 "Method Not Allowed"로 막힌 화면을 보냈고("he said I can't use the "check Qty VS Billing""), [[session-project]]가 whitelist 위치 오류를 고쳤다(commit 47b564d6) [source: session-project | as-of: 2026-11-27]
 
+- 2026-11-09 [[freddy]]와 같은 Packing QR 문서 PPL-PROJ-1V4-11941-000-001-0101을 1분 남짓 간격(11:59·12:01 현지시각)으로 저장했다 — 데스크 품목 표를 함께 저장하는 top-down 방식의 동시 저장 충돌 사례로 지적됐다([[artifact-taicang-packing-reply]]) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+
 ## 변경 이력 (repo-git-log-part2)
 - 2026-11-19 Alvin 요청으로 Packing QR Add Billing Line에 수량 앞머리 Prefix(예 "RH")와 Remove Billing Line이 추가됐고, 같은 인쇄 그룹이 표 세 개로 흩어지던 문제가 고쳐졌다 [source: repo-git-log-part2 | as-of: 2026-11-19]
 

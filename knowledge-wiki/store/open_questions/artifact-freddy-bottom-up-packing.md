@@ -2,3 +2,4 @@
 Taicang의 긴 문장형 item code를 짧은 코드로 바꿀지에 대한 Taicang 측 답은 이 자료에는 없음 [source: artifact-freddy-bottom-up-packing]
 현장 폰 시험 결과(스캔 창, 버튼 크기, 소리)는 이 자료에는 없음 [source: artifact-freddy-bottom-up-packing]
 라벨 사진을 다시 검토할지는 Taicang이 라벨을 써 본 뒤로 미뤄졌다 [source: artifact-freddy-bottom-up-packing]
+2026-10-15 답장은 bottom-up 흐름(포장 문서별 모드 설정 포함)을 done이라 했으나, 실제 배포 시점(Packing QR packing_mode 커밋 033e8bf5가 2026-10-19, /pack 첫 버전도 10-19)과의 차이는 이 자료에는 없음 [source: artifact-freddy-bottom-up-packing]

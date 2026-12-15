@@ -19,20 +19,22 @@ metadata:
 
 ## 호스팅과 모델
 - 개발 환경은 [[nvidia-dgx-spark]] 2대(₩24M)다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
-- 파일럿은 AWS 서울 GPU 서버에서 업무 시간에만 돈다: 2026-11-16 덱은 6~8주 약 ₩1.6M, 2026-11-17 덱은 8주 ₩1,883천(g6e.xlarge). [source: artifact-ai-excom | as-of: 2026-11-17]
+- 파일럿은 AWS 서울 GPU 서버에서 업무 시간에만 돌며, 기간·비용은 6~8주 약 ₩1.6M였다(~2026-11-17까지). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 2026-11-17 덱부터 파일럿은 AWS 서울 g6e.xlarge, 업무 시간만, 8주 ₩1,883천이다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 로컬 AI 서버(RTX PRO 6000 Blackwell Max-Q 96GB 2개, Threadripper PRO 256GB, UPS)는 ₩51,061천이며 파일럿 성공 시 Q2 2027 이후에만 산다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 일상 업무는 Gemma·Qwen(덱에 따라 Llama·gpt-oss 포함) 오픈 모델을 [[ollama]] 또는 vLLM으로 돌리고, 가장 어려운 분석만 마스킹·집계 데이터로 [[claude-api]](Opus)에 보내며 중국 법인 데이터는 보내지 않는다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 기존 [[gumi-server]]는 GPU가 없어 LLM 운영 후보에서 빠졌다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## 예산
-- 2026-11-16 덱의 예산 요청은 개발 PC ₩24M + 클라우드 파일럿 약 ₩1.6M였다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 2026-11-16 덱의 예산 요청은 개발 PC ₩24M + 클라우드 파일럿 약 ₩1.6M였다(~2026-11-17까지). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 2026-11-17 덱의 2027 로컬 AI 예산은 ₩76.9M(₩76,945천: 개발 PC 24,000 + 파일럿 1,883 + 서버 51,061)이고 서버는 파일럿 성공 뒤에만 쓴다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 3년 비용 비교(80명, $20/좌석, $1=₩1,400): ChatGPT Business만 ₩80.6M, ChatGPT 먼저 후 Clea ₩177M, Clea 먼저 ₩79.4M. [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 파일럿 성공 기준
 - 주문 PDF(주문 라인) 추출 정확도 90%, 데이터 질문 정답률 85%, 주간 활성 사용자 15명 이상, 권한 위반 0건. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 2026-11-17 덱의 파일럿 범위: 고객 PDF → 주문 라인 초안, eClestra 데이터 질의, 사내 위키 도우미. [source: artifact-ai-excom | as-of: 2026-11-17]
-- 기준 미달 시: 2026-11-16 덱은 클라우드 파일럿 중단·개발 PC 유지, 2026-11-17 덱은 로컬 서버 예산 미집행. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 기준 미달 시(2026-11-16 덱): 클라우드 파일럿을 멈추고 개발 PC는 개발·시험용으로 계속 쓴다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 기준 미달 시(2026-11-17 덱): 로컬 서버 예산을 쓰지 않는다. [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 로드맵 (2026-11-17 덱)
 - Q4 2026: 법인별 Excel 양식·승인 조사, AI 사용 가이드라인, 전원 Copilot Chat. [source: artifact-ai-excom | as-of: 2026-11-17]

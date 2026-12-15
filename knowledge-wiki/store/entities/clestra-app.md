@@ -47,7 +47,8 @@ metadata:
 ## after_migrate·부팅·기타 훅
 - `after_migrate`: `custom_permissions.ensure_custom_permissions`(DocType reload가 DocPerm 행을 지우고 JSON 선언분만 다시 넣으므로 migrate마다 커스텀 DocPerm 재적용, 규칙 목록은 `clestra_app/utils/custom_permissions.py`), `workspace_overrides.apply_workspace_overrides`, `custom_property_setters.ensure_property_setters` [source: repo-hooks | as-of: 2026-12-14]
 - `welcome_email = "clestra_app.utils.welcome.get_welcome_subject"`: ERPNext의 "Welcome to ERPNext" 환영 메일 제목 override [source: repo-hooks | as-of: 2026-12-14]
-- `boot_session = "clestra_app.utils.boot.boot_session"`: Address용 API 키를 site_config.json에서 `frappe.boot`으로 클라이언트에 노출하고 JS hook이 읽는다; `frappe.boot.clestra_is_korea`도 여기서 User.company → Company.country로 정한다 [source: repo-hooks | as-of: 2026-12-14]
+- `boot_session = "clestra_app.utils.boot.boot_session"`: Address용 API 키를 site_config.json에서 `frappe.boot`으로 클라이언트에 노출하고 JS hook이 읽는다(값은 기록하지 않음) [source: repo-hooks | as-of: 2026-12-14]
+- 같은 `utils/boot.py`가 User.company → Company.country로 `frappe.boot.clestra_is_korea`를 정하고 `clestra.t(en, ko)`(`clestra_kr_text_v1.js`)가 이 값을 쓴다 [source: session-pbm | as-of: 2026-12-09]
 - `extend_bootinfo = ["...whats_new.whats_new.boot_feed"]`: Notifications의 What's New 탭을 frappe.io 소식 대신 eClestra What's New로(12-03 세용님 결정) — [[doctype-whats-new]] [source: repo-hooks | as-of: 2026-12-14]
 - `override_doctype_dashboards`: Customer → `customer_dashboard.get_dashboard_data`(erpnext customer_dashboard.py 대체), Project → `project_dashboard.get_dashboard_data` [source: repo-hooks | as-of: 2026-12-14]
 - `additional_timeline_content`: Project Activity에 공사·디자인·구미공장 일정을 보인다(2026-12-04 세용님 요청) [source: repo-hooks | as-of: 2026-12-14]

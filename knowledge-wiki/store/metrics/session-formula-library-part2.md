@@ -27,3 +27,8 @@ FL 세션 restart 전 대기 | 3분 | 동료 세션 이의 대기 시간 | 2026-
 위키 Formula Library 페이지 | 4개 언어 × 스크린샷 6장, FAQ 7개 | wiki-{en,kr,cn,jp}/formula-library 전체 안내 | 2026-11-30 | [source: session-formula-library-part2]
 Custom DocPerm 생성 doctype 수 | 27개 | KC Auditor 읽기 권한 부여로 생긴 Clestra doctype | 2026-12-03 | [source: session-formula-library-part2]
 Hye Jin Kim 메일 무응답 기간 | 4일째 | 2026-11-27 보낸 보류 문서 확인 메일 | 2026-12-01 | [source: session-formula-library-part2]
+A-COND(leaf_width) 아스트라갈 행 순서 수정·16행 40T 추가 때 갱신된 파생 수 | 30개(각 수정마다) | 베이스 저장 후 파생 업데이트 | 2026-12-04 | [source: session-formula-library-part2]
+A-COND(leaf_open_height) 오타 수정 때 갱신된 파생 수 | 2개 | `COND (leaf_open_height)-40`, `COND((((open_height)+300)/1000)*1.1)*qty` | 2026-12-04 | [source: session-formula-library-part2]
+Leaf 폭(폭 2000, Pair, 아스트라갈 Y) 수정 후 값 | Mplus·ALTO 40T 950, 44T 949.5 / M1 C32 40T 951, 44T 949.5 / Align C32 44T 949.5 | 수정 전은 모두 951(M1 40T 952) | 2026-12-04 | [source: session-formula-library-part2]
+COND(width-30) 결과(폭 1200) | 1176(`width-24`) → 1170(`width-30`) | 12-04 FL 세션 확정 뒤 작성자가 결과식 변경 | 2026-12-04 | [source: session-formula-library-part2]
+위키 작업 중 수식 변경 | 0건(270건 그대로) | 2026-11-30 11:30 KST 이후 Formula Library 수정 수 | 2026-11-30 | [source: session-formula-library-part2]

@@ -110,6 +110,9 @@ metadata:
 - `_delete_file_on_disk`는 content_hash가 있고 같은 해시의 다른 File이 없을 때만 디스크 파일을 지운다. [source: session-clea | as-of: 2026-12-11]
 - Desk는 워크스페이스 페이지 데이터를 전체 새로고침 전까지 메모리(`this.pages`)에 캐시하므로 바로가기가 안 보일 수 있다; `get_desktop_page`가 사용자별 서버 기준 값을 보여 준다. [source: session-clea | as-of: 2026-12-11]
 - Role Profile을 저장하면 그 사용자들의 역할 동기화가 큐 작업으로 처리된다. [source: session-clea | as-of: 2026-12-11]
+- File의 private/public 전환은 `File.handle_is_private_changed`가 물리 파일을 옮기고 `update_existing_file_docs`가 같은 `content_hash`를 가진 형제 File 문서들도 함께 고친다(Item DXF 46개 전환 때 물리 파일 32개 이동). [source: session-drawings-management | as-of: 2026-12-07]
+- Attach 컨트롤 `set_upload_options`는 `options.make_attachments_public = this.df.make_attachment_public ? 1 : this.frm.meta.make_attachments_public`로 정한 뒤 `Object.assign(options, this.df.options)`를 하므로, 폼 JS에서 `df.options`를 객체로 주면 공개 여부·허용 확장자를 덮어쓸 수 있다([[doctype-item]] `drawing_dxf`). [source: session-drawings-management | as-of: 2026-12-07]
+- Attach 필드 목록 거르기는 기본 Filter의 "is set / not set"을 쓴다; Attach 필드에 `in_standard_filter`를 켜면 필터 막대에 쓸모없는 업로드 컨트롤이 뜬다. [source: session-drawings-management | as-of: 2026-12-07]
 
 ## 동작 주의 (PBM 세션 관찰, 2026-11-30 ~ 12-09)
 - `check_if_latest` → `load_doc_before_save`는 자식 표까지 문서 전체를 읽지만 `modified`와 `docstatus`만 쓴다 [source: session-pbm | as-of: 2026-11-30]

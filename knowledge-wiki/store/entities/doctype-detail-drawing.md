@@ -25,6 +25,7 @@ metadata:
 - 2026-11-11 브랜치 `claude/bold-lamport-linfxg`에 푸시했으나 실제 사이트에서 돌려보지 않았고, Frappe가 없는 환경이라 문법 검사만 통과하고 자동 테스트는 실행하지 못했다 [source: session-drawing-list-automation | as-of: 2026-11-11]
 - 반영하려면 `bench migrate`가 필요하고, Frappe 기본 업로드 한도는 파일당 10MB라 더 큰 도면이 있으면 사이트 설정 `max_file_size`를 늘려야 한다 [source: session-drawing-list-automation | as-of: 2026-11-11]
 - PDF 약 5,000개(장당 약 1MB)면 약 5GB라 서버 디스크와 백업 공간 확인이 필요하다 [source: session-drawing-list-automation | as-of: 2026-11-11]
+- 레코드 수는 5,000건 이상이어도 성능 문제가 없다고 보았고, PDF 첫 페이지 썸네일 자동 생성은 선택 사항으로 제안됐다 [source: session-drawing-list-automation | as-of: 2026-11-11]
 - 테스트 사이트에서 PDF 12장으로 먼저 시험하기를 권했다 [source: session-drawing-list-automation | as-of: 2026-11-11]
 
 ## Drawings management 세션의 검토와 상태

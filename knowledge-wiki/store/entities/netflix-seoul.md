@@ -1,7 +1,7 @@
 ---
 name: netflix-seoul
 description: 고객 프로젝트 Netflix Seoul(넷플릭스 코리아 센트로폴리스 6-9F 사무실 파티션). 도면 기반 견적·설계·SO 자동화 분석을 실제 파일로 검증한 기준 사례
-aliases: ["Netflix Seoul", "넷플릭스 코리아 2025 6-9F", "넷플릭스 센트로폴리스 6-9F", "Netflix Korea", "넷플릭스 코리아", "02373", "02360", "PROJ-1K0-02373-000-001", "PROJ-1K0-02360-000-001"]
+aliases: ["Netflix Seoul", "넷플릭스 코리아 2025 6-9F", "넷플릭스 센트로폴리스 6-9F", "Netflix Korea", "넷플릭스 코리아", "02373", "02360", "PROJ-1K0-02373-000-001", "PROJ-1K0-02360-000-001", "PROJ-1K0-02360-000-002", "KR-NETFLIX SEOUL", "KR-NETFLIX KOREA"]
 metadata:
   type: event
 ---
@@ -19,6 +19,7 @@ metadata:
 - PROJ-1K0-02360-000-001과 -002는 같은 job이 두 번 등록된 중복 레코드이며, -001에도 DHS 4개와 PBM이 붙어 있다(처음 "SO 없는 빈 중복"이라던 설명은 틀렸음) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - ASD용 DHS가 02360-001에 만들어지고 4분 뒤 02373에 다시 만들어진 기록이 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 결정: PROJ-1K0-02360-000-001과 -002 중복 레코드는 병합하지 않는다(사용자 결정) [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 분석 문서 초안은 02373 = "KR-NETFLIX SEOUL", 같은 현장의 PROJ-1K0-02360-000-002 = "KR-NETFLIX KOREA"로 적고 견적용·계약용 구분인지 확인이 필요하다고 했다(~2026-12-14 개정에서 "02360 = 목업·R200, 02373 = 본물량 계약"으로 대체)([[artifact-drawing-automation-analysis]]). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## SO 현황
 - 02373의 [[doctype-clestra-sales-order]]는 7건(승인 5, 취소 2; 취소분은 각각 -01 개정본으로 대체)이다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
@@ -41,12 +42,19 @@ metadata:
 - `작업/최종/이전`에는 층마다 10~17개 개정본이 있고, 레이어는 제품 블록 → SCOPE 선 → 도어 태그·PC 타공 메모 순으로 추가된다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - `작업/최종/문서/`에는 S-xxx 유리발주 DWG, (선제작-N차) PDF, (선제작)·(유리발주서) 엑셀, (빌링) PDF가 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 업무 순서: 설계 작업 요청서와 인테리어 CAD 접수 → 영업이 견적 도면 마크업, 그 위에 디자인팀 1차 평·입면 → 인테리어 변경 여러 차례 → 최종 평·입면 후 SO 요청(260701) → 3차례 실측, PC 타공 위치, 도어 변경마다 도면 개정 → 최종 "발송" 도면 발행 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 견적 폴더의 DWG는 PL-06(260629), PL-07·08·09(260624)이고, 영업 견적 마크업 도면 A1001~A1004(251202)는 하위 폴더 `지남`에 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- `작업/최종`의 최종본은 PL-06(261022), PL-07(260922), PL-08(261125), PL-09(260922)이고 `@XREF`, `문서`, `이전`, `Pair door`, `DE-Mplus`, `XREF_L6-9 PLAN` 등이 함께 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- `작업/이전`에는 PL 버전 25.07.31, 251016, 251113, 251202, 251226, 260211이 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 
 ## 수량 대조
 - 6~9F 합계로 단일 도어 101, KT1 90, ABM 3, 라운드 24가 견적과 도면에서 일치했고, PC(93/90)와 KAB(99/97)는 2~3개 차이가 났다(서버 세션 보고) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 6F와 8F는 도어, KAB, KT1, ABM, PC 수가 최종 견적과 같았다(직접 확인) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 영업 견적 마크업 도면(A1001~A1004, 251202)의 치수 합과 태그 수만으로 251202 견적 스프레드시트의 층별 LM 53.745 / 37.747 / 98.734 / 95.74와 도어·PC·라운드 수가 전 층에서 정확히 재현됐다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 6F 도면 GLASS 12T 치수의 13개 폭 그룹이 유리발주서와 정확히 일치했다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- PL-08(260624) 견적본은 평면이 두 벌이고 그중 한 벌이 견적과 정확히 같다(도어 33, KAB 35, KT1 31, ABM 2, PC 31+2=33); 이 견적본에는 도어 태그가 없다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- PL-06(261022)-발송R은 설계팀 엑셀 6F와 같다: GEN 18, GEN-1600 3, KAB 18, KT1 14, ABM 1, PC 14+1 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 설계팀 엑셀 "2차" 시트에는 [GEN-1600] 3개(6F)와 [GEN-2000] 3개(7F/8F/9F)가 K:WC H:WC로 적혀 있다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- PC 합계는 서버 세션이 8F를 33/31로 보고했으나, `_CL PC` 블록까지 세면 33/33이라 이 세션은 33/33을 썼다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
 
 ## 분석 문서의 대조표 ([[artifact-drawing-automation-analysis]])
 - 최종 견적 기준 시트는 261021 파일 "260710 저철분 (야간) (층별) (양개 제외)"(G-TOTAL 587,000,000원)와 추가분 "261021" 시트로 보이며 영업 확인이 필요하다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]

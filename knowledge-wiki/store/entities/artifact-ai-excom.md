@@ -46,6 +46,7 @@ metadata:
 - VP Management에는 이미 VP 문서 1,000개 이상이 있고, 그 뒤에 시스템 267개, 자재 단가 610개, VP 값 4,987개가 한 연결 구조로 있다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 출처 표기: VP sample sheet(KDV)와 VP Computation workbook. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 결론: 구독 AI는 eClestra 같은 시스템에 연결해야만 이 일을 할 수 있고, 그러면 eClestra가 일을 하고 데이터는 회사 밖으로 나간다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- 슬라이드 8 한계 표(ChatGPT Business / Clea): 규모(올린 시트 1장 / VP Management의 VP 문서 전체), 부서 간(답이 한 사람 채팅에 남음 / 영업·설계·생산·청구가 승인·리비전 이력이 있는 같은 VP 문서를 씀), 데이터 연결(Item 코드·SO·Billing Master를 못 봐 2012년 단가 그대로 / 라인마다 Item 코드·현재 단가에 연결되고 SO·Billing Master로 흐름), 저장·기억(사람별·한도 있음, 두 사용자가 다른 결과를 얻을 수 있음 / 권한에 따른 전 법인 공유 최신 기록). [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 팀별 쓰임 (슬라이드 9)
 - Sales: CRM 봇(고객 이력, 미결 주문, 후속 조치) — Customer, Project, Sales Order. [source: artifact-ai-excom | as-of: 2026-11-17]
@@ -57,6 +58,7 @@ metadata:
 - Everyone: 자기 언어로 사용법 답변 — [[eclestra-wiki]](4개 언어). [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## ChatGPT Business 대 Clea (슬라이드 10~12)
+- 배경(발표 메모): 중국 밖 전 직원에게 ChatGPT Business 좌석을 1년 주어 친숙도를 높인 뒤 Clea로 옮기자는 제안이 있었고, 덱은 1년 뒤 남는 것의 차이로 답했다; 1년 동안 ChatGPT로 일하는 습관이 굳으면 구독을 끊기 어려워진다고 우려했다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 사용자: ChatGPT는 약 80명, 중국 제외 / Clea는 중국 포함 전 법인. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 데이터 위치: OpenAI 서버 / 자체 인프라. 데이터 투입: 각자 파일 업로드 / 사용자 권한으로 eClestra 읽기. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 쌓이는 것: 사람별 채팅·업로드 파일 / 구조화된 eClestra 기록; 연결: 채팅마다 따로 / Project·Sales Order·Billing Master 연결. [source: artifact-ai-excom | as-of: 2026-11-17]
@@ -107,11 +109,12 @@ metadata:
 - 3 "Make moving Excel work into eClestra a KPI for every Division, with a data owner per entity" [source: artifact-ai-excom | as-of: 2026-11-17]
 - 4 "Approve the AI usage guidelines for Q4 2026" [source: artifact-ai-excom | as-of: 2026-11-17]
 - 5 "Review IT resourcing: one person runs security, eClestra and AI in sequence" [source: artifact-ai-excom | as-of: 2026-11-17]
-- 발표 메모: Defender 보안 운영이 10월에 시작됐고 IT 1명이라 이전·파일럿·Clea를 차례로 해야 하며, 외부·추가 지원이 있으면 빨라진다. [source: artifact-ai-excom | as-of: 2026-11-17]
+- CONFLICT: 발표 메모: Defender 보안 운영이 10월에 시작됐고 IT 1명이라 이전·파일럿·Clea를 차례로 해야 하며, 외부·추가 지원이 있으면 빨라진다(하루 앞선 [[artifact-ai-adoption-plan]]은 Defender 시작을 11월로 적음). [source: artifact-ai-excom | as-of: 2026-11-17]
 - 발표 메모: 설계자 PC의 CAD 작업 분석은 설계자 동의와 사전 고지가 필요하다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - EXCOM의 실제 결정 결과는 이 자료에는 없음. [source: artifact-ai-excom | as-of: 2026-11-17]
 
 ## 예상 질문 답 (슬라이드 19 메모)
+- 마무리 문구: "Clea first. Pilot for 8 weeks. Invest only on measured results." [source: artifact-ai-excom | as-of: 2026-11-17]
 - 늦었나: 큰 투자만 기다리고 가이드라인과 Copilot Chat은 이번 분기, 파일럿은 다음 분기에 시작한다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 오답: 주문 라인은 사람이 확인하는 초안이고 모든 답에 출처가 붙는다. [source: artifact-ai-excom | as-of: 2026-11-17]
 - 중국이 한국 단가를 보나: 아니다, Clea는 각 사용자가 eClestra에서 이미 볼 수 있는 것만 읽는다. [source: artifact-ai-excom | as-of: 2026-11-17]

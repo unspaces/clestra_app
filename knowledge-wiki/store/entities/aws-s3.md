@@ -37,3 +37,6 @@ metadata:
 - presigned PUT은 boto3 1.34가 `x-amz-checksum-sha256`·`x-amz-storage-class`를 서명 헤더로 넣어 내용이 다르면 S3가 거부한다; 지역 엔드포인트 `s3.ap-northeast-2.amazonaws.com` 사용; 단일 PUT 한도 5GB이며 가장 큰 파일은 TEMP01.DBF 2.5GB. [source: session-one-clestra | as-of: 2026-12-02]
 - 버킷 생성 후 계획된 검증: check로 비공개·버전 관리·암호화·수명 주기 규칙 없음 확인 → curl 시험(틀린 내용 400 BadDigest, 맞는 내용 200, HEAD에 GLACIER_IR·체크섬 일치, 익명 GET 403) → server 업로드 → gumi 스크립트 → log·verify. [source: session-one-clestra | as-of: 2026-12-02]
 - 업로드가 끝나면 정책에서 PutObject를 빼는 것을 선택 사항으로 권하기로 했다. [source: session-one-clestra | as-of: 2026-12-02]
+- gumi용 PowerShell 스크립트는 pwsh 내려받기가 자동 승인(분류기)에서 거부되어 실제 실행 시험 없이 읽기 검토만 했고, 업로드 주소는 버킷이 생기면 서버에서 먼저 실제로 시험하기로 했다. [source: session-one-clestra | as-of: 2026-12-02]
+- 버킷 이름 `clestra-oneclestra-archive`가 이미 쓰이고 있으면 다른 이름으로 만들고 인라인 정책 JSON의 버킷 이름 두 곳도 같이 바꾸도록 안내했다. [source: session-one-clestra | as-of: 2026-12-02]
+- `archive_s3.py check`는 head_bucket을 먼저 불러 버킷이 없으면 404 ClientError를 내며, 매일 점검에서는 `timeout 60`을 붙여 실행한다. [source: session-one-clestra | as-of: 2026-12-05]

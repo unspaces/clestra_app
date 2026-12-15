@@ -1,5 +1,5 @@
-- 포장 시 수량 입력(스캔 후 팔레트별 개수 입력) 기능이 실제로 구현·배포됐는지 이 자료에는 없음.
-- 라벨 중국어 품명 인쇄가 구현됐는지, 현장이 "Item Name (Chinese)" 값을 채웠는지 이 자료에는 없음.
-- 라벨에 프로파일 이미지를 넣는 시험 결과가 이 자료에는 없음.
-- 일회성 특수 품목용 가벼운 수동 옵션을 만들지 여부가 미결(수요 빈도에 따라 검토).
-- Freddy의 소속·직책(어느 공장/법인인지)이 이 자료에는 명시돼 있지 않음.
+- 포장 시 수량 입력(스캔 후 팔레트별 개수 입력) 기능이 실제로 구현·배포됐는지 이 자료에는 없음. → 답: 2026-10-15 Taicang bottom-up 흐름에서 품목 바코드 스캔마다 패키지에 넣을 개수를 묻고 남은 수량을 다음 패키지에 남기는 기능이 done으로 보고됨 [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 라벨 중국어 품명 인쇄가 구현됐는지, 현장이 "Item Name (Chinese)" 값을 채웠는지 이 자료에는 없음. → 답: 2026-10-15 패키지 라벨은 중국어 품명이 입력된 품목을 중국어로 인쇄하도록 구현됐고, 현장 팀에 "Item Name (Chinese)" 값을 채워 달라고 다시 요청함(채웠는지는 미확인) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 라벨에 프로파일 이미지를 넣는 시험 결과가 이 자료에는 없음. → 답: 2026-10-15 감열 라벨 203 dpi에서 사진이 거친 회색 덩어리로 나와 당분간 넣지 않기로 함(스캔 페이지에서 사진 표시, 원하면 재검토) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- 일회성 특수 품목용 가벼운 수동 옵션을 만들지 여부가 미결(수요 빈도에 따라 검토). → 답: 2026-10-15 Taicang 흐름에서는 billing master에 없는 품목도 작업자 확인 후 포장하고 extra item으로 따로 보고하게 됨 [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
+- Freddy의 소속·직책(어느 공장/법인인지)이 이 자료에는 명시돼 있지 않음. → 답: Freddy는 Taicang 공장 측 담당자로, 답장이 Taicang 흐름을 "your factory"로 부르며 시각을 Freddy 기준(Asia/Shanghai)으로 적음(직책은 여전히 없음) [source: artifact-taicang-packing-reply | as-of: 2026-11-09]

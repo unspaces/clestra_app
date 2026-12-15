@@ -9,6 +9,7 @@ metadata:
 - 디자인·컬러·템플릿 정의는 Vademecum이 아니라 그 옆 Templates 폴더 파일 `Présentation CLESTRA_template_diffusion div_V2.pptx`에 있으며, 이 파일이 실제 브랜드 가이드다. [source: session-marketing | as-of: 2026-12-15]
 - 가이드 작성일과 로고 서체 이름은 문서에 없다(knowledge-wiki 정리의 빈칸 항목). [source: session-marketing | as-of: 2026-12-15]
 - 색 값과 로고는 글자가 아니라 이미지로 들어 있다. [source: session-marketing | as-of: 2026-12-15]
+- 고친 wiki-kb 원고의 요약 블록은 가이드 기준일로 파일의 NAS 수정일 2022-02-21을 적었다(작성일이 아니라 수정일; Vademecum 기준일은 2023-03-22). [source: session-wiki | as-of: 2026-12-15]
 
 ## 로고·색·글꼴
 - 로고 3종: CLESTRA, Cleanroom, Hauserman. [source: session-marketing | as-of: 2026-12-15]
@@ -16,6 +17,7 @@ metadata:
 - PPT 글꼴은 Trebuchet MS. [source: session-marketing | as-of: 2026-12-15]
 - 가이드에는 슬로건, 공식 회사 소개 문구, 공통 디자인 요소가 있다. [source: session-marketing | as-of: 2026-12-15]
 - PPT 레이아웃 이름 예: `1_Intertitre_CR`. [source: session-marketing | as-of: 2026-12-15]
+- 첫 원고는 레이아웃 이름을 `Intertitre_CR`로 적었다가 고친 원고에서 파일의 실제 이름 `1_Intertitre_CR`로 바로잡았고, "2가 붙은 레이아웃"은 가이드에 설명이 없다고 바꿨다. [source: session-wiki | as-of: 2026-12-15]
 
 ## 템플릿 정의
 - 템플릿: PPT 가로·세로, 메일 서명, 화상회의 배경, 레터헤드, 명함, SNS 프로필. [source: session-marketing | as-of: 2026-12-15]

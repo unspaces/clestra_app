@@ -18,3 +18,5 @@ metadata:
 - 2026-09-08 `c211cbe9` Customer Group 'Contractor'(643건)를 'General Contractor'(188건)로 합쳐 General Contractor 831건이 됐다; Contractor를 쓰는 곳은 tabCustomer.customer_group 하나뿐이라 그 컬럼만 UPDATE; 신규 고객을 'Contractor'로 만들던 analysis_scripts/07_apply_w4_projects.py도 고쳤다 [source: repo-git-log-part1 | as-of: 2026-09-08]
 - 2026-09-08 `cff65bc9` Customer Group 'Others'(1,471건)는 '분류 안 함'이라 값을 비우고 그룹을 삭제했다(customer_group은 reqd=0·default 없음, Selling Settings 기본값은 Commercial); 지운 그룹을 다시 만들지 않게 analysis_scripts 03/04/05/07 매핑도 정리 — 07은 매일 07:00 KST cron(run_daily_sync step 4)으로 돈다 [source: repo-git-log-part1 | as-of: 2026-09-08]
 - 2026-09-08 `6ac479c5` [[doctype-project]].customer는 발주처(End Client)이고 Design Request의 client는 시공사(GC)라 서로 다른 값이다 [source: repo-git-log-part1 | as-of: 2026-09-08]
+## 권한 배정 워크시트 (2026-07-31)
+- 2026-07-31 [[artifact-permission-worksheet]]의 권한 배정 대상 문서 5개 중 하나이며, 비제출형(Non-submittable)이라 Submit / Cancel / Revise 권한은 해당 없음(—)으로 Read·Write·Create·Print·Export만 User/Role별로 배정받는다 [source: artifact-permission-worksheet | as-of: 2026-07-31]

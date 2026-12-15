@@ -39,4 +39,4 @@ metadata:
 - S3 보관: 승인됐으나 버킷이 아직 없어(12-15까지 404) 사용자의 AWS 콘솔 작업 대기. [source: session-one-clestra | as-of: 2026-12-15]
 - 미러 정리: sudo 두 줄(서비스 파일 삭제·nginx 다시 읽기)만 남음. [source: session-one-clestra | as-of: 2026-12-15]
 - 보드 37번(1,007행 검토 목록, 이관 계획 승인, 삭제된 3건)은 12-08 이후 변화 없이 세용님 결정 대기. [source: session-one-clestra | as-of: 2026-12-15]
-- 그 밖의 대기: 보드 82번 ②, 회사 빈칸 계정 2개, Korea 사용자의 타사 SO Scan 열람 여부, KC 감사인 SO Scan 열람 여부, NAS 전원 스케줄, 12-02 일괄 저장된 워크스페이스 JSON, 쌍둥이 Project 99쌍 병합 여부. [source: session-one-clestra | as-of: 2026-12-14]
+- 그 밖의 대기: 보드 82번 ②, 회사 빈칸 계정 2개, Korea 사용자가 다른 회사의 SO Scan 파일은 보기만 하게 할지 여부, KC 감사인 SO Scan 열람 여부, NAS 전원 스케줄, 12-02 일괄 저장된 워크스페이스 JSON, 쌍둥이 Project 99쌍 병합 여부. [source: session-one-clestra | as-of: 2026-12-14]

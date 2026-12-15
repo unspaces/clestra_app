@@ -19,6 +19,7 @@ metadata:
 
 ## 만든 경위와 구조 (One Clestra 세션이 받은 통보)
 - 2026-12-07 [[session-project]]가 세용님 요청으로 먼저 읽기 전용 Script Report "One Clestra Hardware"(module Clestra App, ref_doctype One Clestra SO; Project의 One Clestra SO HW 행을 SO 개정 간 같은 행끼리 묶어 표시)를 만들었다. [source: session-one-clestra | as-of: 2026-12-07]
+- 그 보고서는 데이터를 바꾸지 않고, 각 사용자는 자기 권한으로 열 수 있는 One Clestra SO의 하드웨어 행만 보았다(One Clestra 세션 확인; 회사 구분 문제는 DocType으로 바꾼 뒤 생겼다). [source: session-one-clestra | as-of: 2026-12-07]
 - 같은 날 세용님 지시로 그 보고서를 One Clestra 모듈의 DocType "OC Hardware Spec"(naming `OCHW-#####`, 읽기 전용, Project + 도어 코드 + 같은 사양 값마다 문서 1개)과 자식 표 "OC Hardware Spec SO"로 바꿨다(폴더 `one_clestra/doctype/oc_hardware_spec(_so)`). [source: session-one-clestra | as-of: 2026-12-07]
 - One Clestra SO HW 행 11,045개에서 5,377건을 Clea 이름으로 만들었고, One Clestra SO·One Clestra SO HW 자체는 건드리지 않았다. [source: session-one-clestra | as-of: 2026-12-07]
 

@@ -180,7 +180,7 @@ metadata:
 - 문서 이름 예: PBM-TC-26-177, PBM-KR-26-174, PBM-IN-26-033 (회사 약어 TC/KR/IN + 연도 + 번호) [source: session-pbm | as-of: 2026-12-03]
 - 화면 흐름: Get BOM Items(`call_get_sub_assembly_items`)와 Generate Billing 버튼은 `_pbm_doc_call`(doc: frm.doc)로 doc method를 저장 없이 실행하고, 사용자가 그 뒤 저장한다; 서버 등가는 `d.get_sub_assembly_items(); d.generate_billing(); d.save()` [source: session-pbm | as-of: 2026-12-14]
 - Get BOM Items는 `frm.dirty()`를 불러 폼을 저장 가능 상태로 만든다 [source: session-pbm | as-of: 2026-12-01]
-- 단계 버튼 응답은 gzip 경로 `run_doc_method_gz`로 보낸다(2026-11-27 배포); 거부 규칙: whitelist 아닌 메서드 403, 오래된(stale) 문서 417, 400MB 압축 폭탄 417, guest 403, 취소 문서 417, 제출 문서는 200 [source: session-pbm | as-of: 2026-11-30]
+- 단계 버튼 호출(doc call)은 gzip 경로 `run_doc_method_gz`로 보낸다(2026-11-27 배포; 11-30 시험에서 일반 경로와 gz 경로 응답이 SO 불러오기·Get BOM Items·Generate Billing 모두 같았다); 거부 규칙: whitelist 아닌 메서드 403, 오래된(stale) 문서 417, 400MB 압축 폭탄 417, guest 403, 취소 문서 417, 제출 문서는 200 [source: session-pbm | as-of: 2026-11-30]
 - PBM이 [[doctype-formula-library]]에서 읽는 필드는 `formula`와 `formula_type`뿐이다(`get_formula_from_library`) [source: session-pbm | as-of: 2026-11-30]
 - Formula Library의 `api/formula_helper.py`는 PBM 상수를 읽기만 하고 PBM은 그 파일을 import하지 않는다 [source: session-pbm | as-of: 2026-11-30]
 - 2026-12-04 Formula Library 세션이 수식 함수 `has_any`(예: `has_any(door_leaf_thk, ["40T", "43T"])`)를 `process_field`의 `safe_globals`와 21행 import에 추가했다(커밋 62c42880, 정의는 [[doctype-sales-order-formula]]의 sales_order_formula.py) [source: session-pbm | as-of: 2026-12-04]

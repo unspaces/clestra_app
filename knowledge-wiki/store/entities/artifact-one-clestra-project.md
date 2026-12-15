@@ -8,6 +8,7 @@ metadata:
 ## 문서 정보
 - 레거시 [[one-clestra]] CRM(WinForms)의 "Project > Project List" 화면을 텍스트로 옮긴 아티팩트이며, 마지막 수정일은 2026-07-31, 화면 시각은 2026-07-30 10:43이다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 화면 바닥글: 버전 V.1.0.0.0, 회사 "Clestra Hauserman Limited., Co", 운영(PROD) 접속, 사용자 표시 엄세용([[seyong]]); 버튼 Log Out, Change Password, Screenshot [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- 바닥글의 접속 대상 표시는 `CH_CRM_MNG[PROD]`이고, 창 머리에 "메뉴 숨기기"와 "화면 리스트" 단추가 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 같은 날(2026-07-31) 만든 브라우저용 읽기 전용 화면 [[oc-mirror]]와 같은 시기의 자료다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 
 ## 메뉴 구조
@@ -31,6 +32,9 @@ metadata:
 - 고객 프로젝트 예: SYNOPSYS, DOW CHEMICAL, NAVER, ExxonMobil, SAMSUNG GLOBAL RESEARCH, KRAFTON, 대신증권, Astra Zeneca(INDIA, Mumbai), 휴온스·휴메딕스(충북 제천, Clean Room), 비티젠, AMAZON(AWS), ETRI, 하나은행, JP Morgan, MetLife, 라인게임즈, BLIZZARD, 스타벅스 지원센터 등 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 인도 건(Astra Zeneca Mumbai, PRJ202607-0017)은 Client Name이 "Pune factory"로 되어 있다([[pune-factory]]) [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 목록은 열 머리글을 끌어 묶기(group by)를 지원한다("Drag a column header here to group by that column") [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- Job ID 앞 3자리(MPR)와 New/AS 값의 대응(Job ID가 있는 36행): NEW - Partition은 1K0 5건·1P0 3건(계약번호 자리 000, 예 1K002370000 MetLife)과 3K0 1건(SAP LABS 3K001897012), AS - Partition/Interior는 3K0 24건, Deal Type Dealer(CH SPACE) 건 3건은 7K0(휴온스·휴메딕스 AS - Clean Room, 비티젠 AS - Partition)이다([[code-mpr]]) [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- 행별 기타 값 예: Remarks에 층·작업 메모(L8, 28F, "25F Partition dismantling", "5F office N Upgrade"), Contact Flag에 B(BLIZZARD), Final Decision Maker에 End User(CH SPACE 딜러 건)가 들어 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- 상당수 행은 Construction Date와 Install Complete Date가 접수일(Date of Receipt)과 같은 날로 채워져 있다(예: PRJ202607-0049 NAVER GF 16F 2026-07-27) [source: artifact-one-clestra-project | as-of: 2026-07-31]
 
 ## Project 상세 (PROJECT / PROJ INFO)
 - 상세 탭: Project Information, Shipping Information, Related Project, Display settings(또는 Exposure Yes/No), CH Information, Client Info [source: artifact-one-clestra-project | as-of: 2026-07-31]
@@ -41,6 +45,8 @@ metadata:
 - Client Info는 Main + Sub 1~6 고객 슬롯이며 각 슬롯에 CLIENT_CD, Type, Client Name, Address(Street), Title, Position, First Name, Last Name, Phone No, Mobile, Mail Account가 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 각 고객 슬롯에 "Sales Order / 설계요청 / Pre Sales Order" 선택이 있어, 그 고객을 어느 문서에 쓸지 정한다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 - 예: DOW CHEMICAL 프로젝트(PRJ202607-0053, 건물 아이파크타워, SEOUL, Status CONTRACT, 접수 2026-07-29, 시공 2026-08-29, 완료 2026-08-31)의 고객 슬롯은 DF Design(General Contractor)이다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- 상세 화면 콤보 칸에는 이름형 코드(Status `CONTRACT`, `AS_SALES`)와 무작위형 10자 코드(`L32E17ZBN8`, `Q7TD311U0H`)가 함께 보이고, 고르지 않은 칸은 `NONE`, 빈 날짜 칸은 `00010101`로 표시된다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
+- DOW CHEMICAL 예에서 Main과 Sub 고객 슬롯 여러 개가 같은 DF Design 담당자(직위 대리)로 반복 채워져 있다 [source: artifact-one-clestra-project | as-of: 2026-07-31]
 
 ## 팝업 화면 코드
 - PR0110P01 ACHIEVEMENT: 기준 통화(Standard currency unit), 일괄 변경(Change Currency Unit, Exchange Rate, Change all currency units), Goal, Achievement rate, Sum [source: artifact-one-clestra-project | as-of: 2026-07-31]

@@ -58,3 +58,6 @@ metadata:
 - 롤백은 부분 역연산이 아니라 전체 복원: 코드 revert + `bench --site eclestra --force restore <백업>` + migrate + restart; 복원 뒤 `item_code!=name` 건수가 마이그 전 값(≈13,682)인지 확인, migrate 전 DB↔JSON diff 확인, 이후 ensure_custom_permissions 재실행 [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 - 순서: GO #1(백업 확인) → 코드 변경 전량 한 커밋 → GO #2(diff 리뷰 + VERIFY 결정) → `bench migrate`(376 rename → PBM CSV → flip → D1 → D4 → D2 → D3 → Custom Field 삭제/FIELDS 재푸시) → `bench restart` → GO #3(§6 검증) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
 - 핵심 경고: `_resolve_item_code` passthrough·D1·item_code flip은 한 윈도우에서 해야 한다(중간 갭에는 leaf 치수·색이 모두 None) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- collider 322건은 rename 대상에서 빼 blanket SQL로 흡수한다(force-merge 금지 — 별개 제품을 파괴함); 잔여 collider가 진짜 중복이면 조용히 skip하지 말고 명시적 merge 결정으로 처리한다(skip은 item_code != name을 남겨 목표 실패) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- Custom Field `item_code_display` 삭제는 fixtures로 재생성되지 않는다(fixtures 미구성, 확인됨) [source: artifact-item-reversal-plan | as-of: 2026-08-13]
+- 문서 머리말은 VERIFY ①(D4)·②(drawing_annotation)를 2026-08-13 "YES"로 확정했다고 적지만, 본문 끝 줄은 두 항목을 여전히 "미확정(<VERIFY>)"으로 남겨 두었다(문서 안 불일치) [source: artifact-item-reversal-plan | as-of: 2026-08-13]

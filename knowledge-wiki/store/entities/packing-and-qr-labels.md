@@ -7,18 +7,22 @@ metadata:
 ---
 ## QR 단위·현장 포장 흐름 (Freddy 피드백 답장, 2026-10)
 - QR은 완제품 단위(door unit, door leaf, panel, 각 sub-item line)로 생성하고, 원자재 프로파일·브래킷·나사 같은 소형 부품에는 QR을 찍지 않는다(라벨 수 관리 불가 때문). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
-- [[freddy]]가 제안한 3단계 모델(부품 바코드 → 패키지 → 팔레트)은 채택하지 않고, 완제품 단위 QR + 팔레트 스캔 + 포장 시 수량 입력 흐름으로 현장 요구를 해결하기로 했다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- [[freddy]]가 제안한 3단계 모델(부품 바코드 → 패키지 → 팔레트)은 채택하지 않고, 완제품 단위 QR + 팔레트 스캔 + 포장 시 수량 입력 흐름으로 현장 요구를 해결하기로 했었다(~2026-10-15까지). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 2026-10-15부터 [[taicang-factory]]에는 Freddy가 설명한 bottom-up 흐름(품목 바코드 → 패키지 → 팔레트)이 두 번째 모드로 구현됐고, [[gumi-factory]]는 기존 계획형 흐름을 그대로 쓴다(아래 "포장 모드 2가지" 절) [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
 - 2026-10-13 시점 시스템은 작업자가 품목 QR을 스캔해 팔레트에 배정할 수 있다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
-- 계획: 스캔·포장 시 수량 입력 추가 — 품목 스캔 후 이 팔레트에 넣는 개수를 입력하고, 남은 수량은 다음 팔레트에 쓸 수 있게 남긴다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 계획: 스캔·포장 시 수량 입력 추가 — 품목 스캔 후 이 팔레트에 넣는 개수를 입력하고, 남은 수량은 다음 팔레트에 쓸 수 있게 남긴다(~2026-10-15까지 계획이었다). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 2026-10-15 완료 보고: Taicang bottom-up 흐름에서 품목 바코드를 스캔할 때마다 이 패키지에 넣을 개수를 묻고(직접 입력 또는 반복 스캔) 남은 수량은 다음 패키지에 남는다 [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
 - Packing QR에서 품목을 수동 추가·스캔할 수 있으나, QR 생성에는 품목이 [[doctype-item]] 마스터에 있어야 한다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
-- 반복 품목은 Item에 한 번 등록하고, 일회성 품목용 가벼운 수동 옵션은 수요가 잦으면 검토한다(2026-10-13 미결). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 반복 품목은 Item에 한 번 등록하고, 일회성 품목용 가벼운 수동 옵션은 수요가 잦으면 검토한다(2026-10-13 미결이었다, ~2026-10-15까지). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 2026-10-15부터 Taicang 흐름에서는 billing master에 없는 특수·일회성 품목도 거부하지 않고 작업자 확인 후 포장하며 마지막에 extra item으로 따로 보고한다 [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
 - PBM 승인 후 잠기며, 변경이 필요하면 PBM을 Amend → 새 revision → QR 라벨 재생성 순으로 처리한다(따로 다시 만들 것 없음). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 표준 흐름: PBM 제출·승인 → 라벨 준비 → 인쇄·부착; 10월 26일 시작 일본 주문에 이 흐름을 그대로 쓰도록 안내했다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 
 ## 라벨 내용·가독성
 - 라벨 이름은 제품명에 type / floor 정보를 붙인 것이다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 - 라벨에 중국어 품명 인쇄 가능: [[taicang-factory]] 프린터가 중국어 글꼴을 지원하고, Item의 "Item Name (Chinese)" 필드 값이 라벨에 찍힌다(현장 팀이 값을 채워야 함). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
-- 라벨에 프로파일 이미지 추가는 감열 라벨 해상도 한계로 효과를 시험해 보기로 했고, 스캔 페이지는 품목 이미지를 보여 준다. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 라벨에 프로파일 이미지 추가는 감열 라벨 해상도 한계로 효과를 시험해 보기로 했고, 스캔 페이지는 품목 이미지를 보여 준다(~2026-10-15까지 시험 예정이었다). [source: artifact-freddy-qr-label | as-of: 2026-10-13]
+- 2026-10-15 결정: 라벨 사진은 당분간 넣지 않는다(203 dpi 감열 라벨에서 회색 덩어리로 나오고 내용 목록 공간을 차지함); 라벨에는 내용 목록을 두고 사진은 스캔 페이지에서 본다 — Taicang이 라벨을 써 본 뒤 원하면 다시 검토 [source: artifact-freddy-bottom-up-packing | as-of: 2026-10-15]
 - 2026-10-13 우선순위: (a) 라벨 중국어 품명, (b) 포장 시 수량 입력. [source: artifact-freddy-qr-label | as-of: 2026-10-13]
 
 ## 구성 요소(2026-12 기준, QR 세션)

@@ -22,6 +22,8 @@ metadata:
 - 05:17 eClestra Main이 서버에 libredwg 0.15를 별도 경로에 설치·검증했고, 05:20 사용자가 0.13.4(미리보기)·0.15(물량 산출) 병행안을 확정했다([[libredwg]]) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 06:02 디자인팀 DWG 분석 결과를 새 절 "1-3. 디자인팀 DWG로 본 업무 순서와 작도 규칙"으로 제안했다(문서 rev 약 90) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 - 맥에 Homebrew로 libredwg 0.15를 설치해 남겨 두었고, NAS는 목록 조회·다운로드만 한 뒤 로그아웃하고 받은 파일을 모두 지웠다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 04:46 사용자 결정(병합 안 함, LM 차이 정상, libredwg 방침, 힌지·DHS 실무자 확인)을 다음 세션용 메모리 파일에 저장하고 [[session-eclestra-main]]에도 알렸다 [source: session-netflix-seoul-check | as-of: 2026-12-14]
+- 검증 중 eClestra 쓰기는 없었고, 분석 문서 수정은 모두 제안(suggestion) 방식으로만 넣었다(운영 데이터·NAS 원본은 바꾸지 말라는 사용자 지시) [source: session-netflix-seoul-check | as-of: 2026-12-14]
 
 ## 사용자 결정(2026-12-14)
 - "실측 및 기타 이유로 LM이 다를거에요": 도면에서 구한 LM은 견적 초안 값으로 쓰고 나중에 실측값으로 바꾸는 흐름으로 정리했다 [source: session-netflix-seoul-check | as-of: 2026-12-14]

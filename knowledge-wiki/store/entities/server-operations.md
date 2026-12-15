@@ -177,6 +177,7 @@ metadata:
 - `! sudo ...`(Claude 프롬프트)는 TTY가 없어 실패하므로 sudo 명령은 사용자가 tmux `hub` 창·새 tmux 창(`Ctrl-b`, `c`)·SSH 터미널에서 실행한다. [source: session-one-clestra | as-of: 2026-12-01]
 - 작업 트리가 공유되므로 내 커밋을 푸시하면 다른 세션의 로컬 커밋도 함께 올라간다; 푸시는 `git push origin main`. [source: session-one-clestra | as-of: 2026-12-14]
 - 2026-12-02 11:24 KST Administrator 이름으로 워크스페이스가 한꺼번에 다시 저장되며 JSON 파일이 생겼다; One Clestra 세션은 12-03에 36개, 12-07에 40개(ERPNext·HR 메뉴 포함)로 보고했고, Main 세션은 세용님의 사이드바 순서 변경으로 보고 커밋 여부를 세용님께 남겼다. [source: session-one-clestra | as-of: 2026-12-07]
+- One Clestra 세션 권고: 그 일괄 저장이 세용님의 사이드바 정리 결과라면 워크스페이스 JSON을 세션별로 나누지 말고 한 번에 커밋하는 것이 맞다; 12-02 같은 저장으로 'eClestra Wiki' 워크스페이스도 11:24:06에 바뀌었다. [source: session-one-clestra | as-of: 2026-12-03]
 - 그중 'One Clestra' 워크스페이스(모듈 One Clestra, public, 바로가기 1개 "One Clestra SO")는 12-07 Sales Order 세션의 바로가기 커밋 daf37198로 함께 커밋됐다. [source: session-one-clestra | as-of: 2026-12-07]
 - `oc_migration` 폴더의 DB 덤프(09-21)는 덤프라서 커밋하지 않으며 주인은 확인되지 않았다. [source: session-one-clestra | as-of: 2026-12-03]
 - 공용 `utils/clea.py`는 12-03 Main 세션이 만들고 미커밋이었다가, One Clestra 세션의 지적 뒤 12-07 커밋 fc2dda54로 main에 푸시됐다. [source: session-one-clestra | as-of: 2026-12-07]

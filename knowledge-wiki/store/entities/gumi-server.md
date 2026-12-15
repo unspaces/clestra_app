@@ -15,6 +15,8 @@ metadata:
 - 2026-08-14 사용자는 8/16부터 One Clestra 사용자 접근을 막으려고 gumi 포트 설정 변경을 요청했다. [source: session-one-clestra | as-of: 2026-08-14]
 
 ## 재활용 계획과 보존 조건
+- 2026-11-27 사용자는 gumi 서버 부팅을 다음 주에 요청하겠다고 했다("gumi 서버는 차주에 부팅 요청하겠습니다"). [source: session-one-clestra | as-of: 2026-11-27]
+- 2026-11-27 One Clestra 세션 전달로는 gumi가 Tailscale에서 8일째 offline이었고, 그래서 Project의 Oracle 원래 이름은 8/16 추출본에만 남아 있었다(이 추출본으로 `oc_project_name` 3,955건을 채움) [source: session-photo-part1 | as-of: 2026-11-27]
 - 2026-12-01 사용자: "gumi 서버는 다른 용도로 활용할 계획입니다." [source: session-one-clestra | as-of: 2026-12-01]
 - 2026-12-02 사용자는 gumi 사용 계획은 추후 알리겠다며 보드 38번의 해당 항목을 close 처리하게 했다. [source: session-one-clestra | as-of: 2026-12-02]
 - 원칙: gumi 밖 사본(외장 디스크 또는 S3)을 해시로 확인하기 전까지 D:·E: 포맷, Windows 재설치, Oracle 제거, `E:\CRM_File`·`D:\app`·백업 폴더 이동·삭제를 하지 않는다. 재부팅은 괜찮지만 Oracle은 시작하지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
@@ -31,12 +33,15 @@ metadata:
 - 권장: Oracle은 꺼 둔다. 백업을 그대로 열려면 같은 Oracle 버전의 Windows x64 환경이 필요하다. [source: session-one-clestra | as-of: 2026-12-01]
 - OracleServiceCH 시작 시 ORA_CH_AUTOSTART가 켜져 있으면 DB가 읽기·쓰기로 열릴 수 있다(설정 미확인); 필요하면 autostart를 먼저 정하고 `startup mount` → `alter database open read only;`로 연다. [source: session-one-clestra | as-of: 2026-12-01]
 - 해시 목록 `gumi_full_20261201.sha256`(원본 27개, Oracle 꺼진 상태에서 계산)을 eClestra 서버 `oc_audit/oracle_backup/`에 두고 외부 사본 확인에 쓴다. [source: session-one-clestra | as-of: 2026-12-01]
+- 이 해시 목록 형식은 `#` 줄 2개 뒤 `sha256<TAB>백업 폴더 기준 소문자 상대 경로` 27줄이다. [source: session-one-clestra | as-of: 2026-12-02]
+- 해시 대조는 사용자가 붙여 넣은 certutil 출력을 세션 기록(JSONL)에서 직접 읽는 스크립트(`hash_compare.py`, `hash_compare2.py`)로 해 옮겨 적는 실수를 피했다. [source: session-one-clestra | as-of: 2026-12-01]
 
 ## Windows 작업 규칙
 - 대화형 cmd는 `%i`, 배치 파일은 `%%i`; robocopy `/L`은 목록만 보이고, `/MIR`·`/MOVE`는 쓰지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
 - 아주 빠른 복사는 메모리 캐시에서 끝날 수 있어 직후 해시가 디스크를 읽지 않을 수 있다; 외장 디스크는 안전 제거·재연결 후 다시 해시한다. [source: session-one-clestra | as-of: 2026-12-01]
 - 복사 명령을 주기 전에 외장 디스크 드라이브 문자를 먼저 확인한다(예시 문자 E:를 사용자가 그대로 실행한 사고에서 얻은 규칙). [source: session-one-clestra | as-of: 2026-12-01]
 - gumi에는 PowerShell 4.0 이상이 있다(Get-FileHash 동작), 따라서 .NET 4.5 이상과 TLS 1.2를 쓸 수 있다. [source: session-one-clestra | as-of: 2026-12-02]
+- 한국어 Windows `dir` 출력은 날짜와 크기 사이에 "오후" 같은 글자가 끼어 있어, 크기는 숫자 뒤에 파일 이름이 오는 형태로 찾는다. [source: session-one-clestra | as-of: 2026-12-02]
 - PowerShell 4/5.1 업로드 규칙: Invoke-WebRequest는 파일 전체를 버퍼링해 2GB 넘으면 실패하므로 HttpWebRequest(`AllowWriteStreamBuffering=$false`)를 쓰고, TLS 1.2를 명시하고, 스크립트는 UTF-8 BOM·CRLF로 저장해 `-ExecutionPolicy Bypass -File`로 실행한다. [source: session-one-clestra | as-of: 2026-12-02]
 
 ## 첨부 목록 (2026-12-02)

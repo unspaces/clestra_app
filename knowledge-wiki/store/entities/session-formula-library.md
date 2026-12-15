@@ -75,6 +75,7 @@ metadata:
 - 2026-12-04부터 사람이 등록·수정한 Formula Library 문서마다 검토 요청을 받아, 명백한 오류는 Clea로 백업 후 고쳐 보고하고, 결정이 필요한 것은 문서 댓글(`formula_review.review_comment`)과 사용자 알림으로 처리한다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 2026-12-03부터 콘솔·스크립트의 데이터 수정은 Administrator가 아니라 [[clea]]로 기록한다(`as_clea()`) [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 콘솔 시험에서는 `frappe.log_error`를 무력화한다(Error Log가 MyISAM이라 rollback되지 않음); 파생 문서 조건 행은 손대지 않고 베이스를 고친다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 검토 요청 이벤트("Review Formula Library: <문서>")는 세션 메모리 `project_fl_review.md`(검토 체크리스트, 바로 고칠 것과 먼저 물을 것의 기준, 이름≠결과식은 문제 아님, `COND(width-30)` 이력)를 따르고, Session Board daily update는 `project_session_board.md`를 따라 `session_topic.note(..., comment=...)`로 답한다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - "값이 없으면 계산하지 않는다"는 규칙을 다른 문서에 일반 적용하기 전에는 먼저 묻는다(`COND(width-30)` 사례에서 성급히 쓴 메모리 규칙을 정정) [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## 브랜치·커밋 상태
 - 2026-12-07 [[session-eclestra-main]]이 세용 요청으로 모든 세션에 미커밋 변경 커밋·`main` 푸시를 요청했다; FL 세션은 커밋할 것이 없었고 `62c42880`, `ed3d5dc3`은 이미 `origin/main`에 있었다 [source: session-formula-library-part2 | as-of: 2026-12-07]

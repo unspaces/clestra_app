@@ -24,8 +24,9 @@ metadata:
 ## 버그 수정 이력
 - Remark에 `<br>`가 글자 그대로 보이고 Zebra 라벨에도 그대로 인쇄되던 문제(예: `U.C 10<br>K: 2*DV…`)를 2026-11-26 고쳤다: 화면은 줄바꿈, 라벨은 ` / `로 나온다(`item_qr.js`, `zebra_print.py`, bench restart). [source: session-wiki-old | as-of: 2026-11-26]
 - QR 스캔 페이지의 Zone 수량이 `[object Object]`로 나오던 문제를 숫자로 나오게 고쳤다(`www/qr_item.html`). [source: session-wiki-old | as-of: 2026-11-26]
-- 위 세 파일은 2026-11-26 시점 커밋되지 않았고, [[session-qr]]에 알려 겹침 없음 답을 받았다. [source: session-wiki-old | as-of: 2026-11-26]
+- 위 세 파일은 운영에 반영된 채 커밋되지 않은 상태였고(~2026-12-03까지), [[session-qr]]에 알려 겹침 없음 답을 받았다. [source: session-wiki-old | as-of: 2026-11-26]
 - 세 파일(`item_qr.js`, `zebra_print.py`, `qr_item.html`)은 2026-12-03 00:21 UTC 주인인 frappe-bench-f6 세션(tmux `wiki`)이 커밋 `d176754e`로 커밋했다. [source: session-qr | as-of: 2026-12-03]
+- 커밋은 세션 보드 주제 1에 남긴 Administrator 댓글 "커밋"에 따른 것이고 그때는 push하지 않았으나, 같은 날 05:03 UTC 확인 때 `d176754e`는 이미 원격 `origin/zone-child-table-migration`에 올라가 있었다. [source: session-wiki | as-of: 2026-12-03]
 
 ## 조회 페이지(QR 세션, 2026-12-10)
 - Item QR을 찍으면 열리는 `/qr_item` 조회 페이지는 로그인 없이(guest) 열리고 브라우저 언어로 보인다. [source: session-qr | as-of: 2026-12-10]

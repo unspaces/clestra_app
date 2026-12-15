@@ -72,3 +72,5 @@ metadata:
 - 새 Project Group은 처음 저장 전까지 Job ID 뒤 4자리를 고칠 수 있고(국가 첫 자리는 고정), 저장 뒤에는 화면에서 바꿀 수 없다 [source: session-project | as-of: 2026-12-14]
 - FB-00362(K.K.)의 Job ID 현지 번호 맞추기 요청은 공장 PBM까지 바꿔야 하므로 공장 협의 뒤 재요청하도록 하고 Resolved로 닫았다(상세: [[code-job-id]]) [source: session-project | as-of: 2026-12-14]
 - `-X` 그룹(job ID 미정)은 2026-12-07 KR-HERMES-X가 새로 생겨 6건이 됐고, 그대로 둘지 담당자에게 물을지 결정 대기(보드 10) [source: session-project | as-of: 2026-12-14]
+## 권한 배정 워크시트 (2026-07-31)
+- 2026-07-31 [[artifact-permission-worksheet]]의 권한 배정 대상 문서(Project Group, job_id 단위)이며, 비제출형이라 Submit / Cancel / Revise 권한은 해당 없음(—)이다 [source: artifact-permission-worksheet | as-of: 2026-07-31]

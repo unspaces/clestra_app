@@ -16,7 +16,7 @@ metadata:
 - Submit / Cancel / Revise는 제출형 문서(Design Request, Clestra Sales Order)에만 적용되고 Customer · Project · Project Group에는 해당 없음(—)이다 [source: artifact-permission-worksheet | as-of: 2026-07-31]
 
 ## 대상 문서
-- Customer — Non-submittable — 고객 마스터 [source: artifact-permission-worksheet | as-of: 2026-07-31]
+- [[doctype-customer]] — Non-submittable — 고객 마스터 [source: artifact-permission-worksheet | as-of: 2026-07-31]
 - [[doctype-project]] — Non-submittable — 프로젝트 [source: artifact-permission-worksheet | as-of: 2026-07-31]
 - [[doctype-project-group]] — Non-submittable — 프로젝트 그룹(job_id 단위) [source: artifact-permission-worksheet | as-of: 2026-07-31]
 - [[doctype-design-request]] — Submittable — 설계 요청(Clestra Sales Order와 같은 승인 기준) [source: artifact-permission-worksheet | as-of: 2026-07-31]

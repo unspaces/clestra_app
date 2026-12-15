@@ -89,6 +89,9 @@ metadata:
 - SO 옵션 자리 위키(`sales-order-creation-3` 3-8, `item`) 검토: Sales Order 세션이 먼저 4개 언어 본문을 고치고 Wiki 세션이 그림·표·주의 문장을 다듬었다(보드 96 Done); 선택 창 그림 "Where does KR-OPT-108 go?"는 Product Section이 Door/Leaf인 품목이 하나도 없어(KR-OPT-108도 빈 값) 화면 응답만 바꿔 띄웠고 SO는 저장하지 않았다; Pair Door로 찍어 선택지가 Door / Leaf 1 / Leaf 2로 보인다. [source: session-wiki | as-of: 2026-12-03]
 - 같은 날 Product Section 새 값 "Door/Leaf/Panel"(a460a77e) 줄을 3-8 표·본문과 item 표에 넣었다: Door 아래에서는 Door/Leaf와 같이 묻고 선택 창에 Panel은 없으며, Panel 아래에 넣으면 묻지 않고 그 Panel의 옵션으로 둔다; 옵션 품목에만 쓴다. 위키에 적힌 선택 창은 옵션 품목에 Door/Leaf(또는 Door/Leaf/Panel)를 지정해야 실제로 뜬다. [source: session-wiki | as-of: 2026-12-03]
 - CJK 문장부호에 붙은 `**…**`가 깨지는 곳(wiki-cn/item, wiki-jp/sales-order-creation-3)은 `<strong>`으로 고쳤다. [source: session-wiki | as-of: 2026-12-03]
+- 위키 마크다운에 `<item>`처럼 꺾쇠로 감싼 글자를 그대로 쓰면 HTML 태그로 먹혀 사라지므로 백틱이나 `(Item code)` 같은 표기로 쓴다(SO 3-8 알림 문구 수정 때 확인). [source: session-wiki | as-of: 2026-12-10]
+- 위키는 로그인해야 보여 curl 렌더 확인은 빈 응답(301)이 나오므로, 콘솔의 `frappe.utils.md_to_html`이나 로그인 세션을 쓴 브라우저 검사로 확인한다; 위키 화면 DOM에는 그림이 두 번씩 들어 있어(DB N장, DOM 2N장) 정상이다. [source: session-wiki | as-of: 2026-12-10]
+- 2026-12-03 저장소의 주인 없는 미커밋 파일 중 워크스페이스 JSON 36개(`eclestra_wiki.json` 포함)는 Wiki 세션 것이 아니었다; `eclestra_wiki.json` 차이는 수정 시각, 순서 번호 31.5→36, 빈 `parent_page` 추가뿐이라 12-02 누군가 사이드바 순서를 바꾸며 한꺼번에 export된 것으로 보았다. [source: session-wiki | as-of: 2026-12-03]
 
 ## Project 관련 위키 (session-project)
 - 2026-12-02 wiki-{en,kr,cn,jp}/project에 "Contract No" 절과 스크린샷 2장, project-codification §3·project-registration 표에 안내가 추가됐고, 2026-12-03 "Changing the MPR" 소절이 추가됐다 [source: session-project | as-of: 2026-12-03]
@@ -96,7 +99,8 @@ metadata:
 
 ## hooks.py의 위키 자산 (2026-12-14 main 5e52238b 기준)
 - 위키·포털 페이지에는 `web_include_css` `clestra_wiki_v1.css`(넓은 이미지를 칼럼 안으로)와 `web_include_js` 4개(`image_annotator_v1.js`, `wiki_annotator_v1.js`, `wiki_mobile_sidebar_v2.js` 모바일 "Contents" 서랍, `wiki_image_zoom_v1.js` 이미지 탭 시 원본)가 붙는다 [source: repo-hooks | as-of: 2026-12-14]
-- main 5e52238b(2026-12-14) hooks.py 원문에 page_renderer 항목은 이 자료에는 없음 — wiki-kb 비공개 훅은 그 뒤인 2026-12-15에 더해졌다 [source: repo-hooks | as-of: 2026-12-14]
+- main 5e52238b(2026-12-14) hooks.py 원문에 page_renderer 항목은 이 자료에는 없음 [source: repo-hooks | as-of: 2026-12-14]
+- wiki-kb 비공개 열람 훅(hooks.py 한 줄 + 새 파일 하나)은 그 뒤인 2026-12-15 Wiki 세션 웹 무중단 재적재로 들어갔다 [source: session-pbm | as-of: 2026-12-15]
 
 ## PBM 세션의 위키 수정
 - 2026-12-01 한국어 위키 `wiki-kr/hinge-auto-assignment`(Wiki Page u410r4m6pp)의 Taicang 절을 FB-00352 새 규칙(`hinge_num`·`hinge_type` 규칙, 빈 값의 영향, 자동으로 안 채워지는 옵션, 기존 PBM 절차)으로 다시 썼고 product_type·leaf_thk·빈 DHS 설명과 FL 표도 고쳤다; 다른 언어 페이지는 찾지 못했다 [source: session-pbm | as-of: 2026-12-01]

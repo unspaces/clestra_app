@@ -13,7 +13,7 @@ metadata:
 - 다른 세션([[session-formula-library]], [[session-quotation]], [[session-sales-order]], [[session-eclestra-main]], [[session-qr]], [[session-wiki]] 등)의 재시작 사전 통보를 받아 PBM 영향 여부를 확인하고, 막을 일이 없으면 답하지 않는다 [source: session-pbm | as-of: 2026-12-09]
 
 ## 주요 산출물(커밋)
-- 2026-11-27: PBM doc call gzip 응답 배포(사용자 승인 "네 백업 잘 해두고 진행하세요"; 태그 `backup/pbm-before-gz-20261127`, DB 백업 있음) [source: session-pbm | as-of: 2026-11-30]
+- 2026-11-27: PBM 단계 버튼 doc call의 gzip 경로(`run_doc_method_gz`) 배포(사용자 승인 "네 백업 잘 해두고 진행하세요"; 태그 `backup/pbm-before-gz-20261127`, DB 백업 있음) [source: session-pbm | as-of: 2026-11-27]
 - `d74c329e` (2026-11-30): 단계 버튼(Get BOM Items·Generate Billing) 속도 개선, 보드 52 [source: session-pbm | as-of: 2026-11-30]
 - `8ca7678d` (2026-12-01 15:46 KST): FB-00352 — Taicang 도어 Hinge Type 자동 채움을 모든 제품 종류로 확장 [source: session-pbm | as-of: 2026-12-01]
 - `03e77778` (2026-12-03 14:37 KST): [[doctype-billing-master-preview]] 중복 생성 수정 [source: session-pbm | as-of: 2026-12-03]

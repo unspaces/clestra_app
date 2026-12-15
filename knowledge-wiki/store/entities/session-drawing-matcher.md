@@ -21,6 +21,8 @@ metadata:
 - 검토한 매칭 알고리즘 후보: geometric hashing, shape context, Hu moments / Fourier descriptors, `shapely` 기반 affine 불변 경로 매칭, RANSAC 변환 추정; 내부 공통 표현은 SVG 또는 정규화된 polyline/path 목록 [source: session-drawing-matcher | as-of: 2026-04-16]
 - 제약: 과설계 금지(MVP 우선), DWG는 v1에서 DXF/PDF로 먼저 변환하는 것이 정직한 권고일 수 있음, Frappe whitelist 패턴과 File doctype 사용; 매처 모듈 경로 제안 `apps/clestra_app/clestra_app/clestra_app/drawing_matcher/` [source: session-drawing-matcher | as-of: 2026-04-16]
 - 검증 계획 요청: DXF → SVG 파서 단위 테스트, 부품 3개가 든 DXF로 매칭·하이라이트 좌표 통합 테스트, bench start 후 수동 확인 [source: session-drawing-matcher | as-of: 2026-04-16]
+- DocType 설계 검토 선택지: 새 `Drawing` doctype, `Part Template` doctype, 또는 Item에 `drawing_svg` 필드 추가; 매칭 결과는 조립 도면 레코드의 자식 표(좌표·변환)로 둘지; 하이라이트는 SVG 오버레이(매칭 경로 색 변경)로 폼·별도 페이지·보고서 중 어디서 볼지 [source: session-drawing-matcher | as-of: 2026-04-16]
+- 요청한 산출물: 400–700단어 설계 문서(코드 없음), 파일 경로·라이브러리 버전·알고리즘 선택 근거·MVP/이후 범위 구분, `requirements.txt` 추가 의존성과 DWG용 시스템 패키지(`libredwg`) 목록 [source: session-drawing-matcher | as-of: 2026-04-16]
 ## 결과·상태
 - 2026-11-19 커밋 `7f91201 feat: Drawing Matcher 벡터 기반 부품 매칭 MVP 추가`를 `claude/vector-images-drawing-matcher-rfr8h` 원격 브랜치에 푸시했다(34개 파일 신규/수정) [source: session-drawing-matcher | as-of: 2026-11-19]
 - 2026-11-19 시점 PR은 만들지 않았다(사용자가 요청하면 만들기로 함) [source: session-drawing-matcher | as-of: 2026-11-19]

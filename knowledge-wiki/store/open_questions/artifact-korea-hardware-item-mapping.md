@@ -4,3 +4,4 @@
 GU CMH701 표기 변형 10여 종을 Selection Library에서 하나로 합칠지 이 자료에는 없음
 "by FAC"와 "by DIV" 표기의 뜻(공급 주체 구분인지)이 이 자료에는 없음
 잘못 붙은 후보(Dead Lock → KR-OPT-031, Miwa Electric Mortise → KR-SC-165)의 올바른 Item이 이 자료에는 없음
+Dorma(271·381·389·9230)·GEZE LOCK·Schlage 스펙에 같은 브랜드 Korea Item이 있는지(후보가 다른 브랜드 Item으로만 붙음) 이 자료에는 없음

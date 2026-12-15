@@ -42,6 +42,7 @@ metadata:
 - One Clestra SO는 eClestra에서 복사할 수 없어야 한다. [source: session-one-clestra | as-of: 2026-12-01]
 - 읽기 전용 GET_ 호출도 재컴파일을 일으킬 수 있어 expdp를 쓰지 않고, 상태 확인을 위해 Oracle에 접속하지 않으며, 로컬 사본을 먼저 쓴다. [source: session-one-clestra | as-of: 2026-12-01]
 - 열린 1529 포트는 리스너일 수 있어 DB 가동의 증거가 아니다. [source: session-one-clestra | as-of: 2026-12-01]
+- 예전에 CH_CRM으로 Oracle을 읽을 때는 thick 모드가 필요했다: `LD_LIBRARY_PATH`에 Instant Client 19.25 경로, 미러 venv의 python(`-I`), `config.dsn()`; DPI-1047 오류는 `LD_LIBRARY_PATH` 누락 때문이며 자격 증명은 출력하지 않는다. [source: session-one-clestra | as-of: 2026-12-01]
 
 ## 데이터 구조·시간대
 - SO_HDR, SO_ITEMS_ZONE, CR_DELETE_HIST의 CRT_TMK는 UTC, CON_TMK는 KST이며 다른 시간 칼럼은 개별 확인이 필요하다. [source: session-one-clestra | as-of: 2026-12-01]
@@ -59,6 +60,7 @@ metadata:
 - 6,982건 모두 USE_FLAG='Y', 기록된 크기는 0, 등록 시기 2019~2026년. [source: session-one-clestra | as-of: 2026-12-01]
 - CR_LIBRARY(자료실)에 파일 이름 134개가 더 있다. [source: session-one-clestra | as-of: 2026-12-01]
 - CH_MES.SM_FILE_INFO는 3,046행 중 3,037행의 내용이 DB에 있다. [source: session-one-clestra | as-of: 2026-12-01]
+- 2026-12-01 개수 비교: DB 기록 6,982건은 서로 다른 파일 6,981개(DR_ATTACHED 이름 하나가 두 번)라 `E:\CRM_File` 6,975개와의 차이는 6개이고, 어떤 폴더 묶음도 6,975가 되지 않아 이름 대조로만 누락·초과를 알 수 있었다; eClestra 서버에는 이 첨부의 사본이 없었다. [source: session-one-clestra | as-of: 2026-12-01]
 - 첨부 원본 폴더는 [[gumi-server]]의 `E:\CRM_File`이다; PL/SQL에서 추정했던 `E:\Upload_Files`는 틀린 추정이었다. [source: session-one-clestra | as-of: 2026-12-01]
 - 2026-12-02 이름 대조: `E:\CRM_File`이 첨부 폴더가 맞다; 파일 6,975개·14.7GB, 해시 누락 없음; 자료실 134개 모두 `LIBRARY` 폴더에 있다. [source: session-one-clestra | as-of: 2026-12-02]
 - 같은 대조에서 DB 첨부 기록 6,982건 중 6,808건은 파일이 있고(그중 50건은 이름만 다름: 확장자 누락 49, 번호 오기 1), 174건은 파일이 없다(이름이 이어 붙은 깨진 기록 12, 폴더 정보 없음 17 포함; 업로드 실패나 삭제로 추정). [source: session-one-clestra | as-of: 2026-12-02]
@@ -69,6 +71,7 @@ metadata:
 ## 백업·사본
 - 2026-11-30 JSONL 사본: 193개 표 1,382,954행 + 사전 뷰 20개 + PL/SQL 소스, 파일 214개 122MB, `backup.py`로 만들고 `verify.py`로 검증(`bad: []`). eClestra 서버 `oc_audit/oracle_backup/20261130/`(폴더 700, 파일 600). [source: session-one-clestra | as-of: 2026-11-30]
 - 2026-12-01 콜드 백업(파일 27개)은 [[gumi-server]] 노드에, S3 보관은 [[aws-s3]] 노드에 정리. [source: session-one-clestra | as-of: 2026-12-01]
+- JSONL 사본의 행은 dict가 아니라 머리 줄 뒤에 리스트로 저장돼 있어 비교 스크립트는 그 형식으로 읽어야 한다. [source: session-one-clestra | as-of: 2026-12-02]
 - 첨부 기대 목록 `expected_attachments_20261201.tsv`: 7,116행(SM_FILE_INFO 6,982 + CR_LIBRARY 134), 칼럼 source, file_id, seq, folder, server_name; 소문자 (folder, name)로 대조한다. [source: session-one-clestra | as-of: 2026-12-01]
 ## One Clestra SO doctype (eClestra 안의 사본)
 - eClestra의 `One Clestra SO` doctype은 JSON 60필드 = DB 60필드, 레코드 9,338건이다(2026-11-27) [source: session-formula-library-part1 | as-of: 2026-11-27]

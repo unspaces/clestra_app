@@ -68,13 +68,14 @@ metadata:
 - A-COND 베이스와 파생은 BOM Item의 leaf_width 727행, leaf_height 490행 등에서 쓰여 새로 계산하는 PBM·Sales Order에 바로 반영된다 [source: session-formula-library-part2 | as-of: 2026-12-01]
 - 통합 전에는 아스트라갈 Y일 때 AL 40T는 `-2`, AL 44T는 `-3`을 더 빼는 행이 각 수식에 있었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 ## A-COND(leaf_width) 아스트라갈 행 순서 문제 (토픽 85)
-- 통합 직후 아스트라갈 행(4·5·9·12·15·16행)이 같은 조건을 포함하는 일반 행 아래에 있어 일반 행이 먼저 맞아 아스트라갈 차감이 빠졌다(2026-12-01~2026-12-04 02:03 UTC) [source: session-formula-library-part2 | as-of: 2026-12-01]
+- 통합 직후 아스트라갈 행(12-01 보고에는 4·5·9·12·16행, 12-04 02:00 UTC 보고에는 4·5·9·12·15·16행)이 같은 조건을 포함하는 일반 행 아래에 있어 일반 행이 먼저 맞아 아스트라갈 차감이 빠졌다(2026-12-01~2026-12-04 02:03 UTC) [source: session-formula-library-part2 | as-of: 2026-12-01]
 - 당시 행 예: 3행 Mplus·ALTO, Pair, C26/C32 → `(width-44*2-6-4)/2`; 4행 같고 AL 40T·아스트라갈 Y → `(width-44*2-6-4-2)/2`; 5행 같고 AL 44T·아스트라갈 Y → `(width-44*2-6-4-3)/2` [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 폭 2000·Pair·아스트라갈 Y 비교(통합 전 11-27 백업 → 통합 후): Mplus·ALTO C26/C32 40T 950→951, 44T 949.5→951; M1 C32 40T 951→952, 44T 949.5→951 [source: session-formula-library-part2 | as-of: 2026-12-01]
 - Align Pair 40T·아스트라갈 N은 빈 값이 나왔다(두께 목록 43T/44T/45T/70T에 40T 없음, 다음 행은 아스트라갈 Y만 맞음); 통합 전에는 951이었다 [source: session-formula-library-part2 | as-of: 2026-12-01]
 - 2026-12-04 사용자 지시로 FL 세션이 아스트라갈 행을 짝 일반 행 위로 옮기고(조건·결과 내용 변경 없음) 파생 30개를 함께 갱신했다; 1,296개 조합 비교에서 AL 40T/44T Pair·아스트라갈 Y·Leaf 폭 미입력만 바뀌었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 수정 후 폭 2000 결과: Mplus·ALTO 40T 950, 44T 949.5; M1 C32 40T 951, 44T 949.5; Align C32 44T 949.5 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 2026-12-04 사용자 지시로 16행 조건을 `("40T" in door_leaf_thk or "43T" in door_leaf_thk or "44T" in door_leaf_thk or "45T" in door_leaf_thk or "70T" in door_leaf_thk)`로 바꿨다(결과 `(width-44*2-6-4)/2` 유지); Align Pair 40T의 빈 값 8개 조합이 951로 나오고 AL 40T·아스트라갈 Y는 14행이 먼저 맞아 950 유지 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 2026-12-04 수정 뒤 `A-COND(leaf_width)` 행 순서: 1, 2, [Mplus·ALTO AL40T 아스트라갈], [AL44T 아스트라갈], Mplus·ALTO Pair 일반, 6, 7, [M1 AL40T 아스트라갈], M1 Pair 40/54T, 10, [M1 AL44T 아스트라갈], M1 Pair 43/44/45T, 13, [Align AL40T 아스트라갈], [Align AL44T 아스트라갈], Align Pair 일반(16행); 이어 두께 or-사슬은 `has_any(door_leaf_thk, ["40T", "43T", "44T", "45T", "70T"])`로 바뀌었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 12-01부터 수정 전까지 계산된 PBM·Sales Order의 Leaf 폭은 저절로 바뀌지 않으며, 영향 문서 건수는 세지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - Pair의 Leaf B도 아스트라갈 차감을 받는다: PBM은 Door 행 아래 Leaf A·B를 별도 행으로 두고 각 Leaf 행이 자기 Item의 `leaf_thk`, `leaf_material`로 계산하며(`project_billing_master.py` 890~895행), Sales Order Formula도 Leaf 행마다 그 Leaf Item 속성으로 계산한다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - "Leaf B에는 Leaf 속성이 공급되지 않는다"는 Door 행 바로 아래 BOM 품목에만 해당한다(그 품목들은 Leaf A 속성만 본다); Leaf 행에서 계산되는 Leaf 폭 등에는 해당하지 않는다(FL 세션이 앞서 틀리게 설명했다가 바로잡음, 토픽 85 Done) [source: session-formula-library-part2 | as-of: 2026-12-04]
@@ -88,6 +89,7 @@ metadata:
 - 운영 베이스 5개(`A-COND(leaf_width)`, `A-COND(leaf_height)`, `A-COND(leaf_open_height)`, `A-COND(leaf_open_width)`, `COND(((leaf_height+300)/1000)*1.1)*qty`)의 17개 행을 `has_any`로 바꾸고 파생 41개를 갱신했다; 문서마다 2,880개 조합에서 결과 동일 확인 후 저장 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - 쓰이지 않는 3개 문서(`UNIFIED-KR` 2개, `XXXXXXCOND...` 1개)는 변환하지 않았다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 - Align Pair C32 행은 두께 조건을 빼도 결과가 같다: 등록된 Align Pair C32 프레임 두께는 `40T, 54T`(6개)와 `70T`(6개) 두 종류뿐이고 12-01 통합 전 원래 행에도 두께 조건이 없었다 [source: session-formula-library-part2 | as-of: 2026-12-04]
+- 주의: 나중에 두께가 `54T`뿐인 Align Pair 프레임이 생기면, 두께 목록이 있는 식에서는 빈 값이 나오고 두께 조건을 뺀 식에서는 이 행의 결과가 나와 둘이 달라진다 [source: session-formula-library-part2 | as-of: 2026-12-04]
 
 ## 변경 이력
 - da1b80f3: 통합 Leaf 수식 초안 생성 스크립트(utils/leaf_formula_unified_draft.py)로 라이브에 FL 문서 2개(UNIFIED leaf_height/leaf_width)를 만들었다 — 당시 아무 BOM/SOF도 참조하지 않음 [source: repo-git-log-part2 | as-of: 2026-09-23]

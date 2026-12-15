@@ -19,6 +19,7 @@ metadata:
 - 직원들은 이미 개인 AI를 업무에 쓰고 있고, 일부는 회사 메일함을 개인 AI에 연결해 달라고 요청했다; 회사 선택지가 없으면 회사 데이터가 개인 계정으로 간다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 구독형은 사용자마다 비용이 늘고, 데이터가 외부에서 처리되며, 글로벌 서비스가 중국에서 제한된다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 제안: 사용량과 지출이 커지기 전에 지금 자체 로컬 LLM을 도입해 데이터를 지키고 비용을 통제한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 발표 메모: 구독은 접근 문제만 풀고 데이터 보호는 풀지 못하며, 습관과 지출이 커지기 전에 방향을 정하는 것이 나중에 방향을 바꾸는 것보다 싸다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## AI가 할 수 있는 것과 없는 것
 - 잘하는 것: 정보 찾기·요약, 문서·이미지·분석 초안, 반복 작업 병렬 처리, 전 국가 다국어, 조건부 CAD 작도 일부 자동화. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
@@ -57,6 +58,7 @@ metadata:
 - Pilot: 그 데이터로 로컬 LLM을 6~8주 돌려 결과를 측정한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - Expand: 요약·인사이트를 더하고 결과를 보고 자체 서버를 결정한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - Sales Order는 이미 eClestra에 있어 표준화된 데이터로 무엇이 가능한지 보여주는 예로 제시됐다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- 표준화는 AI 없이도 이득이라고 적었다: "one history of work, and one way to compare divisions." [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## 호스팅안 (슬라이드 11)
 - 1단계 개발: [[nvidia-dgx-spark]] 2대를 서비스 개발 PC로 들여(₩24M) 데이터를 안에 둔 채 봇과 모델을 만들고 시험한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
@@ -77,7 +79,7 @@ metadata:
 - CAD 자동화는 설계자 동의를 받아 설계 업무의 반복 단계를 확인한 뒤 시작하며 목표 시작은 H2 2027이다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 
 ## 성공 조건 (역량)
-- IT는 1명이고 11월에 Defender 보안 운영이 시작되어, 표준화와 AI 파일럿은 병행하지 않고 차례로 진행한다; 장기적으로 추가 인력이나 외부 지원이 필요하다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
+- CONFLICT: IT는 1명이고 11월에 Defender 보안 운영이 시작되어, 표준화와 AI 파일럿은 병행하지 않고 차례로 진행한다; 장기적으로 추가 인력이나 외부 지원이 필요하다(다음 날 [[artifact-ai-excom]] 메모는 Defender 시작을 10월로 적음). [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - "IT builds the system; divisions own the content." 표준화는 각 디비전이 양식·절차에 합의할 때 성공한다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 - 디비전마다 이름 있는 business owner가 없으면 IT 노력과 무관하게 표준화가 멈춘다고 적었다. [source: artifact-ai-adoption-plan | as-of: 2026-11-16]
 

@@ -24,6 +24,7 @@ metadata:
 - eClestra SO: 서버 세션 조회로 02373 Clestra Sales Order 7건(승인 5, 취소 2), One Clestra SO 4건, SO Scan. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 - eClestra 소스(GitHub unspaces/eClestra): Clestra Sales Order, Sales Order Finished Items, Clestra Quotation, Quotation Master, Design Request, Door Hardware Spec, drawing_converter, SO Scan, NAS 연동 코드 확인. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 - 프로젝트 관계: 02360 = 목업·R200, 02373 = 본물량 계약. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 초안 0장(제안삭제 표)은 NAS 견적·설계 폴더는 작업 환경이 Tailscale 밖이라, eClestra SO 목록은 작업 환경 네트워크에서 eclestra.com이 막혀 접속하지 못했다고 적었고, 프로젝트를 "02373 = KR-NETFLIX SEOUL, 같은 현장 PROJ-1K0-02360-000-002(KR-NETFLIX KOREA)와 관계 확인 필요"로 적었다(~2026-12-14 개정에서 위 줄로 대체). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## 1장. 이미 갖춰진 기반
 - drawing_converter: 서버에 [[libredwg]](dwg2dxf, dwg2SVG)와 ezdxf가 있고 DWG/DXF → PNG 미리보기와 캐시가 동작한다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
@@ -88,6 +89,8 @@ metadata:
 - 검증(최종 견적 261021 "260710 저철분 (야간) (층별) (양개 제외)" 시트, G-TOTAL 587,000,000원, 견적/도면): 단일 도어 6F 18/18, 7F 16/16, 8F 33/33, 9F 34/34; KAB 18/18, 14/14, 35/35, 32/31; KT1 14/14, 14/14, 31/31, 31/31; ABM 1/1, 0/0, 2/2, 0/0; PC 15/15, 14/14, 33/33, 31/31. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 - LM(견적/설계팀 엑셀, m): 6F 51.863/57.1, 7F 38.036/38.04, 8F 92.713/94.74, 9F 90.57/90.6; 도면에서 구한 LM은 견적 초안 값으로 쓰고 이후 실측값으로 바꾼다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 - 초안 검증 목표는 "LM ±3%, 도어 수 일치"였다(~2026-12-14 개정 전). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 대조표 집계 기준: 6F는 최종 PL-06(261022), 8F는 견적 폴더 PL-08(260624)의 평면 한 벌을 직접 셌고, 7F·9F는 서버 세션 집계이며, PC는 [M+] PC Panel과 _CL PC 블록을 합친 값이다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
+- 개정본에서도 2장 "추출 방법" 1번은 "DWG → DXF: dwg2dxf, 실패하면 ODA File Converter"로 고쳐지지 않고 남아 있어, 6장의 "ODA 대신 libredwg 0.15" 확정과 문서 안에서 어긋난다. [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]
 
 ## 3장. 설계 업무 자동화
 - A. 판넬 분할(가장 쉬움): 벽 구간 길이 − 도어 개구부를 Design Request의 panel_module_size(1000 / Equal / Customize) 규칙으로 판넬 폭 목록화 → 품목 행; Netflix에서는 프로파일 정척 수량이 핵심(설계팀 "도면물량" 시트: LM − 도어 폭 = KLS 길이, − PC 폭 = KDV 길이, 3m 단위로 KLP·KLS·KDV 개수). [source: artifact-drawing-automation-analysis | as-of: 2026-12-14]

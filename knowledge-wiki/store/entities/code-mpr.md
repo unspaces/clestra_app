@@ -11,6 +11,8 @@ metadata:
 - (해결 단계 보충) eClestra 데이터에서 F는 프랑스 쪽으로 쓰인다: Project 세션의 칸 대응 제안에서 디자인 스케줄 지역 CH-FRANCE CIC가 MPR 1F0으로 표현되고, 1F0 Project는 2026-12-09 기준 Clestra Illkirch 회사 1건뿐이다 — One Clestra 안내의 "F - USA"와 맞지 않으며, 사용자가 F의 뜻을 확정한 기록은 자료에 없다 [source: session-project | as-of: 2026-12-09]
 - repo head 코드의 `COUNTRY_CODE`(Job ID 첫 자리)는 France 7, USA 8을 따로 두며 MPR 글자와 별개 체계다; `COMPANY_COUNTRY` 고정 표에는 프랑스·미국 회사가 모두 없다 [source: repo-code:utils/codification.py | as-of: 2026-12-14]
 
+- 레거시 One Clestra Project 목록(2026-07-30 화면)에서 Job ID 앞 MPR은 NEW - Partition 건이 주로 1K0(인도는 1P0), AS - Partition/Interior 건이 3K0, 딜러(CH SPACE) 경유 건이 7K0이다(예외: NEW인 SAP LABS가 3K0)([[artifact-one-clestra-project]]) [source: artifact-one-clestra-project | as-of: 2026-07-31]
+
 ## 2번째 글자 = 지역 (Project Match 기준)
 - `Project.mpr`(Custom Field, 예 1K0, 1W0, 3V6)의 2번째 글자가 지역을 뜻한다는 것이 [[seyong]]의 규칙이다("MPR 글자=지역") [source: session-photo-part2 | as-of: 2026-12-11]
 - 2번째 글자별 Project 수(회사 기준): K Korea 1637; V China 1054; W HK 455·Korea 81; G Singapore 477·HK 34·Korea 33; J K.K. 385·Korea 41; P India 21·Korea 18; F France [source: session-photo-part2 | as-of: 2026-12-11]

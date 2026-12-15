@@ -79,6 +79,8 @@ metadata:
 - 12-10 기준 Packing QR 4건은 모두 Bottom-up(Taicang) 방식이다. [source: session-qr | as-of: 2026-12-10]
 - PPL-PROJ-1J0-30560-001-001-0106: PBM-TC-26-162에 연결, company = Taicang Factory, 프로젝트 회사 = Clestra K.K.이다. [source: session-qr | as-of: 2026-12-10]
 - 0106의 팔레트 1은 Freddy 쪽이 12-10 12:45 KST에 지우고 다시 만들면서 직접 넣었던 라벨 "#CUB-01"과 크기 "910*1370*3300"이 없어지고 "#1"·크기 빈칸이 됐다. [source: session-qr | as-of: 2026-12-10]
+- PPL-PROJ-1V4-11941-000-001-0101(Taicang): 2026-11-09 데스크 품목 표에 행이 손으로 추가되고(08:52·08:53·11:59·12:01 현지시각) 11:59·12:01에 [[freddy]]와 [[alvin]]이 1분 남짓 간격으로 같은 문서를 저장했으며 Package는 0개였다; [[seyong]]이 이 문서를 Bottom-up으로 설정하고 "Top-down으로 되돌려 옛 방식으로 마치기" 또는 "지금 전환(입력한 행은 계획 데이터로 무시)" 중 선택을 요청했다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
+- 2026-11-09 Seyong 권고: packing 문서마다 소유자 1명만 데스크 화면에서 저장(문서 생성·PBM 추가·Pallet 생성)하고, 다른 사람은 폰의 자기 Package에서만 작업하며 데스크 품목 표로는 포장하지 않는다 [source: artifact-taicang-packing-reply | as-of: 2026-11-09]
 
 ## 변경 이력 (repo-git-log-part1)
 - 2026-07-09 `1b77bdd0` Project Packing List([[doctype-project-packing-list]])를 Packing QR로 rename했다(DB rename_doc, 1/97/3건 검증); 생산지원팀용 패킹리스트+팔레트 QR 문서이고, 생산팀용은 [[doctype-item-qr]]이다 [source: repo-git-log-part1 | as-of: 2026-07-09]

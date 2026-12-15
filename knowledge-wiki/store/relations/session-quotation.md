@@ -21,3 +21,5 @@
 [[session-quotation]] | uses | [[clea]] | valid_from=2026-12-03 | valid_to=open | [source: session-quotation]
 [[session-quotation]] | blocked_by | [[seyong]] | valid_from=2026-11-30 | valid_to=open | [source: session-quotation]
 [[session-quotation]] | runs_on | [[eclestra]] | valid_from=2026-11-30 | valid_to=open | [source: session-quotation]
+[[doctype-pcs-cost-code]] | modeled_on | [[doctype-inspection-list-builder]] | valid_from=2026-11-30 | valid_to=open | [source: session-quotation]
+[[session-quotation]] | monitors | [[server-operations]] | valid_from=2026-11-30 | valid_to=open | [source: session-quotation]

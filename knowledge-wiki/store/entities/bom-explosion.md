@@ -16,6 +16,19 @@ metadata:
 - f793b450: Formula Library 조건식의 leaf_thk/leaf_act_status/leaf_material/leaf_glazing이 PBM 스코프에 없어 NameError로 size가 조용히 비던 문제 — SOF 헬퍼 `leaf_attribute_vars`를 재사용해 메인·OSP 두 지점에서 leaf_item_code 기준으로 주입 [source: repo-git-log-part2 | as-of: 2026-11-10]
 - 22ac651a: po_items.`app_country`가 비면 국가 조건 없이 BOM이 전개된다 — SO 불러오기 때 서버가 현장 국가 → 회사 국가 코드(대문자)로 채우게 됐다(FB-00343) [source: repo-git-log-part2 | as-of: 2026-11-19]
 
+## 변경 이력 (2026-08~09, 커밋 기록 전반부)
+- 2026-08-13 `c58a9b6b` Leaf의 dhs(Door Hardware Spec) 상속을 `get_sub_assembly_items` 시작점에서도 멱등 실행한다 — before_save에만 있어 '생성 → 저장' 순서(BMP 자동 생성)에서 Leaf가 Door 앞에 정렬돼 인쇄 세트가 깨졌다 [source: repo-git-log-part1 | as-of: 2026-08-13]
+- 2026-08-14 `75f00947` CSV(hw_options/sub_contract/price_study) 전개에서 OSP 3종은 product_section 섹션 가드를 우회한다(hinge/keeper는 가드 유지) — OSP 아이템의 product_section이 비어 대부분의 sub_contract 자녀가 전개되지 않았다 [source: repo-git-log-part1 | as-of: 2026-08-14]
+- 2026-08-19 `7c362d95` Leaf/OSP 전개 컨텍스트에 door_set_type/door_open_type을 주입한다(Door 행 값 → 프레임 마스터 순, fill-if-empty) — 비어 있으면 SC BOM의 Single 변형과 Pair 세트 조건이 모두 통과해 힌지 반제품이 3행으로 중복됐다(PBM-KR-26-113, 재생성 후 1행) [source: repo-git-log-part1 | as-of: 2026-08-19]
+- 2026-08-19 `9721bfae` Leaf 행이 부모 Door에서 DHS 파생 필드 5종(door_closer/fgd_info/tape_seal_color/fix_screw_cap/key_cylinder)을 상속한다 — 비면 해당 BOM 조건이 무필터 통과해 SEAL 96→32, CLIP 252→28로 과다 집계됐다 [source: repo-git-log-part1 | as-of: 2026-08-19]
+- 2026-08-24 `14d9b809`·`4bd43b4a` clch_type/base_type(CL/CH Type·Base Type)을 BOM 조건으로 쓴다: 매칭은 IMPORTED_VALUES_FROM_SO(po행)+BOM_ITEM_FIELDS(BOM Item 행)로 하고, PARENT_FIELDS(BOM 헤더 SELECT)에 넣으면 Unknown column 1054가 나 제외했다 [source: repo-git-log-part1 | as-of: 2026-08-24]
+- 2026-08-27 `78b04c7f` 매칭에서 SO 쪽 door_closer 빈 값을 'N'(도어클로저 없음)으로 간주한다 — 이전에는 무제한 통과라 Y 조건 변형까지 과포함됐다(~2026-08-27까지); BOM 쪽이 빈 행은 종전대로 통과 [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `b9f76567` `resolve_active_bom` 도입: 취소·미제출·비활성 bom_no를 같은 아이템의 최신 활성 BOM(회사 체인 순)으로 바꾼다 — BOM Creator 재생성으로 구 BOM 트리가 취소되면 'Cannot link cancelled document'로 저장이 막히고 구 트리가 전개돼 신규 행이 빠졌다(PBM-KR-26-121) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-27 `fcc7289f` 자체 활성 BOM이 없으면 [[doctype-item-bom-alias]]의 소스(KR-) BOM으로 폴백한다(IN- 아이템) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-08-31 `39c73fd3` OSP 매칭·조건부 색상 컨텍스트(hw_options/sub_contract/price_study)를 도어유닛 union(Door+Leaf CSV+OSP 행 코드)으로 복원했다 — 2026-08-25 CSV 저장을 직접 부모 기준으로 나눈 뒤 Leaf 직속 옵션이 Door 컨텍스트에서 빠져 힌지 조건색이 적용되지 않았다 [source: repo-git-log-part1 | as-of: 2026-08-31]
+- 2026-08-31 `8bb9f39e` Formula Library 조건식·BOM 조건 비교에서 Item BOM Alias 아이템 코드를 소스 코드로 치환해 비교한다(`resolve_compare_code`; 표시·저장 값은 불변) [source: repo-git-log-part1 | as-of: 2026-08-31]
+- 2026-09-14 `e465b69f` FRAME_MATCH_FIELDS 5종(frame_code/transom/door_leaf_thk/frame_hinge_type/product_type)을 BOM 행 조건으로 쓸 수 있게 했다(BOM Item·BOM Creator Item 필드, Condition Settings Door Unit 입력, PBM matches_bom_details 등재); door_set_type/door_open_type은 기존 SO행 매칭 유지 [source: repo-git-log-part1 | as-of: 2026-09-14]
+
 ## 조건 매칭 규칙 (`matches_bom_details`, PBM 세션)
 - 전개는 [[doctype-project-billing-master]]의 모듈 함수 `get_sub_assembly_items`와 그 안의 `matches_bom_details`가 한다; `imported_values_from_so`(SO에서 가져온 값)와 `FRAME_MATCH_FIELDS`의 각 키를 BOM Item 값과 쉼표로 나눈 집합끼리 비교한다 [source: session-pbm | as-of: 2026-12-14]
 - BOM 쪽이 빈 집합이면 통과하고, PBM 쪽 값이 None이거나 비면 제한을 두지 않는다 — 그래서 PBM `hinge_type`이 비면 모든 Hinge Type 변형 행이 함께 나온다 [source: session-pbm | as-of: 2026-12-01]

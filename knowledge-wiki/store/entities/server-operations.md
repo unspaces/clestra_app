@@ -44,6 +44,10 @@ metadata:
 - 사이트 시간대는 Asia/Seoul이라 예약 작업 시각은 KST 기준이다(예: 운영회의 보고서 독촉 메일 `send_reminders` 매일 9시). [source: session-qr | as-of: 2026-12-03]
 - 12-03 hooks.py 빈 파일 사고 시간대(14:39~14:41 KST)에 새로 만들어지거나 수정된 Packing QR, Packing Package, QR Label, PBM, Item QR은 0건이었고, QR·PBM 쪽은 doc_events를 쓰지 않는다. 복구 뒤 읽히는 doc_events는 33개였다. [source: session-qr | as-of: 2026-12-03]
 - 12-09 eClestra Main이 세용님 요청으로 `erpnext/hooks.py`의 /apps 화면 로고 경로를 `/files/eClestra%20Logo%20150px.png`에서 `/files/eClestra_logo_A_FreshMint.svg`로 바꾸고 `app_hooks` 키 삭제 + 웹 HUP로 반영했다(ERPNext 코어 수정). [source: session-qr | as-of: 2026-12-09]
+- 세션 셸의 `grep`은 claude.exe를 감싼 함수(ugrep 모드)라 Claude Code 자동 업데이트(2026-12-03 01:32 UTC, 2.1.335) 중 "claude native binary not installed" 오류를 냈다. 통보 검토 명령은 `command grep`을 쓴다. [source: session-qr | as-of: 2026-12-03]
+- 실제 웹으로 문서 메서드를 시험할 때는 `bench browse`로 받은 sid 쿠키와 `Host: eclestra.com` 헤더로 `/api/method/run_doc_method`에 POST한다. [source: session-qr | as-of: 2026-12-09]
+- `bench browse`는 Administrator에게만 URL을 출력하므로, 다른 사용자 sid는 `frappe.utils.set_request(path="/")` 뒤 `LoginManager().login_as(user, ...)`로 만든다(사용자 ID는 전체 이메일). 시험 뒤에는 `frappe.sessions.delete_session`으로 닫는다. [source: session-qr | as-of: 2026-12-10]
+- curl로 위키 페이지를 확인하면 301이 나오므로 세션 쿠키 + `X-Forwarded-Proto` 헤더나 Playwright로 확인한다. [source: session-qr | as-of: 2026-12-10]
 
 ## 백업 보존(QR 세션 조사, 2026-12-02)
 - 정기 백업은 최신 8개, 약 2일 치만 남는다. 그래서 12-02 시점 11-11~11-27 정기 백업은 이미 지워져 있었다. [source: session-qr | as-of: 2026-12-02]
@@ -200,8 +204,10 @@ metadata:
 - 그 커밋으로 운영 화면 상태가 파일에 반영됐다: Home에 Feedback 바로가기와 SO Update Notice 블록, Projects에 Project Photos 바로가기, Accounting 워크스페이스 사이드바 재표시, Shift & Attendance에서 Roster 바로가기·Shift Schedule 링크 2개 제외, One Clestra·CRM 워크스페이스 첫 파일화 [source: session-eclestra-main | as-of: 2026-12-07]
 ## 재시작 방법·사고 확인 (session-project, 2026-12-03)
 - 수정된 모듈 반영용 전체 재시작은 `supervisorctl restart frappe-bench-web:frappe-bench-frappe-web frappe-bench-workers:`로 sudo 없이 할 수 있다(sudo는 비밀번호 필요). 그 전에 모든 로컬 세션에 약 3분 전 통보하고, 재시작 뒤 `/api/method/ping`으로 확인한다 [source: session-project | as-of: 2026-12-03]
-- `--preload` gunicorn에서 HUP는 이미 import된 수정 모듈을 다시 읽지 않을 수 있고(새 파일은 읽힘) 백그라운드 워커는 다시 띄우지 않는다 [source: session-project | as-of: 2026-12-03]
+- `--preload` gunicorn에서 HUP는 이미 import된 수정 모듈을 다시 읽지 않을 수 있고(새 파일은 읽힘) 백그라운드 워커는 다시 띄우지 않는다고 봤다(~2026-12-04까지) [source: session-project | as-of: 2026-12-03]
+- 2026-12-04 정리: `--preload`라도 HUP는 지연 import되는 모듈(doctype 컨트롤러, 훅 대상 함수)의 변경을 반영하고, RQ 워커만 다시 띄우지 않는다 [source: session-project | as-of: 2026-12-04]
 - 사이트는 developer_mode=1이라 폼·페이지 JS는 바로 반영되고 Python은 재시작이 필요하다 [source: session-project | as-of: 2026-12-03]
+- headless 화면 시험(`bench browse`로 받은 sid + playwright)에서는 sid를 URL의 `?sid=`로 넘기지 말고 `ctx.add_cookies`로 쿠키에 넣는다; URL 쿼리 문자열은 목록 화면 필터로 읽힌다 [source: session-project | as-of: 2026-12-04]
 - 2026-12-03 hooks.py 빈 파일 사고(Main 스크립트가 다시 쓰기 전에 비움, 14:39:33~14:40:35 KST): Project 세션 확인 결과 14:39~14:41에 Project·Project Group·Sales Order·Design Request·PBM·Item 수정 0건, 복구 뒤 doc_events 33개와 Project 규칙(계약번호 잠금·MPR 변경 차단·이름 자동 변경) 정상, 워커 재시작은 14:42:03에 실제로 이뤄졌다; 복구된 clestra hooks.py는 555줄 [source: session-project | as-of: 2026-12-03]
 - 2026-12-03 Operation Meeting→Monthly Business Review 이름 변경 때 Project 세션이 hooks.py 388행 매일 09시 알림의 옛 폴더 경로(`operation_meeting`)와 옛 문자열이 남은 파일들을 Main에 알렸고, Main이 고쳤다(새 폴더 `monthly_business_review`) [source: session-project | as-of: 2026-12-03]
 - 미커밋으로 남은 남의 파일(2026-12-03): 워크스페이스 JSON 36개, `site_check.json`, `erpnext/buying/print_format/po/`, `oc_migration/project_before_exxon_01800.sql.gz`(9월 21일자 Project 테이블 덤프, DB 덤프라 커밋 대상 아님) [source: session-project | as-of: 2026-12-03]

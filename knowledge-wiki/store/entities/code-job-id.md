@@ -82,7 +82,7 @@ metadata:
 
 ## 채번·변경 코드 규칙 (session-project, 2026-12-14 기준)
 - 국가 첫 자리: 0 KR, 1 CN, 2 HK, 3 JP, 5 IN, 6 SG, 7 FR, 8 US; `next_job_id` = 국가 자리별 최댓값+1 [source: session-project | as-of: 2026-12-14]
-- Project Group.job_id는 Property Setter(read_only 0, read_only_depends_on `eval:!doc.__islocal`)로 첫 저장 전에만 편집되고, validate가 native 그룹의 국가 자리·유일성(`_enforce_unique_job_id`)을 검사한다; `assign_job_id_to_project_group`은 입력한 job_id가 비어 있으면 그대로 둔다 [source: session-project | as-of: 2026-12-14]
+- Project Group.job_id는 Property Setter(read_only 0, read_only_depends_on `eval:!doc.__islocal`)로 첫 저장 전에만 편집되고, validate가 native 그룹의 국가 자리·유일성(`_enforce_unique_job_id`)을 검사한다; `assign_job_id_to_project_group`은 입력한 job_id가 아직 쓰이지 않은 번호면 그대로 둔다 [source: session-project | as-of: 2026-12-14]
 - `_rekey_group_to_job_id`는 그룹과 자식 Project 이름만 바꾸고 SO 이름·serial은 다시 쓰지 않는다 [source: session-project | as-of: 2026-12-14]
 - job_id 복사본: CSO, PBM, DR, Billing Master Preview, Work Schedule, Service Request, Glass Blind PO는 `project.job_id`를 fetch하고, SO Archive Index와 Packing List PBM Item은 job_id를 Data로 가진다 [source: session-project | as-of: 2026-12-14]
 - job ID 없는 `-X` 그룹은 2026-12-07 KR-HERMES-X가 생겨 6건이 됐다(2026-12-14 점검) [source: session-project | as-of: 2026-12-14]

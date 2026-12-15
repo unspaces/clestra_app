@@ -25,6 +25,10 @@ metadata:
 - run_batch는 파일당 하위 프로세스를 메모리 한도 12GB, nice 10, 제한시간 1800초로 돌리고, NAS 야간 동기화와 겹쳐도 무리 없도록 동시 작업 수를 제한한다(소형 8개, 25–200MB 대형 3개). [source: session-drawings-management | as-of: 2026-12-14]
 - eClestra 도면 미리보기는 clestra-server가 아니라 AWS의 libredwg 0.13.4를 그대로 쓴다. [source: session-drawings-management | as-of: 2026-12-14]
 
+## 라벨 인쇄 릴레이 (커밋 기록)
+- 2026-07-09 `f5832972` 커밋 제목 "Item QR → Zebra ZT230 실인쇄 연결 (clestra-server 릴레이 경유)": eClestra `zebra_print.py`가 90x60mm ZPL을 만들어 이 릴레이에 토큰 인증으로 POST하고 릴레이가 프린터로 보낸다([[doctype-item-qr]], [[packing-and-qr-labels]]) [source: repo-git-log-part1 | as-of: 2026-07-09]
+- 릴레이 URL·프린터 주소·인쇄 토큰은 처음 site_config에 두었고 같은 날 [[doctype-label-print-settings]]로 옮겨 UI에서 바꾸게 했다(구미 이전 시 프린터 주소만 변경) [source: repo-git-log-part1 | as-of: 2026-07-09]
+
 ## AWS 대비
 - 수량 산출 비교(2026-12-14): clestra-server는 SMB 24MB/s·16코어·31GB·/home 1.7TB, AWS는 DSM API(훨씬 느림)·4코어·15GB·여유 디스크 6.9GB다. [source: session-drawings-management | as-of: 2026-12-14]
 - BIFC 22F 도면 변환·읽기는 clestra-server 12초, AWS 18초였고 수량(LM 47.235, DOOR 14, PC300 12, KAB 21)은 같았다. [source: session-drawings-management | as-of: 2026-12-14]

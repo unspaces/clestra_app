@@ -11,6 +11,6 @@
 - Send Report Now가 System Manager 전용인지 코드 확인 결과가 이 자료에는 없음.
 - Banner Template 위에서 Product Focus Pointer를 그리는지 코드 확인 결과가 이 자료에는 없음.
 - Panel 아래에 넣은 Door/Leaf/Panel 옵션이 묻지 않고 그대로 남는지 화면 시험 결과가 이 자료에는 없음.
-- Clea 카드 Confirm 뒤 결과·새 문서 링크가 나오는지 실제 확인 결과가 이 자료에는 없음.
+- Clea 카드 Confirm 뒤 결과·새 문서 링크가 나오는지 실제 확인 결과가 이 자료에는 없음. → 답(부분): Confirm이 성공하면 `marketing.apply`가 Pending Action을 Done으로 바꾸고 결과 링크를 남기며 화면 카드가 링크를 그린다; Clea 세션은 Chris 계정으로 생성·승인을 가짜로 바꾼 서버 시험에서 카드 만들기·Confirm·Cancel이 동작함을 확인했지만, 브라우저에서는 Confirm을 한 번도 누르지 않았고(Cancel만 확인) 2026-12-14까지 실제 카드도 없었다. [source: session-clea | as-of: 2026-12-14]
 - Knowledge-wiki 클라우드 세션이 Wiki 세션의 wiki-kb 변경 통보를 받아 원본 브랜치에 반영했는지 이 자료에는 없음.
 - 2026-12-03 MPR 변경 규칙 배포 뒤 Project 세션 재시작이 실제로 완료됐는지 Wiki 세션 확인 결과가 이 자료에는 없음.

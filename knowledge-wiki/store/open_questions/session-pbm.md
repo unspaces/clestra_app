@@ -10,5 +10,6 @@ PBM-KR-26-157(Draft, 11-10 이후 미수정)의 수기 Leaf 행 Width 100 — �
 equal_leaf_w=1인 Draft PBM 3개(PBM-IN-26-032, PBM-IN-26-035, PBM-TC-26-045)와 BMP 12개는 FB-00363 수정 뒤 다시 만들지 않았음(BMP 재생성은 메일 재발송) [source: session-pbm]
 wiki-manufacturing 사본 2쪽은 Wiki Space가 없어 오류 화면을 내는데, 정리할지 이 자료에는 없음 [source: session-pbm]
 BOM Creator Back to Draft가 막힐 때(그 문서로 만든 BOM이 남아 있을 때 등)의 안내 문구는 영어로만 나옴 [source: session-pbm]
-Generate Billing 시 목문 Leaf `TC-P95-NON-WD-GL-LEAF`가 Sub Items에서 Door Cover로 옮겨지는 변화(12-01 Taicang 사용자의 exclude_from_cover 해제)를 Alvin에게 알렸는지 이 자료에는 없음 [source: session-pbm]
-RQ 작업 자식 프로세스가 새 코드를 재시작 전에 읽는지는 검증되지 않았음(2026-11-30 기록) [source: session-pbm]
+Generate Billing 시 목문 Leaf `TC-P95-NON-WD-GL-LEAF`가 Sub Items에서 Door Cover로 옮겨지는 변화(12-01 Taicang 사용자의 exclude_from_cover 해제)를 Alvin에게 알렸는지 이 자료에는 없음 [source: session-pbm] → 답: 알리지 않았다 — PBM 세션 보고에 "이 내용은 회신에 넣지 않았습니다"로 남았고, 사용자에게만 수정과 무관한 변화로 보고했다 [source: session-pbm | as-of: 2026-12-01]
+RQ 작업 자식 프로세스가 새 코드를 재시작 전에 읽는지는 검증되지 않았음(2026-11-30 기록) [source: session-pbm] → 답: RQ 작업은 작업마다 새로 fork된 프로세스에서 돌아 gunicorn HUP만으로 BMP 자동 생성에도 새 코드가 적용되며 워커 재시작이 필요 없다고 PBM 세션이 정리했다(FB-00363 배포 때) [source: session-pbm | as-of: 2026-12-14]
+PBM-TC-26-177 재생성 때 저장본 대비 sub_items 127→126 차이(기존 drift)가 어디서 생겼는지 찾지 않았음 [source: session-pbm]

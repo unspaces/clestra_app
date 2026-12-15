@@ -13,3 +13,4 @@ hooks.py 복구 후 doc_events 수 | 33개 | 캐시 재생성 14:40:39 KST | 202
 주인 미확인 워크스페이스 JSON | 36개 | 미커밋 파일 | 2026-12-03 | [source: session-design-request]
 Additional Features "Auto Blind" 사용처 | DR 0건, DR.extra_features 0건, 앨범 2개, 사진 16장 | "Blind"로 이름 변경 | 2026-12-03 | [source: session-design-request]
 리스트 열이 4개로 잘리는 화면 폭 | 1366px 이하 | Frappe 리스트 뷰 | 2026-12-03 | [source: session-design-request]
+1차 rename 계획 DR | 4건(그중 일련번호가 바뀌는 3건은 승인 요청) → 작성 순 재번호 지시로 5건 | 04:58~05:07 UTC | 2026-12-03 | [source: session-design-request]

@@ -47,3 +47,8 @@ What's New dry-run | 4개 언어 각 20건 | 문서 수정 없이 실행 | 2026-
 Project 일정 timeline dry-run | 최근 Project 5건 | 문서 수정 없이 실행 | 2026-12-09 | [source: session-quotation]
 `page_renderer` 훅 dry-run 경로 | 6곳 | 손님·관리자 모두 오류 없음 | 2026-12-15 | [source: session-quotation]
 Read Only API 계정 읽기 가능 doctype | 6종 | PCS, 견적, Quotation Master, SO, Design Request, Door Hardware Spec | 2026-12-14 | [source: session-quotation]
+SO 저장 안의 PCS 조회 시간 | 0.6ms | Sales Order 세션 측정, PCS 0건일 때 | 2026-11-30 | [source: session-quotation]
+PCS 시트 빠른 입력 시험 | 응답 지연 0.8초에서 입력 4개 모두 유지 | `paint()` 부분 갱신 수정 뒤 | 2026-11-30 | [source: session-quotation]
+견적 Grid 머리글·본문 칸선 어긋남 | 최대 약 20px | 테마 켜고 끈 측정이 같음(주제 75) | 2026-11-30 | [source: session-quotation]
+PCS 권한 부여 대상 사용자 | 84명(계획 단계 집계) → 86명(적용 후 확인) | Design Request·Site Check 사용 활성 사용자 | 2026-11-30 | [source: session-quotation]
+Formula Library 2차(파생) 수식 | 25건 모두 1차 수식과 일치 | 운영 데이터 읽기 전용 점검 | 2026-11-30 | [source: session-quotation]

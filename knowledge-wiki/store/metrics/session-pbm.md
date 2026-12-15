@@ -45,3 +45,6 @@ equal_leaf_w=1 문서(손대지 않음) | Draft PBM 3개, 취소 PBM 1개, BMP 1
 일별 BMP 메일 수 | 12-04 3통, 12-05·06 0통, 12-07 4통, 12-08 3통, 12-09 1통, 12-10 2통, 12-11 2통, 12-12·13 0통, 12-14 4통 | PBM 있는 SO로 간 메일 0통 | 2026-12-04~2026-12-14 | [source: session-pbm]
 gunicorn 워커 | 5개, max-requests 50000(jitter 5000) | 운영 웹 서버 | 2026-11-30 | [source: session-pbm]
 정기 DB 백업 주기 | 6시간마다(cron 0 */6 * * *) | clestra_backup.sh | 2026-12-01 | [source: session-pbm]
+Equal Leaf Width 칸이 1인 BOM 행 | 0행 | BOM Item Check 조건 equal_leaf_w(거의 모두 기본값 0) | 2026-12-14 | [source: session-pbm]
+FB-00352 비교 Draft PBM(P95/C45) | 14건, 품목별 행 수 불변 | 수량·사이즈는 비교 안 함 | 2026-12-01 | [source: session-pbm]
+사용자 요청으로 Draft로 되돌린 BOM Creator | 7건(요청 3건) | 2026-12-09 Back to Draft 버튼 이전 수작업 | 2026-12-09 | [source: session-pbm]

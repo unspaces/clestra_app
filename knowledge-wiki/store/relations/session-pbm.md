@@ -30,3 +30,4 @@
 [[doctype-session-topic]] | feeds | [[session-pbm]] | valid_from=2026-11-30 | valid_to=open | [source: session-pbm]
 [[taicang-factory]] | uses | [[doctype-door-hardware-spec]] | valid_from=2026-12-01 | valid_to=open | [source: session-pbm]
 [[clestra-korea]] | uses | [[doctype-bom-creator]] | valid_from=2026-12-09 | valid_to=open | [source: session-pbm]
+[[session-pbm]] | coordinates_with | [[session-project]] | valid_from=2026-12-09 | valid_to=open | [source: session-pbm]

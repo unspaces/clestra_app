@@ -257,6 +257,7 @@ metadata:
 - PBM-KR-26-157(11-10 이후 손대지 않은 Draft): 직접 추가한 Leaf 2행 Width가 100이라 다시 만들면 비드에 `OW:-315` 같은 음수가 보인다; 따로 연락하지 않았다 [source: session-pbm | as-of: 2026-12-03]
 - PBM-TC-26-177: Generate Billing을 다시 누르면 목문 Leaf `TC-P95-NON-WD-GL-LEAF`가 Sub Items에서 Door Cover로 옮겨진다(door_cover 5→6) — 2026-12-01 15:10 Taicang 사용자가 그 Item의 `exclude_from_cover`를 1→0으로 바꾼 탓이며 수정과 무관 [source: session-pbm | as-of: 2026-12-01]
 - PBM-TC-26-177에서 Get BOM Items마다 `Error evaluating width: name 'a' is not defined` 수식 오류가 2건씩 기록된다(수정 전부터; 해당 수식 미확인) [source: session-pbm | as-of: 2026-12-01]
+- PBM-TC-26-177을 다시 만들면 저장된 문서보다 sub_items가 127→126행이 되지만, FB-00363 수정 전·후 엔진 결과는 같아 수정과 무관한 기존 차이(drift)로 판단했다 [source: session-pbm | as-of: 2026-12-14]
 - PBM-TC-26-200의 SO(SO-1G0-62027-001-001-32267-01) Pair 도어 2개는 Active Leaf 밑에 TC-OPT-012·TC-S-HW-145·TC-S-HW-221이 두 번씩(idx 56–61, 73–78) 있고 Inactive Leaf엔 없어, Leaf마다 D70 도어클로저와 드롭씰(TC-DROP-SEAL-ALAGD, W:846)이 2개씩 잡힌다 — 12-10 화면 수기 입력 탓(Sales Order 세션 확인) [source: session-pbm | as-of: 2026-12-14]
 
 ## Formula Library 평가 관찰 (Formula Library 세션 part2)

@@ -63,3 +63,5 @@ PL-NN(YYMMDD) 파일 이름 | 3,002 | 설계 DWG | 2026-12-14 | [source: session
 도곽 현장명 Project 일치 | 34% | 현장명 나온 파일 중 | 2026-12-14 | [source: session-drawings-management]
 eClestra Project 건수 | 4,986 | 읽기 전용 내보내기 | 2026-12-14 | [source: session-drawings-management]
 야간 배치 중간 산출 | 12,067 (비정상 103) | feat 출력 수, 08:50 UTC | 2026-12-14 | [source: session-drawings-management]
+야간 DWG 분석 계획 | 약 3시간, 동시 8개 | clestra-server 야간 작업 제안(실제 종료 11:12 UTC) | 2026-12-14 | [source: session-drawings-management]
+libredwg 0.15 빌드 시간 | 10분 안팎 | clestra-server 사용자 공간 소스 빌드 | 2026-12-14 | [source: session-drawings-management]

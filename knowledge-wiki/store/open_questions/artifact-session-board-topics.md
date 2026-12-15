@@ -1,5 +1,5 @@
 결정 대기: Quotation — PCS 승인자 범위와 회사 제한이 없는 계정 5개 처리 방법 [source: artifact-session-board-topics]
-결정 대기: Project & Project Group — Shirleyley 그룹이 받을 Job ID, Mckinsey Azabudai의 현지 ID, 그 밖의 기존 그룹 여부 [source: artifact-session-board-topics]
+결정 대기: Project & Project Group — Shirleyley 그룹이 받을 Job ID, Mckinsey Azabudai의 현지 ID, 그 밖의 기존 그룹 여부 [source: artifact-session-board-topics] → 답: 요청자가 12개 K.K. 그룹 매핑(예: Shirleyley 30564→30556, Mckinsey 30556→30531)을 보냈고, 2026-12-14 사용자 결정대로 공장 Project Billing Master도 바꿔야 하니 공장과 먼저 협의한 뒤 재요청하라고 답하며 FB-00362를 Resolved로 닫았다; 매핑과 바꾸는 순서는 저장해 두고 보드 121(Waiting on Others)로 올렸다 [source: session-project | as-of: 2026-12-14]
 결정 대기: Drawings management — DXF 파일 3개 main 커밋·푸시 여부, 상세도면 목록 작업 계속 여부 [source: artifact-session-board-topics]
 결정 대기: Clea — 커밋 승인, 인스타그램 새 토큰, Chris 의견 중 반영할 항목 [source: artifact-session-board-topics]
 결정 대기: Photo — 지금 커밋해도 되는지 [source: artifact-session-board-topics]

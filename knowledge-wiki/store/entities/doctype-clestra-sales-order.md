@@ -105,7 +105,9 @@ metadata:
 ## Pair 도어 Leaf 1 / Leaf 2 선택 창 문제 (2026-12-14, 보드 127)
 - SO-1G0-62027-001-001-32267-01(싱가포르 건, TC 품목)의 Pair 도어 2개에서 Leaf 밑 옵션·외주 행(TC-OPT-012 클로저 타공, TC-S-HW-145 D70 클로저, TC-S-HW-221 드롭씰)이 Active Leaf 밑에 두 번씩 몰리고 Inactive Leaf 밑에는 0행이었다(PBM 세션 제보) [source: session-sales-order | as-of: 2026-12-14]
 - 결과로 이 SO로 만든 PBM-TC-26-200에 Leaf마다 D70 도어클로저와 드롭씰이 2개씩 잡혔다 [source: session-sales-order | as-of: 2026-12-14]
-- 원인은 프로그램 버그가 아니라 입력 방식: 12-10 -00 작성 때 옵션 3개가 달린 싱글 도어 블록을 복사하고 두 번째 Leaf를 넣은 뒤 같은 3개를 다시 넣었는데, 그때 두 Leaf가 모두 Active라 "Leaf 1 / Leaf 2" 창에 같은 Leaf 둘이 보였고 기본값 Leaf 1로 들어갔다. 8분 뒤 Leaf 2를 Inactive로 바꾸고 Pair 도어 1을 통째로 복사해 Pair 도어 2를 만들었다 [source: session-sales-order | as-of: 2026-12-14]
+- 원인은 프로그램 버그가 아니라 입력 방식: 12-10 -00 작성 때 옵션 3개가 달린 싱글 도어 블록을 복사하고 두 번째 Leaf를 넣은 뒤 같은 3개를 다시 넣었는데, 그때 두 Leaf가 모두 Active라 "Leaf 1 / Leaf 2" 창에 같은 Leaf 둘이 보였고 기본값 Leaf 1로 들어갔다. 8분 뒤 Leaf 2를 Inactive로 바꾸고, 그 1분 뒤 Pair 도어 1을 통째로 복사해 Pair 도어 2를 만들었다 [source: session-sales-order | as-of: 2026-12-14]
+- 행 위치(PBM 세션 제보): Pair 도어 1(idx 46, TC-MP-P1B-P-C26-4054-P)의 Active Leaf(idx 55, TC-MP-ALAGDA40T) 밑 idx 56~61에 3종 ×2, Inactive Leaf(idx 62, TC-MP-ALAGDI40T) 밑 0행; Pair 도어 2(idx 63)는 Active Leaf(idx 72) 밑 73~78에 같은 3종 ×2, Inactive Leaf(idx 79) 밑 0행. PBM에 2개씩 잡힌 드롭씰은 TC-DROP-SEAL-ALAGD(W:846)다 [source: session-sales-order | as-of: 2026-12-14]
+- 두 번째 묶음은 Inactive Leaf 몫이었을 가능성이 크지만, Inactive Leaf에 자체 클로저·드롭씰이 필요한지는 요청자 확인이 필요하다: Inactive Leaf BOM에 이미 자체 드롭씰이 있고 Door에 하부 플러시볼트 드롭씰 키트(TC-S-HW-169)가 있다 [source: session-sales-order | as-of: 2026-12-14]
 - 12-14 -01이 -00에서 amend되며 그대로 이어졌고, 11월 이후 만든 SO 중 이 모양은 이 두 도어뿐이다 [source: session-sales-order | as-of: 2026-12-14]
 - 개선 제안(결정 대기): 선택 창에 각 Leaf의 Active/Inactive 상태와 품목을 표시하고, 그 품목이 아직 없는 Leaf를 기본값으로 한다 [source: session-sales-order | as-of: 2026-12-14]
 - SO를 고치면(요청자 amend 또는 승인 후 직접 수정) PBM-TC-26-200은 Get BOM Items를 다시 돌려야 한다 [source: session-sales-order | as-of: 2026-12-14]

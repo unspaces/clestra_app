@@ -13,3 +13,6 @@
 [[doctype-project]] | part_of | [[doctype-project-group]] | valid_from=2026-12-02 | valid_to=open | [source: session-design-request]
 [[doctype-project]] | links_to | [[doctype-mpr-code]] | valid_from=2026-12-02 | valid_to=open | [source: session-design-request]
 [[doctype-feedback]] | routes_to | [[session-design-request]] | valid_from=2026-12-02 | valid_to=open | [source: session-design-request]
+[[session-design-request]] | coordinates_with | [[session-project]] | valid_from=2026-12-03 | valid_to=open | [source: session-design-request]
+[[session-design-request]] | records_as | [[clea]] | valid_from=2026-12-03 | valid_to=open | [source: session-design-request]
+[[session-photo]] | renames_value_in | [[doctype-additional-features]] | valid_from=2026-12-03 | valid_to=open | [source: session-design-request]

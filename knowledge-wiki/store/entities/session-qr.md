@@ -12,6 +12,8 @@ metadata:
 - 턴 대부분은 다른 세션(eClestra Main, Project & Project Group, Sales Order, [[session-pbm]], Formula Library, [[session-clea]])의 재시작·HUP·reload-doc 사전 통보를 검토하고, 막아야 할 때만 회신하는 일이다. [source: session-qr | as-of: 2026-12-09]
 - 통보 검토 절차: 가장 최근 gunicorn·워커 시작 시각(epoch 정렬) 이후 바뀐 .py를 찾아 문법(ast) 검사, 돌고 있는 migrate·reload-doc·build·backup 확인, RQ 워커 유휴 확인, reload-doc이면 DB DocField와 JSON 필드 비교·행 수 확인, 훅이면 대상 함수가 있고 실행되는지 확인한다. [source: session-qr | as-of: 2026-12-09]
 - 이 세션이 권한을 맡는 doctype은 Packing QR, Packing Package, QR Label, Print Group 네 개다(eClestra Main이 Custom DocPerm으로 바꾼 27개 중). [source: session-qr | as-of: 2026-12-03]
+- 통보 검토 대상은 위 세션들 외에 Photo(12-11 Project Match HUP)와 Wiki(12-15 page_renderer HUP) 세션까지 넓어졌다. [source: session-qr | as-of: 2026-12-15]
+- Taicang 방문 체크리스트(2026-08-09)는 현장에서 막히면 폰 Tailscale → mosh/tmux(`ccs qr`) → AWS의 Claude Code로 묻도록 적었다(터미널은 영어 권장). [source: repo-docs | as-of: 2026-08-09]
 
 ## 주요 산출물(커밋)
 - `47b564d6`(11-27): Packing QR on_trash 권한 구멍을 막은 커밋. [source: session-qr | as-of: 2026-12-03]
@@ -51,6 +53,10 @@ metadata:
 - 인쇄 형식 렌더 원본은 `html`이 아니라 `format_data`이며(custom_format=0), developer_mode에서 표준 Print Format을 저장하면 JSON이 자동 export된다. [source: session-qr | as-of: 2026-12-10]
 - UI에 보이는 doctype·필드 `description`은 영어로, 코드 주석은 한국어 가능. 회사 자동 채움은 `frappe.defaults`가 아니라 `User.company`를 쓴다. [source: session-qr | as-of: 2026-12-09]
 - 커밋은 명시 경로로(`git -c core.fileMode=false commit -- <paths>`, 새 파일은 먼저 `git add -- <file>`), 남의 변경(예: hooks.py 파일 모드 100644→100755)은 커밋하지 않는다. [source: session-qr | as-of: 2026-12-10]
+- 사용자가 켠 상시 모드: PONYTAIL MODE(full) — YAGNI → 코드베이스 재사용 → 표준 라이브러리 → 플랫폼 기능 → 설치된 의존성 → 한 줄 → 최소 코드 순, 버그는 근본 원인, 추가보다 삭제, 복잡한 로직엔 실행 가능한 확인 하나를 남김; "stop ponytail"/"normal mode"로만 끈다. auto mode(가능하면 Bash로 작업)도 켜져 있다. [source: session-qr | as-of: 2026-12-09]
+- 자동 모드 분류기가 scratch venv의 `pip install imageio-ffmpeg`를 거부했다("Undermining Oversight"). 서버에 ffmpeg가 없어 현장 영상은 headless Chromium에서 canvas에 그린 뒤 화면 캡처로 프레임을 봤다. [source: session-qr | as-of: 2026-12-10]
+- `git stash` 복원은 불완전하다는 메모가 있어, 고치기 전 코드로 시험할 때는 임시 커밋을 선호한다. [source: session-qr | as-of: 2026-12-10]
+- Playwright 시험 스크립트는 scratchpad `pw/` 하위 폴더에 두고, 시험용 로그인 세션은 끝나면 `frappe.sessions.delete_session(sid, reason=...)`로 닫는다. [source: session-qr | as-of: 2026-12-10]
 
 ## 상태(자료 끝, 2026-12-15)
 - 열린 QR 주제는 116(Waiting on Others, 현장 입력기 전환 후 재시험)과 4(On Hold) 두 개다. [source: session-qr | as-of: 2026-12-14]

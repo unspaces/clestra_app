@@ -18,6 +18,7 @@ metadata:
 - M1 · Pair · C32 · 40T/54T: `(width-43*2-6-4)/2`; M1 · Pair · C32 · 43/44/45T: `(width-44*2-6-4)/2` [source: session-formula-library-part1 | as-of: 2026-11-09]
 - Align · Single/Pair · C32는 위와 동일한 형태 [source: session-formula-library-part1 | as-of: 2026-11-09]
 - `UNIFIED-KR (leaf_width)`에는 Astragal `Y`인 Pair 도어 추가 공제가 있다(AL 40T `-2`, AL 44T `-3`); `COND(leaf_width)`와 `COND (leaf_open_width)`에는 그 행이 없다 [source: session-formula-library-part1 | as-of: 2026-11-09]
+- 그래서 아스트라갈 Pair 도어의 open width는 1~1.5mm 크게 나오지만 `COND(leaf_width)`도 같은 상태라 형제 문서와는 일관된다(의도 여부는 확인 요청) [source: session-formula-library-part1 | as-of: 2026-11-09]
 - Mplus Pair C42, M1 C26, FGD/AL/Wood 프레임 등 매칭 행이 없는 조합은 공란이다(의도된 폴백 없음) [source: session-formula-library-part1 | as-of: 2026-11-09]
 ## open 치수 규칙 (-271)
 - Door Leaf open width/height = 해당 leaf 치수 − 271 (`COND (leaf_open_width)`는 `COND(leaf_width)` 9개 속성 행 각각에 `-271`을 붙인 1:1 미러) [source: session-formula-library-part1 | as-of: 2026-11-09]
@@ -95,4 +96,7 @@ metadata:
 - da1b80f3: 통합 Leaf 수식 초안 생성 스크립트(utils/leaf_formula_unified_draft.py)로 라이브에 FL 문서 2개(UNIFIED leaf_height/leaf_width)를 만들었다 — 당시 아무 BOM/SOF도 참조하지 않음 [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 8eabbdc0: 통합 초안을 Clestra Korea 수식만으로 좁혀 `UNIFIED-KR (leaf_height)` 10행 / `UNIFIED-KR (leaf_width)` 19행, company=Clestra Korea로 만들었다 — Korea가 작성한 Leaf 수식 10종(COND(leaf_height)/COND(leaf_width)/AL40T/AL44T 등) 통합, TC는 대상 아님 [source: repo-git-log-part2 | as-of: 2026-09-23]
 - 081fdd82: Leaf 폭 수식(KR AL40T/44T, TC AL40T)은 `astragal == "Y"/"N"`으로 Pair 분기한다 [source: repo-git-log-part2 | as-of: 2026-09-23]
+- 2026-08-21 `9dc27625`·`e89e3ef4` [[doctype-clestra-sales-order]] Pair Door의 Leaf에 'Eq.W'(equal_leaf_w)를 체크하면 Leaf width = 부모 Door width / 2로 맞추고, 같은 Door·같은 깊이의 Leaf 형제에 함께 적용한다(해제도 전파하되 폭은 그대로 둔다) [source: repo-git-log-part1 | as-of: 2026-08-21]
+- 2026-08-27 `ad071957` CSO의 Leaf height/width 자동 계산(`calculate_leaf_dimensions`)은 입력이 바뀌었을 때만 돈다(부모 height/width/ch/ph/under_cut/panel_trh/panel_crh 변경, Leaf 신규, 품목·부모 변경, 치수 빈 경우); 그 전에는 저장마다 공식값으로 덮어 손으로 넣은 폭이 사라졌다(~2026-08-27까지) [source: repo-git-log-part1 | as-of: 2026-08-27]
+- 2026-09-14 `b063b71c` DG 도어 Leaf 높이 = TRH - 55 - 3 - undercut이라, transom이 달린 Door(Item.transom이 비어 있지도 'Full height'도 아님)는 TRH가 필수가 됐다 — TRH가 비면 음수 높이가 조용히 저장됐다(21063-02 Leaf 높이 -73) [source: repo-git-log-part1 | as-of: 2026-09-14]
 - b153764d: 2단계 오프셋 문서는 2026-11-30부터 `base_formula` + `derived_expression`({BASE}-110 등)으로 베이스 문서 조건행에서 파생 생성된다(29쌍 중 25건 변환, FB-00339) [source: repo-git-log-part2 | as-of: 2026-11-30]

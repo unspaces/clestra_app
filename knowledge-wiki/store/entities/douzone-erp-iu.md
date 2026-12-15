@@ -12,3 +12,9 @@ metadata:
 - 이관 가능 여부 판단에는 ERP-iU DB 백업, 안 되면 계정등록·관리항목등록·거래처·전표(한 달 치) 화면의 엑셀 내보내기 표본이 필요하다. [source: session-account | as-of: 2026-12-02]
 - 더존 메뉴 10개 묶음(전표관리 ~ 전자신고)을 회계관리 워크스페이스의 3열 상자 메뉴로 옮겼다. [source: session-account | as-of: 2026-12-02]
 - 더존의 결의서관리는 그룹웨어 결재와 연결되는 기능이다. [source: session-account | as-of: 2026-12-02]
+
+## 회계 계획 문서에서 본 더존
+- 더존 거래처 마스터는 매출처·매입처·금융기관·카드사·개인을 한 마스터에 담는다. [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 더존 권한은 회사/회계단위/부서/사원 4단계이며, eClestra에서는 Role과 User Permission으로 구현할 계획이다. [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 세무와 은행연동은 더존이 자사 서비스(전자세금계산서 발행 Bill36524, 계좌·카드 조회 CMS)에 연결해 둔 영역이라, 이관 시 외부 연결 수단을 새로 정해야 한다. [source: artifact-accounting-plan | as-of: 2026-12-02]
+- 참고한 더존 매뉴얼은 2019년 7월 기준이라 신고 서식과 세율은 현재 법령으로 다시 확인해야 한다. [source: artifact-accounting-plan | as-of: 2026-12-02]

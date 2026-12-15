@@ -14,6 +14,8 @@ metadata:
 - 7월 이후 제출된 한국 SO 131건 중 35건에 선제작 PDF가 첨부돼 있다(주로 설계팀 담당자 1와 설계팀 담당자 2 작성) [source: session-sales-order | as-of: 2026-12-14]
 - 엑셀의 계획용 시트(예상물량, LM 수식이 있는 도면 물량)는 발주 줄과 별개다 [source: session-sales-order | as-of: 2026-12-14]
 
+- 폴더 예: Netflix 엑셀은 설계 폴더의 `2026/나/Netflix Seoul`에, 휴온스 SO-7K0-01582-046-098-01315-00에 PDF로 첨부된 엑셀 원본은 `2026/하/휴온스 제천/작업/문서/`에 있다 [source: session-sales-order | as-of: 2026-12-14]
+
 ## 엑셀 형식 (9개 파일, 739행 조사)
 - 모든 시트에 NAME이 든 머리글 행이 있고, 그 위에 Job ID, 유리, 하드웨어, 컬러, 현장(On Site) 날짜가 있다 [source: session-sales-order | as-of: 2026-12-14]
 - 머리글 블록의 Job ID 정규식: `\d[A-Z]\d-\d{5}-\d{3}-\d{3}` [source: session-sales-order | as-of: 2026-12-14]
